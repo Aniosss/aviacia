@@ -1,0 +1,15 @@
+{
+  "faults_enabled": true,
+  "fault_profile": {
+    "enabled": [],
+    "events": [
+      {
+        "type": "engine_fail_left",
+        "start_s": 20.0,
+        "params": {
+          "engine_left_scale": 0.0
+        }
+      }
+    ]
+  }
+}

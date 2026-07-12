@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "name": "neural_pid_ppo_contract_v1_blocked_safe",
+  "description": "Machine-readable PPO fine-tuning contract for the Neural-PID roadmap. This contract defines the actor output, loss components, and hard gates, but intentionally keeps PPO training disabled until supervised PIDNN, shield, shadow, live A/B, and observer gates pass.",
+  "training_enabled": false,
+  "actor": {
+    "output_kind": "pid_correction_deltas",
+    "target_keys_config": "config/neural_pid_target_v1.json",
+    "may_output_direct_controls": false,
+    "forbidden_outputs": [
+      "pitch_cmd_deg",
+      "roll_cmd_deg",
+      "throttle_norm",
+      "speedbrake_cmd_ratio",
+      "gear_cmd",
+      "flaps_cmd",
+      "wheel_brake_ratio",
+      "reverse_ratio"
+    ],
+    "notes": [
+      "PPO actor output is limited to PID correction deltas/multipliers.",
+      "Classical PID remains the executable controller.",
+      "Shielded correction fallback is always the frozen baseline PID."
+    ]
+  },
+  "loss_terms": {
+    "L_ppo": {
+      "enabled": false,
+      "role": "future clipped PPO policy/value/entropy objective",
+      "required_artifacts": [
+        "rollout_buffer",
+        "frozen_supervised_pidnn_initial_policy",
+        "live_ab_passed",
+        "observer_manifest"
+      ],
+      "blocked_reason": "No live A/B or trained observer/PINN gate has passed yet."
+    },
+    "L_smooth": {
+      "enabled": true,
+      "source": "scripts/neural_pid_objective.py",
+      "objective_components": [
+        "smooth",
+        "saturation"
+      ],
+      "signals": [
+        "pitch_cmd_rate_proxy_p95",
+        "roll_cmd_rate_proxy_p95",
+        "throttle_rate_proxy_p95",
+        "speedbrake_rate_proxy_p95",
+        "pitch_saturation_ratio",
+        "roll_saturation_ratio",
+        "throttle_saturation_ratio"
+      ]
+    },
+    "L_phys": {
+      "enabled": true,
+      "source": "scripts/neural_pid_objective.py + scripts/neural_pid_observer.py",
+      "objective_components": [
+        "physics_residual"
+      ],
+      "observer_fields": [
+        "sensor_glideslope_bias_median_m",
+        "sensor_glideslope_residual_p95_m",
+        "roll_response_ratio_proxy",
+        "heading_response_ratio_proxy",
+        "energy_residual_rms"
+      ]
+    },
+    "L_shield": {
+      "enabled": true,
+      "source": "scripts/neural_pid_shield.py",
+      "objective_components": [
+        "shield"
+      ],
+      "signals": [
+        "activation_count",
+        "activated_kinds",
+        "ood_score",
+        "fallback_to_baseline_required"
+      ]
+    }
+  },
+  "hard_gates": {
+    "min_labels": 120,
+    "require_objective_coverage": true,
+    "require_supervised_model_beats_zero": true,
+    "require_supervised_model_beats_lookup": true,
+    "require_shadow_safety": true,
+    "require_no_shield_fallback": true,
+    "require_live_ab_ready": true,
+    "require_observer_manifest": true,
+    "require_unseen_fault_validation_before_freeze": true
+  },
+  "notes": [
+    "This is not a PPO training manifest and must not mark PPO stage complete.",
+    "Use scripts/neural_pid_ppo_readiness.py to produce a readiness report before any PPO implementation work.",
+    "Direct neural aircraft control remains forbidden in v1."
+  ]
+}

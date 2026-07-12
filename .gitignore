@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+shadow_output/
+tmp*/
+runs/
+*.log
+.idea/
+.vscode/

@@ -1,0 +1,23 @@
+{
+  "name": "xppython_udp_uuee06r_ils_strict_20260710",
+  "promoted_at": "2026-07-10",
+  "aircraft": "A330",
+  "airport_runway": "UUEE 06R",
+  "transport": "XPPython UDP",
+  "vertical_reference": "ILS only",
+  "faults": [],
+  "controller_config": "config/pid_ils_strict.json",
+  "scenario": "scenario/live_nominal_direct_glidepath_probe.json",
+  "strict_acceptance": {
+    "runs": [
+      "runs/live_direct_glidepath_ils_reference_20260710",
+      "runs/live_direct_glidepath_ils_reference_repeat_20260710"
+    ],
+    "accepted_runs": 2,
+    "total_runs": 2,
+    "lateral_at_30m_max_m": 5.0,
+    "glideslope_at_30m_max_deg": 0.5,
+    "heading_at_30m_max_deg": 0.7,
+    "touchdown_after_threshold_max_m": 900.0
+  }
+}

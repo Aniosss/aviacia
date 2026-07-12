@@ -1,0 +1,8 @@
+{
+  "faults_enabled": true,
+  "fault_profile": {
+    "enabled": ["gear_misconfig", "flap_misconfig"],
+    "gear_fault_mode": "block_down",
+    "flap_limit_ratio": 0.5
+  }
+}

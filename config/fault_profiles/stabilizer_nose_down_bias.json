@@ -1,0 +1,9 @@
+{
+  "faults_enabled": true,
+  "fault_profile": {
+    "enabled": ["stabilizer_bias", "control_degradation"],
+    "stabilizer_bias_deg": -1.0,
+    "control_effectiveness": 0.85,
+    "pitch_effectiveness": 0.75
+  }
+}
