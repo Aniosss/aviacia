@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only continuation of G012. The capture line and its conservative 3.6 m/s sink ceiling are fixed; only the measured always-active capture sink-guard pitch floor is reduced. The guard remains enabled through its existing descent and release thresholds.",
+  "base_profile": "bounded_k_04",
+  "selection_contract": {
+    "offline_replay_only": true,
+    "live_screen_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_change": "intercept_capture_sink_guard_min_pitch_floor",
+    "promotion_rule": "A candidate must not worsen either recorded stabilizer trace in pitch-command abs_p95, peak_to_peak, or sign reversals; a replay pass still requires a fresh live safety screen."
+  },
+  "profiles": [
+    {
+      "name": "vertical_capture_36mps_guard20_control",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Frozen K04 control.",
+      "overrides": {}
+    },
+    {
+      "name": "vertical_capture_36mps_guard08",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Auto capture, 3.6 m/s ceiling, 0.8 degree sink-guard floor.",
+      "overrides": {
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8
+      }
+    },
+    {
+      "name": "vertical_capture_36mps_guard11",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Auto capture, 3.6 m/s ceiling, 1.1 degree sink-guard floor.",
+      "overrides": {
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 1.1
+      }
+    },
+    {
+      "name": "vertical_capture_36mps_guard14",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Auto capture, 3.6 m/s ceiling, 1.4 degree sink-guard floor.",
+      "overrides": {
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 1.4
+      }
+    }
+  ]
+}

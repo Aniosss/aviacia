@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "kind": "g011_three_group_pilot_collection_plan",
+  "manifest_name": "tz_three_group_pilot40_v11_stabilizer_medium_holdout_replacement",
+  "target_labels": 40,
+  "measured_label_count": 18,
+  "measured_pid_label_count": 18,
+  "measured_safety_outcome_count": 17,
+  "measured_coverage_outcome_count": 1,
+  "measured_outcome_count": 36,
+  "remaining_to_target": 4,
+  "non_admitted_count": 12,
+  "archived_non_admission_count": 10,
+  "replacement_required_count": 2,
+  "scope": {
+    "fault_groups": [
+      "gear",
+      "stabilizer",
+      "engine"
+    ],
+    "excluded": [
+      "nose-gear steering",
+      "rollout thrust/reverse",
+      "ILS validity failures",
+      "LOC/GS bias or invalidity",
+      "sensor fault labels"
+    ]
+  },
+  "measured_labels_by_fault_group": {
+    "gear": 0,
+    "stabilizer": 9,
+    "engine": 9
+  },
+  "measured_safety_outcomes_by_fault_group": {
+    "gear": 13,
+    "stabilizer": 3,
+    "engine": 1
+  },
+  "measured_coverage_outcomes_by_fault_group": {
+    "gear": 0,
+    "stabilizer": 0,
+    "engine": 1
+  },
+  "next_train_queue": [],
+  "validation_queue": [],
+  "held_out_test_queue": [
+    {
+      "scenario_name": "tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000",
+      "random_seed": 2026071611,
+      "split": "test",
+      "fault_group": "stabilizer",
+      "severity": "unseen_low",
+      "replica_index": 0,
+      "supervision_role": "pid_correction",
+      "operation": "holdout_only_no_optimization_or_training"
+    },
+    {
+      "scenario_name": "tz_three_group_pilot40_v11_stabilizer_medium_holdout_replacement_test_replacement_0000",
+      "random_seed": 2026071612,
+      "split": "test",
+      "fault_group": "stabilizer",
+      "severity": "unseen_medium",
+      "replica_index": 1,
+      "supervision_role": "pid_correction",
+      "operation": "holdout_only_no_optimization_or_training"
+    }
+  ],
+  "exhausted_non_admissions": [
+    {
+      "scenario_name": "tz_three_group_pilot40_v4_bounded_holdout_test_0006",
+      "split": "test",
+      "fault_group": "engine",
+      "reason": "three_replica_vertical_oscillation_safe_abort"
+    },
+    {
+      "scenario_name": "tz_three_group_pilot40_v9_engine_fail_left_holdout_replacement_test_replacement_0000",
+      "split": "test",
+      "fault_group": "engine",
+      "reason": "three_replica_vertical_oscillation_safe_abort"
+    }
+  ],
+  "archived_non_admissions": [
+    {
+      "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_validation_0004",
+      "replacement_scenario_name": "tz_three_group_pilot40_v5_non_admission_replacements_validation_replacement_0000",
+      "reason": "three_replica_validation_safe_degrade_not_pid_label"
+    },
+    {
+      "scenario_name": "tz_three_group_pilot40_v4_bounded_holdout_test_0002",
+      "replacement_scenario_name": "tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000",
+      "reason": "three_replica_unseen_holdout_rejection"
+    },
+    {
+      "scenario_name": "tz_three_group_pilot40_v4_bounded_holdout_test_0003",
+      "replacement_scenario_name": "tz_three_group_pilot40_v11_stabilizer_medium_holdout_replacement_test_replacement_0000",
+      "reason": "three_replica_unseen_holdout_rejection"
+    },
+    {
+      "scenario_name": "tz_three_group_pilot40_v4_bounded_holdout_test_0005",
+      "replacement_scenario_name": "tz_three_group_pilot40_v9_engine_fail_left_holdout_replacement_test_replacement_0000",
+      "reason": "three_replica_unseen_holdout_rejection"
+    },
+    {
+      "scenario_name": "tz_three_group_pilot40_v5_non_admission_replacements_test_replacement_0001",
+      "replacement_scenario_name": "tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000",
+      "reason": "three_replica_vertical_oscillation_safe_abort"
+    },
+    {
+      "scenario_name": "tz_three_group_pilot40_v5_non_admission_replacements_test_replacement_0002",
+      "replacement_scenario_name": "tz_three_group_pilot40_v11_stabilizer_medium_holdout_replacement_test_replacement_0000",
+      "reason": "three_replica_vertical_oscillation_safe_abort"
+    },
+    {
+      "scenario_name": "tz_three_group_pilot40_v5_non_admission_replacements_test_replacement_0003",
+      "replacement_scenario_name": "tz_three_group_pilot40_v9_engine_fail_left_holdout_replacement_test_replacement_0000",
+      "reason": "three_replica_strict_path_rejection"
+    },
+    {
+      "scenario_name": "tz_three_group_pilot40_v6_stabilizer_holdout_replacement_test_replacement_0000",
+      "replacement_scenario_name": "tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000",
+      "reason": "three_replica_vertical_oscillation_safe_abort"
+    },
+    {
+      "scenario_name": "tz_three_group_pilot40_v7_stabilizer_holdout_replacement_test_replacement_0000",
+      "replacement_scenario_name": "tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000",
+      "reason": "three_replica_vertical_oscillation_safe_abort"
+    },
+    {
+      "scenario_name": "tz_three_group_pilot40_v8_stabilizer_medium_holdout_replacement_test_replacement_0000",
+      "replacement_scenario_name": "tz_three_group_pilot40_v11_stabilizer_medium_holdout_replacement_test_replacement_0000",
+      "reason": "three_replica_vertical_oscillation_safe_abort"
+    }
+  ],
+  "invariants": [
+    "Calibration runs and safe-degrade outcomes are not positive tuning labels.",
+    "Frozen validation/test coverage outcomes count toward pilot completeness but cannot create PID-K labels or change routing.",
+    "Train cases use only bounded offline candidate selection with strict three-replica acceptance.",
+    "Validation cases cannot expand the candidate library.",
+    "Test cases stay out of optimization and supervised training until final unseen evaluation.",
+    "The classical PID remains the live controller; any learned output is advisory and bounded."
+  ]
+}

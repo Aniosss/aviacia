@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only midpoint screen for wide lateral-offset capture. It preserves the immutable source-backed TCH/reference baseline and the existing large-offset state machine, while setting the shared geometric lateral ceiling to 12 degrees: midway between the ordinary 5-degree cap that could not converge the crosswind spawn and the 18-degree screen that recovered laterally but tripped the unchanged vertical-oscillation shield. PID gains, bank and roll-rate envelopes, ILS/reference geometry, speed/energy control, flare, faults, safety thresholds, and acceptance criteria remain unchanged.",
+  "base_profile": "frozen_baseline_midcourse_navdata_tch_soft_flare_screen",
+  "profiles": [
+    {
+      "name": "frozen_baseline_midcourse_navdata_tch_large_offset_authority12_screen",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The only lateral behavior changes are activation of the existing large-offset capture state machine and a 12-degree shared geometric ceiling. The unchanged max-intercept envelope remains 18 degrees, while bank stays limited to 12 degrees and roll command rate to 2.2 degrees/s.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_ils_blend_final_start_distance_m": 4000.0,
+        "geometric_profile_ils_blend_final_full_distance_m": 1500.0,
+        "geometric_profile_ils_blend_final_min": 1.0,
+        "soft_flare_enabled": true,
+        "soft_flare_start_ra_m": 18.0,
+        "soft_flare_full_ra_m": 3.0,
+        "soft_flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "large_offset_lateral_enabled": true,
+        "geometric_lateral_max_correction_deg": 12.0
+      }
+    }
+  ]
+}

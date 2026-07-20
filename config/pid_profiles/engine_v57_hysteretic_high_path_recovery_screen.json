@@ -1,0 +1,27 @@
+{
+  "description": "Diagnostic-only V56 continuation. It preserves the V56 continuous 10 m demand onset and all authority/envelope limits, but separates latch release from demand onset to prevent repeated on/off recovery cycling around a single geometric-error threshold.",
+  "profiles": [
+    {
+      "name": "engine_v57_hysteretic_high_path_recovery",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "above_profile_capture_error_m": 10.0,
+        "intercept_capture_high_path_recovery_apply_in_approach": true,
+        "intercept_capture_high_path_recovery_release_error_m": 5.0,
+        "intercept_capture_high_path_recovery_demand_start_error_m": 10.0,
+        "intercept_capture_high_path_recovery_approach_blend_distance_m": 1200.0,
+        "intercept_capture_release_distance_m": 8500.0,
+        "plugin.max_yoke_pitch_ratio": 0.45,
+        "plugin.max_yoke_pitch_rate_per_s": 0.35,
+        "collection_startup_recovery.startup_command_stabilize_target_vs_mps": -2.0,
+        "collection_startup_recovery.startup_command_stabilize_vs_gain_deg_per_mps": 0.45,
+        "collection_startup_recovery.startup_command_stabilize_pitch_rate_damping_gain": 0.16,
+        "collection_startup_recovery.startup_command_stabilize_overshoot_damping_gain": 0.35,
+        "collection_startup_recovery.startup_command_stabilize_min_pitch_deg": -1.0,
+        "collection_startup_recovery.startup_command_stabilize_max_pitch_deg": 6.5
+      },
+      "diagnostic_only": true,
+      "notes": "V57 changes neither PID gains nor high-path authority. It changes only recovery latch hysteresis: activation remains at 10 m, recovery demand begins at zero at 10 m, and the latch releases only inside 5 m. This must be screened on clean no-fault replicas before fault scenarios."
+    }
+  ]
+}

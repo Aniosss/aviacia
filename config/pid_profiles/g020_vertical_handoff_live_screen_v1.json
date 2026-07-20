@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "purpose": "G020 diagnostic-only live screen. It isolates the existing smooth INTERCEPT-to-APPROACH vertical handoff after a fixed-trajectory replay removed the G020 command reversals. The frozen PID, plugin runtime, speed, lateral law, fault state, and shields remain unchanged.",
+  "base_profile": "baseline_frozen_identity",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "g020_frozen_identity_vertical_handoff_3000m",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Exactly one structural state-machine setting: retain INTERCEPT and smoothstep the existing vertical law from 9 km to the frozen 6 km release boundary. It cannot make a training label or alter the frozen profile.",
+      "overrides": {
+        "intercept_approach_vertical_blend_distance_m": 3000.0
+      }
+    }
+  ]
+}

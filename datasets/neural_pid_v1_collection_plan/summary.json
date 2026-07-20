@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-10T07:27:43.102575",
+  "dataset": "datasets\\step3_pid_corrections_v0\\best_pid_corrections_dataset.jsonl",
+  "scenario_pool": "config\\scenario_sets\\xppython_06r_quality_v1\\all.json",
+  "current_label_count": 80,
+  "target_min_labels": 120,
+  "target_max_labels": 150,
+  "needed_for_min": 40,
+  "needed_for_max": 70,
+  "scenario_pool_count": 270,
+  "unlabeled_pool_count": 191,
+  "current_by_fault_category": {
+    "none": 44,
+    "gs_bias+loc_bias+wind_gust": 1,
+    "sensor_bias+sensor_noise+wind_gust": 2,
+    "wind_gust": 4,
+    "stabilizer_bias": 3,
+    "engine_asymmetry": 7,
+    "engine_asymmetry+stabilizer_bias": 3,
+    "control_degradation+wind_gust": 1,
+    "loc_invalid+wind_gust": 1,
+    "sensor_bias_noise": 6,
+    "control_degradation+gs_bias": 1,
+    "control_degradation": 2,
+    "flap_misconfig": 1,
+    "flap_gear_config": 1,
+    "gear_misconfig": 1,
+    "control_degradation+flap_misconfig+gear_misconfig": 1,
+    "gear_misconfig+loc_bias": 1
+  },
+  "queued_by_fault_category": {
+    "engine_asymmetry+stabilizer_bias": 3,
+    "gs_bias+loc_bias+stabilizer_bias": 2,
+    "gs_bias+loc_bias+sensor_bias+sensor_noise": 1,
+    "gs_bias+sensor_bias+sensor_noise": 1,
+    "wind_gust": 2,
+    "stabilizer_bias": 5,
+    "control_degradation+engine_asymmetry": 2,
+    "engine_asymmetry+wind_gust": 1,
+    "control_degradation+sensor_bias+sensor_noise": 1,
+    "engine_asymmetry": 1,
+    "engine_asymmetry+loc_invalid": 1,
+    "sensor_bias+sensor_noise": 1,
+    "control_degradation+stabilizer_bias": 1,
+    "gs_bias+loc_bias": 1,
+    "control_degradation+gs_invalid": 1,
+    "control_degradation": 4,
+    "loc_invalid": 4,
+    "control_degradation+loc_invalid": 1,
+    "none": 151,
+    "flap_misconfig": 1,
+    "gear_misconfig": 3,
+    "loc_bias": 1,
+    "flap_misconfig+gs_bias": 1,
+    "loc_bias+gs_bias": 1
+  },
+  "recommended_next_batch_size": 24,
+  "recommended_next_batch": [
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0007",
+      "priority": 119,
+      "priority_reasons": [
+        "focus_fault:engine_asymmetry+stabilizer_bias",
+        "large_lateral_offset",
+        "high_low_energy_speed",
+        "altitude_error",
+        "wind_or_gust",
+        "holdout_unseen"
+      ],
+      "dataset_layer": "holdout_unseen",
+      "fault_category": "engine_asymmetry+stabilizer_bias",
+      "faults_enabled": [
+        "engine_asymmetry",
+        "stabilizer_bias"
+      ],
+      "spawn_distance_nm": 13.07273005294347,
+      "lateral_offset_nm": -1.4680416556652445,
+      "intercept_angle_deg": 10.83956514767829,
+      "initial_speed_kt": 166.79172725643494,
+      "altitude_error_m": 46.84796502592718
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0004",
+      "priority": 109,
+      "priority_reasons": [
+        "focus_fault:engine_asymmetry+stabilizer_bias",
+        "large_lateral_offset",
+        "high_low_energy_speed",
+        "wind_or_gust",
+        "holdout_unseen"
+      ],
+      "dataset_layer": "holdout_unseen",
+      "fault_category": "engine_asymmetry+stabilizer_bias",
+      "faults_enabled": [
+        "engine_asymmetry",
+        "stabilizer_bias"
+      ],
+      "spawn_distance_nm": 10.819369982741131,
+      "lateral_offset_nm": 1.8441820962804227,
+      "intercept_angle_deg": 14.96103514856619,
+      "initial_speed_kt": 150.73550131116744,
+      "altitude_error_m": 31.267362418617026
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0002",
+      "priority": 101,
+      "priority_reasons": [
+        "focus_fault:stabilizer_bias",
+        "large_lateral_offset",
+        "high_low_energy_speed",
+        "wind_or_gust",
+        "holdout_unseen"
+      ],
+      "dataset_layer": "holdout_unseen",
+      "fault_category": "gs_bias+loc_bias+stabilizer_bias",
+      "faults_enabled": [
+        "gs_bias",
+        "loc_bias",
+        "stabilizer_bias"
+      ],
+      "spawn_distance_nm": 13.029345106565266,
+      "lateral_offset_nm": 1.7916751727476434,
+      "intercept_angle_deg": 9.759159325913156,
+      "initial_speed_kt": 168.22945569622664,
+      "altitude_error_m": 34.39730925462922
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0001",
+      "priority": 94,
+      "priority_reasons": [
+        "focus_fault:sensor_bias+sensor_noise",
+        "large_lateral_offset",
+        "altitude_error",
+        "holdout_unseen"
+      ],
+      "dataset_layer": "holdout_unseen",
+      "fault_category": "gs_bias+loc_bias+sensor_bias+sensor_noise",
+      "faults_enabled": [
+        "gs_bias",
+        "loc_bias",
+        "sensor_bias",
+        "sensor_noise"
+      ],
+      "spawn_distance_nm": 11.583533811458347,
+      "lateral_offset_nm": 1.8114831976134829,
+      "intercept_angle_deg": 0.5694070604115673,
+      "initial_speed_kt": 158.4296152821639,
+      "altitude_error_m": -59.00872191806937
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0001",
+      "priority": 86,
+      "priority_reasons": [
+        "focus_fault:sensor_bias+sensor_noise",
+        "large_lateral_offset",
+        "wind_or_gust"
+      ],
+      "dataset_layer": "combined_approach_faults",
+      "fault_category": "gs_bias+sensor_bias+sensor_noise",
+      "faults_enabled": [
+        "gs_bias",
+        "sensor_bias",
+        "sensor_noise"
+      ],
+      "spawn_distance_nm": 11.873496742422017,
+      "lateral_offset_nm": 1.3016350943749402,
+      "intercept_angle_deg": 5.721282545636157,
+      "initial_speed_kt": 162.80998314258488,
+      "altitude_error_m": 16.512101399996197
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0005",
+      "priority": 83,
+      "priority_reasons": [
+        "focus_fault:wind_gust",
+        "high_low_energy_speed",
+        "altitude_error",
+        "wind_or_gust"
+      ],
+      "dataset_layer": "single_approach_faults",
+      "fault_category": "wind_gust",
+      "faults_enabled": [
+        "wind_gust"
+      ],
+      "spawn_distance_nm": 10.832620635958214,
+      "lateral_offset_nm": 1.0001577539166477,
+      "intercept_angle_deg": -10.68590005456112,
+      "initial_speed_kt": 166.6982250836977,
+      "altitude_error_m": -39.86471987994976
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0009",
+      "priority": 83,
+      "priority_reasons": [
+        "focus_fault:stabilizer_bias",
+        "large_lateral_offset",
+        "high_low_energy_speed"
+      ],
+      "dataset_layer": "single_approach_faults",
+      "fault_category": "stabilizer_bias",
+      "faults_enabled": [
+        "stabilizer_bias"
+      ],
+      "spawn_distance_nm": 10.898541251514269,
+      "lateral_offset_nm": 1.2527168488627158,
+      "intercept_angle_deg": 13.95941879568856,
+      "initial_speed_kt": 150.9761278031589,
+      "altitude_error_m": 29.39738712563016
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0005",
+      "priority": 78,
+      "priority_reasons": [
+        "focus_fault:engine_asymmetry",
+        "large_lateral_offset",
+        "altitude_error"
+      ],
+      "dataset_layer": "combined_approach_faults",
+      "fault_category": "control_degradation+engine_asymmetry",
+      "faults_enabled": [
+        "control_degradation",
+        "engine_asymmetry"
+      ],
+      "spawn_distance_nm": 10.74950698805878,
+      "lateral_offset_nm": 1.4534847932876194,
+      "intercept_angle_deg": -2.3415023322811557,
+      "initial_speed_kt": 164.2402571192229,
+      "altitude_error_m": 44.47709552872695
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0013",
+      "priority": 76,
+      "priority_reasons": [
+        "focus_fault:engine_asymmetry+wind_gust",
+        "large_lateral_offset"
+      ],
+      "dataset_layer": "combined_approach_faults",
+      "fault_category": "engine_asymmetry+wind_gust",
+      "faults_enabled": [
+        "engine_asymmetry",
+        "wind_gust"
+      ],
+      "spawn_distance_nm": 11.84343744185237,
+      "lateral_offset_nm": -1.3745487851054232,
+      "intercept_angle_deg": -4.067557842139811,
+      "initial_speed_kt": 155.1103001122403,
+      "altitude_error_m": 24.21953202518563
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0006",
+      "priority": 76,
+      "priority_reasons": [
+        "focus_fault:engine_asymmetry",
+        "altitude_error",
+        "wind_or_gust",
+        "holdout_unseen"
+      ],
+      "dataset_layer": "holdout_unseen",
+      "fault_category": "control_degradation+engine_asymmetry",
+      "faults_enabled": [
+        "control_degradation",
+        "engine_asymmetry"
+      ],
+      "spawn_distance_nm": 13.212882283546731,
+      "lateral_offset_nm": 0.3873722375369555,
+      "intercept_angle_deg": -4.293312851335891,
+      "initial_speed_kt": 163.54828783080404,
+      "altitude_error_m": -58.095980769578205
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0008",
+      "priority": 76,
+      "priority_reasons": [
+        "focus_fault:stabilizer_bias",
+        "altitude_error",
+        "wind_or_gust",
+        "holdout_unseen"
+      ],
+      "dataset_layer": "holdout_unseen",
+      "fault_category": "stabilizer_bias",
+      "faults_enabled": [
+        "stabilizer_bias"
+      ],
+      "spawn_distance_nm": 12.665221044523214,
+      "lateral_offset_nm": 0.5540018215403175,
+      "intercept_angle_deg": 10.354627577975204,
+      "initial_speed_kt": 157.6006715669559,
+      "altitude_error_m": -56.63060386037733
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0005",
+      "priority": 74,
+      "priority_reasons": [
+        "focus_fault:sensor_bias+sensor_noise",
+        "wind_or_gust",
+        "holdout_unseen"
+      ],
+      "dataset_layer": "holdout_unseen",
+      "fault_category": "control_degradation+sensor_bias+sensor_noise",
+      "faults_enabled": [
+        "control_degradation",
+        "sensor_bias",
+        "sensor_noise"
+      ],
+      "spawn_distance_nm": 12.963873110001359,
+      "lateral_offset_nm": -0.1990911804635045,
+      "intercept_angle_deg": 6.937195878659068,
+      "initial_speed_kt": 165.20891771145162,
+      "altitude_error_m": 3.9500820073568264
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0010",
+      "priority": 74,
+      "priority_reasons": [
+        "focus_fault:engine_asymmetry+stabilizer_bias",
+        "wind_or_gust",
+        "holdout_unseen"
+      ],
+      "dataset_layer": "holdout_unseen",
+      "fault_category": "engine_asymmetry+stabilizer_bias",
+      "faults_enabled": [
+        "engine_asymmetry",
+        "stabilizer_bias"
+      ],
+      "spawn_distance_nm": 13.505412505374006,
+      "lateral_offset_nm": -1.1463672138010734,
+      "intercept_angle_deg": -14.307363820023838,
+      "initial_speed_kt": 160.84730562560569,
+      "altitude_error_m": 9.15029708745638
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0002",
+      "priority": 73,
+      "priority_reasons": [
+        "focus_fault:stabilizer_bias",
+        "high_low_energy_speed",
+        "wind_or_gust"
+      ],
+      "dataset_layer": "single_approach_faults",
+      "fault_category": "stabilizer_bias",
+      "faults_enabled": [
+        "stabilizer_bias"
+      ],
+      "spawn_distance_nm": 10.515201444844644,
+      "lateral_offset_nm": 1.134949272402398,
+      "intercept_angle_deg": -10.566934642049798,
+      "initial_speed_kt": 167.73484995238698,
+      "altitude_error_m": -17.78098951810263
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0006",
+      "priority": 68,
+      "priority_reasons": [
+        "focus_fault:stabilizer_bias",
+        "large_lateral_offset"
+      ],
+      "dataset_layer": "combined_approach_faults",
+      "fault_category": "gs_bias+loc_bias+stabilizer_bias",
+      "faults_enabled": [
+        "gs_bias",
+        "loc_bias",
+        "stabilizer_bias"
+      ],
+      "spawn_distance_nm": 14.173222178878465,
+      "lateral_offset_nm": -1.3328167853865969,
+      "intercept_angle_deg": 3.1668338897886876,
+      "initial_speed_kt": 158.19693624625802,
+      "altitude_error_m": 29.981322932774276
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0019",
+      "priority": 68,
+      "priority_reasons": [
+        "focus_fault:wind_gust",
+        "large_lateral_offset"
+      ],
+      "dataset_layer": "single_approach_faults",
+      "fault_category": "wind_gust",
+      "faults_enabled": [
+        "wind_gust"
+      ],
+      "spawn_distance_nm": 11.302895162279164,
+      "lateral_offset_nm": -1.2400612745866522,
+      "intercept_angle_deg": 4.651190817043073,
+      "initial_speed_kt": 160.97420990896757,
+      "altitude_error_m": -21.63431724417591
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0035",
+      "priority": 68,
+      "priority_reasons": [
+        "focus_fault:engine_asymmetry",
+        "altitude_error",
+        "wind_or_gust"
+      ],
+      "dataset_layer": "single_approach_faults",
+      "fault_category": "engine_asymmetry",
+      "faults_enabled": [
+        "engine_asymmetry"
+      ],
+      "spawn_distance_nm": 12.727959344146043,
+      "lateral_offset_nm": 0.5722961217164662,
+      "intercept_angle_deg": 8.331773453634284,
+      "initial_speed_kt": 154.14487448036473,
+      "altitude_error_m": 44.238808753928836
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0003",
+      "priority": 66,
+      "priority_reasons": [
+        "focus_fault:engine_asymmetry",
+        "wind_or_gust",
+        "holdout_unseen"
+      ],
+      "dataset_layer": "holdout_unseen",
+      "fault_category": "engine_asymmetry+loc_invalid",
+      "faults_enabled": [
+        "engine_asymmetry",
+        "loc_invalid"
+      ],
+      "spawn_distance_nm": 14.301605033407757,
+      "lateral_offset_nm": -0.577757601943762,
+      "intercept_angle_deg": -13.28131270628295,
+      "initial_speed_kt": 155.5350300872966,
+      "altitude_error_m": 4.259058936091037
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0022",
+      "priority": 66,
+      "priority_reasons": [
+        "focus_fault:sensor_bias+sensor_noise",
+        "altitude_error"
+      ],
+      "dataset_layer": "single_approach_faults",
+      "fault_category": "sensor_bias+sensor_noise",
+      "faults_enabled": [
+        "sensor_bias",
+        "sensor_noise"
+      ],
+      "spawn_distance_nm": 10.633766276061587,
+      "lateral_offset_nm": 1.1332367113460997,
+      "intercept_angle_deg": 13.275995334949556,
+      "initial_speed_kt": 161.61322641064203,
+      "altitude_error_m": 35.434120996575004
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0007",
+      "priority": 58,
+      "priority_reasons": [
+        "focus_fault:stabilizer_bias",
+        "wind_or_gust"
+      ],
+      "dataset_layer": "combined_approach_faults",
+      "fault_category": "control_degradation+stabilizer_bias",
+      "faults_enabled": [
+        "control_degradation",
+        "stabilizer_bias"
+      ],
+      "spawn_distance_nm": 10.638542858190569,
+      "lateral_offset_nm": 0.7813533708096114,
+      "intercept_angle_deg": 0.03535689016478116,
+      "initial_speed_kt": 165.70270813082695,
+      "altitude_error_m": -14.00076966844247
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0000",
+      "priority": 53,
+      "priority_reasons": [
+        "large_lateral_offset",
+        "high_low_energy_speed",
+        "wind_or_gust",
+        "holdout_unseen"
+      ],
+      "dataset_layer": "holdout_unseen",
+      "fault_category": "gs_bias+loc_bias",
+      "faults_enabled": [
+        "gs_bias",
+        "loc_bias"
+      ],
+      "spawn_distance_nm": 10.326314079648563,
+      "lateral_offset_nm": -1.4913004877147102,
+      "intercept_angle_deg": -3.280469101874395,
+      "initial_speed_kt": 167.81625041500652,
+      "altitude_error_m": -17.2638386715497
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0016",
+      "priority": 48,
+      "priority_reasons": [
+        "focus_fault:stabilizer_bias"
+      ],
+      "dataset_layer": "single_approach_faults",
+      "fault_category": "stabilizer_bias",
+      "faults_enabled": [
+        "stabilizer_bias"
+      ],
+      "spawn_distance_nm": 11.367858398530533,
+      "lateral_offset_nm": -0.5646095232698115,
+      "intercept_angle_deg": -5.469471795806122,
+      "initial_speed_kt": 153.7042100195976,
+      "altitude_error_m": -18.365473438842038
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0044",
+      "priority": 48,
+      "priority_reasons": [
+        "focus_fault:stabilizer_bias"
+      ],
+      "dataset_layer": "single_approach_faults",
+      "fault_category": "stabilizer_bias",
+      "faults_enabled": [
+        "stabilizer_bias"
+      ],
+      "spawn_distance_nm": 14.4717196547763,
+      "lateral_offset_nm": 0.9949142756664948,
+      "intercept_angle_deg": 11.74964692261424,
+      "initial_speed_kt": 163.27005747272776,
+      "altitude_error_m": -7.575707262293619
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0012",
+      "priority": 30,
+      "priority_reasons": [
+        "large_lateral_offset",
+        "altitude_error"
+      ],
+      "dataset_layer": "combined_approach_faults",
+      "fault_category": "control_degradation+gs_invalid",
+      "faults_enabled": [
+        "control_degradation",
+        "gs_invalid"
+      ],
+      "spawn_distance_nm": 13.760607910332444,
+      "lateral_offset_nm": 1.5469258425604273,
+      "intercept_angle_deg": 8.266174621177058,
+      "initial_speed_kt": 152.77920144469988,
+      "altitude_error_m": -37.16589735810897
+    }
+  ],
+  "queue_json": "datasets\\neural_pid_v1_collection_plan\\queue.json",
+  "next_batch_scenarios_json": "datasets\\neural_pid_v1_collection_plan\\next_batch_scenarios.json",
+  "notes": [
+    "This is a collection queue, not synthetic training data.",
+    "Each queued scenario still needs live X-Plane sweep, quality acceptance, and dataset rebuild.",
+    "Prioritize focus faults, large lateral offsets, wind/gust, and high/low energy cases."
+  ]
+}

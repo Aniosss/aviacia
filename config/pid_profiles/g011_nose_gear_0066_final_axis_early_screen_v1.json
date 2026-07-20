@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "One-profile strict live diagnostic for the nose-gear-0066 final-axis underclosure. It moves only the bounded final-axis activation distance earlier; it cannot promote a baseline or emit a training label by itself.",
+  "base_profile": "frozen_identity",
+  "profiles": [
+    {
+      "name": "frozen_identity",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Frozen control retained for direct comparison.",
+      "overrides": {}
+    },
+    {
+      "name": "final_axis_early_12km",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Starts final-axis convergence at 12 km instead of 8.5 km. Gain, limits, blend, latch, and every vertical/energy parameter remain frozen.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 12000.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "purpose": "Second focused threshold-trim repair bank for xppython_06r_quality_v1_combined_approach_faults_0009. The first trim sweep showed that the lateral hold nudge over-corrected, while a 0.14 ILS blend improved scoring but pushed cockpit GS past center to +1.24 dots. This bank keeps the proven base lateral logic, reduces ILS blend, and only tests gentle earlier final-axis convergence for the last 1-2 m lateral miss.",
+  "base_profile": "pid_engine_stab_0009_axis_lead_firm_lift14_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_0009_threshold_ils_blend085_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_0009_axis_lead_vertical_live_20260709_n01/profile_configs/pid_engine_stab_0009_axis_lead_firm_lift14_20260709.json",
+      "notes": "Vertical-only retest. 0.14 blend moved raw GS from strongly negative to +1.24 dots, so use about 60 percent of that correction and keep lateral logic unchanged.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.085,
+        "glideslope_vs_error_gain_near_mps_per_dot": 2.05,
+        "glideslope_vs_error_gain_far_distance_m": 4500.0,
+        "glideslope_vs_error_gain_near_distance_m": 700.0,
+        "glideslope_vs_error_correction_limit_mps": 2.7,
+        "final_below_profile_guard_error_m": 7.0,
+        "final_below_profile_min_vs_mps": 0.65
+      }
+    },
+    {
+      "name": "pid_engine_stab_0009_threshold_ils095_axis_early_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_0009_axis_lead_vertical_live_20260709_n01/profile_configs/pid_engine_stab_0009_axis_lead_firm_lift14_20260709.json",
+      "notes": "Small vertical blend plus earlier same-authority final-axis convergence. The previous best was only about 1.2 m outside the lateral acceptance gate and kept converging after threshold, so start shaping earlier instead of adding a stronger hold nudge.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.095,
+        "glideslope_vs_error_gain_near_mps_per_dot": 2.05,
+        "glideslope_vs_error_gain_far_distance_m": 4500.0,
+        "glideslope_vs_error_gain_near_distance_m": 700.0,
+        "glideslope_vs_error_correction_limit_mps": 2.7,
+        "final_below_profile_guard_error_m": 7.0,
+        "final_below_profile_min_vs_mps": 0.65,
+        "final_axis_convergence_distance_m": 12000.0,
+        "final_axis_convergence_shape_start_distance_m": 6800.0,
+        "final_axis_convergence_shape_full_distance_m": 1200.0,
+        "final_course_hold_distance_m": 6000.0
+      }
+    },
+    {
+      "name": "pid_engine_stab_0009_threshold_ils075_axis_early_soft_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_0009_axis_lead_vertical_live_20260709_n01/profile_configs/pid_engine_stab_0009_axis_lead_firm_lift14_20260709.json",
+      "notes": "More conservative guard candidate: lower ILS blend and earlier but softer final-axis convergence for cases where the 0.095 profile still crosses the raw GS or over-steers laterally.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.075,
+        "glideslope_vs_error_gain_near_mps_per_dot": 1.95,
+        "glideslope_vs_error_gain_far_distance_m": 4500.0,
+        "glideslope_vs_error_gain_near_distance_m": 700.0,
+        "glideslope_vs_error_correction_limit_mps": 2.5,
+        "final_below_profile_guard_error_m": 7.0,
+        "final_below_profile_min_vs_mps": 0.65,
+        "final_axis_convergence_distance_m": 11500.0,
+        "final_axis_convergence_shape_start_distance_m": 6400.0,
+        "final_axis_convergence_shape_full_distance_m": 1300.0,
+        "final_axis_convergence_blend_weight": 0.84,
+        "final_axis_convergence_near_blend_weight": 0.94,
+        "final_course_hold_distance_m": 5800.0
+      }
+    }
+  ]
+}

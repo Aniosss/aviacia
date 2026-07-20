@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "g011_compact_library_routing",
+  "routing_policy": {
+    "classical_pid_is_live_controller": true,
+    "per_scenario_pid_forbidden": true,
+    "unknown_or_unproven_fault_band": "fail_closed_no_route",
+    "gear_misconfig": "baseline_transport_plus_fail_closed_abort_shield",
+    "ils_invalidity": "excluded"
+  },
+  "routes": [
+    {
+      "id": "nominal_baseline",
+      "match": {
+        "fault_category": "nominal",
+        "profile_severity_band": "all"
+      },
+      "controller_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "profile_status": "frozen"
+    },
+    {
+      "id": "stabilizer_all_k04",
+      "match": {
+        "fault_category": "stabilizer_bias",
+        "profile_severity_band": "all"
+      },
+      "controller_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "profile_status": "frozen_pending_coverage_validation"
+    },
+    {
+      "id": "engine_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "match": {
+        "fault_category": "engine_asymmetry",
+        "profile_severity_band": "mild"
+      },
+      "controller_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "profile_status": "frozen_pending_coverage_validation"
+    },
+    {
+      "id": "engine_severe_k04_smooth_guard_v1",
+      "match": {
+        "fault_category": "engine_asymmetry",
+        "profile_severity_band": "severe"
+      },
+      "controller_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_severe_k04_smooth_guard.json",
+      "profile_status": "frozen_pending_coverage_validation"
+    },
+    {
+      "id": "gear_fail_closed_shield",
+      "match": {
+        "fault_category": "gear_misconfig",
+        "profile_severity_band": "shield"
+      },
+      "controller_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "profile_status": "frozen"
+    }
+  ],
+  "unrouted_backlog": []
+}

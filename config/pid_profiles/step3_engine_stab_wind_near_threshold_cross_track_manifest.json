@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "purpose": "Near-threshold-only follow-up after the firm wind+engine/stabilizer profile reached rollout but still carried a late lateral offset. Unlike the rejected firm-threshold repair, these candidates keep the successful far/intermediate intercept untouched and allow cross-track convergence only inside the last 1.8-2.6 km.",
+  "base_profile": "pid_engine_stab_cross_track_firm_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_near_threshold_axis_mild_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_cross_track_20260709_n01/profile_configs/pid_engine_stab_cross_track_firm_20260709.json",
+      "notes": "Mild late-axis repair: do not touch the far intercept; start cross-track minimum-intercept only inside 2.6 km when lateral error remains meaningful.",
+      "overrides": {
+        "final_axis_hold_cross_track_convergence_enabled": true,
+        "final_axis_hold_cross_track_max_distance_m": 2600.0,
+        "final_axis_hold_cross_track_min_lateral_m": 14.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 6.5,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.35,
+        "final_axis_hold_cross_track_min_intercept_deg": 2.4,
+        "final_axis_hold_cross_track_max_intercept_deg": 4.2,
+        "final_axis_hold_cross_track_blend_weight": 0.95,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.15,
+        "final_axis_hold_min_lateral_m": 12.0,
+        "final_axis_hold_near_centerline_max_lateral_m": 30.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.9,
+        "final_axis_hold_near_centerline_max_correction_deg": 3.0,
+        "plugin.max_yoke_roll_ratio": 0.60
+      }
+    },
+    {
+      "name": "pid_engine_stab_near_threshold_axis_late_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_cross_track_20260709_n01/profile_configs/pid_engine_stab_cross_track_firm_20260709.json",
+      "notes": "Late-only variant: lets the existing profile fly almost the whole approach and applies a small minimum-intercept only in the last 1.8 km.",
+      "overrides": {
+        "final_axis_hold_cross_track_convergence_enabled": true,
+        "final_axis_hold_cross_track_max_distance_m": 1800.0,
+        "final_axis_hold_cross_track_min_lateral_m": 12.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 6.0,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.35,
+        "final_axis_hold_cross_track_min_intercept_deg": 2.2,
+        "final_axis_hold_cross_track_max_intercept_deg": 3.6,
+        "final_axis_hold_cross_track_blend_weight": 0.90,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.20,
+        "final_axis_hold_min_lateral_m": 10.0,
+        "final_axis_hold_near_centerline_max_lateral_m": 28.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.8,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.6,
+        "plugin.max_yoke_roll_ratio": 0.58
+      }
+    },
+    {
+      "name": "pid_engine_stab_near_threshold_energy_late_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_cross_track_20260709_n01/profile_configs/pid_engine_stab_cross_track_firm_20260709.json",
+      "notes": "Late-axis plus gentle energy guard: same late cross-track gate, with modest speedbrake and below-profile protection so the aircraft does not trade lateral correction for hard sink.",
+      "overrides": {
+        "final_axis_hold_cross_track_convergence_enabled": true,
+        "final_axis_hold_cross_track_max_distance_m": 1800.0,
+        "final_axis_hold_cross_track_min_lateral_m": 12.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 6.0,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.35,
+        "final_axis_hold_cross_track_min_intercept_deg": 2.2,
+        "final_axis_hold_cross_track_max_intercept_deg": 3.6,
+        "final_axis_hold_cross_track_blend_weight": 0.90,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.20,
+        "final_axis_hold_min_lateral_m": 10.0,
+        "final_axis_hold_near_centerline_max_lateral_m": 28.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.8,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.6,
+        "speed_target_mps": 76.8,
+        "speedbrake_trigger_mps": 3.6,
+        "speedbrake_full_mps": 12.0,
+        "final_below_profile_guard_distance_m": 1500.0,
+        "final_below_profile_guard_error_m": 6.5,
+        "final_below_profile_min_vs_mps": -1.6,
+        "flare_radio_altitude_m": 30.0,
+        "plugin.max_yoke_roll_ratio": 0.58
+      }
+    }
+  ]
+}

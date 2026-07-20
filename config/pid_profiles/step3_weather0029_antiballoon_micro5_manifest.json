@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "purpose": "Micro5 repair for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029. Micro2 was nearly centered at threshold but had upward vertical speed; micro3/micro4 fixed sink in parts but disturbed threshold height/lateral. These candidates return to the micro2 lateral solution and only reduce flare ballooning.",
+  "base_profile": "pid_weather0029_micro2_roll_center_antiballoon",
+  "profiles": [
+    {
+      "name": "pid_weather0029_micro5_soft_descent",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1456_s009_micro2/profile_configs_large_offset/pid_weather0029_micro2_roll_center_antiballoon.json",
+      "notes": "Moderately weaker flare with a slightly more negative touchdown VS target. Intended to preserve micro2 threshold RA/lateral while preventing upward crossing.",
+      "overrides": {
+        "flare_touchdown_vs_mps": -0.90,
+        "flare_vs_gain": 0.98,
+        "flare_pitch_base_deg": 1.10,
+        "flare_max_pitch_command_deg": 4.60,
+        "flare_max_distance_to_threshold_m": 680.0
+      }
+    },
+    {
+      "name": "pid_weather0029_micro5_tiny_antiballoon",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1456_s009_micro2/profile_configs_large_offset/pid_weather0029_micro2_roll_center_antiballoon.json",
+      "notes": "Smallest correction from micro2: keep most of the original flare but take out a bit of pitch authority and command less float.",
+      "overrides": {
+        "flare_touchdown_vs_mps": -0.80,
+        "flare_vs_gain": 1.04,
+        "flare_pitch_base_deg": 1.20,
+        "flare_max_pitch_command_deg": 4.85,
+        "flare_max_distance_to_threshold_m": 700.0
+      }
+    },
+    {
+      "name": "pid_weather0029_micro5_shorter_flare",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1456_s009_micro2/profile_configs_large_offset/pid_weather0029_micro2_roll_center_antiballoon.json",
+      "notes": "Start flare a little later/shorter while retaining enough pitch authority to avoid the low-RA failure seen in micro4.",
+      "overrides": {
+        "flare_radio_altitude_m": 37.0,
+        "flare_touchdown_vs_mps": -0.85,
+        "flare_vs_gain": 1.08,
+        "flare_pitch_base_deg": 1.25,
+        "flare_max_pitch_command_deg": 5.00,
+        "flare_max_distance_to_threshold_m": 640.0
+      }
+    }
+  ]
+}

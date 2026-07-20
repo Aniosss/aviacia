@@ -1,0 +1,8 @@
+{
+  "faults_enabled": true,
+  "fault_profile": {
+    "enabled": ["wind_gust"],
+    "gust_kt": 14.0,
+    "gust_dir_delta_deg": 25.0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Diagnostic-only screening candidates for the engine-asymmetry intercept oversink observed in V25/V26 replicas. They alter only the existing sink-guard trigger, release, and minimum pitch floor; strict TZ acceptance and replica aggregation remain mandatory.",
+  "profiles": [
+    {
+      "name": "engine_v27_sink_guard_moderate",
+      "config": "config/pid_profiles/engine_v27_sink_guard_moderate.json",
+      "diagnostic_only": true,
+      "notes": "Earlier guard at -4.6 m/s, released at -4.0 m/s, with a bounded +2.6 deg pitch floor."
+    },
+    {
+      "name": "engine_v28_sink_guard_strong",
+      "config": "config/pid_profiles/engine_v28_sink_guard_strong.json",
+      "diagnostic_only": true,
+      "notes": "Earlier guard at -4.5 m/s, released at -3.9 m/s, with a bounded +3.0 deg pitch floor."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "Desaturation acceptance follow-up for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0068. The threshold_float_guard candidate met threshold geometry (lat -1.5 m, heading +0.5 deg, RA 26.1 m, real gerr -9.8 m) but was rejected only because max roll command exceeded the 12.5 deg quality gate. These candidates keep the successful vertical profile and reduce early/final roll authority into the accepted envelope.",
+  "base_profile": "pid_weather0068_threshold_float_guard",
+  "profiles": [
+    {
+      "name": "pid_weather0068_threshold_float_roll_cap",
+      "base_config": "runs/sweeps/live_weather0068_late_flare_micro_20260708_0459/profile_configs/pid_weather0068_threshold_float_guard.json",
+      "notes": "Minimal change: cap roll command below the accepted-dataset saturation threshold while preserving all path and flare settings.",
+      "overrides": {
+        "max_roll_command_deg": 12.4,
+        "max_roll_command_rate_deg_s": 2.5
+      }
+    },
+    {
+      "name": "pid_weather0068_threshold_float_smooth_axis",
+      "base_config": "runs/sweeps/live_weather0068_late_flare_micro_20260708_0459/profile_configs/pid_weather0068_threshold_float_guard.json",
+      "notes": "Smoother lateral version: slightly lower intercept and near-axis gains to reduce roll-command peaks, with the same vertical profile.",
+      "overrides": {
+        "max_roll_command_deg": 12.4,
+        "max_roll_command_rate_deg_s": 2.35,
+        "geometric_lateral_max_correction_deg": 31.0,
+        "final_axis_convergence_max_correction_deg": 7.5,
+        "final_axis_convergence_near_max_correction_deg": 10.8,
+        "final_course_hold_max_correction_deg": 7.8,
+        "final_course_hold_near_max_correction_deg": 9.0,
+        "final_axis_convergence_gain_deg_per_m": 0.155,
+        "final_axis_convergence_near_gain_deg_per_m": 0.235
+      }
+    }
+  ]
+}

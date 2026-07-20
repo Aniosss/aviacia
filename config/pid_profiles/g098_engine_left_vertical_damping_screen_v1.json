@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only conservative vertical-response screen for the left mild engine-asymmetry case. It follows the rejected G097 trace, where the reference was stable but the VS-feedback term drove a pitch limit cycle. The baseline and the already accepted right-side allocation screen remain unchanged.",
+  "scope": {
+    "fault_groups": ["engine"],
+    "engine_sides": ["left"],
+    "engine_asymmetry_ratio": 0.096,
+    "pid_k_changes_allowed": true,
+    "pilot40_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "diagnostic_only": true,
+    "live_switching_allowed": false,
+    "allowed_change_family": "engine_left_vertical_feedback_damping_only",
+    "tunable_pid_parameter_count": 2,
+    "requires_two_sided_engine_allocation_evidence": true
+  },
+  "base_profile": "engine_mild_auto_left_vertical_damped",
+  "profiles": [
+    {
+      "name": "engine_mild_auto_left_vertical_damped",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "auto",
+        "engine_asymmetry_weak_engine_command_scale": 0.904,
+        "glideslope_vs_gain": 0.92,
+        "pitch_rate_damping_gain": 0.30
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "G097 measured a stable target vertical-speed band but 4.02 deg peak-to-peak VS feedback and 3.65 deg pitch command variation. This screen reduces only the VS feedback gain by 20 percent and increases pitch-rate damping by 25 percent. No lateral, thrust-allocation, flare, safety-bound, reference-policy or fault-injection setting changes. A successful one-off screen is still insufficient for Pilot40 or library promotion."
+    }
+  ]
+}

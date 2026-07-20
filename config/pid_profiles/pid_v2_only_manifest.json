@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "purpose": "Baseline-only live validation manifest for frozen UUEE 06R PID v2.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen accepted 2026-07-01 UUEE 06R baseline; use this manifest when validating v2 without Step 3 candidates."
+    }
+  ]
+}

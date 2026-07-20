@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "purpose": "Live calibration candidate: close the large spawn lateral offset before final-axis guidance takes over.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "tunable_bounds": {
+    "large_offset_lateral_enabled": [1.0, 1.0],
+    "large_offset_lateral_capture_m": [700.0, 950.0],
+    "large_offset_lateral_release_m": [25.0, 80.0],
+    "large_offset_lateral_release_heading_error_deg": [1.5, 4.0],
+    "large_offset_lateral_release_localizer_dots": [0.08, 0.30],
+    "large_offset_lateral_lookahead_ratio": [0.05, 0.10],
+    "large_offset_lateral_lookahead_min_m": [500.0, 1000.0],
+    "large_offset_lateral_lookahead_max_m": [2200.0, 3500.0],
+    "large_offset_lateral_max_correction_deg": [14.0, 20.0],
+    "large_offset_lateral_roll_scale": [0.60, 0.80],
+    "large_offset_lateral_overshoot_scale": [0.15, 0.35],
+    "geometric_lateral_max_correction_deg": [14.0, 20.0]
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_lateral_v1",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "Large-offset capture keeps the frozen bank and rate limits, but reduces the far-field lookahead so a 1.2 km spawn offset can converge before final approach.",
+      "overrides": {
+        "large_offset_lateral_enabled": 1.0,
+        "large_offset_lateral_capture_m": 800.0,
+        "large_offset_lateral_release_m": 45.0,
+        "large_offset_lateral_release_heading_error_deg": 2.5,
+        "large_offset_lateral_release_localizer_dots": 0.18,
+        "large_offset_lateral_lookahead_ratio": 0.075,
+        "large_offset_lateral_lookahead_min_m": 750.0,
+        "large_offset_lateral_lookahead_max_m": 2800.0,
+        "large_offset_lateral_max_correction_deg": 18.0,
+        "large_offset_lateral_roll_scale": 0.70,
+        "large_offset_lateral_overshoot_scale": 0.22,
+        "geometric_lateral_max_correction_deg": 18.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "kind": "g011_profile_coverage_status",
+  "coverage_is_complete": false,
+  "counts": {
+    "missing": 14,
+    "screen_passed": 0,
+    "confirmed_3x": 4,
+    "rejected": 12,
+    "invalid_runtime_restore": 0
+  },
+  "rows": [
+    {
+      "name": "g011_coverage_baseline_frozen_identity_nominal_calm_nominal",
+      "library_profile": "baseline_frozen_identity",
+      "fault_category": "nominal",
+      "fault_variant": "nominal",
+      "coverage_condition": "calm_nominal",
+      "status": "rejected",
+      "attempt_count": 2,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_baseline_calm_3x_retry_20260716",
+        "accepted": false,
+        "strict_tz_accepted": true,
+        "reason": "reference_agreement_not_ok:cockpit_ils_ok_but_geometric_profile_miss",
+        "score": 77.00703039877519,
+        "replicas_accepted": 0,
+        "replicas_required": 3,
+        "runtime_restored": true,
+        "reference_diagnosis": "cockpit_ils_ok_but_geometric_profile_miss"
+      }
+    },
+    {
+      "name": "g011_coverage_baseline_frozen_identity_nominal_headwind_heavy",
+      "library_profile": "baseline_frozen_identity",
+      "fault_category": "nominal",
+      "fault_variant": "nominal",
+      "coverage_condition": "headwind_heavy",
+      "status": "rejected",
+      "attempt_count": 1,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_baseline_headwind_ra30_physical_threshold_3x_20260715",
+        "accepted": false,
+        "strict_tz_accepted": false,
+        "reason": "vertical_oscillation",
+        "score": null,
+        "replicas_accepted": 0,
+        "replicas_required": 3,
+        "runtime_restored": true,
+        "reference_diagnosis": "tracking_or_energy_quality_issue"
+      }
+    },
+    {
+      "name": "g011_coverage_baseline_frozen_identity_nominal_left_crosswind_gust",
+      "library_profile": "baseline_frozen_identity",
+      "fault_category": "nominal",
+      "fault_variant": "nominal",
+      "coverage_condition": "left_crosswind_gust",
+      "status": "rejected",
+      "attempt_count": 1,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_baseline_left_crosswind_smoke_20260715",
+        "accepted": false,
+        "strict_tz_accepted": false,
+        "reason": "reference_agreement_not_ok:stable_ils_geometry_reference_disagreement",
+        "score": 345.60999885900543,
+        "replicas_accepted": 0,
+        "replicas_required": 1,
+        "runtime_restored": true,
+        "reference_diagnosis": "stable_ils_geometry_reference_disagreement"
+      }
+    },
+    {
+      "name": "g011_coverage_baseline_frozen_identity_nominal_right_crosswind_gust",
+      "library_profile": "baseline_frozen_identity",
+      "fault_category": "nominal",
+      "fault_variant": "nominal",
+      "coverage_condition": "right_crosswind_gust",
+      "status": "rejected",
+      "attempt_count": 1,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_baseline_right_crosswind_strict_1x_20260715",
+        "accepted": false,
+        "strict_tz_accepted": false,
+        "reason": "reference_agreement_not_ok:geometric_profile_ok_but_approach_ils_off",
+        "score": 263.3281748802509,
+        "replicas_accepted": 0,
+        "replicas_required": 1,
+        "runtime_restored": true,
+        "reference_diagnosis": "geometric_profile_ok_but_approach_ils_off"
+      }
+    },
+    {
+      "name": "g011_coverage_stabilizer_bias_all_bounded_k_04_nose_up_calm_nominal",
+      "library_profile": "stabilizer_bias_all_bounded_k_04",
+      "fault_category": "stabilizer_bias",
+      "fault_variant": "nose_up",
+      "coverage_condition": "calm_nominal",
+      "status": "rejected",
+      "attempt_count": 3,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_stabilizer_k04_noseup_calm_20260715",
+        "accepted": false,
+        "strict_tz_accepted": true,
+        "reason": "reference_agreement_not_ok:cockpit_ils_ok_but_geometric_profile_miss",
+        "score": 37.237531147002606,
+        "replicas_accepted": 0,
+        "replicas_required": 1,
+        "runtime_restored": true,
+        "reference_diagnosis": "cockpit_ils_ok_but_geometric_profile_miss"
+      }
+    },
+    {
+      "name": "g011_coverage_stabilizer_bias_all_bounded_k_04_nose_up_headwind_heavy",
+      "library_profile": "stabilizer_bias_all_bounded_k_04",
+      "fault_category": "stabilizer_bias",
+      "fault_variant": "nose_up",
+      "coverage_condition": "headwind_heavy",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    },
+    {
+      "name": "g011_coverage_stabilizer_bias_all_bounded_k_04_nose_up_left_crosswind_gust",
+      "library_profile": "stabilizer_bias_all_bounded_k_04",
+      "fault_category": "stabilizer_bias",
+      "fault_variant": "nose_up",
+      "coverage_condition": "left_crosswind_gust",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    },
+    {
+      "name": "g011_coverage_stabilizer_bias_all_bounded_k_04_nose_up_right_crosswind_gust",
+      "library_profile": "stabilizer_bias_all_bounded_k_04",
+      "fault_category": "stabilizer_bias",
+      "fault_variant": "nose_up",
+      "coverage_condition": "right_crosswind_gust",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    },
+    {
+      "name": "g011_coverage_stabilizer_bias_all_bounded_k_04_nose_down_calm_nominal",
+      "library_profile": "stabilizer_bias_all_bounded_k_04",
+      "fault_category": "stabilizer_bias",
+      "fault_variant": "nose_down",
+      "coverage_condition": "calm_nominal",
+      "status": "confirmed_3x",
+      "attempt_count": 2,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_stabilizer_nosedown_calm_coherent_lock_3x_20260715",
+        "accepted": true,
+        "strict_tz_accepted": true,
+        "reason": null,
+        "score": 41.006206887407615,
+        "replicas_accepted": 3,
+        "replicas_required": 3,
+        "runtime_restored": true,
+        "reference_diagnosis": "reference_agreement_ok"
+      }
+    },
+    {
+      "name": "g011_coverage_stabilizer_bias_all_bounded_k_04_nose_down_headwind_heavy",
+      "library_profile": "stabilizer_bias_all_bounded_k_04",
+      "fault_category": "stabilizer_bias",
+      "fault_variant": "nose_down",
+      "coverage_condition": "headwind_heavy",
+      "status": "rejected",
+      "attempt_count": 2,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_stabilizer_nosedown_headwind_handoff_retry_20260715",
+        "accepted": false,
+        "strict_tz_accepted": false,
+        "reason": "vertical_oscillation",
+        "score": null,
+        "replicas_accepted": 0,
+        "replicas_required": 1,
+        "runtime_restored": true,
+        "reference_diagnosis": "tracking_or_energy_quality_issue"
+      }
+    },
+    {
+      "name": "g011_coverage_stabilizer_bias_all_bounded_k_04_nose_down_left_crosswind_gust",
+      "library_profile": "stabilizer_bias_all_bounded_k_04",
+      "fault_category": "stabilizer_bias",
+      "fault_variant": "nose_down",
+      "coverage_condition": "left_crosswind_gust",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    },
+    {
+      "name": "g011_coverage_stabilizer_bias_all_bounded_k_04_nose_down_right_crosswind_gust",
+      "library_profile": "stabilizer_bias_all_bounded_k_04",
+      "fault_category": "stabilizer_bias",
+      "fault_variant": "nose_down",
+      "coverage_condition": "right_crosswind_gust",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation_left_mild_calm_nominal",
+      "library_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "left_mild",
+      "coverage_condition": "calm_nominal",
+      "status": "confirmed_3x",
+      "attempt_count": 4,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_engine_mild_left_calm_ra30_reference_3x_20260715",
+        "accepted": true,
+        "strict_tz_accepted": true,
+        "reason": null,
+        "score": 44.23922631542913,
+        "replicas_accepted": 3,
+        "replicas_required": 3,
+        "runtime_restored": true,
+        "reference_diagnosis": "reference_agreement_ok"
+      }
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation_left_mild_headwind_heavy",
+      "library_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "left_mild",
+      "coverage_condition": "headwind_heavy",
+      "status": "rejected",
+      "attempt_count": 1,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_engine_mild_left_headwind_screen_20260714",
+        "accepted": false,
+        "strict_tz_accepted": false,
+        "reason": "vertical_oscillation",
+        "score": null,
+        "replicas_accepted": 0,
+        "replicas_required": 1,
+        "runtime_restored": true,
+        "reference_diagnosis": "tracking_or_energy_quality_issue"
+      }
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation_left_mild_left_crosswind_gust",
+      "library_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "left_mild",
+      "coverage_condition": "left_crosswind_gust",
+      "status": "rejected",
+      "attempt_count": 1,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_engine_mild_left_crosswind_screen_20260714",
+        "accepted": false,
+        "strict_tz_accepted": false,
+        "reason": "reference_agreement_not_ok:tracking_or_energy_quality_issue",
+        "score": 273.8010646153431,
+        "replicas_accepted": 0,
+        "replicas_required": 1,
+        "runtime_restored": true,
+        "reference_diagnosis": "tracking_or_energy_quality_issue"
+      }
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation_left_mild_right_crosswind_gust",
+      "library_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "left_mild",
+      "coverage_condition": "right_crosswind_gust",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation_right_mild_calm_nominal",
+      "library_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "right_mild",
+      "coverage_condition": "calm_nominal",
+      "status": "confirmed_3x",
+      "attempt_count": 2,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_engine_mild_right_calm_ra30_reference_3x_20260715",
+        "accepted": true,
+        "strict_tz_accepted": true,
+        "reason": null,
+        "score": 39.34087083064744,
+        "replicas_accepted": 3,
+        "replicas_required": 3,
+        "runtime_restored": true,
+        "reference_diagnosis": "reference_agreement_ok"
+      }
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation_right_mild_headwind_heavy",
+      "library_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "right_mild",
+      "coverage_condition": "headwind_heavy",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation_right_mild_left_crosswind_gust",
+      "library_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "right_mild",
+      "coverage_condition": "left_crosswind_gust",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation_right_mild_right_crosswind_gust",
+      "library_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "right_mild",
+      "coverage_condition": "right_crosswind_gust",
+      "status": "rejected",
+      "attempt_count": 1,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_engine_mild_right_right_crosswind_3x_20260716",
+        "accepted": false,
+        "strict_tz_accepted": false,
+        "reason": "reference_agreement_not_ok:tracking_or_energy_quality_issue",
+        "score": 221.19069323322628,
+        "replicas_accepted": 0,
+        "replicas_required": 3,
+        "runtime_restored": true,
+        "reference_diagnosis": "tracking_or_energy_quality_issue"
+      }
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_severe_k04_smooth_guard_v1_left_severe_calm_nominal",
+      "library_profile": "engine_asymmetry_severe_k04_smooth_guard_v1",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "left_severe",
+      "coverage_condition": "calm_nominal",
+      "status": "confirmed_3x",
+      "attempt_count": 2,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_engine_severe_left_calm_ra30_reference_3x_20260715",
+        "accepted": true,
+        "strict_tz_accepted": true,
+        "reason": null,
+        "score": 30.828674388954045,
+        "replicas_accepted": 3,
+        "replicas_required": 3,
+        "runtime_restored": true,
+        "reference_diagnosis": "reference_agreement_ok"
+      }
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_severe_k04_smooth_guard_v1_left_severe_headwind_heavy",
+      "library_profile": "engine_asymmetry_severe_k04_smooth_guard_v1",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "left_severe",
+      "coverage_condition": "headwind_heavy",
+      "status": "rejected",
+      "attempt_count": 1,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_engine_severe_left_headwind_screen_20260714",
+        "accepted": false,
+        "strict_tz_accepted": false,
+        "reason": "vertical_oscillation",
+        "score": null,
+        "replicas_accepted": 0,
+        "replicas_required": 1,
+        "runtime_restored": true,
+        "reference_diagnosis": "tracking_or_energy_quality_issue"
+      }
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_severe_k04_smooth_guard_v1_left_severe_left_crosswind_gust",
+      "library_profile": "engine_asymmetry_severe_k04_smooth_guard_v1",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "left_severe",
+      "coverage_condition": "left_crosswind_gust",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_severe_k04_smooth_guard_v1_left_severe_right_crosswind_gust",
+      "library_profile": "engine_asymmetry_severe_k04_smooth_guard_v1",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "left_severe",
+      "coverage_condition": "right_crosswind_gust",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_severe_k04_smooth_guard_v1_right_severe_calm_nominal",
+      "library_profile": "engine_asymmetry_severe_k04_smooth_guard_v1",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "right_severe",
+      "coverage_condition": "calm_nominal",
+      "status": "rejected",
+      "attempt_count": 2,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_engine_severe_right_calm_ra30_reference_3x_20260715",
+        "accepted": false,
+        "strict_tz_accepted": false,
+        "reason": "score_no_accepted",
+        "score": 29.968661807438412,
+        "replicas_accepted": 0,
+        "replicas_required": 3,
+        "runtime_restored": true,
+        "reference_diagnosis": "reference_agreement_ok"
+      }
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_severe_k04_smooth_guard_v1_right_severe_headwind_heavy",
+      "library_profile": "engine_asymmetry_severe_k04_smooth_guard_v1",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "right_severe",
+      "coverage_condition": "headwind_heavy",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_severe_k04_smooth_guard_v1_right_severe_left_crosswind_gust",
+      "library_profile": "engine_asymmetry_severe_k04_smooth_guard_v1",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "right_severe",
+      "coverage_condition": "left_crosswind_gust",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    },
+    {
+      "name": "g011_coverage_engine_asymmetry_severe_k04_smooth_guard_v1_right_severe_right_crosswind_gust",
+      "library_profile": "engine_asymmetry_severe_k04_smooth_guard_v1",
+      "fault_category": "engine_asymmetry",
+      "fault_variant": "right_severe",
+      "coverage_condition": "right_crosswind_gust",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    },
+    {
+      "name": "g011_coverage_gear_shield_calm_nominal",
+      "library_profile": null,
+      "fault_category": "gear_misconfig",
+      "fault_variant": "block_down",
+      "coverage_condition": "calm_nominal",
+      "status": "rejected",
+      "attempt_count": 1,
+      "latest_attempt": {
+        "run_dir": "g011_coverage_gear_shield_calm_screen_20260714",
+        "accepted": false,
+        "strict_tz_accepted": false,
+        "reason": "controller_abort:gear_misconfig",
+        "score": null,
+        "replicas_accepted": 0,
+        "replicas_required": 1,
+        "runtime_restored": true,
+        "reference_diagnosis": "tracking_or_energy_quality_issue"
+      }
+    },
+    {
+      "name": "g011_coverage_gear_shield_left_crosswind_gust",
+      "library_profile": null,
+      "fault_category": "gear_misconfig",
+      "fault_variant": "block_down",
+      "coverage_condition": "left_crosswind_gust",
+      "status": "missing",
+      "attempt_count": 0,
+      "latest_attempt": null
+    }
+  ],
+  "invariants": [
+    "Coverage evidence cannot create a PID label or modify profile routing.",
+    "A one-replica screen_passed cell is not a three-replica coverage confirmation.",
+    "A missing or rejected cell leaves the profile frozen_pending_coverage_validation."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "negative_coverage_evidence",
+  "created_at": "2026-07-16T06:05:00+03:00",
+  "profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "coverage_cell": "g011_coverage_engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation_right_mild_right_crosswind_gust",
+  "source_run": "runs/g011_coverage_engine_mild_right_right_crosswind_3x_20260716",
+  "source_profile_results_sha256": "25d393e3445a8d84e777b82356c6c3c93bee7fa22abba54185a77da38c211997",
+  "scenario": {
+    "fault_category": "engine_asymmetry",
+    "fault_variant": "right_mild",
+    "thrust_reduction_ratio": 0.08,
+    "wind": "right_crosswind_gust",
+    "wind_speed_kt": 10.0,
+    "gust_kt": 4.0,
+    "gross_weight_kg": 175000.0,
+    "initial_speed_kt": 156.0,
+    "lateral_offset_nm": -0.6,
+    "intercept_angle_deg": 10.0
+  },
+  "attempt": {
+    "valid_for_coverage": true,
+    "strict_contract_ok": true,
+    "result": "rejected",
+    "reason": "lateral_under_tuned_or_late_capture",
+    "replica_threshold_metrics": [
+      {"xte_m": -137.7, "heading_error_deg": 4.7, "localizer_dots": 1.537, "glideslope_dots": 1.312, "real_geometric_error_m": -18.0, "radio_altitude_m": 25.7},
+      {"xte_m": -154.8, "heading_error_deg": 7.0, "localizer_dots": 1.726, "glideslope_dots": -1.166, "real_geometric_error_m": -13.0, "radio_altitude_m": 20.6},
+      {"xte_m": -162.3, "heading_error_deg": 7.0, "localizer_dots": 1.803, "glideslope_dots": 2.5, "real_geometric_error_m": -38.0, "radio_altitude_m": 44.7}
+    ]
+  },
+  "transaction": {
+    "strict_contract_ok": true,
+    "runtime_restored": true,
+    "xplane_restarted": false
+  },
+  "admission": {
+    "pid_label": false,
+    "profile_promotion": false,
+    "routing_change": false,
+    "next_action": "crosswind_generalization_optimization_across_multiple_training_seeds"
+  }
+}

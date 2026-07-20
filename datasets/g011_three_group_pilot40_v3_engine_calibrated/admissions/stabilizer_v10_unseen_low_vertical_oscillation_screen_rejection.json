@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "g011_frozen_heldout_non_admission",
+  "scenario_name": "tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000",
+  "scenario_set": "config/scenario_sets/tz_three_group_pilot40_v10_stabilizer_holdout_replacement",
+  "dataset_split": "test",
+  "fault_group": "stabilizer",
+  "faults": {
+    "enabled": ["stabilizer_bias"],
+    "stabilizer_bias_deg": -0.8375,
+    "pitch_effectiveness": 0.865
+  },
+  "profile": "stabilizer_bias_all_bounded_k_04",
+  "evaluation_contract": {
+    "frozen_heldout": true,
+    "replicates_requested": 1,
+    "screening_replicates": 0,
+    "strict_tz_required": true,
+    "post_spawn_max_lateral_offset_error_m": 100,
+    "post_spawn_tail_max_abs_vs_mps": 4.5,
+    "optimization_or_training_allowed": false
+  },
+  "result": {
+    "verdict": "one_replica_vertical_oscillation_screen_rejection",
+    "replicas": [
+      {
+        "replica_index": 1,
+        "duration_s": 101.3606,
+        "post_spawn_precheck_ok": true,
+        "tail_max_abs_vs_mps": 6.3,
+        "distance_to_threshold_m": 17828.4,
+        "localizer_dots": 1.312,
+        "glideslope_dots": 0.109,
+        "geometric_error_m": -48.0,
+        "pitch_peak_to_peak_deg": 3.8,
+        "pitch_command_peak_to_peak_deg": 3.133,
+        "pitch_direction_reversals": 11
+      }
+    ],
+    "violations": ["vertical_oscillation"],
+    "second_or_third_replica_launched": false,
+    "reason": "The strict safety shield tripped during the first frozen holdout screen; further replicas would not produce an admissible PID label."
+  },
+  "evidence": {
+    "strict_contract": "runs/g011_v10_test_stabilizer_low_1x_live_20260719_final/strict_sweep_contract.json",
+    "profile_results": "runs/g011_v10_test_stabilizer_low_1x_live_20260719_final/sweep/profile_results.json",
+    "vertical_oscillation": "runs/g011_v10_test_stabilizer_low_1x_live_20260719_final/sweep/runs/stabilizer_bias_all_bounded_k_04/0036_tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000/0000_tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000/vertical_oscillation.json",
+    "profile_results_sha256": "7e62a231f59ec30fdfee292f4cf754aa1f408a1f2f23d3b46469872e8400dce2"
+  },
+  "runtime_integrity": {
+    "runtime_profile_applied": true,
+    "runtime_profile_restored": true,
+    "reload_after_restore_returncode": 0,
+    "xplane_restarted": false
+  },
+  "provenance": {
+    "excluded_from_pid_k_regression": true,
+    "excluded_from_profile_selection": true,
+    "excluded_from_pilot_measured_outcome_count": true,
+    "replacement_required": true
+  }
+}

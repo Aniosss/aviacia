@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only terminal vertical screen for the immutable Pilot40 frozen baseline. It tests the measured energy-guard pitch floor without changing the baseline, routing, or creating a Pilot40 label.",
+  "base_profile": "frozen_baseline_energy_pitch_floor_screen",
+  "profiles": [
+    {
+      "name": "frozen_baseline_energy_pitch_floor_screen",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The calm frozen-baseline revalidation reached RA 30 m above the profile while the above-profile energy guard limited commanded pitch to -2.5 deg. This isolated screen permits -3.0 deg only while that existing guard is active. It preserves all PID gains, normal and guard slew limits, vertical-speed, IAS, throttle, ILS, lateral, flare, rollout, fault, and label-routing settings.",
+      "overrides": {
+        "above_profile_energy_guard_pitch_ceiling_deg": -3.0
+      }
+    }
+  ]
+}

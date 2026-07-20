@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only midpoint line search for the measured +4.75 m X-Plane nav-reference correction. It bisects the rejected 3.0-to-1.5 km lead and the completed 1.5-to-0.9 km transition, changing only the reference transition timing. It cannot update routing or create a Pilot40 label.",
+  "base_profile": "headwind_capture_only_nav_reference_1675_mid",
+  "profiles": [
+    {
+      "name": "headwind_capture_only_nav_reference_1675_mid",
+      "base_config": "config/pid_profiles/g011_headwind_nav_reference_1675_base.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "No PID, speed, lateral, flare, rollout, fault, or safety parameter changes. Only the existing C1 +4.75 m nav-reference transition timing is varied: start 2.25 km and full authority 1.2 km before threshold.",
+      "overrides": {
+        "geometric_profile_final_bias_start_distance_m": 2250.0,
+        "geometric_profile_final_bias_full_distance_m": 1200.0
+      }
+    }
+  ]
+}

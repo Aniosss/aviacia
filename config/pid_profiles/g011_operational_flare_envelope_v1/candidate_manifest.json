@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "purpose": "Immutable bounded PID candidates with one common G011 operational flare envelope.",
+  "source_pid_manifest": "config/pid_profiles/g011_three_group_k_v1/manifest.json",
+  "source_pid_manifest_sha256": "0e88e27c59aa74d418dc19a788c0394a34b49f269a5fad5ed3ff4096182cb605",
+  "flare_envelope_manifest": "config/pid_profiles/g011_operational_flare_envelope_v1/manifest.json",
+  "flare_envelope_manifest_sha256": "fd8afbbf1a40ba6ffbdd221544e40bda5b9d45be10863c1e1eb17793f06021cf",
+  "selection_contract": {
+    "require_strict_tz": true,
+    "requires_reference_agreement": true,
+    "common_flare_envelope_required": true,
+    "per_scenario_pid_forbidden": true,
+    "live_switching_allowed": false
+  },
+  "candidates": [
+    {
+      "candidate_id": "frozen_identity",
+      "gain_vector": {
+        "localizer_intercept_gain": 1.0,
+        "geometric_lateral_gain": 1.0,
+        "roll_heading_gain": 1.0,
+        "glideslope_error_gain": 1.0,
+        "geometric_profile_gain": 1.0,
+        "vertical_speed_tracking_gain": 1.0,
+        "speed_pid_kp": 1.0,
+        "speed_pid_ki": 1.0,
+        "speedbrake_authority": 1.0
+      },
+      "config": "config/pid_profiles/g011_operational_flare_envelope_v1/configs/frozen_identity.json",
+      "config_sha256": "c8286540c748127cf33a658e412ff4afa91a27a8d4acfac3ce54e7b162390cb3",
+      "source_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "source_config_sha256": "1d4c96d0388e3d92b9d4e09f730afef1fe592a857683bf77721e5b5ffe430b47",
+      "requires_reference_agreement": true,
+      "live_switching_allowed": false
+    },
+    {
+      "candidate_id": "bounded_k_01",
+      "gain_vector": {
+        "localizer_intercept_gain": 1.1866117383293633,
+        "geometric_lateral_gain": 0.958277081621346,
+        "roll_heading_gain": 0.9831578454071908,
+        "glideslope_error_gain": 0.7727506872570418,
+        "geometric_profile_gain": 1.0374780593085393,
+        "vertical_speed_tracking_gain": 1.0005069733799583,
+        "speed_pid_kp": 0.7634621268959656,
+        "speed_pid_ki": 0.7537046737678188,
+        "speedbrake_authority": 1.0947066831673853
+      },
+      "config": "config/pid_profiles/g011_operational_flare_envelope_v1/configs/bounded_k_01.json",
+      "config_sha256": "cf4de294d64020c257f8f32b565712fe5452cfda047b3eb5f0f7d7916428c506",
+      "source_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "source_config_sha256": "0865519121ef437f28f9072e013234fb99ba593a1d79d86bc9681c837aa8c7fb",
+      "requires_reference_agreement": true,
+      "live_switching_allowed": false
+    },
+    {
+      "candidate_id": "bounded_k_02",
+      "gain_vector": {
+        "localizer_intercept_gain": 1.0400215330450346,
+        "geometric_lateral_gain": 1.2336941586823733,
+        "roll_heading_gain": 1.0469872761934615,
+        "glideslope_error_gain": 1.0377116320455548,
+        "geometric_profile_gain": 0.8641149461350884,
+        "vertical_speed_tracking_gain": 1.1196048720610374,
+        "speed_pid_kp": 1.2394258630945154,
+        "speed_pid_ki": 0.9538701984137155,
+        "speedbrake_authority": 0.8985080475547416
+      },
+      "config": "config/pid_profiles/g011_operational_flare_envelope_v1/configs/bounded_k_02.json",
+      "config_sha256": "44dc5d5ff2d6cbac9cc84c0e6f01f265a85be3197611db8042cdd76fe91447b9",
+      "source_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_02.json",
+      "source_config_sha256": "3261295bc8ffe785745c662dfb2779222b230d082ceef96f530cf91af75becdc",
+      "requires_reference_agreement": true,
+      "live_switching_allowed": false
+    },
+    {
+      "candidate_id": "bounded_k_03",
+      "gain_vector": {
+        "localizer_intercept_gain": 0.8058354815524624,
+        "geometric_lateral_gain": 1.1068538472009115,
+        "roll_heading_gain": 1.0304243410207936,
+        "glideslope_error_gain": 1.0098020697106136,
+        "geometric_profile_gain": 0.8717705865986279,
+        "vertical_speed_tracking_gain": 1.1918055459779604,
+        "speed_pid_kp": 1.057832406901259,
+        "speed_pid_ki": 0.8696727086494537,
+        "speedbrake_authority": 0.8598537618598325
+      },
+      "config": "config/pid_profiles/g011_operational_flare_envelope_v1/configs/bounded_k_03.json",
+      "config_sha256": "7aa36f52d8b2a4cfa43d80c567abc2248fc550fef7b723ac51f605df12dcacd7",
+      "source_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_03.json",
+      "source_config_sha256": "fd9d9d01273fd9d77a33a77986026e5afab0e339c976cd1104498ce6bd1dc8e2",
+      "requires_reference_agreement": true,
+      "live_switching_allowed": false
+    },
+    {
+      "candidate_id": "bounded_k_04",
+      "gain_vector": {
+        "localizer_intercept_gain": 0.7720870239621515,
+        "geometric_lateral_gain": 1.1261223965402116,
+        "roll_heading_gain": 1.048815887182807,
+        "glideslope_error_gain": 0.9453522541891766,
+        "geometric_profile_gain": 0.8627548217500216,
+        "vertical_speed_tracking_gain": 1.1818624699671276,
+        "speed_pid_kp": 0.9399709774528759,
+        "speed_pid_ki": 1.0646980547071905,
+        "speedbrake_authority": 1.0537267203034641
+      },
+      "config": "config/pid_profiles/g011_operational_flare_envelope_v1/configs/bounded_k_04.json",
+      "config_sha256": "a411c677fc073783c111bda74121fa455624c90601909e633e538f3e2b97e922",
+      "source_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "source_config_sha256": "50dfeea9af0b976d390ef529ca9974a271b1d51356ed66e3ece60175833b169c",
+      "requires_reference_agreement": true,
+      "live_switching_allowed": false
+    }
+  ]
+}

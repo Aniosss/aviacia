@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run strict sentinel for the stabilizer-bias high-sink vertical-response diagnosis. This is not a PID-library candidate, training label, or routing policy.",
+  "base_profile": "bounded_k_04",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true
+  },
+  "profiles": [
+    {
+      "name": "k04_high_sink_damped_rate_limited",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_stabilizer_headwind_high_sink_response_only",
+      "notes": "Recorded headwind trace showed delayed pitch reversal after sink exceeded 5 m/s. This single shared diagnostic reduces only final VS-feedback authority above 3.5 m/s and lowers the pitch-target slew rate. It changes no fault injection, reference geometry, speed, throttle, lateral law, flare, rollout, or acceptance thresholds.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "max_pitch_command_rate_deg_s": 0.55
+      }
+    }
+  ]
+}

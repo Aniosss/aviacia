@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "purpose": "Train-only multi-seed screen of one shared mild-engine crosswind control law. It compares a frozen control with opt-in lateral wind compensation and the approach target-VS governor. No entry is eligible for routing, promotion, or PID-label admission.",
+  "base_profile": "engine_mild_k01_control",
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "tunable_pid_parameter_count": 0
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_k01_control",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "diagnostic_only": true,
+      "notes": "Frozen current mild-engine library candidate. No settings are changed."
+    },
+    {
+      "name": "engine_mild_crosswind_governor_soft_v18",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "diagnostic_only": true,
+      "notes": "One shared lateral wind-triangle policy plus a conservative final vertical-reference slew governor. PID gains, speed, throttle, flare, and rollout remain unchanged.",
+      "overrides": {
+        "intercept_lateral_arm_m": 35.0,
+        "final_axis_convergence_latch_suppress_drift": false,
+        "drift_compensation_enabled": true,
+        "drift_compensation_intercept_enabled": true,
+        "drift_compensation_distance_m": 22000.0,
+        "drift_compensation_min_abs_lateral_m": 0.0,
+        "drift_compensation_max_abs_lateral_m": 800.0,
+        "drift_compensation_max_abs_heading_error_deg": 12.0,
+        "drift_compensation_min_abs_crosswind_mps": 1.0,
+        "drift_compensation_crosswind_filter_tau_s": 3.0,
+        "drift_compensation_lateral_gain_deg_per_m": 0.0,
+        "drift_compensation_wind_triangle_enabled": true,
+        "drift_compensation_wind_triangle_scale": 1.0,
+        "drift_compensation_max_correction_deg": 4.0,
+        "drift_compensation_blend_weight": 0.35,
+        "drift_compensation_preserve_stronger_intercept": true,
+        "drift_compensation_preserve_geometric_intercept": true,
+        "drift_compensation_preserve_geometric_min_abs_lateral_m": 30.0,
+        "drift_compensation_preserve_geometric_max_intercept_deg": 5.0,
+        "drift_compensation_final_axis_feedforward_enabled": true,
+        "drift_compensation_final_axis_feedforward_weight": 1.0,
+        "approach_target_vs_governor_enabled": true,
+        "approach_target_vs_rate_limit_mps2": 0.35
+      }
+    },
+    {
+      "name": "engine_mild_crosswind_governor_damped_v18",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "diagnostic_only": true,
+      "notes": "The same shared lateral policy with lower final VS feedback and bounded attitude/rate damping. This is a controlled screen, not a second runtime profile.",
+      "overrides": {
+        "intercept_lateral_arm_m": 35.0,
+        "final_axis_convergence_latch_suppress_drift": false,
+        "drift_compensation_enabled": true,
+        "drift_compensation_intercept_enabled": true,
+        "drift_compensation_distance_m": 22000.0,
+        "drift_compensation_min_abs_lateral_m": 0.0,
+        "drift_compensation_max_abs_lateral_m": 800.0,
+        "drift_compensation_max_abs_heading_error_deg": 12.0,
+        "drift_compensation_min_abs_crosswind_mps": 1.0,
+        "drift_compensation_crosswind_filter_tau_s": 3.0,
+        "drift_compensation_lateral_gain_deg_per_m": 0.0,
+        "drift_compensation_wind_triangle_enabled": true,
+        "drift_compensation_wind_triangle_scale": 1.0,
+        "drift_compensation_max_correction_deg": 4.0,
+        "drift_compensation_blend_weight": 0.35,
+        "drift_compensation_preserve_stronger_intercept": true,
+        "drift_compensation_preserve_geometric_intercept": true,
+        "drift_compensation_preserve_geometric_min_abs_lateral_m": 30.0,
+        "drift_compensation_preserve_geometric_max_intercept_deg": 5.0,
+        "drift_compensation_final_axis_feedforward_enabled": true,
+        "drift_compensation_final_axis_feedforward_weight": 1.0,
+        "approach_target_vs_governor_enabled": true,
+        "approach_target_vs_rate_limit_mps2": 0.45,
+        "glideslope_vs_gain": 0.92,
+        "geometric_profile_vs_gain": 0.01875,
+        "pitch_attitude_damping_gain": 0.22,
+        "pitch_rate_damping_gain": 0.42
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "purpose": "Single-replica diagnostic smoke after G138: preserve geometric descent authority only while a materially high aircraft receives a shallower ILS vertical-speed request upstream of final capture. Excluded from Pilot40 admission and baseline promotion.",
+  "base_profile": "k13_upstream_high_path_geometry_guard_headwind_smoke",
+  "selection_contract": {
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "requires_reference_agreement": true,
+    "per_scenario_pid_forbidden": true
+  },
+  "profiles": [
+    {
+      "name": "k13_upstream_high_path_geometry_guard_headwind_smoke",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "notes": "G139: K12 smoothing plus the G138 replay-backed high-path reference-arbitration guard. It does not alter PID gains beyond K12, change the final ILS-only schedule, or weaken any acceptance gate.",
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55,
+        "approach_target_vs_governor_enabled": true,
+        "approach_target_vs_rate_limit_mps2": 0.35,
+        "high_path_geometry_blend_guard_enabled": true,
+        "high_path_geometry_blend_guard_start_error_m": 8.0,
+        "high_path_geometry_blend_guard_full_error_m": 16.0,
+        "high_path_geometry_blend_guard_min_ils_blend": 0.1
+      }
+    }
+  ]
+}

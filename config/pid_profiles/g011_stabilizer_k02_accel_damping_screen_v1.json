@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "purpose": "Train-only diagnostic screen that holds the rejected K02 nine-gain vector fixed and tests only a capped, filtered vertical-acceleration damping term. It cannot create a PID-K label, profile promotion, or active routing change.",
+  "base_profile": "k02_unchanged_control",
+  "source_k02_config": "config/pid_profiles/g011_stabilizer_k02_vertical_neighborhood_v1/configs/frozen_center.json",
+  "fixed_adaptive_gain_vector": {
+    "localizer_intercept_gain": 0.9635185809513922,
+    "geometric_lateral_gain": 0.8697818799851833,
+    "roll_heading_gain": 0.8711432918633257,
+    "glideslope_error_gain": 1.2250126653777205,
+    "geometric_profile_gain": 0.8536735253838276,
+    "vertical_speed_tracking_gain": 0.912080362319634,
+    "speed_pid_kp": 1.1081033134025877,
+    "speed_pid_ki": 0.9865215032461372,
+    "speedbrake_authority": 0.9215779819175196
+  },
+  "profiles": [
+    {
+      "name": "k02_unchanged_control",
+      "config": "config/pid_profiles/g011_stabilizer_k02_vertical_neighborhood_v1/configs/frozen_center.json",
+      "overrides": {},
+      "diagnostic_only": true,
+      "notes": "Exact K02 control. Acceleration damping remains disabled."
+    },
+    {
+      "name": "k02_accel_damping_020",
+      "base_config": "config/pid_profiles/g011_stabilizer_k02_vertical_neighborhood_v1/configs/frozen_center.json",
+      "overrides": {
+        "vertical_accel_damping_gain_deg_per_mps2": 0.2,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.5
+      },
+      "diagnostic_only": true,
+      "notes": "Bounded vertical acceleration damping only; no adaptive gain, lateral, speed, fault, flare, or rollout parameter changes."
+    },
+    {
+      "name": "k02_accel_damping_030",
+      "base_config": "config/pid_profiles/g011_stabilizer_k02_vertical_neighborhood_v1/configs/frozen_center.json",
+      "overrides": {
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.5
+      },
+      "diagnostic_only": true,
+      "notes": "Second capped acceleration damping level; it is still static classical-control damping, not an adaptive PID output."
+    }
+  ],
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "screening_replicas": 1,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "stabilizer_bias",
+    "tunable_pid_parameter_count": 0,
+    "diagnostic_only": true,
+    "measured_telemetry_required": true,
+    "live_switching_allowed": false
+  }
+}

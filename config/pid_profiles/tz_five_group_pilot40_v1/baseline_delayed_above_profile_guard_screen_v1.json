@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only adverse-wind transition screen. It tests the measured 14 km above-profile energy-guard activation boundary that precedes the repeated oversink/hunt. It cannot promote a library profile, alter routing, or emit a PID-K label.",
+  "base_profile": "baseline_delayed_above_profile_guard",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_delayed_above_profile_guard",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Changes only the outer activation distance of the existing above-profile energy guard from 14 km to 10 km. All guard logic and limits, PID gains, ILS blend, phase logic, lateral guidance, speed/energy commands, flare, faults, rollout, shields and acceptance gates remain unchanged.",
+      "overrides": {
+        "above_profile_energy_guard_distance_m": 10000.0
+      }
+    }
+  ]
+}

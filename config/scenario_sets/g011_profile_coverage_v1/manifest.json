@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "name": "g011_profile_coverage_v2",
+  "purpose": "Frozen validation of the evidence-gated compact profile library; never a source of new per-scenario PID labels.",
+  "count": 30,
+  "library_profiles": [
+    {
+      "profile_id": "baseline_frozen_identity",
+      "fault_group": "nominal",
+      "severity_band": "all",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "runtime_contract_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "status": "frozen"
+    },
+    {
+      "profile_id": "stabilizer_bias_all_bounded_k_04",
+      "fault_group": "stabilizer_bias",
+      "severity_band": "all",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "runtime_contract_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "status": "frozen_pending_coverage_validation"
+    },
+    {
+      "profile_id": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "fault_group": "engine_asymmetry",
+      "severity_band": "mild",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "runtime_contract_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "status": "frozen_pending_coverage_validation"
+    },
+    {
+      "profile_id": "engine_asymmetry_severe_k04_smooth_guard_v1",
+      "fault_group": "engine_asymmetry",
+      "severity_band": "severe",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_severe_k04_smooth_guard.json",
+      "runtime_contract_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "status": "frozen_pending_coverage_validation"
+    }
+  ],
+  "conditions": [
+    "calm_nominal",
+    "headwind_heavy",
+    "left_crosswind_gust",
+    "right_crosswind_gust"
+  ],
+  "wind_envelope": {
+    "steady_wind_kt": [
+      0,
+      15
+    ],
+    "max_crosswind_kt": 12,
+    "max_gust_kt": 5,
+    "max_tailwind_kt": 5,
+    "directions": [
+      "headwind",
+      "left_crosswind",
+      "right_crosswind"
+    ]
+  },
+  "acceptance_policy": {
+    "screening_replicas": 1,
+    "promotion_or_library_change": "forbidden",
+    "final_replicas_for_confirmed_profile": 3,
+    "require_strict_tz": true,
+    "require_reference_agreement": true,
+    "require_first_touchdown_no_bounce": true
+  },
+  "scope": {
+    "included": [
+      "nominal",
+      "engine_asymmetry",
+      "stabilizer_bias"
+    ],
+    "shield_only": [
+      "gear_misconfig"
+    ],
+    "excluded": [
+      "nose_gear_steering",
+      "rollout_reverse",
+      "ILS_invalidity"
+    ]
+  },
+  "coverage_backlog_from_library": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only G006 stabilizer-bias anti-hunt grid. It isolates final-approach pitch-rate damping after a measured frozen-identity and bounded-K vertical oscillation. It cannot produce a supervised-training label or change the frozen baseline.",
+  "base_profile": "stabilizer_pitch_rate_damping_032",
+  "profiles": [
+    {
+      "name": "stabilizer_pitch_rate_damping_028",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Isolated +0.04 pitch-rate damping screen. Keeps identity K, command limits, speed law, geometry, and all safety gates unchanged.",
+      "overrides": {
+        "pitch_rate_damping_gain": 0.28
+      }
+    },
+    {
+      "name": "stabilizer_pitch_rate_damping_032",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Isolated +0.08 pitch-rate damping screen. The value is previously used by local diagnostic profiles, but has no acceptance authority here.",
+      "overrides": {
+        "pitch_rate_damping_gain": 0.32
+      }
+    },
+    {
+      "name": "stabilizer_pitch_rate_damping_036",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Isolated +0.12 pitch-rate damping boundary screen. It is run only after the lower values remain safe.",
+      "overrides": {
+        "pitch_rate_damping_gain": 0.36
+      }
+    },
+    {
+      "name": "stabilizer_vertical_damped_k01_plus_pitch_rate_028",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Coupled diagnostic only. Reproduces the actual measured vertical_damped_k_01 gains and adds the smallest tested pitch-rate damping increment. It cannot change the baseline or create a training label.",
+      "overrides": {
+        "glideslope_vs_error_gain_mps_per_dot": 0.9375,
+        "glideslope_vs_gain": 0.92,
+        "pitch_rate_damping_gain": 0.28
+      }
+    }
+  ]
+}

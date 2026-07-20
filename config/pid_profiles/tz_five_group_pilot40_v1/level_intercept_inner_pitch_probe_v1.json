@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only inner pitch-loop identification at a fixed altitude. This supersedes neither the frozen baseline nor the rejected descending paired-VS probes. It isolates the bridge law yoke = Kp * (pitch_cmd - current_pitch) by holding a level INTERCEPT operating point before issuing one small signed pulse.",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false,
+    "requires_two_signed_traces": true,
+    "requires_inner_loop_stationarity_review": true,
+    "requires_offline_model_review": true
+  },
+  "profiles": [
+    {
+      "name": "level_intercept_inner_pitch_negative_v1",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Holds the observed post-settle altitude of 1176 m in INTERCEPT and prevents an APPROACH handoff before the bounded 8-10.5 km probe window. This changes no PID K, energy law, lateral law, fault, flare, rollout, or acceptance value. The normal geometric-error gates are explicitly bypassed only for this opt-in level diagnostic; IAS, VS, distance, weight-on-wheels, target-VS, acceleration, pitch-rate, and command-tracking gates stay active.",
+      "overrides": {
+        "intercept_follow_geometric_glideslope": false,
+        "intercept_altitude_m": 1176.0,
+        "intercept_max_distance_m": 0.0,
+        "system_id_pitch_pulse_enabled": true,
+        "system_id_pitch_pulse_amplitude_deg": -0.12,
+        "system_id_pitch_pulse_duration_s": 0.75,
+        "system_id_pitch_pulse_required_stable_s": 5.0,
+        "system_id_pitch_pulse_max_abs_vs_mps": 1.2,
+        "system_id_pitch_pulse_min_ias_mps": 70.0,
+        "system_id_pitch_pulse_max_ias_mps": 86.0,
+        "system_id_pitch_pulse_min_distance_m": 8000.0,
+        "system_id_pitch_pulse_max_distance_m": 10500.0,
+        "system_id_pitch_pulse_allow_approach": false,
+        "system_id_pitch_pulse_allow_intercept_altitude_hold": true,
+        "system_id_pitch_pulse_hold_base_demand_enabled": true,
+        "system_id_pitch_pulse_hold_pre_s": 3.0,
+        "system_id_pitch_pulse_hold_post_s": 3.0,
+        "system_id_pitch_pulse_max_abs_base_command_tracking_error_deg": 0.05,
+        "system_id_pitch_pulse_require_quasi_stationary": true,
+        "system_id_pitch_pulse_max_abs_target_vs_error_mps": 0.10,
+        "system_id_pitch_pulse_max_abs_vs_accel_mps2": 0.08,
+        "system_id_pitch_pulse_max_abs_pitch_rate_deg_s": 0.03
+      }
+    },
+    {
+      "name": "level_intercept_inner_pitch_positive_v1",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Sign-matched counterpart. It is byte-identical to the negative protocol except for the pulse sign.",
+      "overrides": {
+        "intercept_follow_geometric_glideslope": false,
+        "intercept_altitude_m": 1176.0,
+        "intercept_max_distance_m": 0.0,
+        "system_id_pitch_pulse_enabled": true,
+        "system_id_pitch_pulse_amplitude_deg": 0.12,
+        "system_id_pitch_pulse_duration_s": 0.75,
+        "system_id_pitch_pulse_required_stable_s": 5.0,
+        "system_id_pitch_pulse_max_abs_vs_mps": 1.2,
+        "system_id_pitch_pulse_min_ias_mps": 70.0,
+        "system_id_pitch_pulse_max_ias_mps": 86.0,
+        "system_id_pitch_pulse_min_distance_m": 8000.0,
+        "system_id_pitch_pulse_max_distance_m": 10500.0,
+        "system_id_pitch_pulse_allow_approach": false,
+        "system_id_pitch_pulse_allow_intercept_altitude_hold": true,
+        "system_id_pitch_pulse_hold_base_demand_enabled": true,
+        "system_id_pitch_pulse_hold_pre_s": 3.0,
+        "system_id_pitch_pulse_hold_post_s": 3.0,
+        "system_id_pitch_pulse_max_abs_base_command_tracking_error_deg": 0.05,
+        "system_id_pitch_pulse_require_quasi_stationary": true,
+        "system_id_pitch_pulse_max_abs_target_vs_error_mps": 0.10,
+        "system_id_pitch_pulse_max_abs_vs_accel_mps2": 0.08,
+        "system_id_pitch_pulse_max_abs_pitch_rate_deg_s": 0.03
+      }
+    }
+  ]
+}

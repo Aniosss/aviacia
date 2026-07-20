@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run strict diagnostic of the calm mild left-engine case using the UUEE 06R threshold-crossing height derived from X-Plane nav data. It cannot promote a profile or create a training label.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "threshold_crossing_height_m": 16.75
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_calm_navdata_threshold_reference_only",
+      "notes": "X-Plane earth_nav.dat record INL/UUEE/06R/10910 derives a 16.75 m threshold-crossing height from the simulator GS antenna. The frozen profile uses 12.0 m. This diagnostic changes only that reference; no PID gain, blend, safety bound, lateral authority, speed/energy law, flare, rollout, fault severity, or acceptance gate changes."
+    }
+  ]
+}

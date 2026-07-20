@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "purpose": "Three-replica strict-TZ nominal repeatability check for the immutable frozen baseline after a candidate pre-threshold glideslope abort.",
+  "base_profile": "ils_strict_frozen",
+  "profiles": [
+    {
+      "name": "ils_strict_frozen",
+      "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "Immutable baseline only. No overrides; the checksum is the baseline contract."
+    }
+  ]
+}

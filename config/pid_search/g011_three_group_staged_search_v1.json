@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "name": "g103_five_group_staged_search_v1",
+  "purpose": "Build a compact shared classical PID-K library for the five required TZ fault groups without scenario-local promotion. Engine and stabilizer are the only airborne PID-K search groups; gear, nose-gear and reverse are explicit safety-only coverage groups. The plan generates diagnostic development evidence first; immutable Pilot40 validation and test remain downstream gates.",
+  "scope": {
+    "fault_groups": [
+      "gear",
+      "stabilizer",
+      "engine",
+      "nose_gear",
+      "reverse"
+    ],
+    "pid_candidate_groups": [
+      "stabilizer",
+      "engine"
+    ],
+    "shield_only_groups": [
+      "gear"
+    ],
+    "rollout_safety_only_groups": [
+      "nose_gear",
+      "reverse"
+    ],
+    "excluded": [
+      "ils_loc_gs_invalidity"
+    ]
+  },
+  "control_boundary": {
+    "live_controller": "classical_cascaded_pid",
+    "candidate_application": "episode_start_only",
+    "live_switching_allowed": false,
+    "neural_role": "future_bounded_advisory_pid_k_correction_only"
+  },
+  "candidate_manifest": "config/pid_profiles/g011_staged_search_current_v2/manifest.json",
+  "reference_policy": "config/reference_policies/tch_ils_ra100_sampling_v1.json",
+  "runner": {
+    "strict_runner": "scripts/run_strict_pid_candidate_sweep.py",
+    "controller_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "runtime_profile": "baselines/xppython_udp_uuee06r_ils_strict_20260710/plugin/PI_ISMPU_UDP_Bridge.runtime_compat.json",
+    "allow_xppython_script_reload": true,
+    "xplane_reboot_allowed": false,
+    "simulation_speed": 1,
+    "max_seconds": 430,
+    "stop_after_threshold_s": 45,
+    "stop_after_wow_s": 12,
+    "min_stop_after_spawn_s": 120,
+    "defer_fault_profile_until_post_spawn": true,
+    "selection_policy": "accepted_then_objective",
+    "screening_early_reject": {
+      "after_s": 90,
+      "min_distance_m": 3000,
+      "max_abs_hdef_dots": 2.3,
+      "max_abs_gerr_m": 140,
+      "min_ias_mps": 50,
+      "max_ias_mps": 98,
+      "max_abs_vs_mps": 18
+    }
+  },
+  "stages": [
+    {
+      "name": "engine_shared_state_pack",
+      "fault_group": "engine",
+      "scenario_file": "config/scenario_sets/g011_engine_wind_repair_train_v1/suite.json",
+      "expected_scenarios": [
+        "g011_engine_wind_repair_train_left_mild_crosswind",
+        "g011_engine_wind_repair_train_right_mild_crosswind"
+      ],
+      "screening_replicas": 1,
+      "validation_replicas": 3,
+      "required_accepted_replicas": 3,
+      "shared_profile_required": true,
+      "candidate_profiles": [
+        "frozen_identity",
+        "engine_mild_rebased",
+        "engine_severe_rebased",
+        "engine_mild_final_axis_recovery_k01",
+        "engine_mild_axis_hold_recovery_k02",
+        "engine_mild_axis_hold_gain055_k03",
+        "engine_mild_axis_hold_gain065_k04",
+        "engine_mild_axis_hold_gain055_cross15_k05",
+        "engine_mild_axis_hold_gain065_cross15_verticalblend_k07",
+        "engine_mild_axis_hold_gain055_cross15_verticalblend_integral_k08"
+      ],
+      "pilot40_role": "not_used_for_search"
+    },
+    {
+      "name": "stabilizer_shared_state_pack",
+      "fault_group": "stabilizer",
+      "scenario_file": "config/scenario_sets/g011_stabilizer_capture_damping_train_v2/suite.json",
+      "expected_scenarios": [
+        "g011_stabilizer_capture_damping_train_calm_nose_up_mild",
+        "g011_stabilizer_capture_damping_train_headwind_nose_down_moderate",
+        "g011_stabilizer_capture_damping_train_left_crosswind_nose_up_severe"
+      ],
+      "screening_replicas": 1,
+      "validation_replicas": 3,
+      "required_accepted_replicas": 3,
+      "shared_profile_required": true,
+      "candidate_profiles": [
+          "frozen_identity",
+          "stabilizer_all_rebased",
+          "stabilizer_vertical_damped_k09",
+          "stabilizer_vertical_damped_gain082_k10",
+          "stabilizer_high_sink_rate_limited_k11",
+          "stabilizer_high_sink_approach_slew_k12",
+          "stabilizer_high_sink_recovery_scale065_k13",
+          "stabilizer_high_path_geometry_gain060_k14"
+        ],
+      "pilot40_role": "not_used_for_search"
+    }
+  ],
+  "admission": {
+    "screening": "One strict 1x run per candidate and development state. A candidate that trips a safety/reference gate is rejected immediately for that state.",
+    "state_pack_selection": "A profile can progress only when the same candidate is selected for every state in its fault-group development pack. Different per-state winners are evidence for future scheduler labels, not a compact library profile.",
+    "replica_validation": "The one shared winner must pass three fresh strict 1x replicas for every state with reference agreement.",
+    "promotion": "Promotion needs a separate immutable admission receipt with at least two independent seeds. No screening or Pilot40 row is promoted automatically.",
+    "pilot40": "Pilot40 validation/test are frozen from search. They may validate an already admitted profile but never choose it.",
+    "gear": "Gear scenarios measure shield abort/safe-degrade only and cannot generate PID-K labels.",
+    "nose_gear": "Nose-gear scenarios are rollout-safety-only. They retain the frozen airborne PID and cannot generate PID-K labels or rollout-path scores.",
+    "reverse": "Reverse scenarios are rollout-safety-only. They retain the frozen airborne PID and cannot generate PID-K labels or rollout-path scores."
+  }
+}

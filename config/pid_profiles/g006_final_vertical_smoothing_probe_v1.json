@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only final-approach vertical smoothing probe for G006. It addresses the measured APPROACH pitch hunt after the intercept sink guard has already arrested the early oversink. It is not a baseline replacement and cannot produce a training label.",
+  "base_profile": "gear_v96_final_vertical_smoothing_diagnostic",
+  "profiles": [
+    {
+      "name": "gear_v96_final_vertical_smoothing_diagnostic",
+      "base_config": "config/pid_profiles/gear_v96_dynamic_sink_guard_diagnostic.json",
+      "diagnostic_only": true,
+      "notes": "Keeps V96 intercept protection unchanged. From 7 km with geometric error within 20 m, bounds the pitch target and its slew rate; reduces only final vertical-speed feedback from 1.15 to 0.75 and raises pitch-rate damping from 0.24 to 0.32. This is a measured anti-hunt screen, not a K label.",
+      "overrides": {
+        "glideslope_vs_gain": 0.75,
+        "pitch_rate_damping_gain": 0.32,
+        "glideslope_vs_gain_high_rate_start_mps": 4.0,
+        "glideslope_vs_gain_high_rate_full_mps": 7.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.55,
+        "final_pitch_relax_distance_m": 7000.0,
+        "final_pitch_relax_abs_error_m": 20.0,
+        "final_pitch_relax_min_cmd_deg": -1.4,
+        "final_pitch_relax_max_cmd_deg": 1.6,
+        "final_pitch_relax_max_rate_deg_s": 0.45
+      }
+    }
+  ]
+}

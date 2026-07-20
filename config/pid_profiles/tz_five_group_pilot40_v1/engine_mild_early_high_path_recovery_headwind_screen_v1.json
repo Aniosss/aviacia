@@ -1,0 +1,38 @@
+{
+  "description": "Diagnostic-only engine-asymmetry screen. The measured headwind trajectory remains 10-14 m above the physical path from 5.5 km onward; this candidate starts the existing bounded high-path recovery at that measured error instead of applying a late final pitch clamp.",
+  "base_profile": "baseline",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "engine_asymmetry"
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_early_high_path_recovery_headwind_v1",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "One-law screen: activate the existing latched high-path recovery from 6.5 km whenever the real geometric error reaches -10 m. The added descent is limited to 0.6 m/s and pitch assist to 0.4 deg; base PID, lateral logic, speed target, and all terminal/flare settings remain frozen.",
+      "overrides": {
+        "above_profile_capture_distance_m": 6500.0,
+        "above_profile_capture_error_m": 10.0,
+        "above_profile_capture_min_vs_mps": -5.5,
+        "above_profile_capture_min_ias_mps": 66.0,
+        "intercept_capture_high_path_recovery_enabled": true,
+        "intercept_capture_high_path_recovery_apply_in_approach": true,
+        "intercept_capture_high_path_recovery_release_error_m": 6.0,
+        "intercept_capture_high_path_recovery_demand_start_error_m": 10.0,
+        "intercept_capture_high_path_recovery_target_vs_gain_per_m": 0.04,
+        "intercept_capture_high_path_recovery_max_extra_descent_mps": 0.6,
+        "intercept_capture_high_path_recovery_pitch_gain_deg_per_m": 0.02,
+        "intercept_capture_high_path_recovery_max_pitch_assist_deg": 0.4,
+        "intercept_capture_high_path_recovery_oversink_limit_mps": 5.5,
+        "intercept_capture_high_path_recovery_nose_down_rate_deg_s": 1.2,
+        "intercept_capture_high_path_recovery_approach_blend_distance_m": 0.0
+      }
+    }
+  ]
+}

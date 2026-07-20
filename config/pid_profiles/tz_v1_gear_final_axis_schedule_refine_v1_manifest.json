@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only refinement of the controlled gear-fault final-axis schedule. The prior screen improved strict 30 m XTE from about -10.4 m to -6.4 m while preserving glideslope and touchdown. These two nearby profiles vary only the bounded near-field schedule; vertical, energy, speed, flare, actuator, wind, and safety settings remain unchanged.",
+  "base_profile": "axis_early_near_plus",
+  "profiles": [
+    {
+      "name": "axis_early_near_gain_refine",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Preserves the 12 km smooth activation from the best prior screen and adds only a small, bounded increment in final-axis near-field authority.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 12000.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.18,
+        "final_axis_convergence_near_max_correction_deg": 3.2,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.88,
+        "final_axis_convergence_closure_boost_near_deg": 0.8,
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 9.0
+      }
+    },
+    {
+      "name": "axis_earlier_near_gain_refine",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Uses the same bounded near-field authority as the first profile but starts its smooth schedule one kilometre earlier, isolating remaining late-capture error from gain error.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 13000.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.18,
+        "final_axis_convergence_near_max_correction_deg": 3.2,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.88,
+        "final_axis_convergence_closure_boost_near_deg": 0.8,
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 9.0
+      }
+    }
+  ]
+}

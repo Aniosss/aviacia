@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only v10 continuation of the measured v9 crosswind profile. It exercises the controller repair that preserves an active bounded high-path capture descent target through the pre-handoff blend, preventing the blend from prematurely replacing it with a shallower ILS target.",
+  "base_profile": "baseline_crosswind_vertical_handoff_probe_v10",
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "baseline_crosswind_vertical_handoff_probe_v10",
+      "base_config": "config/pid_profiles/g011_library_v1/baseline_crosswind_crab_axis_probe_v3.json",
+      "diagnostic_only": true,
+      "notes": "The profile reproduces v9 exactly. The only changed behaviour is the controller-level handoff repair: when bounded high-path capture is active, the blend retains its descent target. PID K, capture limits, lateral/crab policy, speed target, flare, actuator, brake, and rollout settings are unchanged.",
+      "overrides": {
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "final_axis_convergence_latch_suppress_drift": false,
+        "above_profile_capture_distance_m": 14000.0,
+        "above_profile_capture_error_m": 15.0,
+        "above_profile_capture_target_vs_mps": -5.4,
+        "above_profile_capture_max_descent_mps": 6.0,
+        "above_profile_capture_max_throttle": 0.08,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -2.5,
+        "unstable_approach_heading_crab_compensation_enabled": true,
+        "drift_compensation_crosswind_filter_tau_s": 3.0
+      }
+    }
+  ]
+}

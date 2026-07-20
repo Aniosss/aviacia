@@ -1,0 +1,1247 @@
+{
+  "name": "xppython_a330_glideslope_quality_dataset_v0",
+  "target_accepted_runs": 120,
+  "controller_config": "config/ismpu_bridge_06r_smooth_glideslope_config.json",
+  "transport": "xppython_udp",
+  "runway_focus": [
+    "UUEE_06R"
+  ],
+  "ml_control_boundary": "Classical PID remains the live control loop; ML predicts bounded PID tuning/correction recommendations.",
+  "target_split": {
+    "clean_baseline": 15,
+    "weather_mass_speed_offset": 30,
+    "single_approach_faults": 45,
+    "combined_approach_faults": 15,
+    "holdout_unseen": 15,
+    "weather_mass_speed_offset_refined": 90,
+    "weather_mass_speed_offset_stable_refill": 60
+  },
+  "scenario_pool": {
+    "name": "xppython_06r_quality_v1",
+    "path": "config/scenario_sets/xppython_06r_quality_v1",
+    "manifest": "config/scenario_sets/xppython_06r_quality_v1/manifest.json",
+    "all": "config/scenario_sets/xppython_06r_quality_v1/all.json",
+    "count": 270,
+    "seed": 2026063001
+  },
+  "accepted_runs": [
+    {
+      "collection_dir": "runs/collections/xppython_06r_clean_0003_qualitygate_20260630",
+      "scenario": "xppython_06r_glideslope_clean_0003",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_clean_0003_qualitygate_20260630/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_clean_0004_retuned_20260630",
+      "scenario": "xppython_06r_glideslope_clean_0004",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_clean_0004_retuned_20260630/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v0_clean_0000_0001_20260630",
+      "scenario": "xppython_06r_quality_clean_baseline_0000",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v0_clean_0000_0001_20260630/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0000_0001_20260630",
+      "scenario": "xppython_06r_quality_clean_baseline_0000",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0000_0001_20260630/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0000_0001_20260630",
+      "scenario": "xppython_06r_quality_clean_baseline_0001",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0000_0001_20260630/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0002_0003_20260630",
+      "scenario": "xppython_06r_quality_v1_clean_baseline_0002",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0002_0003_20260630/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0002_0003_20260630",
+      "scenario": "xppython_06r_quality_v1_clean_baseline_0003",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0002_0003_20260630/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0004_0005_20260630",
+      "scenario": "xppython_06r_quality_v1_clean_baseline_0004",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0004_0005_20260630/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0004_0005_20260630",
+      "scenario": "xppython_06r_quality_v1_clean_baseline_0005",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0004_0005_20260630/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0006_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_clean_baseline_0006",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0006_0007_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0006_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_clean_baseline_0007",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0006_0007_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0008_0009_20260701",
+      "scenario": "xppython_06r_quality_v1_clean_baseline_0008",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0008_0009_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0008_0009_20260701",
+      "scenario": "xppython_06r_quality_v1_clean_baseline_0009",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0008_0009_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0010_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_clean_baseline_0011",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0010_0011_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0012_0013_20260701",
+      "scenario": "xppython_06r_quality_v1_clean_baseline_0012",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0012_0013_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0012_0013_20260701",
+      "scenario": "xppython_06r_quality_v1_clean_baseline_0013",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0012_0013_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0014_20260701",
+      "scenario": "xppython_06r_quality_v1_clean_baseline_0014",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0014_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_0002_0003_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_0003",
+      "layer": "weather_mass_speed_offset",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_0002_0003_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_0004_0005_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_0004",
+      "layer": "weather_mass_speed_offset",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_0004_0005_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_0008_0009_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_0009",
+      "layer": "weather_mass_speed_offset",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_0008_0009_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_0000_0001_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0000",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_0000_0001_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_0000_0001_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0001",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_0000_0001_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_0002_0003_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0003",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_0002_0003_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_0004_0005_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0004",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_0004_0005_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_0004_0005_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0005",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_0004_0005_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0006_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0006",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0006_0007_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0006_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0007",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0006_0007_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0008_0009_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0008",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0008_0009_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0008_0009_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0009",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0008_0009_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0010_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0011",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0010_0011_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0012_0013_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0012",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0012_0013_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0012_0013_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0013",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0012_0013_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0014_0015_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0014",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0014_0015_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0014_0015_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0015",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0014_0015_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0016_0017_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0016",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0016_0017_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0016_0017_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0017",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0016_0017_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0018_0019_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0018",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0018_0019_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0018_0019_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0019",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0018_0019_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0020_0021_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0020",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0020_0021_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0020_0021_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0021",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0020_0021_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0024_0025_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0024",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0024_0025_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0024_0025_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0025",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0024_0025_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0026_0027_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0026",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0026_0027_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0026_0027_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0027",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0026_0027_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0028_0029_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0028",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0028_0029_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0028_0029_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0028_0029_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0030_0031_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0030",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0030_0031_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0030_0031_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0031",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0030_0031_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0034_0035_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0035",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0034_0035_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0000_0001_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0000",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0000_0001_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0000_0001_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0001",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0000_0001_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0002_0003_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0002",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0002_0003_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0002_0003_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0003",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0002_0003_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0004_0005_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0004",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0004_0005_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0004_0005_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0005",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0004_0005_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0006_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0006",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0006_0007_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0006_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0007",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0006_0007_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0008_0009_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0008",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0008_0009_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0008_0009_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0009",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0008_0009_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0010_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0010",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0010_0011_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0010_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0011",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0010_0011_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0012_0013_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0012",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0012_0013_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0012_0013_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0013",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0012_0013_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0014_0015_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0014",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0014_0015_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0014_0015_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0015",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0014_0015_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0016_0017_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0016",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0016_0017_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0016_0017_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0017",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0016_0017_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0018_0019_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0018",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0018_0019_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0018_0019_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0019",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0018_0019_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0020_0021_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0020",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0020_0021_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0020_0021_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0021",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0020_0021_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0022_0023_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0022",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0022_0023_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0022_0023_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0023",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0022_0023_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0024_0025_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0025",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0024_0025_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0026_0026_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0026",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0026_0026_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0027_0028_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0027",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0027_0028_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0027_0028_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0028",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0027_0028_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0029_0030_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0029",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0029_0030_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0029_0030_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0030",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0029_0030_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0031_0032_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0031",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0031_0032_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0031_0032_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0032",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0031_0032_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0033_0034_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0033",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0033_0034_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0033_0034_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0034",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0033_0034_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0035_0036_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0036",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0035_0036_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0037_0038_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0037",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0037_0038_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0037_0038_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0038",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0037_0038_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0039_0040_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0039",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0039_0040_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0041_0042_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0041",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0041_0042_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0041_0042_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0042",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0041_0042_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0043_0044_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0043",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0043_0044_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0043_0044_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0044",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0043_0044_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0045_0046_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0045",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0045_0046_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0045_0046_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0046",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0045_0046_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0047_0048_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0047",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0047_0048_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0047_0048_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0048",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0047_0048_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0049_0050_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0049",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0049_0050_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0051_0052_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0051",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0051_0052_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0051_0052_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0052",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0051_0052_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0053_0054_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0054",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0053_0054_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0055_0056_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0055",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0055_0056_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0055_0056_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0056",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0055_0056_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0057_0058_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0057",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0057_0058_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0057_0058_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0058",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0057_0058_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0000_0001_20260701",
+      "scenario": "xppython_06r_quality_v1_single_approach_faults_0001",
+      "layer": "single_approach_faults",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0000_0001_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0006_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_single_approach_faults_0007",
+      "layer": "single_approach_faults",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0006_0007_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0000_0003_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0000",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0000_0003_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0000_0003_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0001",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0000_0003_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0000_0003_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0003",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0000_0003_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0004_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0005",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0004_0007_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0004_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0006",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0004_0007_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0004_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0007",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0004_0007_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0008_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0008",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0008_0011_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0008_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0009",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0008_0011_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0008_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0010",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0008_0011_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0008_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0011",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0008_0011_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0012_0015_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0012",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0012_0015_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0012_0015_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0013",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0012_0015_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0012_0015_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0014",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0012_0015_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0012_0015_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0015",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0012_0015_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0016_0019_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0016",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0016_0019_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0016_0019_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0017",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0016_0019_20260701/quality_report.json"
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0016_0019_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0018",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0016_0019_20260701/quality_report.json"
+    }
+  ],
+  "rejected_runs": [
+    {
+      "collection_dir": "runs/collections/xppython_06r_clean_0005_retuned_retry_20260630",
+      "scenario": "xppython_06r_glideslope_clean_0005",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_clean_0005_retuned_retry_20260630/quality_report.json",
+      "reason": [
+        "vertical_speed_spike",
+        "low_speed_risk"
+      ]
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v0_clean_0000_0001_20260630",
+      "scenario": "xppython_06r_quality_clean_baseline_0001",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v0_clean_0000_0001_20260630/quality_report.json",
+      "reason": [
+        "vertical_speed_spike"
+      ]
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v0_clean_0002_0003_20260630",
+      "scenario": "xppython_06r_quality_clean_baseline_0002",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v0_clean_0002_0003_20260630/quality_report.json",
+      "reason": [
+        "vertical_speed_spike"
+      ]
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v0_clean_0002_0003_20260630",
+      "scenario": "xppython_06r_quality_clean_baseline_0003",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v0_clean_0002_0003_20260630/quality_report.json",
+      "reason": [
+        "vertical_speed_spike"
+      ]
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_clean_0010_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_clean_baseline_0010",
+      "layer": "clean_baseline",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_clean_0010_0011_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window"
+      ]
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_0000_0001_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_0000",
+      "layer": "weather_mass_speed_offset",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_0000_0001_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "vertical_speed_abs_ge_14_mps"
+      ],
+      "collector_stage": "unsafe_abort",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_0000_0001_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_0001",
+      "layer": "weather_mass_speed_offset",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_0000_0001_20260701/quality_report.json",
+      "reason": [
+        "vertical_speed_spike"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_0002_0003_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_0002",
+      "layer": "weather_mass_speed_offset",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_0002_0003_20260701/quality_report.json",
+      "reason": [
+        "too_few_records",
+        "threshold_not_in_acceptance_window",
+        "vertical_speed_abs_ge_14_mps"
+      ],
+      "collector_stage": "unsafe_abort",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_0004_0005_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_0005",
+      "layer": "weather_mass_speed_offset",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_0004_0005_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_0006_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_0006",
+      "layer": "weather_mass_speed_offset",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_0006_0007_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "vertical_speed_spike"
+      ],
+      "collector_stage": "timeout",
+      "timed_out_at_max_seconds": true
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_0006_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_0007",
+      "layer": "weather_mass_speed_offset",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_0006_0007_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "vertical_speed_abs_ge_14_mps"
+      ],
+      "collector_stage": "unsafe_abort",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_0008_0009_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_0008",
+      "layer": "weather_mass_speed_offset",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_0008_0009_20260701/quality_report.json",
+      "reason": [
+        "too_few_records",
+        "threshold_not_in_acceptance_window",
+        "vertical_speed_abs_ge_14_mps"
+      ],
+      "collector_stage": "unsafe_abort",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_0010_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_0010",
+      "layer": "weather_mass_speed_offset",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_0010_0011_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_0010_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_0011",
+      "layer": "weather_mass_speed_offset",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_0010_0011_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "vertical_speed_spike"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_0002_0003_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0002",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_0002_0003_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window"
+      ],
+      "collector_stage": "timeout",
+      "timed_out_at_max_seconds": true
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0010_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0010",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0010_0011_20260701/quality_report.json",
+      "reason": [
+        "vertical_speed_spike"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0022_0023_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0022",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0022_0023_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0022_0023_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0023",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0022_0023_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0032_0033_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0032",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0032_0033_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0032_0033_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0033",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0032_0033_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window"
+      ],
+      "collector_stage": "timeout",
+      "timed_out_at_max_seconds": true
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0034_0035_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0034",
+      "layer": "weather_mass_speed_offset_refined",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_refined_auto_0034_0035_20260701/quality_report.json",
+      "reason": [
+        "too_few_records",
+        "threshold_not_in_acceptance_window",
+        "vertical_speed_abs_ge_14_mps"
+      ],
+      "collector_stage": "unsafe_abort",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0024_0025_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0024",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_auto_0024_0025_20260701/quality_report.json",
+      "reasons": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window"
+      ],
+      "notes": "Reclassified on 2026-07-01 after stricter threshold-crossing gate; RA=9.6m below 12m minimum."
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0035_0036_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0035",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0035_0036_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0039_0040_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0040",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0039_0040_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0049_0050_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0050",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0049_0050_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0053_0054_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0053",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0053_0054_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0059_0059_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0059",
+      "layer": "weather_mass_speed_offset_stable_refill",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_weather_stable_refill_strict_0059_0059_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0000_0001_20260701",
+      "scenario": "xppython_06r_quality_v1_single_approach_faults_0000",
+      "layer": "single_approach_faults",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0000_0001_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window",
+        "threshold_real_geometric_error_out_of_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0002_0003_20260701",
+      "scenario": "xppython_06r_quality_v1_single_approach_faults_0002",
+      "layer": "single_approach_faults",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0002_0003_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_localizer_out_of_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0002_0003_20260701",
+      "scenario": "xppython_06r_quality_v1_single_approach_faults_0003",
+      "layer": "single_approach_faults",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0002_0003_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window",
+        "threshold_real_geometric_error_out_of_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0004_0005_20260701",
+      "scenario": "xppython_06r_quality_v1_single_approach_faults_0004",
+      "layer": "single_approach_faults",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0004_0005_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0004_0005_20260701",
+      "scenario": "xppython_06r_quality_v1_single_approach_faults_0005",
+      "layer": "single_approach_faults",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0004_0005_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_localizer_out_of_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0006_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_single_approach_faults_0006",
+      "layer": "single_approach_faults",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0006_0007_20260701/quality_report.json",
+      "reason": [
+        "too_few_records",
+        "threshold_not_in_acceptance_window",
+        "threshold_distance_out_of_window",
+        "threshold_radio_altitude_out_of_window",
+        "threshold_localizer_out_of_window",
+        "threshold_real_geometric_error_out_of_window",
+        "threshold_heading_out_of_window",
+        "roll_too_high",
+        "roll_abs_ge_18_deg"
+      ],
+      "collector_stage": "unsafe_abort",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0008_0009_20260701",
+      "scenario": "xppython_06r_quality_v1_single_approach_faults_0008",
+      "layer": "single_approach_faults",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0008_0009_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window",
+        "threshold_speed_out_of_window",
+        "threshold_localizer_out_of_window",
+        "threshold_real_geometric_error_out_of_window",
+        "threshold_heading_out_of_window",
+        "low_speed_risk"
+      ],
+      "collector_stage": "timeout",
+      "timed_out_at_max_seconds": true
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0008_0009_20260701",
+      "scenario": "xppython_06r_quality_v1_single_approach_faults_0009",
+      "layer": "single_approach_faults",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0008_0009_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window",
+        "threshold_real_geometric_error_out_of_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0010_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_single_approach_faults_0010",
+      "layer": "single_approach_faults",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0010_0011_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window"
+      ],
+      "collector_stage": "timeout",
+      "timed_out_at_max_seconds": true
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0010_0011_20260701",
+      "scenario": "xppython_06r_quality_v1_single_approach_faults_0011",
+      "layer": "single_approach_faults",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_single_faults_strict_0010_0011_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window",
+        "threshold_speed_out_of_window",
+        "low_speed_risk"
+      ],
+      "collector_stage": "timeout",
+      "timed_out_at_max_seconds": true
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0000_0003_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0002",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0000_0003_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0004_0007_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0004",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0004_0007_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window"
+      ],
+      "collector_stage": "timeout",
+      "timed_out_at_max_seconds": true
+    },
+    {
+      "collection_dir": "runs/collections/xppython_06r_quality_v1_stable_refill2_0016_0019_20260701",
+      "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill2_0019",
+      "layer": "weather_mass_speed_offset_stable_refill2",
+      "quality_report": "runs/collections/xppython_06r_quality_v1_stable_refill2_0016_0019_20260701/quality_report.json",
+      "reason": [
+        "threshold_not_in_acceptance_window",
+        "threshold_radio_altitude_out_of_window"
+      ],
+      "collector_stage": "complete",
+      "timed_out_at_max_seconds": false
+    }
+  ],
+  "acceptance_source": "scripts/check_xppython_collection.py",
+  "notes": [
+    "Older clean smoke and tuning runs must be rechecked or recollected before counting as accepted.",
+    "Continue collection in small batches with UDP preflight checks before each batch.",
+    "v0 closure counts accepted live runs, not scenario-unique names; run identity is collection_dir plus scenario.",
+    "Final v0 index has 122 accepted runs and 121 unique accepted scenario names, so the 120-run target remains satisfied even with one repeated scenario name.",
+    "The target_split table is the long-horizon coverage plan; combined_approach_faults and holdout_unseen remain follow-up coverage, not blockers for the first accepted-run milestone."
+  ]
+}

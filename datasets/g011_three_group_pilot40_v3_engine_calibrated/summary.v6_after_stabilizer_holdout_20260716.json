@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "kind": "g011_dataset_aggregate",
+  "updated_at": "2026-07-16T11:45:59.293829+03:00",
+  "source_of_truth": "measured_labels.jsonl + safety_outcomes.jsonl + coverage_outcomes.jsonl",
+  "measured_label_count": 18,
+  "measured_safety_outcome_count": 17,
+  "measured_coverage_outcome_count": 1,
+  "measured_outcome_count": 36,
+  "remaining_to_target": 4,
+  "scope": {
+    "fault_groups": [
+      "gear",
+      "stabilizer",
+      "engine"
+    ],
+    "excluded": [
+      "nose-gear steering",
+      "rollout thrust/reverse",
+      "ILS validity failures",
+      "LOC/GS bias or invalidity",
+      "sensor fault labels"
+    ]
+  },
+  "measured_labels_by_fault_group": {
+    "gear": 0,
+    "stabilizer": 9,
+    "engine": 9
+  },
+  "measured_safety_outcomes_by_fault_group": {
+    "gear": 13,
+    "stabilizer": 3,
+    "engine": 1
+  },
+  "measured_coverage_outcomes_by_fault_group": {
+    "gear": 0,
+    "stabilizer": 0,
+    "engine": 1
+  },
+  "label_scenarios": [
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0009",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0010",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0011",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0012",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0013",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0014",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0015",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0016",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0017",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0018",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0019",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0020",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0021",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0022",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0023",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0024",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0025",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0026"
+  ],
+  "safety_scenarios": [
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0000",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0001",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0002",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0003",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0004",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0005",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0006",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0007",
+    "tz_three_group_pilot40_v3_engine_calibrated_train_0008",
+    "tz_three_group_pilot40_v3_engine_calibrated_validation_0000",
+    "tz_three_group_pilot40_v3_engine_calibrated_validation_0001",
+    "tz_three_group_pilot40_v3_engine_calibrated_validation_0002",
+    "tz_three_group_pilot40_v3_engine_calibrated_validation_0003",
+    "tz_three_group_pilot40_v3_engine_calibrated_validation_0005",
+    "tz_three_group_pilot40_v4_bounded_holdout_test_0000",
+    "tz_three_group_pilot40_v4_bounded_holdout_test_0001",
+    "tz_three_group_pilot40_v4_bounded_holdout_test_0004"
+  ],
+  "coverage_scenarios": [
+    "tz_three_group_pilot40_v5_non_admission_replacements_validation_replacement_0000"
+  ],
+  "notes": [
+    "Positive PID labels require the independent strict three-replica gate.",
+    "Gear shield outcomes count toward pilot coverage but are excluded from PID-K regression.",
+    "Frozen validation/test coverage outcomes count toward pilot coverage but are excluded from PID-K regression and profile selection.",
+    "This file is derived evidence only; collection_plan.current.json schedules remaining work."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "target": "datasets\\g011_three_group_pilot40_v3_engine_calibrated\\safety_outcomes.jsonl",
+  "incoming": "datasets\\g011_three_group_pilot40_v3_engine_calibrated\\staged_validation_0001_gear.jsonl",
+  "existing_count": 10,
+  "added_count": 1,
+  "merged_count": 11,
+  "added_outcome_ids": [
+    "g011_validation_20260715::tz_three_group_pilot40_v3_engine_calibrated_validation_0001"
+  ]
+}

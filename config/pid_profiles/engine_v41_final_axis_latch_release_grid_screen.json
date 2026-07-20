@@ -1,0 +1,32 @@
+{
+  "description": "Diagnostic-only final-axis screen. It keeps the corrected V40 vertical handoff and varies only the lateral offset at which a near-centerline latch releases its reduced lateral authority.",
+  "profiles": [
+    {
+      "name": "engine_v41_axis_latch_release_8m",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "final_axis_convergence_latch_release_lateral_m": 8.0
+      },
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_v41_axis_latch_release_12m",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "final_axis_convergence_latch_release_lateral_m": 12.0
+      },
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_v41_axis_latch_release_16m",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "final_axis_convergence_latch_release_lateral_m": 16.0
+      },
+      "diagnostic_only": true
+    }
+  ]
+}

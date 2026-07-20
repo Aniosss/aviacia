@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "tz_five_group_pilot40_completion_audit",
+  "complete": false,
+  "checks": [
+    {
+      "requirement": "Durable goal agrees with Pilot40 five-group control contract",
+      "passed": true,
+      "evidence": "groups=['gear', 'stabilizer', 'engine', 'nose_gear', 'reverse'], pid_labels=['nominal', 'stabilizer', 'engine'], shield_only=['gear'], rollout_safety_only=['nose_gear', 'reverse'], ils_excluded=True"
+    },
+    {
+      "requirement": "Five TZ groups only; ILS failure excluded",
+      "passed": true,
+      "evidence": "scope=['gear', 'stabilizer', 'engine', 'nose_gear', 'reverse'], ILS fault tokens=0"
+    },
+    {
+      "requirement": "Pilot split is 27/6/7 with 40 immutable scenarios",
+      "passed": true,
+      "evidence": "count=40, splits={'train': 27, 'validation': 6, 'test': 7}"
+    },
+    {
+      "requirement": "Weather envelope is within first-stage bounds",
+      "passed": true,
+      "evidence": "violations=0"
+    },
+    {
+      "requirement": "Compact 3-5 PID configurations cover every scenario",
+      "passed": true,
+      "evidence": "routing errors=0, unique_profiles=4"
+    },
+    {
+      "requirement": "No per-scenario PID routing",
+      "passed": true,
+      "evidence": "unique_profiles=4, scenarios=40"
+    },
+    {
+      "requirement": "Candidate PID library is complete and shield/rollout routes are excluded",
+      "passed": true,
+      "evidence": "candidate_ids=['baseline', 'engine_mild', 'engine_severe', 'stabilizer_all']"
+    },
+    {
+      "requirement": "Every selected airborne profile passed three strict 1x replicas",
+      "passed": false,
+      "evidence": "pending_routes=['engine_mild', 'engine_severe', 'stabilizer_all']"
+    },
+    {
+      "requirement": "Pilot dataset contains 40 measured outcomes across five groups",
+      "passed": false,
+      "evidence": "measured=9/40, by_group={'gear': 6, 'stabilizer': 0, 'engine': 0, 'nose_gear': 1, 'reverse': 1}"
+    }
+  ],
+  "incomplete_requirements": [
+    "Every selected airborne profile passed three strict 1x replicas",
+    "Pilot dataset contains 40 measured outcomes across five groups"
+  ],
+  "safety_statement": "Classical PID remains the live controller; future neural models may only propose bounded gain corrections."
+}

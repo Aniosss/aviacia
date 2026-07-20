@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run strict diagnostic of bounded pitch-rate damping for the mild engine-asymmetry headwind case. It cannot promote a profile or create a training label.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "pitch_rate_damping_gain": 0.32
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_headwind_pitch_rate_damping_only",
+      "notes": "The recorded headwind trajectory ranks 0.32 above the frozen 0.24 pitch-rate damping by reducing reconstructed command peak-to-peak and sign reversals. It changes no gain outside the existing pitch-rate feedback term and leaves lateral authority, throttle/speed, flap/gear, flare, rollout, fault severity, safety limits, and acceptance gates unchanged. A strict 1x flight remains required before any further decision."
+    }
+  ]
+}

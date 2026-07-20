@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic only: deterministic bounded PID-profile routing after the nominal auto intercept-capture candidate passed but the mandatory fault cases did not. The frozen baseline is never modified.",
+  "routes": [
+    {
+      "id": "nominal_auto_intercept_capture",
+      "match": {
+        "tz_case": "nominal"
+      },
+      "controller_config": "baselines/xppython_udp_uuee06r_auto_intercept_capture_nominal_20260711/config/pid_ils_auto_intercept_capture.json"
+    },
+    {
+      "id": "gear_vertical_capture_recovery_v1",
+      "match": {
+        "tz_case": "gear"
+      },
+      "base_config": "baselines/xppython_udp_uuee06r_auto_intercept_capture_nominal_20260711/config/pid_ils_auto_intercept_capture.json",
+      "overrides": {
+        "intercept_capture_auto_offset_limit_m": 90.0,
+        "intercept_capture_max_descent_mps": 5.8,
+        "above_profile_capture_distance_m": 12000.0,
+        "above_profile_capture_error_m": 20.0,
+        "above_profile_capture_min_vs_mps": -6.0,
+        "above_profile_capture_target_vs_mps": -5.8,
+        "above_profile_capture_max_descent_mps": 6.2,
+        "above_profile_capture_max_throttle": 0.08,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -3.2,
+        "above_profile_energy_guard_require_ils_alignment": false,
+        "final_axis_convergence_gain_deg_per_m": 0.05,
+        "final_axis_convergence_max_correction_deg": 2.8,
+        "final_axis_convergence_blend_weight": 0.62,
+        "final_axis_convergence_near_gain_deg_per_m": 0.075,
+        "final_axis_convergence_near_max_correction_deg": 3.2
+      }
+    },
+    {
+      "id": "stabilizer_lateral_capture_recovery_v1",
+      "match": {
+        "tz_case": "stabilizer"
+      },
+      "base_config": "baselines/xppython_udp_uuee06r_auto_intercept_capture_nominal_20260711/config/pid_ils_auto_intercept_capture.json",
+      "overrides": {
+        "intercept_capture_auto_offset_limit_m": 70.0,
+        "intercept_capture_max_descent_mps": 5.0,
+        "final_axis_convergence_gain_deg_per_m": 0.052,
+        "final_axis_convergence_max_correction_deg": 2.8,
+        "final_axis_convergence_blend_weight": 0.64,
+        "final_axis_convergence_near_gain_deg_per_m": 0.075,
+        "final_axis_convergence_near_max_correction_deg": 3.2,
+        "final_axis_convergence_near_blend_weight": 0.72
+      }
+    },
+    {
+      "id": "engine_lateral_capture_recovery_v1",
+      "match": {
+        "tz_case": "engine_asymmetry"
+      },
+      "base_config": "baselines/xppython_udp_uuee06r_auto_intercept_capture_nominal_20260711/config/pid_ils_auto_intercept_capture.json",
+      "overrides": {
+        "intercept_capture_auto_offset_limit_m": 80.0,
+        "intercept_capture_max_descent_mps": 5.2,
+        "geometric_lateral_max_correction_deg": 6.5,
+        "roll_heading_gain": 0.52,
+        "final_axis_convergence_gain_deg_per_m": 0.055,
+        "final_axis_convergence_max_correction_deg": 3.0,
+        "final_axis_convergence_blend_weight": 0.66,
+        "final_axis_convergence_near_gain_deg_per_m": 0.08,
+        "final_axis_convergence_near_max_correction_deg": 3.4,
+        "final_axis_convergence_near_blend_weight": 0.74
+      }
+    },
+    {
+      "id": "unseen_geometry_recovery_v1",
+      "match": {
+        "tz_case": "unseen"
+      },
+      "base_config": "baselines/xppython_udp_uuee06r_auto_intercept_capture_nominal_20260711/config/pid_ils_auto_intercept_capture.json",
+      "overrides": {
+        "intercept_capture_auto_offset_limit_m": 120.0,
+        "intercept_capture_max_descent_mps": 5.2,
+        "intercept_localizer_arm_dots": 1.4,
+        "intercept_heading_arm_deg": 10.0,
+        "intercept_lateral_arm_m": 30.0,
+        "geometric_profile_ils_blend": 0.0,
+        "geometric_lateral_max_correction_deg": 7.0,
+        "final_below_profile_guard_distance_m": 10000.0,
+        "final_below_profile_guard_error_m": 20.0,
+        "final_below_profile_min_vs_mps": 0.0,
+        "final_axis_convergence_heading_error_deg": 10.0,
+        "final_axis_convergence_gain_deg_per_m": 0.06,
+        "final_axis_convergence_max_correction_deg": 3.0,
+        "final_axis_convergence_blend_weight": 0.66,
+        "final_axis_convergence_near_gain_deg_per_m": 0.085,
+        "final_axis_convergence_near_max_correction_deg": 3.4,
+        "final_axis_convergence_near_blend_weight": 0.74
+      }
+    }
+  ]
+}

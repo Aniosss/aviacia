@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only composition screen for the immutable source-backed TCH/reference baseline on the train_0003 wide-left-offset crosswind. It retains the already screened 12-degree large-offset lateral ceiling and applies the one-coordinate approach vertical feedback reduction that reduced the frozen command surface on independent calm, headwind, and crosswind traces. It does not change ILS/reference geometry, speed/energy control, flare, faults, safety shields, acceptance criteria, or the pitch/roll envelopes.",
+  "base_profile": "frozen_baseline_midcourse_navdata_tch_soft_flare_screen",
+  "profiles": [
+    {
+      "name": "frozen_baseline_midcourse_navdata_tch_large_offset_authority12_vertical095_screen",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Composes only the tested large-offset lateral state-machine activation with a 12-degree shared geometric ceiling and one outer vertical parameter glideslope_vs_gain=0.95. The unchanged max-intercept envelope remains 18 degrees, bank stays limited to 12 degrees, and roll command rate to 2.2 degrees/s.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_ils_blend_final_start_distance_m": 4000.0,
+        "geometric_profile_ils_blend_final_full_distance_m": 1500.0,
+        "geometric_profile_ils_blend_final_min": 1.0,
+        "soft_flare_enabled": true,
+        "soft_flare_start_ra_m": 18.0,
+        "soft_flare_full_ra_m": 3.0,
+        "soft_flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "large_offset_lateral_enabled": true,
+        "geometric_lateral_max_correction_deg": 12.0,
+        "glideslope_vs_gain": 0.95
+      }
+    }
+  ]
+}

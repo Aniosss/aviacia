@@ -1,0 +1,25 @@
+{
+  "description": "Diagnostic-only V55 continuation. It retains the V53 authority, phase-entry blend, startup handoff, and inner-servo envelope, but arms high-path recovery at the same 10 m geometric error used for release. Recovery demand is therefore zero at capture and grows continuously as the aircraft rises farther above the path.",
+  "profiles": [
+    {
+      "name": "engine_v56_continuous_early_error_recovery",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "above_profile_capture_error_m": 10.0,
+        "intercept_capture_high_path_recovery_apply_in_approach": true,
+        "intercept_capture_high_path_recovery_approach_blend_distance_m": 1200.0,
+        "intercept_capture_release_distance_m": 8500.0,
+        "plugin.max_yoke_pitch_ratio": 0.45,
+        "plugin.max_yoke_pitch_rate_per_s": 0.35,
+        "collection_startup_recovery.startup_command_stabilize_target_vs_mps": -2.0,
+        "collection_startup_recovery.startup_command_stabilize_vs_gain_deg_per_mps": 0.45,
+        "collection_startup_recovery.startup_command_stabilize_pitch_rate_damping_gain": 0.16,
+        "collection_startup_recovery.startup_command_stabilize_overshoot_damping_gain": 0.35,
+        "collection_startup_recovery.startup_command_stabilize_min_pitch_deg": -1.0,
+        "collection_startup_recovery.startup_command_stabilize_max_pitch_deg": 6.5
+      },
+      "diagnostic_only": true,
+      "notes": "V56 changes no PID gain, recovery authority, capture-distance window, force limit, fault, or acceptance gate. It aligns the 10 m activation threshold with the existing 10 m release threshold, so the latched recovery enters with zero demand and scales continuously. It must first complete clean no-fault replicas without excessive pitch saturation before engine-asymmetry screening."
+    }
+  ]
+}

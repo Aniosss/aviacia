@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Strict engine-asymmetry control run using the frozen shared baseline. This is a diagnostic counterfactual for the rebased engine_mild candidate, not a tunable profile or training label.",
+  "base_profile": "frozen_baseline_engine_fault_control",
+  "baseline_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+  "profiles": [
+    {
+      "name": "frozen_baseline_engine_fault_control",
+      "config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "notes": "Fixed control arm for the same engine-asymmetry scenario and seed as G057.",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "training_label_allowed": false,
+      "routing_promotion_allowed": false
+    }
+  ],
+  "selection_contract": {
+    "require_strict_tz": true,
+    "require_three_replicas": true,
+    "require_reference_agreement": true,
+    "diagnostic_only": true,
+    "training_label_allowed": false,
+    "routing_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only vertical capture sweep. V88 calculates the extra descent needed to merge an above-path spawn onto the physical glidepath, but its 4.6 m/s intercept cap can remove that extra demand. This varies only the cap while preserving the V88 PID gains and all lateral/energy policy.",
+  "profiles": [
+    {
+      "name": "gear_v88_cap46_reference",
+      "config": "runs/gear_v88_tight_handoff_replicas_20260712/profile_configs/guard12_mid_axis_wind_ff_final_cross_track_v88.json",
+      "diagnostic_only": true,
+      "notes": "Frozen V88 reference cap."
+    },
+    {
+      "name": "gear_v90_cap48",
+      "base_config": "runs/gear_v88_tight_handoff_replicas_20260712/profile_configs/guard12_mid_axis_wind_ff_final_cross_track_v88.json",
+      "diagnostic_only": true,
+      "notes": "Allow the capture line to use a bounded 0.2 m/s extra descent margin.",
+      "overrides": {
+        "intercept_capture_max_descent_mps": 4.8
+      }
+    },
+    {
+      "name": "gear_v90_cap50",
+      "base_config": "runs/gear_v88_tight_handoff_replicas_20260712/profile_configs/guard12_mid_axis_wind_ff_final_cross_track_v88.json",
+      "diagnostic_only": true,
+      "notes": "Allow the capture line to use a bounded 0.4 m/s extra descent margin below the existing 5.4 m/s sink guard.",
+      "overrides": {
+        "intercept_capture_max_descent_mps": 5.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "Frozen-baseline control screen for the mild engine-asymmetry headwind condition. No PID correction is applied.",
+  "base_profile": "baseline_engine_headwind_control",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_engine_headwind_control",
+      "config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Control arm for engine-mild train_0006. It deliberately contains no overrides and establishes the frozen-controller outcome before any new shared engine correction is considered.",
+      "overrides": {}
+    }
+  ]
+}

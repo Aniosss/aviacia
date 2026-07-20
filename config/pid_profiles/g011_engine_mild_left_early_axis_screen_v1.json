@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only left mild-engine final-axis timing screen. The independent left-engine validation trace crossed centreline at approximately 10 km, then final-axis authority began at 8.5 km with about 51 m XTE already accumulated. This screen starts the existing bounded final-axis director at 10.5 km, before that overshoot. It is not a PID label or library promotion.",
+  "base_profile": "engine_mild_left_control",
+  "calibration_scope": {
+    "fault_group": "engine_asymmetry",
+    "severity_band": "mild",
+    "engine_asymmetry_side": "left",
+    "engine_asymmetry_ratio": 0.08,
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0018",
+    "dataset_layer": "train"
+  },
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "per_scenario_pid_forbidden": true,
+    "diagnostic_only": true,
+    "allowed_override_fields": [
+      "final_axis_convergence_distance_m",
+      "final_axis_convergence_max_lateral_m",
+      "final_axis_convergence_heading_error_deg",
+      "final_axis_convergence_blend_weight"
+    ]
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_left_control",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "notes": "Unmodified frozen mild-engine controller; reference only."
+    },
+    {
+      "name": "engine_mild_left_axis_10500",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "final_axis_convergence_distance_m": 10500.0
+      },
+      "notes": "Starts the unchanged bounded final-axis director before the measured centreline crossing.",
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_mild_left_axis_10500_blend70",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "final_axis_convergence_distance_m": 10500.0,
+        "final_axis_convergence_blend_weight": 0.70
+      },
+      "notes": "Uses the same earlier activation and gives the bounded axis director 70 percent of the lateral target, reducing the prior geometric overshoot without increasing bank or intercept limits.",
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_mild_left_axis_10500_wide_gate_blend70",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "final_axis_convergence_distance_m": 10500.0,
+        "final_axis_convergence_max_lateral_m": 260.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_blend_weight": 0.70
+      },
+      "notes": "Admits the existing bounded final-axis law while the observed left-engine trace is 90-260 m from centreline and within 6 degrees of course. It reduces the geometric turn before the measured cross-centreline overshoot; bank, intercept, pitch, speed, flare, and safety limits stay unchanged.",
+      "diagnostic_only": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "purpose": "G011 stabilizer-jam shield validation only.",
+  "base_profile": "baseline_frozen_identity",
+  "profiles": [
+    {
+      "name": "stabilizer_jam_fail_closed_shield",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "frozen_shield_validation",
+      "notes": "A stabilizer jam fixes the bridge pitch command, so this profile changes only the shield policy. It never changes PID K, ILS guidance, speed control, or normal stabilizer-bias control.",
+      "overrides": {
+        "abort_on_stabilizer_jam": true
+      }
+    }
+  ]
+}

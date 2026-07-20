@@ -1,0 +1,204 @@
+{
+  "schema_version": 2,
+  "kind": "g011_compact_pid_profile_library",
+  "selection_contract": {
+    "min_independent_strict_labels": 2,
+    "per_scenario_pid_forbidden": true,
+    "immutable_config_required": true,
+    "coverage_validation_required_before_production_use": true,
+    "classical_pid_is_live_controller": true
+  },
+  "profiles": [
+    {
+      "profile_id": "baseline_frozen_identity",
+      "fault_group": "nominal",
+      "severity_band": "all",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "status": "frozen",
+      "evidence": {
+        "kind": "immutable_baseline",
+        "config_sha256": "1d4c96d0388e3d92b9d4e09f730afef1fe592a857683bf77721e5b5ffe430b47"
+      }
+    },
+    {
+      "profile_id": "stabilizer_bias_all_bounded_k_04",
+      "fault_group": "stabilizer_bias",
+      "severity_band": "all",
+      "candidate_id": "bounded_k_04",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "status": "frozen_pending_coverage_validation",
+      "evidence": {
+        "strict_label_count": 5,
+        "independent_seed_count": 5,
+        "seeds": [
+          2026071310,
+          2026071311,
+          2026071312,
+          2026071313,
+          2026071314
+        ],
+        "source_config_sha256": "50dfeea9af0b976d390ef529ca9974a271b1d51356ed66e3ece60175833b169c",
+        "scenario_names": [
+          "tz_three_group_pilot40_v3_engine_calibrated_train_0009",
+          "tz_three_group_pilot40_v3_engine_calibrated_train_0010",
+          "tz_three_group_pilot40_v3_engine_calibrated_train_0011",
+          "tz_three_group_pilot40_v3_engine_calibrated_train_0012",
+          "tz_three_group_pilot40_v3_engine_calibrated_train_0013"
+        ],
+        "supported_bands": [
+          "mild",
+          "severe"
+        ],
+        "accepted_metric_summary": {
+          "label_count": 5,
+          "objective_loss": {
+            "median": 9.448283192153843,
+            "worst": 9.46403715598103
+          },
+          "threshold_xte_m": {
+            "median": 2.8,
+            "worst": 2.8
+          },
+          "threshold_gs_dots": {
+            "median": 0.061,
+            "worst": 0.094
+          },
+          "threshold_heading_deg": {
+            "median": 0.1,
+            "worst": 0.1
+          },
+          "threshold_vs_mps": {
+            "median": 4.3,
+            "worst": 4.3
+          }
+        }
+      }
+    },
+    {
+      "profile_id": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "fault_group": "engine_asymmetry",
+      "severity_band": "mild",
+      "candidate_id": "bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "status": "frozen_pending_coverage_validation",
+      "evidence": {
+        "strict_label_count": 2,
+        "independent_seed_count": 2,
+        "seeds": [
+          2026071320,
+          2026071321
+        ],
+        "source_config_sha256": "89d8fee5f8e080215b77113d1e150583a119f6594221d3eeac27dd12f3ff5944",
+        "scenario_names": [
+          "tz_three_group_pilot40_v3_engine_calibrated_train_0019",
+          "tz_three_group_pilot40_v3_engine_calibrated_train_0020"
+        ],
+        "supported_bands": [
+          "mild"
+        ],
+        "accepted_metric_summary": {
+          "label_count": 2,
+          "objective_loss": {
+            "median": 9.651875206241169,
+            "worst": 9.663068292481704
+          },
+          "threshold_xte_m": {
+            "median": 2.45,
+            "worst": 2.5
+          },
+          "threshold_gs_dots": {
+            "median": 0.20500000000000002,
+            "worst": 0.215
+          },
+          "threshold_heading_deg": {
+            "median": 0.3,
+            "worst": 0.3
+          },
+          "threshold_vs_mps": {
+            "median": 3.6,
+            "worst": 3.6
+          }
+        }
+      }
+    },
+    {
+      "profile_id": "engine_asymmetry_severe_engine_asymmetry_severe_k04_smooth_guard_v1",
+      "fault_group": "engine_asymmetry",
+      "severity_band": "severe",
+      "candidate_id": "engine_asymmetry_severe_k04_smooth_guard_v1",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_severe_k04_smooth_guard.json",
+      "status": "frozen_pending_coverage_validation",
+      "evidence": {
+        "strict_label_count": 2,
+        "independent_seed_count": 2,
+        "seeds": [
+          2026071325,
+          2026071326
+        ],
+        "source_config_sha256": "268c39e1e71784a0dcd9ba6ee0d9b5065946b9aa118cc97f38bb84fbf1d342ce",
+        "scenario_names": [
+          "tz_three_group_pilot40_v3_engine_calibrated_train_0024",
+          "tz_three_group_pilot40_v3_engine_calibrated_train_0025"
+        ],
+        "supported_bands": [
+          "severe"
+        ],
+        "accepted_metric_summary": {
+          "label_count": 2,
+          "objective_loss": {
+            "median": 9.564232295971824,
+            "worst": 9.566495346258801
+          },
+          "threshold_xte_m": {
+            "median": 2.0,
+            "worst": 2.2
+          },
+          "threshold_gs_dots": {
+            "median": 0.345,
+            "worst": 0.351
+          },
+          "threshold_heading_deg": {
+            "median": 0.3,
+            "worst": 0.3
+          },
+          "threshold_vs_mps": {
+            "median": 3.75,
+            "worst": 3.8
+          }
+        }
+      }
+    }
+  ],
+  "shield_policies": [
+    {
+      "fault_group": "gear_misconfig",
+      "action": "fail_closed_abort_before_touchdown",
+      "pid_profile": null,
+      "evidence_required": [
+        "gear_down_command_blocked",
+        "gear_handle_up",
+        "physical_deploy_ratio_max_le_0_1"
+      ]
+    }
+  ],
+  "coverage_backlog": [],
+  "label_inventory": {
+    "strict_labels_seen": 11,
+    "candidate_counts": {
+      "engine_asymmetry:mild": {
+        "bounded_k_01_geometry_led_ils08_promoted": 1,
+        "bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation": 2
+      },
+      "engine_asymmetry:severe": {
+        "bounded_k_02": 1,
+        "engine_asymmetry_severe_k04_smooth_guard_v1": 2
+      },
+      "stabilizer_bias:mild": {
+        "bounded_k_04": 3
+      },
+      "stabilizer_bias:severe": {
+        "bounded_k_04": 2
+      }
+    }
+  }
+}

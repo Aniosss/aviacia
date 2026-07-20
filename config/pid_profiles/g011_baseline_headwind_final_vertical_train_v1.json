@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "purpose": "Train-only live screen of the single bounded final-vertical repair selected by offline replay after the nominal headwind smooth-handoff screen. It is diagnostic evidence only and cannot promote a baseline, alter routing, or create a PID-K label.",
+  "base_profile": "baseline_headwind_handoff_reference",
+  "selection_contract": {
+    "diagnostic_only": true,
+    "training_only": true,
+    "coverage_only": false,
+    "pid_label_forbidden": true,
+    "requires_reference_agreement": true,
+    "requires_independent_coverage_validation": true,
+    "requires_three_replicas_before_promotion": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_headwind_final_vertical_damped",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The handoff/reference pair remains unchanged. Only the offline-ranked final vertical-law adjustments are added: glideslope VS feedback 0.90 and pitch-rate damping 0.32. Speed/energy, lateral guidance, faults, flare, rollout, and safety limits remain frozen.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "glideslope_vs_gain": 0.9,
+        "pitch_rate_damping_gain": 0.32
+      }
+    }
+  ]
+}

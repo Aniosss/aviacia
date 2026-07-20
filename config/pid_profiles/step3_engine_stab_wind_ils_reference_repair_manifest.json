@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "purpose": "Follow-up after GS-heading micro diagnostic. Keep the micro_lift lateral solution for the user-requested wind + engine asymmetry + stabilizer bias case, but increase final ILS glideslope authority so the accepted-label gate sees cockpit GS agreement instead of only geometric runway alignment.",
+  "base_profile": "pid_engine_stab_wind_gs_heading_micro_lift_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_wind_ilsblend42_guardsoft_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_gs_heading_micro_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_gs_heading_micro_lift_20260709.json",
+      "notes": "Moderate ILS-reference repair: increase cockpit GS authority while keeping the successful lateral/heading behavior from micro_lift.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.42,
+        "glideslope_vs_error_gain_mps_per_dot": 0.48,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.95,
+        "glideslope_vs_error_correction_limit_mps": 1.25,
+        "final_above_profile_guard_error_m": 20.0,
+        "final_above_profile_target_vs_mps": -4.9,
+        "max_glideslope_descent_mps": 6.2,
+        "flare_radio_altitude_m": 33.0,
+        "flare_initial_vs_mps": -2.35,
+        "flare_vs_gain": 0.78,
+        "flare_pitch_base_deg": 1.15,
+        "flare_max_pitch_command_deg": 4.0
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_ilsblend60_holdaxis_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_gs_heading_micro_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_gs_heading_micro_lift_20260709.json",
+      "notes": "Stronger ILS-reference repair: bias final vertical guidance toward the cockpit GS indicator while preserving the proven final-axis hold values.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.6,
+        "glideslope_vs_error_gain_mps_per_dot": 0.55,
+        "glideslope_vs_error_gain_near_mps_per_dot": 1.05,
+        "glideslope_vs_error_correction_limit_mps": 1.45,
+        "final_above_profile_guard_error_m": 22.0,
+        "final_above_profile_target_vs_mps": -4.8,
+        "max_glideslope_descent_mps": 6.3,
+        "final_pitch_relax_min_cmd_deg": -0.15,
+        "final_pitch_relax_abs_error_m": 68.0,
+        "flare_radio_altitude_m": 32.0,
+        "flare_initial_vs_mps": -2.45,
+        "flare_vs_gain": 0.74,
+        "flare_pitch_base_deg": 1.05,
+        "flare_max_pitch_command_deg": 3.9
+      }
+    }
+  ]
+}

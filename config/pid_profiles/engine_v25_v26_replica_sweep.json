@@ -1,0 +1,17 @@
+{
+  "description": "Diagnostic-only replica candidates for the fixed engine-asymmetry scenario. The sweep may rank them, but neither profile may become a training label until a separate accepted, non-diagnostic profile is promoted.",
+  "profiles": [
+    {
+      "name": "engine_v25_high_path_authority",
+      "config": "config/pid_profiles/engine_v25_high_path_authority.json",
+      "diagnostic_only": true,
+      "notes": "Completed V25 diagnostic; rejected by strict XTE and pre-threshold touchdown gates."
+    },
+    {
+      "name": "engine_v26_threshold_window",
+      "config": "config/pid_profiles/engine_v26_threshold_window.json",
+      "diagnostic_only": true,
+      "notes": "V26 threshold-height diagnostic; rejected by the heading safety gate before threshold."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "purpose": "Targeted Step 3 repair bank for clean scenarios that cross above the geometric threshold profile. Candidates keep the v2/v3 lateral behavior and vary final above-profile descent authority.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen accepted UUEE 06R v2 baseline."
+    },
+    {
+      "name": "pid_v3_balanced_vertical",
+      "config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Best previous clean candidate; kept as a reference."
+    },
+    {
+      "name": "pid_clean_final_above_guard_soft",
+      "config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "overrides": {
+        "max_pitch_command_deg": 11.5,
+        "max_pitch_command_rate_deg_s": 2.35,
+        "max_glideslope_descent_mps": 6.8,
+        "glideslope_vs_gain": 2.2,
+        "geometric_profile_altitude_bias_m": -34.0,
+        "geometric_profile_vs_gain": 0.058,
+        "geometric_profile_vs_correction_limit_mps": 7.5,
+        "final_above_profile_guard_distance_m": 9000.0,
+        "final_above_profile_guard_error_m": 18.0,
+        "final_above_profile_target_vs_mps": -6.2
+      },
+      "notes": "Starts final above-profile correction earlier without greatly increasing pitch authority."
+    },
+    {
+      "name": "pid_clean_final_above_guard_medium",
+      "config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "overrides": {
+        "max_pitch_command_deg": 12.0,
+        "max_pitch_command_rate_deg_s": 2.6,
+        "max_glideslope_descent_mps": 7.3,
+        "glideslope_vs_gain": 2.3,
+        "geometric_profile_altitude_bias_m": -42.0,
+        "geometric_profile_vs_gain": 0.064,
+        "geometric_profile_vs_correction_limit_mps": 8.0,
+        "final_above_profile_guard_distance_m": 11000.0,
+        "final_above_profile_guard_error_m": 15.0,
+        "final_above_profile_target_vs_mps": -6.8,
+        "speed_target_mps": 77.5
+      },
+      "notes": "More decisive final path recovery for high threshold crossings."
+    },
+    {
+      "name": "pid_clean_final_above_guard_strong",
+      "config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "overrides": {
+        "max_pitch_command_deg": 12.5,
+        "max_pitch_command_rate_deg_s": 2.9,
+        "max_glideslope_descent_mps": 7.8,
+        "glideslope_vs_gain": 2.45,
+        "pitch_attitude_damping_gain": 0.065,
+        "geometric_profile_altitude_bias_m": -50.0,
+        "geometric_profile_vs_gain": 0.07,
+        "geometric_profile_vs_correction_limit_mps": 8.5,
+        "final_above_profile_guard_distance_m": 13000.0,
+        "final_above_profile_guard_error_m": 12.0,
+        "final_above_profile_target_vs_mps": -7.3,
+        "speed_target_mps": 77.0
+      },
+      "notes": "Upper-bound repair candidate; expected to reject if it becomes too aggressive or sinks below profile."
+    }
+  ]
+}

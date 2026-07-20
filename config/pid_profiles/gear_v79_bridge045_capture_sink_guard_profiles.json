@@ -1,0 +1,13 @@
+{
+  "profiles": [
+    {
+      "name": "capture_sink_guard_real_path",
+      "base_config": "config/pid_profiles/gear_v75_bridge045_recovery_base.json",
+      "diagnostic_only": true,
+      "notes": "V79 isolates the intercept sink guard timing: protect at the temporary capture line even while the aircraft remains above the physical glidepath. No PID, lateral, speed, or actuator-envelope gains change.",
+      "overrides": {
+        "intercept_capture_sink_guard_require_geometric_line": false
+      }
+    }
+  ]
+}

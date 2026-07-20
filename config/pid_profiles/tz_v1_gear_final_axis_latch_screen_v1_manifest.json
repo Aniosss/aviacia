@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only controlled gear-fault screen. The prior lateral screen showed that centerline latch captures while XTE remains about 12 m, limiting residual cross-track closure. This varies only the final-axis latch threshold; vertical, energy, speed, flare, PID gains, actuator limits, and safety aborts remain byte-identical to the geometry-led nominal candidate.",
+  "base_profile": "axis_latch_5m",
+  "profiles": [
+    {
+      "name": "axis_latch_5m",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Retains the proven bounded axis-only capture authority, but delays centerline latch until XTE is within 5 m.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 7500.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.12,
+        "final_axis_convergence_near_max_correction_deg": 2.8,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.82,
+        "final_axis_convergence_closure_boost_near_deg": 0.65,
+        "final_axis_convergence_latch_capture_lateral_m": 5.0,
+        "final_axis_convergence_latch_release_lateral_m": 12.0
+      }
+    },
+    {
+      "name": "axis_latch_3m",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Same bounded axis-only authority, with a tighter 3 m latch to test whether the last residual must be closed before course-hold relaxation.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 7500.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.12,
+        "final_axis_convergence_near_max_correction_deg": 2.8,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.82,
+        "final_axis_convergence_closure_boost_near_deg": 0.65,
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 9.0
+      }
+    },
+    {
+      "name": "axis_latch_disabled",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Bounded axis-only authority without centerline latch. This is a control comparison, not a promotion candidate unless it first passes strict replicas.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 7500.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.12,
+        "final_axis_convergence_near_max_correction_deg": 2.8,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.82,
+        "final_axis_convergence_closure_boost_near_deg": 0.65,
+        "final_axis_convergence_latch_enabled": false
+      }
+    }
+  ]
+}

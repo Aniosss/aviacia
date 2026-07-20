@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only headwind screen. Preserve the successful 100 m cockpit-ILS capture and terminal smoothing, then add a bounded geometric high-path guard only for the late 1.25 km-to-threshold segment. This profile cannot update routing or create a Pilot40 label.",
+  "base_profile": "headwind_capture_only_nav_reference_1675_mid_smooth_terminal_high_path_guard",
+  "profiles": [
+    {
+      "name": "headwind_capture_only_nav_reference_1675_mid_smooth_terminal_high_path_guard",
+      "base_config": "config/pid_profiles/g011_headwind_nav_reference_1675_base.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Keeps the midpoint final-reference timing and -2.2 deg bounded terminal authority that produced raw ILS +0.135 dot at 100 m. The guard engages only within 1.25 km when the aircraft is at least 6 m high on the geometric path, ramps across the next 6 m, and caps its request at -4.8 m/s. PID gains, ILS capture, speed, lateral guidance, flare, rollout, faults, and all other safety limits are unchanged.",
+      "overrides": {
+        "geometric_profile_final_bias_start_distance_m": 2250.0,
+        "geometric_profile_final_bias_full_distance_m": 1200.0,
+        "final_pitch_relax_distance_m": 1500.0,
+        "final_pitch_relax_abs_error_m": 20.0,
+        "final_pitch_relax_min_cmd_deg": -2.2,
+        "final_pitch_relax_max_cmd_deg": 2.2,
+        "final_pitch_relax_max_rate_deg_s": 0.5,
+        "final_above_profile_guard_distance_m": 1250.0,
+        "final_above_profile_guard_error_m": 6.0,
+        "final_above_profile_target_vs_mps": -4.8,
+        "final_above_profile_guard_blend_width_m": 6.0
+      }
+    }
+  ]
+}

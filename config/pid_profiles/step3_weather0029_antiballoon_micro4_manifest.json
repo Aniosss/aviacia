@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "purpose": "Micro4 repair for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029. Micro3 showed the lateral solution is good, but short_flare_sink crossed too low (RA 6.2 m, VS -7.8 m/s) while late_weak_flare crossed high (RA 32.6 m) with worse heading. These candidates keep the micro3 lateral gains and add only small vertical/flare corrections.",
+  "base_profile": "pid_weather0029_micro3_short_flare_sink",
+  "profiles": [
+    {
+      "name": "pid_weather0029_micro4_balanced_flare",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1543_s009_antiballoon_micro3/profile_configs_large_offset/pid_weather0029_micro3_short_flare_sink.json",
+      "notes": "Slightly earlier and stronger than short_flare_sink, but still much weaker/shorter than late_weak_flare. Target RA 12-20 m and no balloon.",
+      "overrides": {
+        "flare_radio_altitude_m": 27.0,
+        "flare_touchdown_radio_altitude_m": 3.0,
+        "flare_initial_vs_mps": -2.75,
+        "flare_touchdown_vs_mps": -0.85,
+        "flare_vs_gain": 0.74,
+        "flare_pitch_base_deg": 0.65,
+        "flare_max_pitch_command_deg": 3.2,
+        "flare_max_distance_to_threshold_m": 430.0
+      }
+    },
+    {
+      "name": "pid_weather0029_micro4_bias_lift_short",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1543_s009_antiballoon_micro3/profile_configs_large_offset/pid_weather0029_micro3_short_flare_sink.json",
+      "notes": "Preserve the short flare and lift only the geometric reference by 2 m to fix low RA without changing final lateral timing much.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -14.0,
+        "flare_radio_altitude_m": 25.0,
+        "flare_touchdown_radio_altitude_m": 2.8,
+        "flare_initial_vs_mps": -2.95,
+        "flare_touchdown_vs_mps": -1.05,
+        "flare_vs_gain": 0.64,
+        "flare_pitch_base_deg": 0.48,
+        "flare_max_pitch_command_deg": 2.9,
+        "flare_max_distance_to_threshold_m": 390.0
+      }
+    },
+    {
+      "name": "pid_weather0029_micro4_sink_guarded",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1543_s009_antiballoon_micro3/profile_configs_large_offset/pid_weather0029_micro3_short_flare_sink.json",
+      "notes": "Minimal profile lift plus a moderate flare. Target: reduce threshold sink while keeping heading/lateral close to micro3_short_flare_sink.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -15.0,
+        "flare_radio_altitude_m": 26.0,
+        "flare_touchdown_radio_altitude_m": 3.0,
+        "flare_initial_vs_mps": -2.85,
+        "flare_touchdown_vs_mps": -0.95,
+        "flare_vs_gain": 0.68,
+        "flare_pitch_base_deg": 0.55,
+        "flare_max_pitch_command_deg": 3.0,
+        "flare_max_distance_to_threshold_m": 410.0
+      }
+    }
+  ]
+}

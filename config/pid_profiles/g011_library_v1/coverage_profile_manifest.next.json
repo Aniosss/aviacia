@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "purpose": "G011 frozen-profile coverage execution only.",
+  "base_profile": "baseline_frozen_identity",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_frozen_identity",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "frozen",
+      "notes": "Frozen-library coverage only; result cannot create a PID-K training label or alter profile selection."
+    },
+    {
+      "name": "stabilizer_bias_all_bounded_k_04",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "frozen_pending_coverage_validation",
+      "notes": "Frozen-library coverage only; result cannot create a PID-K training label or alter profile selection."
+    },
+    {
+      "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "frozen_pending_coverage_validation",
+      "notes": "Frozen-library coverage only; result cannot create a PID-K training label or alter profile selection."
+    },
+    {
+      "name": "engine_asymmetry_severe_engine_asymmetry_severe_k04_smooth_guard_v1",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_severe_k04_smooth_guard.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "frozen_pending_coverage_validation",
+      "notes": "Frozen-library coverage only; result cannot create a PID-K training label or alter profile selection."
+    }
+  ]
+}

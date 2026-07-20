@@ -1,0 +1,120 @@
+[
+  {
+    "name": "xppython_06r_quality_v1_weather_mass_speed_offset_0004",
+    "accepted": true,
+    "flags": [],
+    "warnings": [],
+    "records": 587,
+    "raw_records": 589,
+    "trimmed_leading_records": 2,
+    "threshold": {
+      "distance_to_threshold_m": 0.0,
+      "radio_altitude_m": 28.4,
+      "ias_kt": 146.371152,
+      "vertical_speed_mps": 0.5,
+      "localizer_dots": 0.018,
+      "real_geometric_error_m": -19.0,
+      "heading_error_deg": 0.1
+    },
+    "threshold_violations": [],
+    "first_wow_after_threshold": {
+      "distance_to_threshold_m": 306.5,
+      "ias_kt": 124.211376,
+      "vertical_speed_mps": -2.7
+    },
+    "pre_threshold": {
+      "max_abs_roll_deg": 5.2,
+      "max_abs_roll_cmd_deg": 6.94,
+      "max_abs_pitch_cmd_deg": 9.55,
+      "max_abs_vertical_speed_mps": 13.6,
+      "min_vertical_speed_mps": -13.6,
+      "min_ias_kt": 97.580768,
+      "max_ias_kt": 160.172416,
+      "max_abs_localizer_dots": 2.097,
+      "max_abs_real_geometric_error_m": 103.0,
+      "low_ias_guard_count": 1,
+      "final_guard_count": 0
+    },
+    "final_segment": {
+      "distance_gate_m": 6500.0,
+      "records": 160,
+      "max_abs_vertical_speed_mps": 4.6,
+      "min_vertical_speed_mps": -4.6,
+      "min_ias_kt": 146.371152,
+      "max_ias_kt": 155.11843199999998,
+      "low_ias_guard_count": 0
+    },
+    "early_segment": {
+      "distance_min_m": 6500.0,
+      "distance_max_m": 24000.0,
+      "records": 377,
+      "max_abs_vertical_speed_mps": 13.6,
+      "min_vertical_speed_mps": -13.6,
+      "max_vertical_speed_mps": -2.2,
+      "min_ias_kt": 97.580768,
+      "max_ias_kt": 160.172416,
+      "vertical_speed_warning_threshold_mps": 14.0,
+      "vertical_speed_warning": false
+    }
+  },
+  {
+    "name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0016",
+    "accepted": true,
+    "flags": [],
+    "warnings": [
+      "early_vertical_speed_spike"
+    ],
+    "records": 556,
+    "raw_records": 558,
+    "trimmed_leading_records": 2,
+    "threshold": {
+      "distance_to_threshold_m": 0.0,
+      "radio_altitude_m": 17.0,
+      "ias_kt": 143.84416,
+      "vertical_speed_mps": -1.8,
+      "localizer_dots": -0.044,
+      "real_geometric_error_m": -7.0,
+      "heading_error_deg": 0.5
+    },
+    "threshold_violations": [],
+    "first_wow_after_threshold": {
+      "distance_to_threshold_m": 0.0,
+      "ias_kt": 133.736192,
+      "vertical_speed_mps": -2.3
+    },
+    "pre_threshold": {
+      "max_abs_roll_deg": 1.0,
+      "max_abs_roll_cmd_deg": 1.207,
+      "max_abs_pitch_cmd_deg": 11.0,
+      "max_abs_vertical_speed_mps": 19.5,
+      "min_vertical_speed_mps": -19.5,
+      "min_ias_kt": 96.60884800000001,
+      "max_ias_kt": 162.505024,
+      "max_abs_localizer_dots": 0.739,
+      "max_abs_real_geometric_error_m": 63.0,
+      "low_ias_guard_count": 0,
+      "final_guard_count": 24
+    },
+    "final_segment": {
+      "distance_gate_m": 6500.0,
+      "records": 153,
+      "max_abs_vertical_speed_mps": 6.0,
+      "min_vertical_speed_mps": -6.0,
+      "min_ias_kt": 143.84416,
+      "max_ias_kt": 156.67350399999998,
+      "low_ias_guard_count": 0
+    },
+    "early_segment": {
+      "distance_min_m": 6500.0,
+      "distance_max_m": 24000.0,
+      "records": 368,
+      "max_abs_vertical_speed_mps": 19.5,
+      "min_vertical_speed_mps": -19.5,
+      "max_vertical_speed_mps": 1.8,
+      "min_ias_kt": 96.60884800000001,
+      "max_ias_kt": 162.505024,
+      "vertical_speed_warning_threshold_mps": 14.0,
+      "vertical_speed_warning": true
+    }
+  }
+]

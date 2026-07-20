@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "purpose": "Isolate the spawn-to-controller energy handoff before retesting the strict UUEE 06R gear scenario. The frozen baseline and its in-flight PID gains remain unchanged. During the explicit post-teleport hold only, the bridge receives a bounded target-pitch correction from measured VS and a bounded throttle correction from IAS.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_dynamic_v24",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "V23 rejected the gear scenario during STARTUP_STABILIZE because the static 0.5 deg target pitched the aircraft down from a 4 deg spawn attitude. This candidate preserves the frozen in-flight PID gains and changes only bounded STARTUP_STABILIZE behavior.",
+      "overrides": {
+        "startup_command_stabilize_dynamic_enabled": true,
+        "startup_command_stabilize_target_vs_mps": -2.0,
+        "startup_command_stabilize_vs_gain_deg_per_mps": 0.35,
+        "startup_command_stabilize_pitch_rate_damping_gain": 0.12,
+        "startup_command_stabilize_min_pitch_deg": -1.0,
+        "startup_command_stabilize_max_pitch_deg": 7.0,
+        "startup_command_stabilize_target_ias_mps": 79.0,
+        "startup_command_stabilize_speed_throttle_gain": 0.015,
+        "startup_command_stabilize_min_throttle_norm": 0.08,
+        "startup_command_stabilize_max_throttle_norm": 0.35
+      }
+    }
+  ]
+}

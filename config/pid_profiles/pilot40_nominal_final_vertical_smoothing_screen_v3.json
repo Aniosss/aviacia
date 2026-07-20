@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only bounded-integral screen for the nominal headwind case. It retains V1's anti-hunt damping and adds only slow residual VS correction instead of increasing proportional authority.",
+  "base_profile": "nominal_final_vertical_smoothing_integral_screen",
+  "profiles": [
+    {
+      "name": "nominal_final_vertical_smoothing_integral_screen",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "V1 was smooth and strictly safe but retained a small, persistent ILS/geometric vertical offset. This adds a bounded VS-tracking integral from 4.5 km to 100 m; it changes neither the V1 proportional gain nor the final pitch envelope.",
+      "overrides": {
+        "glideslope_vs_gain": 0.75,
+        "pitch_rate_damping_gain": 0.32,
+        "glideslope_vs_gain_high_rate_start_mps": 4.0,
+        "glideslope_vs_gain_high_rate_full_mps": 7.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.55,
+        "final_pitch_relax_distance_m": 7000.0,
+        "final_pitch_relax_abs_error_m": 20.0,
+        "final_pitch_relax_min_cmd_deg": -1.4,
+        "final_pitch_relax_max_cmd_deg": 1.6,
+        "final_pitch_relax_max_rate_deg_s": 0.45,
+        "approach_vs_integral_enabled": true,
+        "approach_vs_integral_start_distance_m": 4500.0,
+        "approach_vs_integral_stop_distance_m": 100.0,
+        "approach_vs_integral_gain_deg_per_m": 0.02,
+        "approach_vs_integral_limit_m": 12.0,
+        "approach_vs_integral_max_abs_pitch_deg": 0.25,
+        "approach_vs_integral_deadband_mps": 0.08
+      }
+    }
+  ]
+}

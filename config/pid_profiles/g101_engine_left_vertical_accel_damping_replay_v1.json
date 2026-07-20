@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only acceleration-damping replay of G098. The term is causal, bounded, and reacts to measured vertical acceleration, not a static pitch bias.",
+  "selection_contract": {
+    "dataset_role": "offline_diagnostic_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": false,
+    "allowed_change_family": "vertical_accel_damping_only_after_fixed_g098_vertical_damping"
+  },
+  "profiles": [
+    {
+      "name": "engine_left_damped_vertical_accel_015",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "auto",
+        "engine_asymmetry_weak_engine_command_scale": 0.904,
+        "glideslope_vs_gain": 0.92,
+        "pitch_rate_damping_gain": 0.30,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.15,
+        "vertical_accel_damping_filter_tau_s": 0.20,
+        "vertical_accel_damping_max_abs_deg": 0.30
+      }
+    },
+    {
+      "name": "engine_left_damped_vertical_accel_025",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "auto",
+        "engine_asymmetry_weak_engine_command_scale": 0.904,
+        "glideslope_vs_gain": 0.92,
+        "pitch_rate_damping_gain": 0.30,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.25,
+        "vertical_accel_damping_filter_tau_s": 0.20,
+        "vertical_accel_damping_max_abs_deg": 0.30
+      }
+    }
+  ]
+}

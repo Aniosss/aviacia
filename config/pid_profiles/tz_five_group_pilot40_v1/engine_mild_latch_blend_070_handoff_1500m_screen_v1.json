@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only structural screen for the remaining mild-engine headwind vertical/lateral coupling. It preserves the calibrated engine-mild PID and final-axis coordinates and enables only a short, smooth 1.5 km INTERCEPT-to-APPROACH vertical handoff before the existing 6 km release gate.",
+  "base_profile": "engine_mild_near_gain_016_latch_blend_070",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "engine_asymmetry"
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_latch_blend_070_handoff_1500m",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "One-coordinate structural screen: retain near-final gain 0.16 deg/m and latch blend 0.70, then smoothly blend the existing capture and final vertical laws only from 7.5 km to the existing 6 km release gate. It changes no PID gain, lateral, energy, ILS, flare, fault, command or safety limit.",
+      "overrides": {
+        "final_axis_convergence_near_gain_deg_per_m": 0.16,
+        "final_axis_convergence_latched_blend_weight": 0.70,
+        "intercept_approach_vertical_blend_distance_m": 1500.0
+      }
+    }
+  ]
+}

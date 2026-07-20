@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "purpose": "Coupled energy/lateral repair for xppython_06r_quality_v1_combined_approach_faults_0002 after the ILS-blend retry. Blend 0.14 fixed real geometric glidepath error but arrived slow, slightly off-axis, and with heading error. These candidates keep the final_lift_hold seed but couple a bounded cockpit-ILS blend with speed floor, softer flare, and milder near-centerline lateral behavior.",
+  "base_profile": "pid_engine_stab_wind_final_lift_hold_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_wind_coupled_blend12_speedfloor_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_final_energy_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_final_lift_hold_20260709.json",
+      "notes": "Primary coupled candidate: less ILS blend than 0.14, active approach speed floor, delayed/softer flare, and reduced speedbrake aggressiveness to avoid the 119 kt threshold case.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.12,
+        "speed_target_mps": 77.5,
+        "throttle_min": 0.04,
+        "low_ias_guard_mps": 68.0,
+        "low_ias_guard_min_throttle": 0.42,
+        "low_ias_guard_min_pitch_deg": 1.0,
+        "approach_low_ias_guard_min_distance_m": 0.0,
+        "speedbrake_trigger_mps": 4.8,
+        "speedbrake_full_mps": 13.5,
+        "flare_radio_altitude_m": 42.0,
+        "flare_initial_vs_mps": -2.2,
+        "flare_touchdown_vs_mps": -0.45,
+        "flare_vs_gain": 0.9,
+        "flare_pitch_base_deg": 1.55,
+        "flare_max_pitch_command_deg": 4.7
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_coupled_blend10_axisdamped_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_final_energy_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_final_lift_hold_20260709.json",
+      "notes": "Softer vertical blend with stronger speed protection and damped near-centerline axis hold to reduce the final heading/lateral overshoot seen after centerline crossing.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.1,
+        "speed_target_mps": 77.2,
+        "throttle_min": 0.03,
+        "low_ias_guard_mps": 67.0,
+        "low_ias_guard_min_throttle": 0.4,
+        "low_ias_guard_min_pitch_deg": 1.0,
+        "approach_low_ias_guard_min_distance_m": 0.0,
+        "speedbrake_trigger_mps": 5.0,
+        "speedbrake_full_mps": 14.0,
+        "final_axis_hold_heading_damping_gain": 0.28,
+        "final_axis_hold_cross_track_min_intercept_deg": 5.0,
+        "final_axis_hold_cross_track_max_intercept_deg": 10.0,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.2,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.7,
+        "flare_radio_altitude_m": 40.0,
+        "flare_initial_vs_mps": -2.2,
+        "flare_touchdown_vs_mps": -0.42,
+        "flare_vs_gain": 0.85,
+        "flare_pitch_base_deg": 1.45,
+        "flare_max_pitch_command_deg": 4.5
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_coupled_blend14_speed_axis_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_final_energy_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_final_lift_hold_20260709.json",
+      "notes": "Keep the geometrically promising 0.14 ILS blend but add speed/flare protection and reduce near-final lateral over-command.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.14,
+        "speed_target_mps": 77.8,
+        "throttle_min": 0.05,
+        "low_ias_guard_mps": 69.0,
+        "low_ias_guard_min_throttle": 0.45,
+        "low_ias_guard_min_pitch_deg": 0.8,
+        "approach_low_ias_guard_min_distance_m": 0.0,
+        "speedbrake_trigger_mps": 5.4,
+        "speedbrake_full_mps": 14.5,
+        "final_axis_hold_heading_damping_gain": 0.3,
+        "final_axis_hold_cross_track_min_intercept_deg": 5.0,
+        "final_axis_hold_cross_track_max_intercept_deg": 9.5,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.6,
+        "flare_radio_altitude_m": 38.0,
+        "flare_initial_vs_mps": -2.3,
+        "flare_touchdown_vs_mps": -0.48,
+        "flare_vs_gain": 0.8,
+        "flare_pitch_base_deg": 1.35,
+        "flare_max_pitch_command_deg": 4.3
+      }
+    }
+  ]
+}

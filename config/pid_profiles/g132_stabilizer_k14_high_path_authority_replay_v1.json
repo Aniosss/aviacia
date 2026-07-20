@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only K14 screen. Preserve K12 high-sink damping except when the measured aircraft is materially above the geometric glidepath and needs bounded descent-correction authority.",
+  "selection_contract": {
+    "offline_replay_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "required_traces": [
+      "g127_stabilizer_k10_headwind",
+      "g130_stabilizer_k12_headwind"
+    ],
+    "admission_rule": "Every command-surface metric must be non-regressing on both measured traces before any separate live proposal."
+  },
+  "profiles": [
+    {
+      "name": "k12_high_sink_approach_slew_reference",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55
+      }
+    },
+    {
+      "name": "k14_high_path_authority_above_8m",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "glideslope_vs_gain_high_rate_disable_above_profile_error_m": -8.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55
+      }
+    }
+  ]
+}

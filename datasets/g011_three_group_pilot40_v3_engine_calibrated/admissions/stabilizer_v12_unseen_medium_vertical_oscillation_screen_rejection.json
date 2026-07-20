@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "g011_frozen_heldout_non_admission",
+  "scenario_name": "tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0001",
+  "scenario_set": "config/scenario_sets/tz_three_group_pilot40_v12_exhausted_holdout_replacements",
+  "dataset_split": "test",
+  "fault_group": "stabilizer",
+  "faults": {
+    "enabled": ["stabilizer_bias"],
+    "stabilizer_bias_deg": -0.897,
+    "pitch_effectiveness": 0.8524
+  },
+  "profile": "stabilizer_bias_all_bounded_k_04",
+  "evaluation_contract": {
+    "frozen_heldout": true,
+    "replicates_requested": 3,
+    "screening_replicates": 0,
+    "strict_tz_required": true,
+    "post_spawn_max_lateral_offset_error_m": 100,
+    "optimization_or_training_allowed": false
+  },
+  "result": {
+    "verdict": "one_replica_vertical_oscillation_screen_rejection",
+    "replicas": [
+      {
+        "replica_index": 1,
+        "duration_s": 62.9201,
+        "collect_stage": "replicated",
+        "unsafe_reason": "vertical_oscillation",
+        "distance_to_threshold_m": 20505.4,
+        "lateral_deviation_m": 147.1,
+        "heading_error_deg": -1.5,
+        "glideslope_dots": -0.186,
+        "ias_kt": 159.5893,
+        "vertical_speed_mps": -8.1,
+        "pitch_peak_to_peak_deg": 4.7,
+        "pitch_command_peak_to_peak_deg": 3.381
+      }
+    ],
+    "violations": ["vertical_oscillation", "late_lateral_capture", "oversink"],
+    "second_or_third_replica_launched": false,
+    "reason": "The first frozen holdout replica triggered the unchanged vertical-oscillation shield. The strict runner stopped because three accepted replicas were no longer reachable; further replicas could not create an admissible PID label or coverage outcome."
+  },
+  "evidence": {
+    "strict_contract": "runs/g018_v12_test_stabilizer_medium_full3_live_20260719/strict_sweep_contract.json",
+    "profile_results": "runs/g018_v12_test_stabilizer_medium_full3_live_20260719/sweep/profile_results.json",
+    "profile_results_sha256": "4f45afd7fb0e1d3cb597d8d6de3b3416d2faf89d89d19381a948f1f2edddf4cf"
+  },
+  "runtime_integrity": {
+    "runtime_profile_applied": true,
+    "runtime_profile_restored": true,
+    "reload_after_restore_returncode": 0,
+    "xplane_restarted": false
+  },
+  "provenance": {
+    "excluded_from_pid_k_regression": true,
+    "excluded_from_profile_selection": true,
+    "excluded_from_pilot_measured_outcome_count": true,
+    "replacement_required": true
+  }
+}

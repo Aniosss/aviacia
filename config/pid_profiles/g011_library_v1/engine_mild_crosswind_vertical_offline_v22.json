@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only ranking of a narrow late-final vertical feedback surface from the v21 right-engine/crosswind control trajectory. It cannot authorize a live profile or label.",
+  "base_profile": "engine_mild_crosswind_recovery_v19_control",
+  "profiles": [
+    {
+      "name": "engine_mild_crosswind_recovery_v19_control",
+      "base_config": "runs/g011_engine_mild_crosswind_final_ils_schedule_v21_screen_1x_20260716/sweep/profile_configs/engine_mild_crosswind_recovery_v19_control.json",
+      "overrides": {}
+    },
+    {
+      "name": "engine_mild_crosswind_v22_vs108",
+      "base_config": "runs/g011_engine_mild_crosswind_final_ils_schedule_v21_screen_1x_20260716/sweep/profile_configs/engine_mild_crosswind_recovery_v19_control.json",
+      "overrides": {
+        "glideslope_vs_gain": 1.08
+      }
+    },
+    {
+      "name": "engine_mild_crosswind_v22_vs108_q030",
+      "base_config": "runs/g011_engine_mild_crosswind_final_ils_schedule_v21_screen_1x_20260716/sweep/profile_configs/engine_mild_crosswind_recovery_v19_control.json",
+      "overrides": {
+        "glideslope_vs_gain": 1.08,
+        "pitch_rate_damping_gain": 0.30
+      }
+    }
+  ]
+}

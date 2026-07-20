@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only continuation of G208. It retains the stable geometry-led filtered outer VS loop and restores only a bounded final ILS blend so terminal ILS agreement can be measured without reintroducing the former reference-switching authority.",
+  "base_profile": "geometry_led_vs_feedback_060_final_ils050",
+  "selection_contract": {
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "requires_three_replicas_for_promotion": true,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": false,
+    "ground_steering_scored": false
+  },
+  "profiles": [
+    {
+      "name": "geometry_led_vs_feedback_060_final_ils050",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "notes": "G208 is retained exactly except geometric_profile_ils_final_blend changes from 0.08 to 0.50. The outer VS gain remains 0.60; ordinary VS feedback remains filtered at 0.35 s with an immediate raw oversink bypass at 0.70 m/s. PID derivative, lateral control, speed, flare, fault injection, actuator limits, brakes, spoilers, and rollout remain unchanged.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08,
+        "geometric_profile_ils_final_blend": 0.5,
+        "glideslope_vs_gain": 0.6,
+        "approach_vs_feedback_filter_enabled": true,
+        "approach_vs_feedback_filter_tau_s": 0.35,
+        "approach_vs_feedback_filter_oversink_margin_mps": 0.7
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only replay after G128. It tests the existing high-sink outer-VS gain schedule against the dominant K10 feedback term while retaining full gain when the geometric path says the aircraft is materially below profile.",
+  "selection_contract": {
+    "offline_replay_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "allowed_change_family": "glideslope_vs_gain_high_rate_schedule_only_on_k10_vertical_surface"
+  },
+  "profiles": [
+    {
+      "name": "k10_unfiltered_reference",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3
+      }
+    },
+    {
+      "name": "k10_high_rate_gain_scale065",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.6,
+        "glideslope_vs_gain_high_rate_full_mps": 5.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.65,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0
+      }
+    },
+    {
+      "name": "k10_high_rate_gain_scale050",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.6,
+        "glideslope_vs_gain_high_rate_full_mps": 5.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.5,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0
+      }
+    }
+  ]
+}

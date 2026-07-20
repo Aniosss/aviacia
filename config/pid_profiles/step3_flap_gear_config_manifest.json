@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused Step 3 PID candidate sweep for flap/gear configuration faults on the XPPython UDP UUEE 06R approach.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_flapgear_v2_gated",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen v2 reference with the post-baseline flare/rollout distance gates applied.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_flapgear_v3_balanced_gated",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "V3 vertical baseline with distance-gated flare/rollout for configuration-fault comparison.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_flapgear_energy_smooth_gated",
+      "base_config": "config/pid_profiles/pid_v2_energy_smooth.json",
+      "notes": "Smoother vertical/energy response for flap-limited approaches.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_flapgear_capture_guard_gated",
+      "base_config": "config/pid_profiles/pid_v2_capture_guard.json",
+      "notes": "Stronger geometric capture and below-profile recovery when configuration faults disturb descent energy.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_flapgear_speed_floor",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Higher speed target and low-IAS protection for limited-flap or gear-drag scenarios.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 82.0,
+        "speed_base_throttle": 0.16,
+        "throttle_max": 0.9,
+        "altitude_priority_min_throttle": 0.32,
+        "low_ias_guard_mps": 68.0,
+        "low_ias_guard_min_throttle": 0.42,
+        "low_ias_guard_min_pitch_deg": 2.5,
+        "speedbrake_trigger_mps": 7.0,
+        "speedbrake_full_mps": 20.0,
+        "max_airbrake_cmd_mm": 32.0,
+        "plugin.max_speedbrake_ratio": 0.55,
+        "pid.speed.kp": 0.028,
+        "pid.speed.kd": 0.009
+      }
+    },
+    {
+      "name": "pid_flapgear_drag_guard",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "More drag authority for high-energy configuration cases while keeping a reasonable low-speed guard.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 80.0,
+        "speed_base_throttle": 0.1,
+        "throttle_max": 0.78,
+        "altitude_priority_min_throttle": 0.28,
+        "low_ias_guard_mps": 65.0,
+        "low_ias_guard_min_throttle": 0.38,
+        "low_ias_guard_min_pitch_deg": 2.2,
+        "speedbrake_trigger_mps": 3.5,
+        "speedbrake_full_mps": 12.0,
+        "max_airbrake_cmd_mm": 50.0,
+        "plugin.max_speedbrake_ratio": 0.78,
+        "pid.speed.kp": 0.032,
+        "pid.speed.kd": 0.011
+      }
+    },
+    {
+      "name": "pid_flapgear_vertical_safe",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Moderate vertical authority with stronger below-profile floor for misconfigured flap/gear approaches.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "max_glideslope_descent_mps": 5.8,
+        "max_glideslope_climb_mps": 1.1,
+        "glideslope_vs_gain": 1.95,
+        "geometric_profile_vs_gain": 0.05,
+        "geometric_profile_vs_correction_limit_mps": 6.4,
+        "final_below_profile_guard_error_m": 26.0,
+        "final_below_profile_min_vs_mps": 0.35,
+        "pitch_attitude_damping_gain": 0.08,
+        "pitch_rate_damping_gain": 0.12
+      }
+    }
+  ]
+}

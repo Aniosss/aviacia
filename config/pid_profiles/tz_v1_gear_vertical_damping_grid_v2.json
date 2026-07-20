@@ -1,0 +1,299 @@
+{
+  "profiles": [
+    {
+      "name": "gear_vertical_baseline",
+      "config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Frozen vertical baseline included solely as the paired control for this diagnostic grid.",
+      "overrides": {}
+    },
+    {
+      "name": "gear_vertical_gentle",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "First bounded reduction in vertical-loop authority. It is intentionally between the frozen baseline and the previously undertracking damped probe.",
+      "overrides": {
+        "max_glideslope_descent_mps": 7.0,
+        "glideslope_vs_gain": 1.05,
+        "pitch_rate_damping_gain": 0.27,
+        "max_pitch_command_rate_deg_s": 0.78,
+        "glideslope_vs_error_gain_mps_per_dot": 1.15,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.8
+      }
+    },
+    {
+      "name": "gear_vertical_medium",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Second bounded reduction in vertical-loop authority, still materially stronger than the rejected undertracking damped probe.",
+      "overrides": {
+        "max_glideslope_descent_mps": 6.8,
+        "glideslope_vs_gain": 0.95,
+        "pitch_rate_damping_gain": 0.3,
+        "max_pitch_command_rate_deg_s": 0.72,
+        "glideslope_vs_error_gain_mps_per_dot": 1.05,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.72
+      }
+    },
+    {
+      "name": "gear_vertical_gentle_handoff_blend",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Same bounded vertical authority as gear_vertical_gentle, but holds INTERCEPT through a 9 km to 6 km smoothstep handoff into APPROACH.",
+      "overrides": {
+        "max_glideslope_descent_mps": 7.0,
+        "glideslope_vs_gain": 1.05,
+        "pitch_rate_damping_gain": 0.27,
+        "max_pitch_command_rate_deg_s": 0.78,
+        "glideslope_vs_error_gain_mps_per_dot": 1.15,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.8,
+        "intercept_approach_vertical_blend_distance_m": 3000.0
+      }
+    },
+    {
+      "name": "gear_vertical_gentle_damped",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Same bounded authority as gear_vertical_gentle, but explicitly enables the existing INTERCEPT pitch-attitude/rate damping. The prior gentle profiles changed damping gains while this opt-in remained disabled.",
+      "overrides": {
+        "max_glideslope_descent_mps": 7.0,
+        "glideslope_vs_gain": 1.05,
+        "pitch_rate_damping_gain": 0.27,
+        "max_pitch_command_rate_deg_s": 0.78,
+        "glideslope_vs_error_gain_mps_per_dot": 1.15,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.8,
+        "intercept_vertical_damping_enabled": true
+      }
+    },
+    {
+      "name": "vertical_intercept_auto_capture_damped",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Isolated vertical operating-point: latches the observed post-spawn geometric offset into a capture line, holds INTERCEPT until the existing 6 km release gate, and explicitly enables attitude/rate damping. It is not eligible for data labels.",
+      "overrides": {
+        "max_glideslope_descent_mps": 7.0,
+        "glideslope_vs_gain": 1.05,
+        "pitch_rate_damping_gain": 0.27,
+        "max_pitch_command_rate_deg_s": 0.78,
+        "glideslope_vs_error_gain_mps_per_dot": 1.15,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.8,
+        "intercept_vertical_damping_enabled": true,
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 60.0,
+        "intercept_capture_auto_offset_min_abs_m": 1.0
+      }
+    },
+    {
+      "name": "gear_vertical_auto_capture_damped_handoff",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Combined diagnostic for the measured gear 0021 handoff hunt: auto-capture the reproducible geometric offset, explicitly damp INTERCEPT, and blend from 9 km through the existing 6 km release point. It cannot be selected as a K label or baseline.",
+      "overrides": {
+        "max_glideslope_descent_mps": 7.0,
+        "glideslope_vs_gain": 1.05,
+        "pitch_rate_damping_gain": 0.27,
+        "max_pitch_command_rate_deg_s": 0.78,
+        "glideslope_vs_error_gain_mps_per_dot": 1.15,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.8,
+        "intercept_vertical_damping_enabled": true,
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 60.0,
+        "intercept_capture_auto_offset_min_abs_m": 1.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0
+      }
+    },
+    {
+      "name": "gear_vertical_auto_capture_dynamic_sink_guard",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Follow-up to the measured gear 0021 rejection. It keeps the same bounded capture, damping, and handoff law, but replaces the observed fixed +2 deg intercept sink-guard floor with the existing bounded dynamic floor. It cannot be selected as a K label or baseline.",
+      "overrides": {
+        "max_glideslope_descent_mps": 7.0,
+        "glideslope_vs_gain": 1.05,
+        "pitch_rate_damping_gain": 0.27,
+        "max_pitch_command_rate_deg_s": 0.78,
+        "glideslope_vs_error_gain_mps_per_dot": 1.15,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.8,
+        "intercept_vertical_damping_enabled": true,
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 60.0,
+        "intercept_capture_auto_offset_min_abs_m": 1.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_capture_sink_guard_dynamic_enabled": true,
+        "intercept_capture_sink_guard_recovery_gain_deg_per_mps": 0.32,
+        "intercept_capture_sink_guard_recovery_max_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_recovery_pitch_rate_damping_gain": 0.1
+      }
+    },
+    {
+      "name": "gear_vertical_capture_aligned_handoff",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Follow-up to the dynamic-guard screen. It starts the optional INTERCEPT-to-APPROACH command blend only after capture vertical speed is within 0.75 m/s of target and geometric altitude error is within 5 m; default profiles retain immediate blend arming. It cannot be selected as a K label or baseline.",
+      "overrides": {
+        "max_glideslope_descent_mps": 7.0,
+        "glideslope_vs_gain": 1.05,
+        "pitch_rate_damping_gain": 0.27,
+        "max_pitch_command_rate_deg_s": 0.78,
+        "glideslope_vs_error_gain_mps_per_dot": 1.15,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.8,
+        "intercept_vertical_damping_enabled": true,
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 60.0,
+        "intercept_capture_auto_offset_min_abs_m": 1.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "intercept_capture_sink_guard_dynamic_enabled": true,
+        "intercept_capture_sink_guard_recovery_gain_deg_per_mps": 0.32,
+        "intercept_capture_sink_guard_recovery_max_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_recovery_pitch_rate_damping_gain": 0.1
+      }
+    },
+    {
+      "name": "gear_vertical_capture_conservative_sink",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Isolates the measured pure-capture loop after handoff was ruled out. It caps capture descent at the nominal 3-degree rate, begins bounded dynamic sink recovery before the observed -9.4 m/s oversink, and reduces pitch-command slew. It cannot be selected as a K label or baseline.",
+      "overrides": {
+        "max_glideslope_descent_mps": 7.0,
+        "glideslope_vs_gain": 1.05,
+        "pitch_rate_damping_gain": 0.27,
+        "max_pitch_command_rate_deg_s": 0.5,
+        "glideslope_vs_error_gain_mps_per_dot": 1.15,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.8,
+        "intercept_vertical_damping_enabled": true,
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 60.0,
+        "intercept_capture_auto_offset_min_abs_m": 1.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "intercept_capture_max_descent_mps": 4.2,
+        "intercept_capture_sink_guard_descent_mps": 4.4,
+        "intercept_capture_sink_guard_release_descent_mps": 4.0,
+        "intercept_capture_sink_guard_dynamic_enabled": true,
+        "intercept_capture_sink_guard_recovery_gain_deg_per_mps": 0.45,
+        "intercept_capture_sink_guard_recovery_max_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_recovery_pitch_rate_damping_gain": 0.1
+      }
+    },
+    {
+      "name": "gear_vertical_capture_predictive_sink",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Same aligned capture/handoff candidate, with the existing bounded 0.4 s accelerating-sink prediction enabled. It feeds only the temporary INTERCEPT vertical-speed error before the sink guard; lateral, energy, glidepath, actuator, and baseline settings are unchanged.",
+      "overrides": {
+        "max_glideslope_descent_mps": 7.0,
+        "glideslope_vs_gain": 1.05,
+        "pitch_rate_damping_gain": 0.27,
+        "max_pitch_command_rate_deg_s": 0.78,
+        "glideslope_vs_error_gain_mps_per_dot": 1.15,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.8,
+        "intercept_vertical_damping_enabled": true,
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 60.0,
+        "intercept_capture_auto_offset_min_abs_m": 1.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "intercept_capture_sink_guard_dynamic_enabled": true,
+        "intercept_capture_sink_guard_recovery_gain_deg_per_mps": 0.32,
+        "intercept_capture_sink_guard_recovery_max_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_recovery_pitch_rate_damping_gain": 0.1,
+        "intercept_capture_vs_lead_enabled": true,
+        "intercept_capture_vs_lead_time_s": 0.4,
+        "intercept_capture_vs_lead_max_correction_mps": 0.8
+      }
+    },
+    {
+      "name": "gear_vertical_startup_floor_cap",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Same aligned INTERCEPT capture as the prior diagnostic, but caps only the collector-owned post-teleport sink floor at 5 deg. It tests the observed STARTUP_STABILIZE attitude ratchet without changing the frozen approach PID or the later capture law.",
+      "overrides": {
+        "max_glideslope_descent_mps": 7.0,
+        "glideslope_vs_gain": 1.05,
+        "pitch_rate_damping_gain": 0.27,
+        "max_pitch_command_rate_deg_s": 0.78,
+        "glideslope_vs_error_gain_mps_per_dot": 1.15,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.8,
+        "intercept_vertical_damping_enabled": true,
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 60.0,
+        "intercept_capture_auto_offset_min_abs_m": 1.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "intercept_capture_sink_guard_dynamic_enabled": true,
+        "intercept_capture_sink_guard_recovery_gain_deg_per_mps": 0.32,
+        "intercept_capture_sink_guard_recovery_max_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_recovery_pitch_rate_damping_gain": 0.1,
+        "collection_startup_recovery": {
+          "startup_command_stabilize_max_pitch_deg": 6.0,
+          "startup_command_stabilize_sink_pitch_floor_max_attitude_deg": 5.0
+        }
+      }
+    },
+    {
+      "name": "gear_vertical_capture_kp_012",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Same startup-floor-cap and aligned capture diagnostic, with only capture altitude_hold_kp reduced from 0.015 to 0.012. It is an offline-screened live diagnostic, never a baseline or K label.",
+      "overrides": {
+        "max_glideslope_descent_mps": 7.0,
+        "glideslope_vs_gain": 1.05,
+        "pitch_rate_damping_gain": 0.27,
+        "max_pitch_command_rate_deg_s": 0.78,
+        "glideslope_vs_error_gain_mps_per_dot": 1.15,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.8,
+        "intercept_vertical_damping_enabled": true,
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 60.0,
+        "intercept_capture_auto_offset_min_abs_m": 1.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "intercept_capture_sink_guard_dynamic_enabled": true,
+        "intercept_capture_sink_guard_recovery_gain_deg_per_mps": 0.32,
+        "intercept_capture_sink_guard_recovery_max_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_recovery_pitch_rate_damping_gain": 0.1,
+        "altitude_hold_kp": 0.012,
+        "collection_startup_recovery": {
+          "startup_command_stabilize_max_pitch_deg": 6.0,
+          "startup_command_stabilize_sink_pitch_floor_max_attitude_deg": 5.0
+        }
+      }
+    },
+    {
+      "name": "gear_vertical_capture_kp_010",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Same startup-floor-cap and aligned capture diagnostic, with only capture altitude_hold_kp reduced from 0.015 to 0.010. It is an offline-screened live diagnostic, never a baseline or K label.",
+      "overrides": {
+        "max_glideslope_descent_mps": 7.0,
+        "glideslope_vs_gain": 1.05,
+        "pitch_rate_damping_gain": 0.27,
+        "max_pitch_command_rate_deg_s": 0.78,
+        "glideslope_vs_error_gain_mps_per_dot": 1.15,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.8,
+        "intercept_vertical_damping_enabled": true,
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 60.0,
+        "intercept_capture_auto_offset_min_abs_m": 1.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "intercept_capture_sink_guard_dynamic_enabled": true,
+        "intercept_capture_sink_guard_recovery_gain_deg_per_mps": 0.32,
+        "intercept_capture_sink_guard_recovery_max_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_recovery_pitch_rate_damping_gain": 0.1,
+        "altitude_hold_kp": 0.01,
+        "collection_startup_recovery": {
+          "startup_command_stabilize_max_pitch_deg": 6.0,
+          "startup_command_stabilize_sink_pitch_floor_max_attitude_deg": 5.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only early geometric oversink guard with a five m/s descent reference. Not eligible for K labels.",
+  "base_profile": "stabilizer_intercept_geometric_oversink_guard_early",
+  "profiles": [
+    {
+      "name": "stabilizer_intercept_geometric_oversink_guard_early",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "intercept_geometric_oversink_guard_enabled": true,
+        "intercept_geometric_oversink_guard_margin_mps": 0.0,
+        "intercept_geometric_oversink_guard_gain_deg_per_mps": 0.4,
+        "intercept_geometric_oversink_guard_max_pitch_deg": 1.2,
+        "intercept_geometric_oversink_guard_pitch_rate_damping_gain": 0.1,
+        "intercept_geometric_oversink_guard_max_descent_mps": 5.0,
+        "intercept_geometric_oversink_guard_pitch_rate_deg_s": 2.0
+      }
+    }
+  ]
+}

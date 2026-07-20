@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused threshold-trim repair bank for xppython_06r_quality_v1_combined_approach_faults_0009. The previous best profile, pid_engine_stab_0009_axis_lead_firm_lift14_20260709, reached the threshold with good heading, speed, and real geometric glideslope, but missed acceptance by about 0.1 m laterally and still showed a cockpit ILS GS error. These candidates keep the proven final-axis arbitration fix and change only small final-axis-hold / ILS-blend terms.",
+  "base_profile": "pid_engine_stab_0009_axis_lead_firm_lift14_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_0009_threshold_hold_nudge_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_0009_axis_lead_vertical_live_20260709_n01/profile_configs/pid_engine_stab_0009_axis_lead_firm_lift14_20260709.json",
+      "notes": "Small lateral-only threshold nudge. Starts final-axis hold a little earlier and increases hold authority modestly so the aircraft closes the last 1-3 m without changing vertical behavior.",
+      "overrides": {
+        "final_axis_hold_distance_m": 3400.0,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.085,
+        "final_axis_hold_max_correction_deg": 5.4,
+        "final_axis_hold_blend_weight": 0.92,
+        "final_axis_hold_max_heading_error_deg": 5.8,
+        "final_axis_hold_cross_track_max_distance_m": 2600.0,
+        "final_axis_hold_cross_track_min_lateral_m": 8.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 4.2,
+        "final_axis_hold_cross_track_min_intercept_deg": 1.8,
+        "final_axis_hold_cross_track_max_intercept_deg": 3.2,
+        "final_axis_hold_cross_track_blend_weight": 0.92
+      }
+    },
+    {
+      "name": "pid_engine_stab_0009_threshold_ils_blend_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_0009_axis_lead_vertical_live_20260709_n01/profile_configs/pid_engine_stab_0009_axis_lead_firm_lift14_20260709.json",
+      "notes": "Vertical-only cockpit ILS agreement probe. Keeps geometric profile primary, but blends a small amount of raw ILS GS into target vertical speed on final to reduce cockpit GS dots without chasing the beam aggressively.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.14,
+        "glideslope_vs_error_gain_near_mps_per_dot": 2.2,
+        "glideslope_vs_error_gain_far_distance_m": 4500.0,
+        "glideslope_vs_error_gain_near_distance_m": 700.0,
+        "glideslope_vs_error_correction_limit_mps": 3.0,
+        "final_below_profile_guard_error_m": 7.0,
+        "final_below_profile_min_vs_mps": 0.65
+      }
+    },
+    {
+      "name": "pid_engine_stab_0009_threshold_hold_ils_blend_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_0009_axis_lead_vertical_live_20260709_n01/profile_configs/pid_engine_stab_0009_axis_lead_firm_lift14_20260709.json",
+      "notes": "Combined bounded repair: the small lateral hold nudge plus a conservative ILS blend and +2 m profile lift. This is the expected acceptance candidate if the remaining failure is only threshold trim.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -6.0,
+        "geometric_profile_ils_blend": 0.16,
+        "glideslope_vs_error_gain_near_mps_per_dot": 2.3,
+        "glideslope_vs_error_gain_far_distance_m": 4500.0,
+        "glideslope_vs_error_gain_near_distance_m": 700.0,
+        "glideslope_vs_error_correction_limit_mps": 3.0,
+        "final_below_profile_guard_error_m": 7.0,
+        "final_below_profile_min_vs_mps": 0.65,
+        "flare_radio_altitude_m": 52.0,
+        "flare_initial_vs_mps": -1.9,
+        "final_axis_hold_distance_m": 3400.0,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.085,
+        "final_axis_hold_max_correction_deg": 5.4,
+        "final_axis_hold_blend_weight": 0.92,
+        "final_axis_hold_max_heading_error_deg": 5.8,
+        "final_axis_hold_cross_track_max_distance_m": 2600.0,
+        "final_axis_hold_cross_track_min_lateral_m": 8.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 4.2,
+        "final_axis_hold_cross_track_min_intercept_deg": 1.8,
+        "final_axis_hold_cross_track_max_intercept_deg": 3.2,
+        "final_axis_hold_cross_track_blend_weight": 0.92
+      }
+    }
+  ]
+}

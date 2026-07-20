@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only replay of a bounded high-descent-rate VS-feedback schedule against the rejected mild engine-asymmetry headwind trajectory. It is a command-surface ranking aid only and cannot authorize a live profile, label, or promotion.",
+  "base_profile": "engine_ils35_low_path_guard_vs082",
+  "profiles": [
+    {
+      "name": "engine_ils35_low_path_guard_vs082",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82
+      }
+    },
+    {
+      "name": "engine_ils35_low_path_guard_vs082_highrate065",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "glideslope_vs_gain_high_rate_start_mps": 3.6,
+        "glideslope_vs_gain_high_rate_full_mps": 5.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.65,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0
+      }
+    },
+    {
+      "name": "engine_ils35_low_path_guard_vs082_highrate050",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "glideslope_vs_gain_high_rate_start_mps": 3.6,
+        "glideslope_vs_gain_high_rate_full_mps": 5.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.5,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0
+      }
+    },
+    {
+      "name": "engine_ils35_low_path_guard_vs082_highrate075",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "glideslope_vs_gain_high_rate_start_mps": 3.6,
+        "glideslope_vs_gain_high_rate_full_mps": 5.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.75,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0
+      }
+    }
+  ]
+}

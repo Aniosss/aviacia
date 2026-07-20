@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "stabilizer_nose_up_pid_k_seed_selection",
+  "selected_profile": "frozen_identity",
+  "profile_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+  "profile_config_sha256": "1d4c96d0388e3d92b9d4e09f730afef1fe592a857683bf77721e5b5ffe430b47",
+  "selection_scope": {
+    "fault_group": "stabilizer",
+    "fault": "stabilizer_bias",
+    "direction": "nose_up",
+    "bias_ratio": 0.2,
+    "scenario": "g011_calibration_stabilizer_bias_nose_up_mild",
+    "weather": "nominal",
+    "runway": "UUEE 06R"
+  },
+  "replica_policy": {
+    "requested": 3,
+    "strict_tz_accepted": 3,
+    "required": 3,
+    "passed": true
+  },
+  "strict_tz_samples_at_30m": [
+    {
+      "replica": 1,
+      "glideslope_dots": 0.08,
+      "lateral_m": 4.4,
+      "heading_deg": 0.2,
+      "touchdown_after_threshold_m": 381.53140894169576
+    },
+    {
+      "replica": 2,
+      "glideslope_dots": 0.104,
+      "lateral_m": 4.4,
+      "heading_deg": 0.2,
+      "touchdown_after_threshold_m": 411.227167856206
+    },
+    {
+      "replica": 3,
+      "glideslope_dots": 0.115,
+      "lateral_m": 4.6,
+      "heading_deg": 0.1,
+      "touchdown_after_threshold_m": 388.1238632549399
+    }
+  ],
+  "evidence": {
+    "screen_run_dir": "runs/g011_stabilizer_nose_up_k_screen_live_20260713",
+    "run_dir": "runs/g011_stabilizer_nose_up_frozen_replica_validation_live_20260713",
+    "strict_contract": "runs/g011_stabilizer_nose_up_frozen_replica_validation_live_20260713/strict_sweep_contract.json",
+    "runtime_profile_restored": true,
+    "xplane_rebooted": false
+  },
+  "use_contract": {
+    "allowed": "frozen baseline for matching mild nose-up stabilizer pilot scenarios",
+    "forbidden": [
+      "global frozen-baseline replacement claim",
+      "live neural switching",
+      "training-label promotion of the calibration run",
+      "application to nose-down stabilizer, engine, or gear faults without separate evidence"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run real-time reference-alignment screen at a conservative 7-percent ILS blend after the 7.75-percent bracket remained one thousandth outside the strict raw cockpit ILS gate.",
+  "scope": {
+    "fault_group": "stabilizer_bias",
+    "fault_direction": "nose_up",
+    "scenario": "g011_profile_coverage_stabilizer_nose_up_frozen_identity_calm_nominal",
+    "simulation_speed": 1
+  },
+  "base_profile": "bounded_k_01_geometry_led_ils07",
+  "profiles": [
+    {
+      "name": "bounded_k_01_geometry_led_ils07",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "diagnostic_only": true,
+      "notes": "Retains the bounded K01 vector and all approach, fault, flare, reverse, brake, spoiler, release, and rollout-scoring behavior. The sole change is geometric_profile_ils_blend=0.07, selected to provide margin from the raw ILS threshold without changing the underlying PID controller.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.07
+      }
+    }
+  ],
+  "selection_contract": {
+    "diagnostic_only": true,
+    "require_strict_tz": true,
+    "requires_real_time_simulation": true,
+    "requires_nav_ils_post_spawn_admission": true,
+    "requires_reference_agreement": true,
+    "requires_three_replicas_for_promotion": true,
+    "may_not_create_a_dataset_label": true,
+    "ground_steering_scored": false
+  }
+}

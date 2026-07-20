@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "purpose": "One development-only follow-up reference screen after G076 reduced RA100 ILS residual safely but did not close the terminal gate. It changes only the upstream ILS/geometry blend from 0.50 to 0.25; PID, energy, flare, lateral, fault, and safety terms remain frozen.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": true,
+    "allowed_change_family": "upstream_vertical_reference_blend_only",
+    "reference_agreement_required": true
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_upstream_ils_blend_025",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "notes": "G076 reduced RA100 raw ILS from 0.676 to 0.528 dot without a safety event, but left a high-path terminal residual. This 0.25 point is the next predeclared step on the same one-dimensional reference-blend axis. The frozen terminal ILS-only blend, PID gains, speed/energy law, final-axis law, fault injection, and all safety gates remain unchanged.",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "overrides": {
+        "geometric_profile_ils_blend": 0.25
+      }
+    }
+  ]
+}

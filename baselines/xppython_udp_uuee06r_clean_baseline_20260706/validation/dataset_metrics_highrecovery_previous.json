@@ -1,0 +1,46 @@
+[
+  {
+    "name": "xppython_06r_clean_no_bias_reference",
+    "records": 521,
+    "raw_records": 521,
+    "trimmed_leading_records": 0,
+    "telemetry_jsonl": "runs\\manual\\clean_baseline_06r_navfix_highrecovery_20260706_2312\\0000_xppython_06r_clean_no_bias_reference\\telemetry.jsonl",
+    "post_spawn": {
+      "record_seq": 7373,
+      "phase": "APPROACH",
+      "distance_to_threshold_m": 22027.3,
+      "expected_distance_to_threshold_m": 22224.0,
+      "distance_error_m": -196.70000000000073,
+      "distance_error_abs_m": 196.70000000000073,
+      "radio_altitude_m": 1181.7,
+      "baro_altitude_m": 1426.1,
+      "ias_kt": 146.565536,
+      "expected_ias_kt": 160.0,
+      "ias_error_kt": -13.434463999999991,
+      "ias_error_abs_kt": 13.434463999999991,
+      "ground_speed_kt": 163.088176,
+      "vertical_speed_mps": -6.0,
+      "pitch_deg": 4.5,
+      "roll_deg": 0.2,
+      "weight_on_wheels": false,
+      "real_geometric_error_m": -74.0,
+      "heading_error_deg": 0.0
+    },
+    "threshold": {
+      "phase": "FLARE",
+      "distance_to_threshold_m": 0.0,
+      "radio_altitude_m": 19.5,
+      "ias_mps": 78.1,
+      "ias_kt": 151.81390399999998,
+      "vertical_speed_mps": -5.4,
+      "errors": {
+        "glideslope_dots": 1.02,
+        "localizer_dots": -0.018,
+        "geometric_error_m": -9.0,
+        "real_geometric_error_m": -9.0,
+        "heading_deg": -0.1
+      }
+    },
+    "first_wow_after_threshold": null
+  }
+]

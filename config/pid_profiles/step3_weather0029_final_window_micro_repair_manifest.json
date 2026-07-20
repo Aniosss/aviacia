@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "purpose": "Micro repair for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029. The shaped near-pull profile crossed the threshold nearly on centerline, on glide, on speed, and on heading, but was slightly low at threshold (RA 9.6 m) and carried a vertical-speed-spike flag. These candidates preserve all lateral shaping and only touch final flare/window behavior.",
+  "base_profile": "pid_weather0029_final_window_micro_repair",
+  "profiles": [
+    {
+      "name": "pid_weather0029_final_flare_nudge",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_114801_s009_n01/profile_configs_large_offset/pid_weather0029_shaped_xte_near_pull.json",
+      "notes": "Late flare-only nudge. Target: lift threshold RA by roughly 2-4 m without changing the approach reference or lateral capture.",
+      "overrides": {
+        "flare_radio_altitude_m": 48.0,
+        "flare_touchdown_radio_altitude_m": 5.0,
+        "flare_initial_vs_mps": -2.25,
+        "flare_touchdown_vs_mps": -0.20,
+        "flare_vs_gain": 1.42,
+        "flare_pitch_base_deg": 2.05,
+        "flare_max_pitch_command_deg": 6.3,
+        "flare_max_distance_to_threshold_m": 900.0
+      }
+    },
+    {
+      "name": "pid_weather0029_final_bias_tiny",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_114801_s009_n01/profile_configs_large_offset/pid_weather0029_shaped_xte_near_pull.json",
+      "notes": "Tiny reference lift only. Target: move threshold RA from 9.6 m into the strict gate while avoiding the lateral regression seen with a full TCH lift.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -13.5,
+        "flare_radio_altitude_m": 45.0,
+        "flare_touchdown_radio_altitude_m": 4.0,
+        "flare_initial_vs_mps": -2.30,
+        "flare_touchdown_vs_mps": -0.25,
+        "flare_vs_gain": 1.30,
+        "flare_pitch_base_deg": 1.95,
+        "flare_max_pitch_command_deg": 6.1,
+        "flare_max_distance_to_threshold_m": 850.0
+      }
+    },
+    {
+      "name": "pid_weather0029_final_relax_guard",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_114801_s009_n01/profile_configs_large_offset/pid_weather0029_shaped_xte_near_pull.json",
+      "notes": "Final pitch-relax guard. Target: reduce the threshold vertical-speed-spike rejection without lifting the whole glide path.",
+      "overrides": {
+        "flare_radio_altitude_m": 47.0,
+        "flare_touchdown_radio_altitude_m": 4.5,
+        "flare_initial_vs_mps": -2.20,
+        "flare_touchdown_vs_mps": -0.22,
+        "flare_vs_gain": 1.36,
+        "flare_pitch_base_deg": 2.0,
+        "flare_max_pitch_command_deg": 6.2,
+        "flare_max_distance_to_threshold_m": 900.0,
+        "final_pitch_relax_distance_m": 950.0,
+        "final_pitch_relax_abs_error_m": 7.0,
+        "final_pitch_relax_min_cmd_deg": -0.3,
+        "final_pitch_relax_max_cmd_deg": 5.8,
+        "final_pitch_relax_max_rate_deg_s": 0.95
+      }
+    }
+  ]
+}

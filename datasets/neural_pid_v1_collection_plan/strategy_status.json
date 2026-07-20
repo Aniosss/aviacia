@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-19T11:33:33.616415",
+  "architecture_doc": "docs\\neural_pid_rl_pinn_architecture.md",
+  "active_stage": "optimizer_dataset",
+  "direct_neural_control_allowed": false,
+  "ppo_finetuning_allowed": false,
+  "summary": {
+    "label_count": 80,
+    "min_labels": 120,
+    "ready_for_live_ab": false,
+    "ready_for_neural_control": false,
+    "next_live_command": "python .\\scripts\\run_neural_pid_v1_collection_batch.py --start 0 --limit 1 --post-spawn-precheck --post-spawn-retries 2 --early-reject --wait-for-telemetry"
+  },
+  "stages": [
+    {
+      "key": "baseline_pid",
+      "title": "Freeze classical baseline PID",
+      "status": "complete",
+      "evidence": {
+        "baseline_manifest": "baselines\\xppython_udp_uuee06r_pid_v2_accepted_20260701\\manifest.json",
+        "baseline_profile": "config\\pid_profiles\\pid_v2_accepted.json",
+        "baseline_manifest_exists": true,
+        "baseline_profile_exists": true
+      },
+      "blockers": [],
+      "next_action": null
+    },
+    {
+      "key": "scenario_randomization",
+      "title": "Generate randomized clean/fault scenarios",
+      "status": "complete",
+      "evidence": {
+        "scenario_pool": "config\\scenario_sets\\xppython_06r_quality_v1\\all.json",
+        "scenario_pool_exists": true,
+        "next_batch_count": 24,
+        "next_batch_by_fault_category": {
+          "flap_misconfig+gs_bias": 1,
+          "gear_misconfig": 1,
+          "loc_bias+gs_bias": 1,
+          "loc_invalid": 1,
+          "none": 20
+        }
+      },
+      "blockers": [],
+      "next_action": null
+    },
+    {
+      "key": "optimizer_dataset",
+      "title": "Sweep scenarios into scenario-labels",
+      "status": "in_progress",
+      "evidence": {
+        "label_count": 80,
+        "min_labels": 120,
+        "rows_with_objective": 80,
+        "rows_missing_objective": 0,
+        "dataset_summary": "datasets\\step3_pid_corrections_v0\\summary.json"
+      },
+      "blockers": [
+        "need 40 more labels for minimum 120"
+      ],
+      "next_action": "Continue guarded XPPython collection and refresh artifacts after each accepted sweep."
+    },
+    {
+      "key": "supervised_pidnn",
+      "title": "Train supervised multi-head PIDNN tuner",
+      "status": "blocked",
+      "evidence": {
+        "model_evaluation": "models\\neural_pid_tuner_v1_core\\evaluation_metrics.json",
+        "target_count": 12,
+        "test_rows": 16,
+        "model_improvements": {
+          "normalized_mae_vs_zero": 0.22532010275985914,
+          "normalized_rmse_vs_zero": 0.36318809578311007,
+          "normalized_mae_vs_lookup": 0.13434143511136004,
+          "normalized_rmse_vs_lookup": 0.15941125271544293
+        }
+      },
+      "blockers": [
+        "dataset gate is not complete",
+        "model test split is too small for live A/B readiness"
+      ],
+      "next_action": "Keep neural-PID in shadow mode; improve label coverage before enlarging the model."
+    },
+    {
+      "key": "shield",
+      "title": "Guard PID corrections with shield",
+      "status": "complete",
+      "evidence": {
+        "shield_config": "config\\neural_pid_shield_v1.json",
+        "shield_config_exists": true,
+        "shield_name": "neural_pid_shield_v1_shadow_safe",
+        "shield_fallback_count": 0,
+        "shield_activation_count": 55
+      },
+      "blockers": [],
+      "next_action": null
+    },
+    {
+      "key": "shadow_mode",
+      "title": "Compare neural suggestions against sweep-best labels",
+      "status": "in_progress",
+      "evidence": {
+        "accepted_shadow_count": 62,
+        "accepted_shadow_fault_categories": [
+          "control_degradation",
+          "control_degradation+gs_bias",
+          "control_degradation+sensor_bias+sensor_noise",
+          "control_degradation+wind_gust",
+          "engine_asymmetry",
+          "engine_asymmetry+stabilizer_bias",
+          "engine_asymmetry+wind_gust",
+          "gear_misconfig",
+          "gear_misconfig+loc_bias",
+          "gs_bias+loc_bias+wind_gust",
+          "gs_bias+sensor_bias+sensor_noise",
+          "loc_invalid",
+          "loc_invalid+wind_gust",
+          "none",
+          "sensor_bias+sensor_noise",
+          "sensor_bias+sensor_noise+wind_gust",
+          "stabilizer_bias",
+          "wind_gust"
+        ],
+        "applied_to_controller_true_count": null
+      },
+      "blockers": [
+        "shadow comparison coverage/safety gate is not complete"
+      ],
+      "next_action": "Run more accepted sweeps with shadow advisory enabled."
+    },
+    {
+      "key": "live_ab",
+      "title": "Run frozen PID vs shielded neural-PID live A/B",
+      "status": "blocked",
+      "evidence": {
+        "readiness_gate": "datasets\\neural_pid_v1_collection_plan\\readiness_gate.json",
+        "ready_for_live_ab": false,
+        "ready_for_neural_control": false,
+        "blocker_count": 4
+      },
+      "blockers": [
+        "dataset_min_labels",
+        "focus_fault_label_floor",
+        "shadow_shield_safety",
+        "model_test_rows"
+      ],
+      "next_action": "Do not run live A/B until readiness_gate.ready_for_live_ab is true."
+    },
+    {
+      "key": "observer_scaffold",
+      "title": "Extract deterministic physics-informed observer features",
+      "status": "complete",
+      "evidence": {
+        "observer_scaffold": "scripts\\neural_pid_observer.py",
+        "observer_scaffold_exists": true,
+        "observer_kind": "deterministic_pd_pinn_scaffold",
+        "feeds_live_controller": false
+      },
+      "blockers": [],
+      "next_action": null
+    },
+    {
+      "key": "observer_model",
+      "title": "Train supervised hidden-state observer baseline",
+      "status": "complete",
+      "evidence": {
+        "observer_model": "models\\neural_pid_observer_v1\\model.json",
+        "observer_metrics": "models\\neural_pid_observer_v1\\metrics.json",
+        "observer_model_exists": true,
+        "observer_metrics_exists": true,
+        "algorithm": "supervised_observer_ridge_pd_pinn_scaffold",
+        "row_count": 80,
+        "feature_count": 64,
+        "target_count": 43,
+        "test_weighted_normalized_mae": 0.5584612613918343,
+        "live_control_consumes_observer": false,
+        "direct_neural_control_allowed": false
+      },
+      "blockers": [],
+      "next_action": null
+    },
+    {
+      "key": "observer",
+      "title": "Train physics-informed observer / PD-PINN",
+      "status": "blocked",
+      "evidence": {
+        "observer_manifest": null,
+        "observer_manifest_exists": false,
+        "observer_model": "models\\neural_pid_observer_v1\\model.json",
+        "observer_model_ready": true,
+        "trained_pinn": false,
+        "uses_physics_residual_auxiliary_loss": true,
+        "observer_scaffold": "scripts\\neural_pid_observer.py",
+        "observer_scaffold_exists": true
+      },
+      "blockers": [
+        "residual auxiliary observer exists, but neural PINN/PD-PINN training has not passed"
+      ],
+      "next_action": "Add physics residual auxiliary training before PPO is allowed."
+    },
+    {
+      "key": "ppo_finetuning",
+      "title": "Fine-tune PID multipliers with PPO",
+      "status": "blocked",
+      "evidence": {
+        "ppo_manifest": null,
+        "ppo_manifest_exists": false,
+        "actor_output_contract": "PID correction deltas/multipliers only; never direct yoke/throttle in v1"
+      },
+      "blockers": [
+        "PPO is blocked until supervised PIDNN, shield, shadow, live A/B, and observer gates are satisfied"
+      ],
+      "next_action": "Keep using neural_pid_objective as reward shaping; do not enable direct neural aircraft control."
+    },
+    {
+      "key": "freeze_validate",
+      "title": "Freeze weights and validate on unseen faults",
+      "status": "blocked",
+      "evidence": {
+        "frozen_model_manifest": null,
+        "frozen_model_manifest_exists": false,
+        "freeze_validation": "datasets\\neural_pid_v1_collection_plan\\freeze_validation.json",
+        "freeze_validation_exists": true,
+        "freeze_allowed": false,
+        "unseen_rows": 3,
+        "unseen_fault_categories": {
+          "control_degradation+wind_gust": 1,
+          "engine_asymmetry": 1,
+          "sensor_bias+sensor_noise+wind_gust": 1
+        },
+        "improvements": {
+          "normalized_mae_vs_zero": 0.45928286227292764,
+          "normalized_rmse_vs_zero": 0.43533213791055614,
+          "normalized_mae_vs_lookup": 0.2940415987715437,
+          "normalized_rmse_vs_lookup": 0.2972173269468035
+        }
+      },
+      "blockers": [
+        "unseen_row_count",
+        "unseen_fault_category_coverage",
+        "frozen model manifest is missing"
+      ],
+      "next_action": "Only freeze after unseen-fault validation proves adaptation beyond lookup behavior."
+    }
+  ],
+  "notes": [
+    "The live controller remains classical PID. Neural output is limited to shielded PID correction deltas/multipliers.",
+    "PPO is a late fine-tuning layer and is not allowed while supervised/shadow/readiness gates are blocked.",
+    "A strategy stage marked ready still requires a separate verified experiment artifact before it becomes complete."
+  ]
+}

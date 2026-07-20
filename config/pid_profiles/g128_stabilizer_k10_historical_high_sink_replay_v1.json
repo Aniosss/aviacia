@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only K10 replay of the previously observed stabilizer high-sink structural envelope: bounded outer-VS authority above 3.5 m/s plus a 0.55 deg/s pitch-command slew limit. It is re-evaluated on the current frozen lineage rather than reused as historical proof.",
+  "selection_contract": {
+    "offline_replay_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "allowed_change_family": "historically_observed_high_sink_schedule_and_pitch_slew_only_on_k10_vertical_surface"
+  },
+  "profiles": [
+    {
+      "name": "k10_unfiltered_reference",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3
+      }
+    },
+    {
+      "name": "k10_high_sink_rate_limited_replay",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "max_pitch_command_rate_deg_s": 0.55
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only gear recovery on the accepted bridge-0.45 nominal profile. It enables the existing bounded high-path director during temporary INTERCEPT capture, with the V73 geometric sink-guard arbitration. It intentionally does not change lateral, ILS, nominal, or safety-abort settings.",
+  "routes": [
+    {
+      "id": "gear_bridge045_intercept_high_path_recovery_v75",
+      "match": {
+        "tz_case": "gear"
+      },
+      "base_config": "config/pid_profiles/pid_ils_auto_intercept_capture_bridge045_candidate.json",
+      "overrides": {
+        "intercept_capture_auto_offset_min_abs_m": 0.1,
+        "above_profile_capture_distance_m": 14000.0,
+        "above_profile_capture_error_m": 20.0,
+        "above_profile_capture_min_vs_mps": -6.0,
+        "above_profile_capture_min_ias_mps": 70.0,
+        "above_profile_capture_target_vs_mps": -5.0,
+        "above_profile_capture_max_descent_mps": 5.6,
+        "above_profile_capture_max_throttle": 0.1,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -2.0,
+        "intercept_capture_sink_guard_descent_mps": 6.2,
+        "intercept_capture_sink_guard_release_descent_mps": 5.4,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_require_geometric_line": true,
+        "intercept_capture_high_path_recovery_enabled": true,
+        "intercept_capture_high_path_recovery_release_error_m": 10.0,
+        "intercept_capture_high_path_recovery_demand_start_error_m": 10.0,
+        "intercept_capture_high_path_recovery_target_vs_gain_per_m": 0.015,
+        "intercept_capture_high_path_recovery_max_extra_descent_mps": 0.5,
+        "intercept_capture_high_path_recovery_pitch_gain_deg_per_m": 0.015,
+        "intercept_capture_high_path_recovery_max_pitch_assist_deg": 0.35,
+        "intercept_capture_high_path_recovery_oversink_limit_mps": 6.2
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "description": "Diagnostic-only V33 pre-handoff sink-guard screen. It expands only the geometric-line margin from 12 m to 20 m so the existing bounded guard can arrest oversink before the 6 km vertical handoff; it never creates a training label.",
+  "profiles": [
+    {
+      "name": "engine_v33_prehandoff_sink_guard",
+      "config": "config/pid_profiles/engine_v33_prehandoff_sink_guard.json",
+      "diagnostic_only": true,
+      "notes": "V30 rate-aware high-path recovery with the existing geometry-aware sink guard armed within 20 m rather than 12 m of the physical glidepath. All gains, command limits, and safety aborts are unchanged."
+    }
+  ]
+}

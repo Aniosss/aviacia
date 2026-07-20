@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "purpose": "Bounded midpoint screen for engine-mild headwind final-pitch relaxation. It tests the only remaining coordinate inside the measured 4.5-to-7.0 km engagement bracket.",
+  "base_profile": "baseline",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "engine_asymmetry"
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_final_pitch_relax_6500m_headwind_v3",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The 4.5 km V2 activation came after a 6.03 km vertical-oscillation abort; the 7 km V1 activation survived but accumulated terminal profile error. V3 tests their 6.5 km midpoint only. The pitch envelope and every other control coordinate are unchanged from V1/V2.",
+      "overrides": {
+        "final_pitch_relax_distance_m": 6500.0,
+        "final_pitch_relax_abs_error_m": 20.0,
+        "final_pitch_relax_min_cmd_deg": -1.4,
+        "final_pitch_relax_max_cmd_deg": 1.6,
+        "final_pitch_relax_max_rate_deg_s": 0.45
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "name": "g035_diagnostic_clean_near_path_closed_loop_approach_v1",
+    "random_seed": 2026071935,
+    "diagnostic_only": true,
+    "dataset_layer": "diagnostic_only",
+    "source_scenario": "tz_five_group_pilot40_v1_train_0000",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 8.8,
+    "lateral_offset_nm": 0.0,
+    "intercept_angle_deg": 0.0,
+    "spawn_altitude_bias_m": 0.0,
+    "altitude_error_m": 0.0,
+    "initial_pitch_deg": -0.5,
+    "initial_roll_deg": 0.0,
+    "initial_vertical_speed_mps": -4.0,
+    "post_spawn_velocity_lock_s": 12.0,
+    "startup_recovery_target_vs_mps": -4.0,
+    "initial_speed_kt": 150.0,
+    "gross_weight_kg": 162614.81636196026,
+    "fuel_total_kg": 42701.31428899916,
+    "cg_offset_m": 0.044879894612428056,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 30.0,
+    "settle_throttle_norm": 0.22,
+    "weather": {
+      "wind_dir_deg": 75.079,
+      "wind_speed_kt": 0.0,
+      "gust_kt": 0.0,
+      "turbulence": 0.0
+    },
+    "faults": {
+      "enabled": []
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "fault_category": "nominal",
+    "dataset_role": "closed_loop_vertical_energy_diagnostic",
+    "expected_controller_response": "capture_normal_approach_then_run_one_admitted_short_signed_pitch_target_pulse",
+    "diagnostic_rationale": "This is a separately declared near-path operating point. Its flight-path reference is calibrated separately from clean ILS-centred telemetry; spawn altitude remains physically unmodified. It remains diagnostic-only and cannot create a PID label or profile promotion.",
+    "evaluation_scope": "approach_to_threshold"
+  }
+]

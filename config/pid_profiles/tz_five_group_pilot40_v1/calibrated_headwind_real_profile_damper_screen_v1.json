@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only paired steady-headwind screen: add a bounded real-profile vertical-speed damper for the observed 8-12 m high-path residual while retaining the anti-hunt damping profile.",
+  "base_profile": "calibrated_headwind_real_profile_damper",
+  "profiles": [
+    {
+      "name": "calibrated_headwind_real_profile_damper",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Relative to calibrated_headwind_vertical_damping, adds only a physical high-path vertical-speed damper. It may engage inside 5 km only while unbiased geometric error is -8 to -20 m, IAS is at least 70 m/s, and sink is no steeper than 4.1 m/s; it asks for at most -4.8 m/s, limits pitch to -2.5 deg, and caps throttle at 0.10. No lateral, speed target, flap/gear, fault, flare, touchdown, rollout, routing, or acceptance changes.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "glideslope_vs_gain": 0.9,
+        "pitch_rate_damping_gain": 0.32,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.2,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.5,
+        "real_profile_vs_damper_distance_m": 5000.0,
+        "real_profile_vs_damper_min_error_m": -20.0,
+        "real_profile_vs_damper_max_error_m": -8.0,
+        "real_profile_vs_damper_min_ias_mps": 70.0,
+        "real_profile_vs_damper_activate_vs_mps": -4.1,
+        "real_profile_vs_damper_target_vs_mps": -4.8,
+        "real_profile_vs_damper_pitch_ceiling_deg": -2.5,
+        "real_profile_vs_damper_max_throttle": 0.1,
+        "real_profile_vs_damper_airbrake_cmd_mm": 0.0
+      }
+    }
+  ]
+}

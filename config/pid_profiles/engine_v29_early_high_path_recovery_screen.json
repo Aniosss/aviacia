@@ -1,0 +1,11 @@
+{
+  "description": "Diagnostic-only screen for earlier bounded engine high-path recovery. It retains V28 sink-guard limits and changes only the recovery activation distance from 9 km to 14 km so high geometric error is corrected before final approach.",
+  "profiles": [
+    {
+      "name": "engine_v29_early_high_path_recovery",
+      "config": "config/pid_profiles/engine_v29_early_high_path_recovery.json",
+      "diagnostic_only": true,
+      "notes": "V28 sink guard with 14 km high-path recovery activation; descent and pitch-assist bounds remain unchanged."
+    }
+  ]
+}

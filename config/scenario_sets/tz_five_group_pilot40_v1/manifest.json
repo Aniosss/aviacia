@@ -1,0 +1,96 @@
+{
+  "name": "tz_five_group_pilot40_v1",
+  "dataset_tier": "pilot_validation",
+  "created_utc": "2026-07-16T16:19:57.884161+00:00",
+  "generation_seed": 2026071601,
+  "target_measured_outcomes": 40,
+  "scope": {
+    "fault_groups": [
+      "gear",
+      "stabilizer",
+      "engine",
+      "nose_gear",
+      "reverse"
+    ],
+    "excluded": [
+      "ILS validity failures",
+      "LOC/GS bias or invalidity",
+      "sensor fault labels"
+    ],
+    "ils_role": "guidance_only"
+  },
+  "weather_envelope": {
+    "steady_wind_kt": [
+      0,
+      15
+    ],
+    "crosswind_kt_max": 12,
+    "gust_kt_max": 5,
+    "allowed_directions": [
+      "headwind",
+      "left_crosswind",
+      "right_crosswind"
+    ],
+    "tailwind": "excluded"
+  },
+  "baseline": {
+    "snapshot": "baselines\\xppython_udp_uuee06r_ils_strict_20260710",
+    "controller_config": "baselines\\xppython_udp_uuee06r_ils_strict_20260710\\config\\pid_ils_strict.json",
+    "bridge_runtime_profile": "baselines\\xppython_udp_uuee06r_ils_strict_20260710\\plugin\\PI_ISMPU_UDP_Bridge.runtime_compat.json",
+    "sha256": {
+      "manifest": "256f9b6b6749f15673312076e89fbd156a3d7ddef0e17be2c0a35d30b61dffa6",
+      "scenario": "264380771050e264de9ff6e5743fc0721d7f325fa5f251a58c1df59ff076af9b",
+      "controller_config": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d",
+      "bridge_runtime_profile": "b7c78e6718483c90e8f58e2e98dd1bb89cf50acd206057aeebf972e8e4c4956f"
+    }
+  },
+  "runtime_contract": {
+    "required_for_live_collection": true,
+    "runtime_profile_application_requires_explicit_reload_authorization": true,
+    "xplane_reboot_allowed": false
+  },
+  "splits": {
+    "train": {
+      "file": "train.json",
+      "count": 27
+    },
+    "validation": {
+      "file": "validation.json",
+      "count": 6
+    },
+    "test": {
+      "file": "test.json",
+      "count": 7
+    }
+  },
+  "all": {
+    "file": "all.json",
+    "count": 40
+  },
+  "provenance": {
+    "file": "provenance.json",
+    "count": 40
+  },
+  "profile_contract": {
+    "routing_manifest": "config/pid_profiles/tz_five_group_pilot40_v1/profile_routing.json",
+    "candidate_library": "config/pid_profiles/tz_five_group_pilot40_v1/candidate_library.json",
+    "unique_pid_profile_count": 4,
+    "nominal": "baseline_frozen_identity",
+    "engine": "one bounded engine profile or mild/severe pair after staged selection",
+    "stabilizer": "one bounded stabilizer profile after staged selection",
+    "gear": "shield_only_before_touchdown",
+    "nose_gear": "rollout_safety_only",
+    "reverse": "rollout_safety_only"
+  },
+  "admission_contract": {
+    "classical_pid_is_live_controller": true,
+    "positive_pid_labels_only_for": [
+      "nominal",
+      "engine",
+      "stabilizer"
+    ],
+    "final_profile_promotion": "three independent strict 1x replicas",
+    "test_is_frozen_from_optimizer_and_training": true,
+    "planned_is_not_measured": true
+  }
+}

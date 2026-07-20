@@ -1,0 +1,23 @@
+{
+  "description": "Diagnostic-only follow-up to V42 after live actuator feedback confirmed that XPPython executes pitch commands correctly and yoke saturation occurs only during STARTUP_STABILIZE. This screen changes only the bounded post-teleport recovery configuration and the bridge's bounded pitch-sidestick servo envelope; every in-flight PID, approach geometry, energy setting, and safety threshold remains V42.",
+  "profiles": [
+    {
+      "name": "engine_v47_soft_startup_recovery",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_capture_release_distance_m": 8500.0,
+        "plugin.max_yoke_pitch_ratio": 0.45,
+        "plugin.max_yoke_pitch_rate_per_s": 0.35,
+        "collection_startup_recovery.startup_command_stabilize_target_vs_mps": -2.0,
+        "collection_startup_recovery.startup_command_stabilize_vs_gain_deg_per_mps": 0.45,
+        "collection_startup_recovery.startup_command_stabilize_pitch_rate_damping_gain": 0.16,
+        "collection_startup_recovery.startup_command_stabilize_overshoot_damping_gain": 0.35,
+        "collection_startup_recovery.startup_command_stabilize_min_pitch_deg": -1.0,
+        "collection_startup_recovery.startup_command_stabilize_max_pitch_deg": 6.5
+      },
+      "diagnostic_only": true,
+      "notes": "Aims to remove V42 startup yoke saturation through a bounded inner pitch-sidestick envelope while retaining bounded sink recovery. It cannot become a training label unless a separate strict three-replica acceptance validation succeeds."
+    }
+  ]
+}

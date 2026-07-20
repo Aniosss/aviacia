@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "purpose": "Record the shared early-final-axis repair for left mild engine asymmetry. This is a candidate only: it must pass an identical three-replica batch on a second independent left-engine seed before profile promotion.",
+  "scope": {
+    "fault_group": "engine_asymmetry",
+    "severity_band": "mild",
+    "engine_asymmetry_side": "left",
+    "engine_asymmetry_ratio_range": [0.08, 0.112],
+    "evaluation_scope": "approach_and_first_touchdown_only",
+    "simulation_speed": 1
+  },
+  "selection_contract": {
+    "require_strict_tz": true,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "requires_three_replicas_per_seed": true,
+    "requires_two_independent_seeds": true,
+    "requires_byte_identical_immutable_config": true,
+    "per_scenario_pid_forbidden": true,
+    "live_neural_switching_allowed": false,
+    "library_route_status": "coverage_rejected"
+  },
+  "candidate": {
+    "candidate_id": "engine_asymmetry_mild_early_axis_v1",
+    "source_profiles": {
+      "tz_three_group_pilot40_v3_engine_calibrated_train_0018": "engine_mild_left_axis_10500_wide_gate_blend70",
+      "tz_three_group_pilot40_v3_engine_calibrated_train_0022": "engine_asymmetry_mild_early_axis_v1"
+    },
+    "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_early_axis_candidate.json",
+    "config_sha256": "163a99a592458a8e26b61964d9e1522b69dd7fd95272e53c0a45e228b1852b06",
+    "fixed_overrides": {
+      "final_axis_convergence_distance_m": 10500.0,
+      "final_axis_convergence_max_lateral_m": 260.0,
+      "final_axis_convergence_heading_error_deg": 6.0,
+      "final_axis_convergence_blend_weight": 0.7
+    },
+    "requires_reference_agreement": true,
+    "live_switching_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_early_axis_v1",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_early_axis_candidate.json",
+      "notes": "Fixed early final-axis candidate; no scenario-local overrides."
+    }
+  ],
+  "source_evidence": [
+    {
+      "profile_results": "runs/g011_engine_mild_left_early_axis_0018_3x_live_20260715/sweep/profile_results.json",
+      "scenario": "tz_three_group_pilot40_v3_engine_calibrated_train_0018",
+      "random_seed": 2026071319,
+      "accepted_replicas": 3,
+      "reference_agreement_failures": 0
+    },
+    {
+      "profile_results": "runs/g011_engine_mild_early_axis_0022_3x_live_20260715/sweep/profile_results.json",
+      "scenario": "tz_three_group_pilot40_v3_engine_calibrated_train_0022",
+      "random_seed": 2026071323,
+      "accepted_replicas": 3,
+      "reference_agreement_failures": 0
+    }
+  ],
+  "coverage_validation": {
+    "status": "rejected",
+    "profile_results": "runs/g011_validation_engine_0004_early_axis_3x_20260715/sweep/profile_results.json",
+    "scenario": "tz_three_group_pilot40_v3_engine_calibrated_validation_0004",
+    "random_seed": 2026071332,
+    "replicas_requested": 3,
+    "accepted_replicas": 0,
+    "rejection_reason": "controller_abort:unstable_lateral_deviation",
+    "representative_abort_distance_to_threshold_m": 5289.3,
+    "representative_abort_lateral_deviation_m": -49.0,
+    "notes": "Independent validation is evidence only. It must not tune, route, or replace this fixed candidate."
+  }
+}

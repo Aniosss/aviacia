@@ -1,0 +1,41 @@
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PROFILE = (
+    ROOT
+    / "config"
+    / "pid_profiles"
+    / "tz_five_group_pilot40_v1"
+    / "reduced_crosswind_vs_integral_early_window_screen_v5.json"
+)
+
+
+class ReducedCrosswindVsIntegralEarlyWindowV5ScreenTests(unittest.TestCase):
+    def test_screen_changes_only_integral_start_distance(self) -> None:
+        payload = json.loads(PROFILE.read_text(encoding="utf-8"))
+        profile = payload["profiles"][0]
+
+        self.assertTrue(profile["diagnostic_only"])
+        self.assertFalse(payload["selection_contract"]["training_label_allowed"])
+        self.assertFalse(payload["selection_contract"]["library_promotion_allowed"])
+        self.assertEqual(
+            profile["overrides"],
+            {
+                "approach_vs_integral_enabled": True,
+                "approach_vs_integral_start_distance_m": 6000.0,
+                "approach_vs_integral_stop_distance_m": 100.0,
+                "approach_vs_integral_gain_deg_per_m": 0.025,
+                "approach_vs_integral_limit_m": 18.0,
+                "approach_vs_integral_max_abs_pitch_deg": 0.45,
+                "approach_vs_integral_deadband_mps": 0.08,
+            },
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

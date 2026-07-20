@@ -1,0 +1,41 @@
+{
+  "name": "xppython_06r_pid_v2_extended_validation",
+  "created_local": "2026-07-01",
+  "source_pool": "config/scenario_sets/xppython_06r_quality_v1",
+  "controller_config": "config/ismpu_bridge_06r_smooth_glideslope_optimized.json",
+  "count": 24,
+  "categories": {
+    "clean": 4,
+    "weather_mass_speed_offset": 4,
+    "stable_weather_mass_speed_offset": 4,
+    "engine_asymmetry": 4,
+    "sensor_bias_noise": 4,
+    "large_lateral_offset_holdout": 4
+  },
+  "scenario_names": [
+    "xppython_06r_quality_v1_clean_baseline_0000",
+    "xppython_06r_quality_v1_clean_baseline_0001",
+    "xppython_06r_quality_v1_clean_baseline_0002",
+    "xppython_06r_quality_v1_clean_baseline_0003",
+    "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0019",
+    "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0081",
+    "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0070",
+    "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0083",
+    "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0016",
+    "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0017",
+    "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0018",
+    "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0019",
+    "xppython_06r_quality_v1_single_approach_faults_0000",
+    "xppython_06r_quality_v1_single_approach_faults_0007",
+    "xppython_06r_quality_v1_single_approach_faults_0014",
+    "xppython_06r_quality_v1_single_approach_faults_0021",
+    "xppython_06r_quality_v1_single_approach_faults_0001",
+    "xppython_06r_quality_v1_single_approach_faults_0008",
+    "xppython_06r_quality_v1_single_approach_faults_0015",
+    "xppython_06r_quality_v1_single_approach_faults_0022",
+    "xppython_06r_quality_v1_holdout_unseen_0004",
+    "xppython_06r_quality_v1_holdout_unseen_0001",
+    "xppython_06r_quality_v1_holdout_unseen_0002",
+    "xppython_06r_quality_v1_holdout_unseen_0000"
+  ]
+}

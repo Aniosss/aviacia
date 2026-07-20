@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused diagnostic only: retain V5's bounded above-profile capture and increase only yaw authority for deterministic engine asymmetry after V5 reached acceptable glideslope indication but safety-aborted on heading before the final gate. Baseline safety, lateral, energy, and flare limits remain unchanged.",
+  "routes": [
+    {
+      "id": "engine_yaw_gain_vertical_capture_v6",
+      "match": {
+        "tz_case": "engine_asymmetry"
+      },
+      "base_config": "baselines/xppython_udp_uuee06r_auto_intercept_capture_nominal_20260711/config/pid_ils_auto_intercept_capture.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.26,
+        "rudder_yaw_rate_damping_gain": 0.10,
+        "max_rudder_command_deg": 3.5,
+        "max_rudder_command_rate_deg_s": 2.5,
+        "above_profile_capture_distance_m": 9000.0,
+        "above_profile_capture_error_m": 20.0,
+        "above_profile_capture_min_vs_mps": -6.0,
+        "above_profile_capture_min_ias_mps": 68.0,
+        "above_profile_capture_target_vs_mps": -5.6,
+        "above_profile_capture_max_descent_mps": 6.0,
+        "above_profile_capture_max_throttle": 0.1,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -3.0
+      }
+    }
+  ]
+}

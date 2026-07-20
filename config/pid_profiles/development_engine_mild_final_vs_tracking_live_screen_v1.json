@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "One development-only response screen after G063 showed a persistent inner VS tracking residual: the final controller requested up to -5.9 m/s while measured vertical speed remained near -4.0 m/s. It retains the measured final raw-ILS authority and changes only the bounded inner VS tracking gain.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": true,
+    "allowed_change_family": "final_ils_gs_to_vs_plus_inner_vs_tracking_only",
+    "reference_agreement_required": true
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_final_vs_tracking_108",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "notes": "G063 response counterfactual. It keeps all sink, pitch, rate, flare, geometry, speed, and actuator limits frozen.",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "overrides": {
+        "glideslope_vs_error_gain_near_mps_per_dot": 1.7,
+        "glideslope_vs_gain": 1.08
+      }
+    }
+  ]
+}

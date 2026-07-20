@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "Short Step 3 PID candidate bank for clean and weather/mass/speed-offset scenarios. It excludes engine/fault-focused lateral authority profiles so nominal labels are selected from general approach behavior instead of fault-specific compensation.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen accepted UUEE 06R v2 baseline."
+    },
+    {
+      "name": "pid_v2_early_guard_soft",
+      "config": "config/pid_profiles/pid_v2_early_guard_soft.json",
+      "notes": "Softer early sink protection while keeping the v2 lateral loop."
+    },
+    {
+      "name": "pid_v2_energy_smooth",
+      "config": "config/pid_profiles/pid_v2_energy_smooth.json",
+      "notes": "Smoother pitch and vertical-speed response for weather/mass/speed variation."
+    },
+    {
+      "name": "pid_v2_capture_guard",
+      "config": "config/pid_profiles/pid_v2_capture_guard.json",
+      "notes": "Stronger geometric capture and below-profile recovery for offset entries."
+    },
+    {
+      "name": "pid_v3_balanced_vertical",
+      "config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Balanced vertical profile candidate from earlier clean probes."
+    }
+  ]
+}

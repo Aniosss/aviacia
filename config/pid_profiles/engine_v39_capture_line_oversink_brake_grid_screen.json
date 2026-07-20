@@ -1,0 +1,41 @@
+{
+  "description": "Diagnostic-only local screen for the V36/V38 capture-line oversink. It removes the physical-line concurrence only after the aircraft is within a very narrow band of the temporary capture line, so the existing bounded sink guard can arrest inertial descent without repeating V34's early high-path activation. All PID gains, energy settings, lateral guidance, command limits, and APPROACH vertical ownership remain unchanged.",
+  "profiles": [
+    {
+      "name": "engine_v39_capture_brake_0m",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_sink_guard_above_line_margin_m": 0.0,
+        "intercept_capture_sink_guard_require_geometric_line": false,
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_vertical_damping_enabled": false
+      },
+      "diagnostic_only": true,
+      "notes": "Existing sink guard may act only once the aircraft reaches or crosses the temporary capture line."
+    },
+    {
+      "name": "engine_v39_capture_brake_2m",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_sink_guard_above_line_margin_m": 2.0,
+        "intercept_capture_sink_guard_require_geometric_line": false,
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_vertical_damping_enabled": false
+      },
+      "diagnostic_only": true,
+      "notes": "Arrests descent only within 2 m above the temporary capture line."
+    },
+    {
+      "name": "engine_v39_capture_brake_4m",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_sink_guard_above_line_margin_m": 4.0,
+        "intercept_capture_sink_guard_require_geometric_line": false,
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_vertical_damping_enabled": false
+      },
+      "diagnostic_only": true,
+      "notes": "Arrests descent only within 4 m above the temporary capture line."
+    }
+  ]
+}

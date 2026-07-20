@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "purpose": "Fast clean/weather-mass-speed screening bank anchored to the frozen UUEE 06R ILS strict baseline. Each candidate changes one bounded behavior only; this bank deliberately excludes the legacy high-gain vertical profiles that produced pitch oscillation in live screening.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "profiles": [
+    {
+      "name": "baseline_ils_strict",
+      "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "Frozen accepted baseline and mandatory comparison candidate."
+    },
+    {
+      "name": "strict_vertical_conservative",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.98,
+        "pitch_attitude_damping_gain": 0.24,
+        "pitch_rate_damping_gain": 0.34,
+        "max_pitch_command_rate_deg_s": 0.72,
+        "max_glideslope_descent_mps": 6.8
+      },
+      "notes": "More vertical damping and slower pitch rate for oscillation-prone clean cases."
+    },
+    {
+      "name": "strict_vertical_damped",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "glideslope_vs_gain": 1.05,
+        "pitch_attitude_damping_gain": 0.20,
+        "pitch_rate_damping_gain": 0.30,
+        "max_pitch_command_rate_deg_s": 0.75
+      },
+      "notes": "Small vertical response increase while keeping the strict baseline damping envelope."
+    },
+    {
+      "name": "strict_lateral_damped",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "localizer_intercept_deg_per_dot": 5.4,
+        "roll_heading_gain": 0.44,
+        "max_roll_command_rate_deg_s": 2.0
+      },
+      "notes": "Reduced turn authority for clean cases with mild wind and lateral overshoot."
+    },
+    {
+      "name": "strict_energy_damped",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "pid.speed.kp": 0.022,
+        "pid.speed.ki": 0.0006,
+        "speed_base_throttle": 0.16,
+        "speedbrake_trigger_mps": 6.0
+      },
+      "notes": "Conservative speed loop for nominal mass and mild-wind energy control."
+    }
+  ]
+}

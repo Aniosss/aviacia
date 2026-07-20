@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only engine-asymmetry vertical anti-hunt screen. It keeps the calibrated rebased K01 adaptive-gain vector fixed and changes only bounded classical pitch damping. It cannot create a Pilot40 label, promote a profile, or change routing.",
+  "base_profile": "engine_mild_k01_rebased_control",
+  "source_k01_config": "config/pid_profiles/tz_five_group_pilot40_v1/calibrated_engine_mild_k01_rebase_v1/configs/frozen_center.json",
+  "profiles": [
+    {
+      "name": "engine_mild_k01_rebased_control",
+      "config": "config/pid_profiles/tz_five_group_pilot40_v1/calibrated_engine_mild_k01_rebase_v1/configs/frozen_center.json",
+      "overrides": {},
+      "diagnostic_only": true,
+      "notes": "Exact rebased K01 control from the measured comparison run."
+    },
+    {
+      "name": "engine_mild_k01_rebased_vertical_damped",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/calibrated_engine_mild_k01_rebase_v1/configs/frozen_center.json",
+      "overrides": {
+        "pitch_rate_damping_gain": 0.4,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "vertical_accel_damping_filter_tau_s": 0.3,
+        "vertical_accel_damping_max_abs_deg": 0.6,
+        "max_pitch_command_rate_deg_s": 0.65
+      },
+      "diagnostic_only": true,
+      "notes": "One bounded shared engine-asymmetry anti-hunt profile. Adaptive K01, lateral, speed, ILS geometry, flare, rollout, and fault settings remain unchanged."
+    }
+  ],
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "screening_replicas": 1,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "engine_asymmetry",
+    "tunable_pid_parameter_count": 0,
+    "diagnostic_only": true,
+    "measured_telemetry_required": true,
+    "live_switching_allowed": false
+  }
+}

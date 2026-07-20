@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Run the already admitted immutable severe engine K04 profile on independent strict validation or train seeds. This manifest has one profile and cannot tune or switch it during flight.",
+  "base_profile": "engine_asymmetry_severe_k04_smooth_guard_v1",
+  "profiles": [
+    {
+      "name": "engine_asymmetry_severe_k04_smooth_guard_v1",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_severe_k04_smooth_guard.json",
+      "notes": "Byte-identical immutable severe-engine profile. Candidate selection remains offline and all three strict replicas must pass before a label is emitted.",
+      "adaptive_gain_vector": {
+        "localizer_intercept_gain": 0.7720870239621515,
+        "geometric_lateral_gain": 1.1261223965402116,
+        "roll_heading_gain": 1.048815887182807,
+        "glideslope_error_gain": 0.9453522541891766,
+        "geometric_profile_gain": 0.8627548217500216,
+        "vertical_speed_tracking_gain": 1.1818624699671276,
+        "speed_pid_kp": 0.9399709774528759,
+        "speed_pid_ki": 1.0646980547071905,
+        "speedbrake_authority": 1.0537267203034641
+      }
+    }
+  ]
+}

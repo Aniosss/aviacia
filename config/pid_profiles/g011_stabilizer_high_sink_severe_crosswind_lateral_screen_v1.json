@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only lateral capture screen for the severe stabilizer-bias crosswind training case after the high-sink vertical schedule passed headwind and calm sentinels. It changes no vertical, speed, fault, reference, flare, rollout, or acceptance setting.",
+  "base_profile": "bounded_k_04",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true
+  },
+  "profiles": [
+    {
+      "name": "k04_high_sink_early_axis_lateral",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_stabilizer_severe_crosswind_lateral_only",
+      "notes": "Enables the bounded final-axis director before a severe crosswind residual reaches the 90 m legacy lateral gate. Its authority remains below the 18 deg global intercept cap and leaves the high-sink vertical schedule unchanged.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "max_pitch_command_rate_deg_s": 0.55,
+        "final_axis_convergence_distance_m": 15000.0,
+        "final_axis_convergence_max_lateral_m": 250.0,
+        "final_axis_convergence_heading_error_deg": 8.0,
+        "final_axis_convergence_gain_deg_per_m": 0.033,
+        "final_axis_convergence_max_correction_deg": 4.5,
+        "final_axis_convergence_blend_weight": 0.62
+      }
+    },
+    {
+      "name": "k04_high_sink_early_axis_closure_boost",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_stabilizer_severe_crosswind_lateral_closure_only",
+      "notes": "The same bounded early final-axis director with a small rate-limited closure boost when a large cross-track error is closing too slowly. The boost never changes pitch, throttle, fault injection, or the reference path.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "max_pitch_command_rate_deg_s": 0.55,
+        "final_axis_convergence_distance_m": 15000.0,
+        "final_axis_convergence_max_lateral_m": 250.0,
+        "final_axis_convergence_heading_error_deg": 8.0,
+        "final_axis_convergence_gain_deg_per_m": 0.033,
+        "final_axis_convergence_max_correction_deg": 4.5,
+        "final_axis_convergence_blend_weight": 0.62,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 12.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 8.0,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.6,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.3,
+        "final_axis_convergence_closure_boost_deg": 0.3,
+        "final_axis_convergence_closure_boost_near_deg": 0.45
+      }
+    },
+    {
+      "name": "k04_high_sink_early_axis_strong",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_stabilizer_severe_crosswind_strong_axis_only",
+      "notes": "A single bounded escalation after the 4.5 deg early-axis director proved too slow: permits at most 7 deg lateral interception while the global 18 deg cap, roll limit, vertical schedule, and every safety shield remain unchanged.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "max_pitch_command_rate_deg_s": 0.55,
+        "final_axis_convergence_distance_m": 15000.0,
+        "final_axis_convergence_max_lateral_m": 250.0,
+        "final_axis_convergence_heading_error_deg": 8.0,
+        "final_axis_convergence_gain_deg_per_m": 0.05,
+        "final_axis_convergence_max_correction_deg": 7.0,
+        "final_axis_convergence_blend_weight": 0.72,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 12.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 8.0,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.7,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.3,
+        "final_axis_convergence_closure_boost_deg": 0.35,
+        "final_axis_convergence_closure_boost_near_deg": 0.5
+      }
+    }
+  ]
+}

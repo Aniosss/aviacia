@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "purpose": "Single-replica diagnostic smoke of bounded final-approach VS integral correction after G134 passed smoothness but failed RA100 ILS agreement. It is excluded from dataset admission and baseline promotion.",
+  "base_profile": "k12_integral_headwind_smoke",
+  "selection_contract": {
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "requires_reference_agreement": false
+  },
+  "profiles": [
+    {
+      "name": "k12_integral_headwind_smoke",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "notes": "G135 bounded live smoke after G134: smooth K12 outer loop with only a clipped 6-1 km VS tracking integral.",
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55,
+        "approach_vs_integral_enabled": true,
+        "approach_vs_integral_start_distance_m": 6000.0,
+        "approach_vs_integral_stop_distance_m": 1000.0,
+        "approach_vs_integral_gain_deg_per_m": 0.08,
+        "approach_vs_integral_limit_m": 6.0,
+        "approach_vs_integral_max_abs_pitch_deg": 0.45,
+        "approach_vs_integral_deadband_mps": 0.2
+      }
+    }
+  ]
+}

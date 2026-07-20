@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only terminal vertical screen after v23 made lateral capture reproducible but one right-direction replica diverged in raw ILS GS only below 100 m radio altitude. The candidate preserves the v23 lateral envelope and all PID/energy terms; it raises only the existing scheduled ILS blend from 0.08 to 0.11 inside the final 900 m.",
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_crosswind_v23_early_axis_control",
+      "config": "runs/g011_engine_mild_crosswind_lateral_v23_train_3x_20260716/sweep/profile_configs/engine_mild_crosswind_v23_early_axis.json",
+      "diagnostic_only": true,
+      "notes": "Exact materialized v23 candidate, retained as a terminal-reference control.",
+      "overrides": {}
+    },
+    {
+      "name": "engine_mild_crosswind_v24_terminal_ils011",
+      "base_config": "runs/g011_engine_mild_crosswind_lateral_v23_train_3x_20260716/sweep/profile_configs/engine_mild_crosswind_v23_early_axis.json",
+      "diagnostic_only": true,
+      "notes": "Only an opt-in late-final reference blend. The global 0.08 blend remains unchanged outside 900 m; the terminal blend ramps smoothly to 0.11 by 250 m. No PID, speed, throttle, lateral, flare, rollout, fault, or acceptance property changes.",
+      "overrides": {
+        "geometric_profile_ils_final_blend": 0.11,
+        "geometric_profile_ils_final_blend_start_distance_m": 900.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 250.0
+      }
+    }
+  ]
+}

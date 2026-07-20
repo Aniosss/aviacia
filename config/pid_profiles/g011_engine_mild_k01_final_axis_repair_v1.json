@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only bounded final-axis screen for the medium right-engine asymmetry case after immutable K01 missed the 30 m airborne XTE gate by 0.2-0.7 m. This is not a PID label or library promotion.",
+  "base_profile": "engine_mild_k01_control",
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "per_scenario_pid_forbidden": true,
+    "allowed_override_fields": [
+      "final_axis_convergence_latch_capture_lateral_m",
+      "final_axis_convergence_latch_release_lateral_m",
+      "final_axis_convergence_latched_max_correction_deg",
+      "final_axis_convergence_latched_blend_weight",
+      "final_axis_convergence_closure_boost_min_lateral_m"
+    ]
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_k01_control",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "notes": "Immutable K01 control profile that produced XTE 5.7/5.2/5.2 m at the strict 30 m gate."
+    },
+    {
+      "name": "engine_mild_k01_latch3",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 12.0
+      },
+      "notes": "Keeps the normal final-axis convergence law active until 3 m instead of 5 m.",
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_mild_k01_latch3_early_boost",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 12.0,
+        "final_axis_convergence_closure_boost_min_lateral_m": 3.0
+      },
+      "notes": "Starts the existing bounded closure boost at 3 m rather than 4 m; no authority limit is increased.",
+      "diagnostic_only": true
+    }
+  ]
+}

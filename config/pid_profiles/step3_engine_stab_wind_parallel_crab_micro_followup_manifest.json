@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "purpose": "Micro follow-up after the broad latch attempt regressed the wind+engine/stab stress case. Keep the previous firm parallel-crab profile as the base and change only the near-centerline/final crab behavior enough to reduce the remaining threshold XTE without widening the final-axis latch.",
+  "base_profile": "pid_engine_stab_parallel_crab_firm_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_parallel_crab_micro_softmin_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_parallel_crab_20260709_n01/profile_configs/pid_engine_stab_parallel_crab_firm_20260709.json",
+      "notes": "Smallest repair: preserve firm convergence/crab windows, but replace the hard 5 deg final-axis hold minimum near 10-20 m XTE with a softer progressive correction.",
+      "overrides": {
+        "final_axis_hold_min_lateral_m": 16.0,
+        "final_axis_hold_min_closure_rate_mps": 2.9,
+        "final_axis_hold_min_correction_deg": 2.8,
+        "final_axis_hold_max_correction_deg": 8.0,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.070,
+        "final_axis_hold_heading_damping_gain": 0.105,
+        "final_axis_hold_near_centerline_max_lateral_m": 30.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.65,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.3,
+        "final_axis_hold_near_centerline_blend_weight": 0.94,
+        "drift_compensation_min_abs_lateral_m": 20.0,
+        "drift_compensation_blend_weight": 0.075,
+        "plugin.max_yoke_roll_ratio": 0.59,
+        "max_roll_command_deg": 13.2,
+        "max_roll_command_rate_deg_s": 2.35
+      }
+    },
+    {
+      "name": "pid_engine_stab_parallel_crab_micro_earlycrab_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_parallel_crab_20260709_n01/profile_configs/pid_engine_stab_parallel_crab_firm_20260709.json",
+      "notes": "Keep the firm final-axis law, but let parallel-crab start a little earlier and at slightly lower XTE so the aircraft does not settle into a runway-parallel offset.",
+      "overrides": {
+        "final_axis_hold_parallel_crab_max_distance_m": 7800.0,
+        "final_axis_hold_parallel_crab_min_lateral_m": 36.0,
+        "final_axis_hold_parallel_crab_max_heading_error_deg": 5.5,
+        "final_axis_hold_parallel_crab_min_closure_rate_mps": 0.55,
+        "final_axis_hold_parallel_crab_min_intercept_deg": 6.6,
+        "final_axis_hold_parallel_crab_max_intercept_deg": 8.8,
+        "final_axis_hold_parallel_crab_lateral_gain_deg_per_m": 0.038,
+        "final_axis_hold_min_lateral_m": 12.0,
+        "final_axis_hold_min_correction_deg": 3.6,
+        "final_axis_hold_heading_damping_gain": 0.10,
+        "final_axis_hold_near_centerline_max_lateral_m": 28.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.70,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.25,
+        "drift_compensation_min_abs_lateral_m": 20.0,
+        "plugin.max_yoke_roll_ratio": 0.60,
+        "max_roll_command_deg": 13.3,
+        "max_roll_command_rate_deg_s": 2.40
+      }
+    },
+    {
+      "name": "pid_engine_stab_parallel_crab_micro_balanced_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_parallel_crab_20260709_n01/profile_configs/pid_engine_stab_parallel_crab_firm_20260709.json",
+      "notes": "Middle candidate: modestly earlier crab plus softened final-axis minimum, leaving firm convergence distance and latched correction untouched.",
+      "overrides": {
+        "final_axis_hold_parallel_crab_max_distance_m": 7400.0,
+        "final_axis_hold_parallel_crab_min_lateral_m": 38.0,
+        "final_axis_hold_parallel_crab_max_heading_error_deg": 5.25,
+        "final_axis_hold_parallel_crab_min_closure_rate_mps": 0.55,
+        "final_axis_hold_parallel_crab_min_intercept_deg": 6.8,
+        "final_axis_hold_parallel_crab_max_intercept_deg": 8.9,
+        "final_axis_hold_parallel_crab_lateral_gain_deg_per_m": 0.039,
+        "final_axis_hold_min_lateral_m": 14.0,
+        "final_axis_hold_min_closure_rate_mps": 3.1,
+        "final_axis_hold_min_correction_deg": 3.2,
+        "final_axis_hold_max_correction_deg": 8.4,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.073,
+        "final_axis_hold_heading_damping_gain": 0.10,
+        "final_axis_hold_near_centerline_max_lateral_m": 29.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.68,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.25,
+        "drift_compensation_min_abs_lateral_m": 20.0,
+        "drift_compensation_blend_weight": 0.075,
+        "plugin.max_yoke_roll_ratio": 0.595,
+        "max_roll_command_deg": 13.25,
+        "max_roll_command_rate_deg_s": 2.38
+      }
+    }
+  ]
+}

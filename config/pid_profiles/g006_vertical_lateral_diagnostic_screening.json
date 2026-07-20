@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic strict-TZ screen for the independent final-axis lateral limitation measured after vertical damping.",
+  "base_profile": "vertical_lateral_diagnostic",
+  "profiles": [
+    {
+      "name": "vertical_lateral_diagnostic",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Offline diagnostic only. The vertical K remains in the allow-list; final-axis fields test whether the measured lateral abort is controllable before any K-contract expansion.",
+      "overrides": {
+        "glideslope_vs_error_gain_mps_per_dot": 0.9375,
+        "glideslope_vs_gain": 0.92,
+        "final_axis_convergence_gain_deg_per_m": 0.06,
+        "final_axis_convergence_near_gain_deg_per_m": 0.085,
+        "final_axis_convergence_max_correction_deg": 3.2,
+        "final_axis_convergence_near_max_correction_deg": 4.0,
+        "final_axis_convergence_blend_weight": 0.7,
+        "final_axis_convergence_near_blend_weight": 0.76,
+        "adaptive_gain_candidate": {
+          "candidate_id": "vertical_damped_k_01",
+          "multipliers": {
+            "localizer_intercept_gain": 1.0,
+            "geometric_lateral_gain": 1.0,
+            "roll_heading_gain": 1.0,
+            "glideslope_error_gain": 0.75,
+            "geometric_profile_gain": 1.0,
+            "vertical_speed_tracking_gain": 0.8,
+            "speed_pid_kp": 1.0,
+            "speed_pid_ki": 1.0,
+            "speedbrake_authority": 1.0
+          },
+          "baseline_sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d",
+          "live_switching_allowed": false
+        }
+      }
+    }
+  ]
+}

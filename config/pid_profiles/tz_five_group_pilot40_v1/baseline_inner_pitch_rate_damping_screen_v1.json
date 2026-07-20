@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only adverse-wind inner-loop screen. It adds bounded Q feedback to the XPPython joystick attitude hold without changing outer guidance, energy, flare, lateral control, faults, or acceptance gates.",
+  "base_profile": "baseline_inner_pitch_rate_kd_003",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_inner_pitch_rate_kd_003",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Changes only bridge inner_pitch_rate_kd from its zero-compatible default to 0.03 ratio per deg/s. A positive aircraft pitch rate subtracts sidestick demand. The frozen outer PID/reference/energy law, trim assist, yoke limits, speed/flare, lateral control, fault behavior, rollout and shields remain unchanged.",
+      "overrides": {
+        "plugin.inner_pitch_rate_kd": 0.03
+      }
+    }
+  ]
+}

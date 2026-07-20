@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only wide-intercept lateral capture screen for the immutable TCH/reference baseline. It enables the existing bounded large-offset lateral state machine when a weather scenario begins beyond the ordinary final-axis capture envelope; it does not change PID gains, ILS/reference geometry, speed/energy control, flare, fault logic, or acceptance thresholds.",
+  "base_profile": "frozen_baseline_midcourse_navdata_tch_soft_flare_screen",
+  "profiles": [
+    {
+      "name": "frozen_baseline_midcourse_navdata_tch_large_offset_lateral_screen",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Carries the source-backed 16.75 m TCH and unchanged soft-flare/geometry-to-ILS handoff from the current baseline. The only lateral behavior change is activation of the pre-existing bounded large-offset capture state machine for the Pilot40 crosswind spawn envelope.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "large_offset_lateral_enabled": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "negative_train_screen_evidence",
+  "created_at": "2026-07-16T00:38:00+03:00",
+  "source_run": "runs/g011_stabilizer_k02_vertical_neighborhood_screen_20260716",
+  "source_profile_results_sha256": "ac02a5e22f5b31637a72737144b7711b8595712bbc4b97ebcf00be23531c32ab",
+  "scenario": "g011_stabilizer_headwind_repair_train_nose_down_moderate",
+  "scenario_role": "train_only_k02_vertical_neighborhood_screen",
+  "selection_contract": {
+    "shared_fault_group": "stabilizer_bias",
+    "tunable_pid_parameter_count": 3,
+    "diagnostic_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true
+  },
+  "candidates": [
+    {
+      "profile": "frozen_center",
+      "result": "rejected",
+      "unsafe_reason": "vertical_oscillation",
+      "duration_s": 128.3,
+      "distance_to_threshold_m": 11497.2,
+      "glideslope_dots": -0.78,
+      "vertical_speed_mps": -1.7,
+      "lateral_deviation_m": 201.7
+    },
+    {
+      "profile": "bounded_k_01",
+      "result": "rejected",
+      "unsafe_reason": "vertical_oscillation",
+      "duration_s": 124.9,
+      "distance_to_threshold_m": 11616.3,
+      "glideslope_dots": -0.804,
+      "vertical_speed_mps": -2.2,
+      "lateral_deviation_m": 208.7
+    },
+    {
+      "profile": "bounded_k_02",
+      "result": "rejected_best_progress_only",
+      "unsafe_reason": "vertical_oscillation",
+      "duration_s": 145.6,
+      "distance_to_threshold_m": 10110.7,
+      "glideslope_dots": -0.492,
+      "vertical_speed_mps": -2.3,
+      "lateral_deviation_m": 51.5
+    },
+    {
+      "profile": "bounded_k_03",
+      "result": "rejected",
+      "unsafe_reason": "vertical_oscillation",
+      "duration_s": 132.4,
+      "distance_to_threshold_m": 11177.3,
+      "glideslope_dots": -0.776,
+      "vertical_speed_mps": -3.8,
+      "lateral_deviation_m": 140.6
+    },
+    {
+      "profile": "bounded_k_04",
+      "result": "rejected",
+      "unsafe_reason": "vertical_oscillation",
+      "duration_s": 130.0,
+      "distance_to_threshold_m": 11328.2,
+      "glideslope_dots": -0.637,
+      "vertical_speed_mps": -2.3,
+      "lateral_deviation_m": 168.4
+    }
+  ],
+  "finding": "The K02 centre did not reproduce its earlier one-run progress and every local three-K variant violated the unchanged vertical-oscillation gate. The offline vertical-term analysis records vertical_accel_damping_gain_deg_per_mps2=0.0 for every candidate and identifies vertical-speed feedback as the dominant varying pitch term. Further random K search is not justified before a separately bounded acceleration-damping diagnostic.",
+  "transaction": {
+    "strict_contract_ok": true,
+    "runtime_restored": true,
+    "reload_after_restore_returncode": 0,
+    "active_runtime_journal": false,
+    "xplane_restarted": false,
+    "tasklist_spawned": false,
+    "windows_console_hidden": true
+  },
+  "admission": {
+    "pid_label": false,
+    "profile_promotion": false,
+    "routing_change": false,
+    "next_action": "screen the immutable K02 centre with a small bounded vertical-acceleration damping set on this train-only scenario; any survivor requires repeat and untouched coverage"
+  }
+}

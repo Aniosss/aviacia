@@ -1,0 +1,24 @@
+{
+  "description": "Diagnostic-only V53 continuation. It retains the validated spawn handoff and bounded high-path recovery authority, but ramps that recovery into APPROACH over distance after the INTERCEPT-to-APPROACH handoff so the two vertical laws cannot create a step command on the transition tick.",
+  "profiles": [
+    {
+      "name": "engine_v55_approach_recovery_blend",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": true,
+        "intercept_capture_high_path_recovery_approach_blend_distance_m": 1200.0,
+        "intercept_capture_release_distance_m": 8500.0,
+        "plugin.max_yoke_pitch_ratio": 0.45,
+        "plugin.max_yoke_pitch_rate_per_s": 0.35,
+        "collection_startup_recovery.startup_command_stabilize_target_vs_mps": -2.0,
+        "collection_startup_recovery.startup_command_stabilize_vs_gain_deg_per_mps": 0.45,
+        "collection_startup_recovery.startup_command_stabilize_pitch_rate_damping_gain": 0.16,
+        "collection_startup_recovery.startup_command_stabilize_overshoot_damping_gain": 0.35,
+        "collection_startup_recovery.startup_command_stabilize_min_pitch_deg": -1.0,
+        "collection_startup_recovery.startup_command_stabilize_max_pitch_deg": 6.5
+      },
+      "diagnostic_only": true,
+      "notes": "V55 changes no PID gain, force limit, fault, or acceptance gate. It changes only recovery-entry scheduling: 0 at APPROACH entry, linearly reaching V53 authority after 1.2 km. It must first complete clean no-fault replicas without excessive pitch saturation before engine-asymmetry screening."
+    }
+  ]
+}

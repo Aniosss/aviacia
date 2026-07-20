@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "purpose": "Remove the V16 vertical phugoid without changing the frozen safety envelope. V16 made the geometric path primary, but a 30-40 m above-path error still added enough descent demand to drive vertical speed past -8 m/s before the delayed airframe response recovered. This profile retains the 3-degree geometry and limited ILS contribution while softening and capping only the geometric error feedback.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "tunable_bounds": {
+    "geometric_profile_vs_gain": [0.01, 0.02],
+    "geometric_profile_vs_correction_limit_mps": [1.2, 2.0],
+    "glideslope_vs_gain": [0.68, 0.82],
+    "pitch_attitude_damping_gain": [0.22, 0.32],
+    "pitch_rate_damping_gain": [0.34, 0.46]
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_vertical_v17_soft_geometry",
+      "base_config": "runs/sweeps/tz_v16_geometry_primary_dryrun_20260710/profile_configs/spawn_capture_vertical_v16_geometry_primary.json",
+      "notes": "At 5.6 km V16 was 33 m above the geometric path and commanded a sharp descent. Its vertical speed reached -8.6 m/s, after which the late pitch recovery produced a climb and a strict safety abort. Keep the nominal 3-degree descent, but reduce geometric error feedback to 0.012 m/s per metre and cap it at 1.5 m/s. The inner vertical-speed gain is lowered and pitch/rate damping is raised. Lateral guidance, energy settings, phase logic, and every abort threshold remain unchanged.",
+      "overrides": {
+        "geometric_profile_vs_gain": 0.012,
+        "geometric_profile_vs_correction_limit_mps": 1.5,
+        "glideslope_vs_gain": 0.72,
+        "pitch_attitude_damping_gain": 0.28,
+        "pitch_rate_damping_gain": 0.42
+      }
+    }
+  ]
+}

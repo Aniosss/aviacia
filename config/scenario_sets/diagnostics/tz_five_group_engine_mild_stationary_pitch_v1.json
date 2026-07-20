@@ -1,0 +1,68 @@
+[
+  {
+    "name": "tz_five_group_engine_mild_stationary_pitch_v1",
+    "random_seed": 2026071717,
+    "diagnostic_only": true,
+    "dataset_layer": "diagnostic_only",
+    "dataset_role": "fault_conditional_stationary_reduced_order_diagnostic",
+    "evaluation_scope": "system_id_diagnostic_only",
+    "source_scenario": "tz_five_group_pilot40_v1_train_0006",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 11.265358010504743,
+    "lateral_offset_nm": 0.0,
+    "intercept_angle_deg": 0.0,
+    "spawn_altitude_bias_m": 0.0,
+    "altitude_error_m": -35.0,
+    "initial_pitch_deg": 4.0,
+    "initial_roll_deg": 0.0,
+    "initial_vertical_speed_mps": -3.8,
+    "post_spawn_velocity_lock_s": 15.0,
+    "startup_recovery_target_vs_mps": -3.8,
+    "initial_speed_kt": 161.62560097348086,
+    "gross_weight_kg": 166397.35994498123,
+    "fuel_total_kg": 35655.08673732777,
+    "cg_offset_m": -0.010758192669433831,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 15.0,
+    "settle_throttle_norm": 0.22,
+    "weather": {
+      "wind_dir_deg": 75.079,
+      "wind_speed_kt": 12.0,
+      "gust_kt": 0.0,
+      "turbulence": 0.0
+    },
+    "faults": {
+      "enabled": [
+        "engine_asymmetry"
+      ],
+      "engine_asymmetry_side": "left",
+      "engine_asymmetry_ratio": 0.096
+    },
+    "fault_category": "engine",
+    "fault_severity_level": "mild",
+    "expected_controller_response": "quasi_stationary_admission_then_held_pre_pulse_post_pitch_measurement",
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "diagnostic_operating_point": {
+      "mode": "trajectory_relative",
+      "lock_duration_s": 15.0,
+      "trajectory_vertical_speed_mps": -3.8,
+      "admission": "controller must independently satisfy the unchanged quasi-stationary pulse gates after the velocity-lock release"
+    },
+    "diagnostic_rationale": "A separately conditioned longitudinal operating point for the unresolved mild left-engine vertical response. It preserves train_0006 mass, speed, flap/gear configuration, steady 12 kt headwind, and engine-asymmetry fault while removing only native turbulence and initial lateral interception. The bounded pulse remains diagnostic-only and cannot become a PID/K label, route, baseline change, or live switching rule."
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only exact-frozen vertical-acceleration damping screen. It tests whether bounded measured-VS acceleration feedback suppresses the observed delayed vertical reversal without changing the frozen outer-VS gain, reference, energy, lateral, safety, fault, or routing laws.",
+  "base_profile": "exact_frozen_vertical_accel_damping_020",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "exact_frozen_vertical_accel_damping_020",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The exact active frozen baseline plus a bounded measured vertical-acceleration damping term. The term is filtered over 0.25 s and clamped to +/-0.50 deg. It does not change glideslope VS gain or any other command-law coordinate.",
+      "overrides": {
+        "vertical_accel_damping_gain_deg_per_mps2": 0.2,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.5
+      }
+    }
+  ]
+}

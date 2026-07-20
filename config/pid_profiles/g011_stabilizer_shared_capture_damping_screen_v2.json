@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only shared stabilizer-bias capture screen. It responds to repeated training and frozen-holdout vertical hunting by reducing only the INTERCEPT altitude loop and enabling the already implemented attitude/rate damping. It does not create a weather-specific controller or a per-scenario PID.",
+  "base_profile": "k04_current_reference",
+  "required_training_suite": "config/scenario_sets/g011_stabilizer_capture_damping_train_v2/suite.json",
+  "required_training_scenarios": [
+    "g011_stabilizer_capture_damping_train_calm_nose_up_mild",
+    "g011_stabilizer_capture_damping_train_headwind_nose_down_moderate",
+    "g011_stabilizer_capture_damping_train_left_crosswind_nose_up_severe"
+  ],
+  "selection_artifact": "scripts/select_shared_pid_profile.py",
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "stabilizer_bias",
+    "tunable_pid_parameter_count": 4
+  },
+  "profiles": [
+    {
+      "name": "k04_current_reference",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Unchanged admitted K04 profile. This provides the same shared-fault-group reference for the controlled screen.",
+      "overrides": {}
+    },
+    {
+      "name": "k04_intercept_soft_damped",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Reduces only the geometric INTERCEPT altitude and vertical-speed feedback and enables bounded attitude/rate damping. The lateral, speed, approach, flare, rollout, fault, and acceptance surfaces remain inherited from K04.",
+      "overrides": {
+        "intercept_vertical_damping_enabled": true,
+        "pitch_attitude_damping_gain": 0.22,
+        "pitch_rate_damping_gain": 0.42,
+        "altitude_hold_kp": 0.01,
+        "altitude_hold_vs_gain": 0.1
+      }
+    },
+    {
+      "name": "k04_intercept_soft_damped_oversink_guard",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Same common damped INTERCEPT loop with the existing bounded oversink guard. The guard only resists sink beyond the five m/s reference; it never increases lateral or energy authority and is not a weather-specific PID setting.",
+      "overrides": {
+        "intercept_vertical_damping_enabled": true,
+        "pitch_attitude_damping_gain": 0.22,
+        "pitch_rate_damping_gain": 0.42,
+        "altitude_hold_kp": 0.01,
+        "altitude_hold_vs_gain": 0.1,
+        "intercept_geometric_oversink_guard_enabled": true,
+        "intercept_geometric_oversink_guard_margin_mps": 0.0,
+        "intercept_geometric_oversink_guard_gain_deg_per_mps": 0.4,
+        "intercept_geometric_oversink_guard_max_pitch_deg": 1.2,
+        "intercept_geometric_oversink_guard_pitch_rate_damping_gain": 0.1,
+        "intercept_geometric_oversink_guard_max_descent_mps": 5.0,
+        "intercept_geometric_oversink_guard_pitch_rate_deg_s": 2.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Diagnostic-only V37 screen for the measured INTERCEPT oversink. It keeps V36's single vertical owner after APPROACH handoff and enables the existing pitch-attitude/pitch-rate damping during INTERCEPT capture geometry.",
+  "profiles": [
+    {
+      "name": "engine_v37_intercept_vertical_damping",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_sink_guard_above_line_margin_m": 12.0,
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_vertical_damping_enabled": true
+      },
+      "diagnostic_only": true,
+      "notes": "V36 showed capture oversink to -8.4 m/s while the temporary intercept profile requested -4.6 m/s and had no attitude/rate damping. This toggles only the existing damping branch; no trajectory, speed, or lateral gain changes are included."
+    }
+  ]
+}

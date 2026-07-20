@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "g011_frozen_heldout_non_admission",
+  "scenario_name": "tz_three_group_pilot40_v4_bounded_holdout_test_0006",
+  "scenario_set": "config/scenario_sets/tz_three_group_pilot40_v9_engine_fail_left_holdout_replacement",
+  "dataset_split": "test",
+  "fault_group": "engine",
+  "faults": {
+    "enabled": ["engine_asymmetry"],
+    "engine_asymmetry_side": "left",
+    "engine_asymmetry_ratio": 0.1824
+  },
+  "profile": "engine_asymmetry_severe_k04_smooth_guard_v1",
+  "evaluation_contract": {
+    "frozen_heldout": true,
+    "replicates_requested": 3,
+    "screening_replicates": 0,
+    "strict_tz_required": true,
+    "post_spawn_max_lateral_offset_error_m": 100,
+    "post_spawn_tail_max_abs_vs_mps": 4.5,
+    "optimization_or_training_allowed": false
+  },
+  "result": {
+    "verdict": "three_replica_vertical_oscillation_safe_abort",
+    "replicas": [
+      {"replica_index": 1, "duration_s": 74.4, "post_spawn_precheck_ok": true, "tail_max_abs_vs_mps": 4.1},
+      {"replica_index": 2, "duration_s": 78.4, "post_spawn_precheck_ok": true, "tail_max_abs_vs_mps": 3.9},
+      {"replica_index": 3, "duration_s": 74.7, "post_spawn_precheck_ok": true, "tail_max_abs_vs_mps": 3.7}
+    ],
+    "violations": ["vertical_oscillation"]
+  },
+  "evidence": {
+    "strict_contract": "runs/g011_v9_test_engine_unseen_high_full3_retry4_strict_after_stable_tail_fix_20260716/strict_sweep_contract.json",
+    "profile_results": "runs/g011_v9_test_engine_unseen_high_full3_retry4_strict_after_stable_tail_fix_20260716/sweep/profile_results.json",
+    "profile_results_sha256": "dba8c6a54de382ee3c00994a03531d04c1f28d3a8c6cc75119d354a4eee4d83d"
+  },
+  "runtime_integrity": {
+    "runtime_profile_applied": true,
+    "runtime_profile_restored": true,
+    "reload_after_restore_returncode": 0,
+    "xplane_restarted": false
+  },
+  "provenance": {
+    "excluded_from_pid_k_regression": true,
+    "excluded_from_profile_selection": true,
+    "excluded_from_pilot_measured_outcome_count": true,
+    "replacement_required": true
+  }
+}

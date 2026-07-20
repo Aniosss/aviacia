@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "purpose": "0046 weather/mass/speed/offset acceptance micro-sweep. Previous live batch reached threshold with 11-13 m lateral error, so this bank only nudges final-axis/course convergence around the two best profiles.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen accepted baseline for comparison."
+    },
+    {
+      "name": "pid_weather_axis_course_balanced46_axis_plus",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260708_142206_s000_n01/profile_configs/pid_weather_axis_course_balanced46.json",
+      "notes": "Small extra near-threshold axis pull over the best-score 0046 candidate.",
+      "overrides": {
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.052,
+        "final_course_hold_near_heading_error_gain": 0.02,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 1.05,
+        "final_course_hold_near_max_correction_deg": 4.0,
+        "final_course_hold_near_blend_weight": 0.72,
+        "final_axis_convergence_gain_deg_per_m": 0.062,
+        "final_axis_convergence_max_correction_deg": 3.1,
+        "final_axis_convergence_blend_weight": 0.66,
+        "final_axis_convergence_near_gain_deg_per_m": 0.115,
+        "final_axis_convergence_near_max_correction_deg": 4.45,
+        "final_axis_convergence_near_blend_weight": 0.84,
+        "max_roll_command_rate_deg_s": 2.55
+      }
+    },
+    {
+      "name": "pid_weather_axis_conv_firm46_micro_axis",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260708_142206_s000_n01/profile_configs/pid_weather_axis_conv_firm46.json",
+      "notes": "Micro increase over the best lateral-threshold 0046 candidate, targeting <=10 m lateral without changing vertical/speed policy.",
+      "overrides": {
+        "final_axis_convergence_gain_deg_per_m": 0.076,
+        "final_axis_convergence_max_correction_deg": 3.75,
+        "final_axis_convergence_blend_weight": 0.72,
+        "final_axis_convergence_near_gain_deg_per_m": 0.132,
+        "final_axis_convergence_near_max_correction_deg": 5.2,
+        "final_axis_convergence_near_blend_weight": 0.88,
+        "geometric_lateral_localizer_trim_deg_per_dot": 0.5,
+        "geometric_lateral_localizer_trim_max_deg": 1.55,
+        "max_roll_command_rate_deg_s": 2.65
+      }
+    },
+    {
+      "name": "pid_weather_axis_conv_firm46_course_blend",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260708_142206_s000_n01/profile_configs/pid_weather_axis_conv_firm46.json",
+      "notes": "Adds a restrained course-hold layer to conv_firm46, aiming to remove the last meter or two of parallel offset.",
+      "overrides": {
+        "final_course_hold_enabled": true,
+        "final_course_hold_distance_m": 7000.0,
+        "final_course_hold_lateral_m": 90.0,
+        "final_course_hold_hdef_dots": 0.55,
+        "final_course_hold_heading_error_deg": 4.0,
+        "final_course_hold_lateral_gain_deg_per_m": 0.022,
+        "final_course_hold_heading_error_gain": 0.01,
+        "final_course_hold_localizer_gain_deg_per_dot": 0.45,
+        "final_course_hold_max_correction_deg": 2.0,
+        "final_course_hold_blend_weight": 0.36,
+        "final_course_hold_shape_start_distance_m": 3300.0,
+        "final_course_hold_shape_full_distance_m": 850.0,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.04,
+        "final_course_hold_near_heading_error_gain": 0.014,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 0.75,
+        "final_course_hold_near_max_correction_deg": 3.0,
+        "final_course_hold_near_blend_weight": 0.58,
+        "final_course_hold_preserve_converging_geometry": true,
+        "final_axis_convergence_near_gain_deg_per_m": 0.125,
+        "final_axis_convergence_near_max_correction_deg": 5.0,
+        "final_axis_convergence_near_blend_weight": 0.86
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "purpose": "Targeted Step 3 repair bank for clean/weather-mass-speed-offset scenarios where v3 has good lateral capture but crosses the threshold high or starts a vertical climb. The candidates stay around pid_v3_balanced_vertical and vary late descent authority, final above-profile guards, climb limits, damping, and drag/energy behavior.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen accepted UUEE 06R v2 baseline; kept for correction deltas and fallback comparison."
+    },
+    {
+      "name": "pid_v3_balanced_vertical",
+      "config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Best latest no-fault/weather-mass-speed-offset candidate: good lateral/heading, but still crosses high on the real geometric profile."
+    },
+    {
+      "name": "pid_clean_v3_late_lower_soft",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -32.0,
+        "geometric_profile_vs_gain": 0.056,
+        "geometric_profile_vs_correction_limit_mps": 7.2,
+        "final_above_profile_guard_distance_m": 7500.0,
+        "final_above_profile_guard_error_m": 22.0,
+        "final_above_profile_target_vs_mps": -5.6,
+        "max_glideslope_descent_mps": 6.5,
+        "max_glideslope_climb_mps": 0.8,
+        "final_below_profile_guard_error_m": 24.0,
+        "final_below_profile_min_vs_mps": 0.2,
+        "max_pitch_command_rate_deg_s": 2.0
+      },
+      "notes": "Small reference lowering plus a late above-profile guard; should reduce high threshold crossing without creating a dive."
+    },
+    {
+      "name": "pid_clean_v3_late_lower_medium",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -38.0,
+        "geometric_profile_vs_gain": 0.06,
+        "geometric_profile_vs_correction_limit_mps": 7.5,
+        "final_above_profile_guard_distance_m": 9500.0,
+        "final_above_profile_guard_error_m": 18.0,
+        "final_above_profile_target_vs_mps": -6.0,
+        "max_glideslope_descent_mps": 6.8,
+        "max_glideslope_climb_mps": 0.65,
+        "glideslope_vs_gain": 2.2,
+        "final_below_profile_guard_error_m": 22.0,
+        "final_below_profile_min_vs_mps": 0.1,
+        "max_pitch_command_rate_deg_s": 2.05
+      },
+      "notes": "Main candidate for v3 high-threshold cases: earlier final correction with bounded climb and near-v3 damping."
+    },
+    {
+      "name": "pid_clean_v3_late_lower_damped",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -44.0,
+        "geometric_profile_vs_gain": 0.063,
+        "geometric_profile_vs_correction_limit_mps": 7.8,
+        "final_above_profile_guard_distance_m": 11000.0,
+        "final_above_profile_guard_error_m": 15.0,
+        "final_above_profile_target_vs_mps": -6.25,
+        "max_glideslope_descent_mps": 7.0,
+        "max_glideslope_climb_mps": 0.55,
+        "glideslope_vs_gain": 2.15,
+        "pitch_attitude_damping_gain": 0.085,
+        "pitch_rate_damping_gain": 0.135,
+        "final_below_profile_guard_error_m": 20.0,
+        "final_below_profile_min_vs_mps": 0.0,
+        "max_pitch_command_rate_deg_s": 1.85
+      },
+      "notes": "Stronger path lowering but with extra damping and slower pitch-rate to avoid the up/down oscillation seen in live checks."
+    },
+    {
+      "name": "pid_clean_v3_anti_climb_hold",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -36.0,
+        "geometric_profile_vs_gain": 0.058,
+        "geometric_profile_vs_correction_limit_mps": 7.4,
+        "final_above_profile_guard_distance_m": 10000.0,
+        "final_above_profile_guard_error_m": 18.0,
+        "final_above_profile_target_vs_mps": -5.9,
+        "max_glideslope_descent_mps": 6.6,
+        "max_glideslope_climb_mps": 0.35,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": 0.0,
+        "altitude_priority_min_throttle": 0.18,
+        "max_pitch_command_rate_deg_s": 1.9
+      },
+      "notes": "Tests whether the late miss is mainly caused by unwanted climb/level-off near final rather than lack of descent authority."
+    },
+    {
+      "name": "pid_clean_v3_energy_drag_trim",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -36.0,
+        "geometric_profile_vs_gain": 0.058,
+        "geometric_profile_vs_correction_limit_mps": 7.4,
+        "final_above_profile_guard_distance_m": 9000.0,
+        "final_above_profile_guard_error_m": 18.0,
+        "final_above_profile_target_vs_mps": -5.9,
+        "max_glideslope_descent_mps": 6.7,
+        "max_glideslope_climb_mps": 0.55,
+        "speed_target_mps": 77.5,
+        "speedbrake_trigger_mps": 4.0,
+        "speedbrake_full_mps": 14.0,
+        "max_airbrake_cmd_mm": 45.0,
+        "throttle_max": 0.78,
+        "max_pitch_command_rate_deg_s": 2.0
+      },
+      "notes": "Keeps v3 path logic but lets speedbrake/energy trim help when the approach is 155-165 kt and high."
+    }
+  ]
+}

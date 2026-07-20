@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused Step 3 candidate bank for large-lateral-offset holdout scenarios. The previous holdout sweep showed all standard profiles flying parallel left of the localizer with hdef pinned negative, so this bank tests an inverted localizer lateral sign plus bounded intercept authority.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen v2 baseline reference."
+    },
+    {
+      "name": "pid_large_lat_invert_soft",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Soft inverted localizer sign for wide offset intercept; keeps roll limits close to accepted v2.",
+      "overrides": {
+        "localizer_lateral_sign": -1.0,
+        "localizer_intercept_deg_per_dot": 8.5,
+        "max_intercept_angle_deg": 24.0,
+        "roll_heading_gain": 0.52,
+        "max_roll_command_deg": 13.5,
+        "max_roll_command_rate_deg_s": 2.55,
+        "plugin.max_yoke_roll_ratio": 0.52,
+        "pid.localizer.kp": 4.8,
+        "pid.localizer.kd": 0.45,
+        "pid.localizer.output_min": -11.2,
+        "pid.localizer.output_max": 11.2
+      }
+    },
+    {
+      "name": "pid_large_lat_invert_firm",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Firm inverted localizer sign for 1.5-2.0 NM lateral offsets with bounded roll rate.",
+      "overrides": {
+        "localizer_lateral_sign": -1.0,
+        "localizer_intercept_deg_per_dot": 10.0,
+        "max_intercept_angle_deg": 28.0,
+        "roll_heading_gain": 0.6,
+        "max_roll_command_deg": 15.0,
+        "max_roll_command_rate_deg_s": 3.0,
+        "plugin.max_yoke_roll_ratio": 0.6,
+        "pid.localizer.kp": 5.7,
+        "pid.localizer.kd": 0.55,
+        "pid.localizer.output_min": -13.0,
+        "pid.localizer.output_max": 13.0
+      }
+    },
+    {
+      "name": "pid_large_lat_invert_energy_guard",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Firm inverted lateral intercept combined with v3 vertical/energy protection for the engine-asymmetry plus stabilizer-bias holdout.",
+      "overrides": {
+        "localizer_lateral_sign": -1.0,
+        "localizer_intercept_deg_per_dot": 10.5,
+        "max_intercept_angle_deg": 30.0,
+        "roll_heading_gain": 0.62,
+        "max_roll_command_deg": 15.5,
+        "max_roll_command_rate_deg_s": 3.1,
+        "plugin.max_yoke_roll_ratio": 0.62,
+        "pid.localizer.kp": 5.9,
+        "pid.localizer.kd": 0.58,
+        "pid.localizer.output_min": -13.5,
+        "pid.localizer.output_max": 13.5,
+        "geometric_profile_altitude_bias_m": -30.0,
+        "geometric_profile_vs_gain": 0.055,
+        "geometric_profile_vs_correction_limit_mps": 7.2,
+        "final_below_profile_guard_error_m": 20.0,
+        "final_below_profile_min_vs_mps": 0.1,
+        "max_glideslope_descent_mps": 6.8,
+        "max_glideslope_climb_mps": 1.0,
+        "glideslope_vs_gain": 2.25,
+        "speed_base_throttle": 0.17,
+        "low_ias_guard_mps": 64.0,
+        "low_ias_guard_min_throttle": 0.42
+      }
+    }
+  ]
+}

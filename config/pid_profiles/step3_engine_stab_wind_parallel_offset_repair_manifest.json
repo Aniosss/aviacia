@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "purpose": "Follow-up repair after axis_hold_smoothsink wind+engine/stab run. The smooth-sink/flare variants did not create a supervised label: they mostly floated high or preserved a parallel offset. This manifest focuses on late cross-track convergence when heading is nearly aligned but lateral deviation remains above the acceptance band.",
+  "base_profile": "pid_engine_stab_axis_hold_lateraltrim_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_parallel_offset_push_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_axis_hold_smoothsink_20260709_n01/profile_configs/pid_engine_stab_axis_hold_lateraltrim_20260709.json",
+      "notes": "Primary repair: stronger late cross-track convergence for the parallel-offset case, with less pure heading-hold dominance near threshold.",
+      "overrides": {
+        "large_offset_lateral_release_m": 5.5,
+        "large_offset_lateral_release_heading_error_deg": 1.2,
+        "large_offset_lateral_release_localizer_dots": 0.055,
+
+        "final_axis_convergence_distance_m": 12200.0,
+        "final_axis_convergence_min_lateral_m": 2.8,
+        "final_axis_convergence_heading_error_deg": 12.0,
+        "final_axis_convergence_gain_deg_per_m": 0.102,
+        "final_axis_convergence_max_correction_deg": 5.9,
+        "final_axis_convergence_blend_weight": 0.82,
+        "final_axis_convergence_shape_start_distance_m": 9000.0,
+        "final_axis_convergence_shape_full_distance_m": 3600.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.092,
+        "final_axis_convergence_near_max_correction_deg": 4.0,
+        "final_axis_convergence_near_blend_weight": 0.82,
+        "final_axis_convergence_heading_gate_override_distance_m": 7200.0,
+        "final_axis_convergence_heading_gate_override_min_lateral_m": 4.0,
+        "final_axis_convergence_heading_gate_override_max_heading_error_deg": 15.0,
+
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.046,
+        "final_course_hold_near_heading_error_gain": 0.30,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 0.78,
+        "final_course_hold_near_max_correction_deg": 2.75,
+        "final_course_hold_near_blend_weight": 0.60,
+
+        "drift_compensation_blend_weight": 0.44,
+        "drift_compensation_lateral_gain_deg_per_m": 0.016,
+        "drift_compensation_preserve_geometric_min_abs_lateral_m": 10.0,
+        "drift_compensation_preserve_geometric_max_intercept_deg": 9.0,
+
+        "flare_radio_altitude_m": 24.0,
+        "flare_initial_vs_mps": -2.35,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 0.68,
+        "flare_pitch_base_deg": 0.72,
+        "flare_max_pitch_command_deg": 3.05,
+        "flare_max_distance_to_threshold_m": 280.0,
+
+        "final_above_profile_target_vs_mps": -4.85,
+        "final_below_profile_min_vs_mps": -2.05,
+        "final_pitch_relax_distance_m": 520.0,
+        "final_pitch_relax_min_cmd_deg": -3.05,
+        "final_pitch_relax_max_cmd_deg": 2.55
+      }
+    },
+    {
+      "name": "pid_engine_stab_parallel_offset_no_float_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_axis_hold_smoothsink_20260709_n01/profile_configs/pid_engine_stab_axis_hold_lateraltrim_20260709.json",
+      "notes": "Same lateral idea as parallel_offset_push, but with a more decisive no-float vertical law to avoid the high/long threshold state seen in smoothsink.",
+      "overrides": {
+        "large_offset_lateral_release_m": 5.0,
+        "large_offset_lateral_release_heading_error_deg": 1.3,
+        "large_offset_lateral_release_localizer_dots": 0.060,
+
+        "final_axis_convergence_distance_m": 12400.0,
+        "final_axis_convergence_min_lateral_m": 2.5,
+        "final_axis_convergence_heading_error_deg": 12.5,
+        "final_axis_convergence_gain_deg_per_m": 0.106,
+        "final_axis_convergence_max_correction_deg": 6.1,
+        "final_axis_convergence_blend_weight": 0.84,
+        "final_axis_convergence_shape_start_distance_m": 9200.0,
+        "final_axis_convergence_shape_full_distance_m": 3400.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.098,
+        "final_axis_convergence_near_max_correction_deg": 4.25,
+        "final_axis_convergence_near_blend_weight": 0.84,
+        "final_axis_convergence_heading_gate_override_distance_m": 7600.0,
+        "final_axis_convergence_heading_gate_override_min_lateral_m": 3.5,
+        "final_axis_convergence_heading_gate_override_max_heading_error_deg": 15.0,
+
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.050,
+        "final_course_hold_near_heading_error_gain": 0.26,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 0.72,
+        "final_course_hold_near_max_correction_deg": 2.60,
+        "final_course_hold_near_blend_weight": 0.54,
+
+        "drift_compensation_blend_weight": 0.38,
+        "drift_compensation_lateral_gain_deg_per_m": 0.014,
+        "drift_compensation_preserve_geometric_min_abs_lateral_m": 9.0,
+        "drift_compensation_preserve_geometric_max_intercept_deg": 9.5,
+
+        "max_glideslope_descent_mps": 6.05,
+        "geometric_profile_vs_correction_limit_mps": 6.25,
+        "final_above_profile_guard_distance_m": 5200.0,
+        "final_above_profile_guard_error_m": 14.0,
+        "final_above_profile_target_vs_mps": -5.15,
+        "final_below_profile_min_vs_mps": -2.20,
+
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -2.55,
+        "flare_touchdown_vs_mps": -0.60,
+        "flare_vs_gain": 0.62,
+        "flare_pitch_base_deg": 0.62,
+        "flare_max_pitch_command_deg": 2.85,
+        "flare_max_distance_to_threshold_m": 240.0,
+
+        "final_pitch_relax_distance_m": 460.0,
+        "final_pitch_relax_min_cmd_deg": -3.25,
+        "final_pitch_relax_max_cmd_deg": 2.35
+      }
+    },
+    {
+      "name": "pid_engine_stab_parallel_offset_balanced_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_axis_hold_smoothsink_20260709_n01/profile_configs/pid_engine_stab_axis_hold_lateraltrim_20260709.json",
+      "notes": "Conservative balanced variant: moderate late XTE authority and moderate no-float vertical law, intended as the safe comparison point if push/no_float overcorrect.",
+      "overrides": {
+        "large_offset_lateral_release_m": 6.5,
+        "large_offset_lateral_release_heading_error_deg": 1.0,
+        "large_offset_lateral_release_localizer_dots": 0.050,
+
+        "final_axis_convergence_distance_m": 11800.0,
+        "final_axis_convergence_min_lateral_m": 3.5,
+        "final_axis_convergence_heading_error_deg": 11.0,
+        "final_axis_convergence_gain_deg_per_m": 0.096,
+        "final_axis_convergence_max_correction_deg": 5.6,
+        "final_axis_convergence_blend_weight": 0.78,
+        "final_axis_convergence_shape_start_distance_m": 8600.0,
+        "final_axis_convergence_shape_full_distance_m": 3800.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.082,
+        "final_axis_convergence_near_max_correction_deg": 3.65,
+        "final_axis_convergence_near_blend_weight": 0.76,
+        "final_axis_convergence_heading_gate_override_distance_m": 6600.0,
+        "final_axis_convergence_heading_gate_override_min_lateral_m": 4.5,
+        "final_axis_convergence_heading_gate_override_max_heading_error_deg": 14.0,
+
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.043,
+        "final_course_hold_near_heading_error_gain": 0.32,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 0.80,
+        "final_course_hold_near_max_correction_deg": 2.85,
+        "final_course_hold_near_blend_weight": 0.64,
+
+        "drift_compensation_blend_weight": 0.48,
+        "drift_compensation_lateral_gain_deg_per_m": 0.017,
+        "drift_compensation_preserve_geometric_min_abs_lateral_m": 11.0,
+
+        "final_above_profile_target_vs_mps": -4.70,
+        "final_below_profile_min_vs_mps": -2.00,
+        "flare_radio_altitude_m": 25.0,
+        "flare_initial_vs_mps": -2.25,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 0.70,
+        "flare_pitch_base_deg": 0.75,
+        "flare_max_pitch_command_deg": 3.10,
+        "flare_max_distance_to_threshold_m": 300.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,3031 @@
+[
+  {
+    "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0007",
+    "priority": 119,
+    "priority_reasons": [
+      "focus_fault:engine_asymmetry+stabilizer_bias",
+      "large_lateral_offset",
+      "high_low_energy_speed",
+      "altitude_error",
+      "wind_or_gust",
+      "holdout_unseen"
+    ],
+    "dataset_layer": "holdout_unseen",
+    "fault_category": "engine_asymmetry+stabilizer_bias",
+    "faults_enabled": [
+      "engine_asymmetry",
+      "stabilizer_bias"
+    ],
+    "spawn_distance_nm": 13.07273005294347,
+    "lateral_offset_nm": -1.4680416556652445,
+    "intercept_angle_deg": 10.83956514767829,
+    "initial_speed_kt": 166.79172725643494,
+    "altitude_error_m": 46.84796502592718
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0004",
+    "priority": 109,
+    "priority_reasons": [
+      "focus_fault:engine_asymmetry+stabilizer_bias",
+      "large_lateral_offset",
+      "high_low_energy_speed",
+      "wind_or_gust",
+      "holdout_unseen"
+    ],
+    "dataset_layer": "holdout_unseen",
+    "fault_category": "engine_asymmetry+stabilizer_bias",
+    "faults_enabled": [
+      "engine_asymmetry",
+      "stabilizer_bias"
+    ],
+    "spawn_distance_nm": 10.819369982741131,
+    "lateral_offset_nm": 1.8441820962804227,
+    "intercept_angle_deg": 14.96103514856619,
+    "initial_speed_kt": 150.73550131116744,
+    "altitude_error_m": 31.267362418617026
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0002",
+    "priority": 101,
+    "priority_reasons": [
+      "focus_fault:stabilizer_bias",
+      "large_lateral_offset",
+      "high_low_energy_speed",
+      "wind_or_gust",
+      "holdout_unseen"
+    ],
+    "dataset_layer": "holdout_unseen",
+    "fault_category": "gs_bias+loc_bias+stabilizer_bias",
+    "faults_enabled": [
+      "gs_bias",
+      "loc_bias",
+      "stabilizer_bias"
+    ],
+    "spawn_distance_nm": 13.029345106565266,
+    "lateral_offset_nm": 1.7916751727476434,
+    "intercept_angle_deg": 9.759159325913156,
+    "initial_speed_kt": 168.22945569622664,
+    "altitude_error_m": 34.39730925462922
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0001",
+    "priority": 94,
+    "priority_reasons": [
+      "focus_fault:sensor_bias+sensor_noise",
+      "large_lateral_offset",
+      "altitude_error",
+      "holdout_unseen"
+    ],
+    "dataset_layer": "holdout_unseen",
+    "fault_category": "gs_bias+loc_bias+sensor_bias+sensor_noise",
+    "faults_enabled": [
+      "gs_bias",
+      "loc_bias",
+      "sensor_bias",
+      "sensor_noise"
+    ],
+    "spawn_distance_nm": 11.583533811458347,
+    "lateral_offset_nm": 1.8114831976134829,
+    "intercept_angle_deg": 0.5694070604115673,
+    "initial_speed_kt": 158.4296152821639,
+    "altitude_error_m": -59.00872191806937
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0001",
+    "priority": 86,
+    "priority_reasons": [
+      "focus_fault:sensor_bias+sensor_noise",
+      "large_lateral_offset",
+      "wind_or_gust"
+    ],
+    "dataset_layer": "combined_approach_faults",
+    "fault_category": "gs_bias+sensor_bias+sensor_noise",
+    "faults_enabled": [
+      "gs_bias",
+      "sensor_bias",
+      "sensor_noise"
+    ],
+    "spawn_distance_nm": 11.873496742422017,
+    "lateral_offset_nm": 1.3016350943749402,
+    "intercept_angle_deg": 5.721282545636157,
+    "initial_speed_kt": 162.80998314258488,
+    "altitude_error_m": 16.512101399996197
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0005",
+    "priority": 83,
+    "priority_reasons": [
+      "focus_fault:wind_gust",
+      "high_low_energy_speed",
+      "altitude_error",
+      "wind_or_gust"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "wind_gust",
+    "faults_enabled": [
+      "wind_gust"
+    ],
+    "spawn_distance_nm": 10.832620635958214,
+    "lateral_offset_nm": 1.0001577539166477,
+    "intercept_angle_deg": -10.68590005456112,
+    "initial_speed_kt": 166.6982250836977,
+    "altitude_error_m": -39.86471987994976
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0009",
+    "priority": 83,
+    "priority_reasons": [
+      "focus_fault:stabilizer_bias",
+      "large_lateral_offset",
+      "high_low_energy_speed"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "stabilizer_bias",
+    "faults_enabled": [
+      "stabilizer_bias"
+    ],
+    "spawn_distance_nm": 10.898541251514269,
+    "lateral_offset_nm": 1.2527168488627158,
+    "intercept_angle_deg": 13.95941879568856,
+    "initial_speed_kt": 150.9761278031589,
+    "altitude_error_m": 29.39738712563016
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0005",
+    "priority": 78,
+    "priority_reasons": [
+      "focus_fault:engine_asymmetry",
+      "large_lateral_offset",
+      "altitude_error"
+    ],
+    "dataset_layer": "combined_approach_faults",
+    "fault_category": "control_degradation+engine_asymmetry",
+    "faults_enabled": [
+      "control_degradation",
+      "engine_asymmetry"
+    ],
+    "spawn_distance_nm": 10.74950698805878,
+    "lateral_offset_nm": 1.4534847932876194,
+    "intercept_angle_deg": -2.3415023322811557,
+    "initial_speed_kt": 164.2402571192229,
+    "altitude_error_m": 44.47709552872695
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0013",
+    "priority": 76,
+    "priority_reasons": [
+      "focus_fault:engine_asymmetry+wind_gust",
+      "large_lateral_offset"
+    ],
+    "dataset_layer": "combined_approach_faults",
+    "fault_category": "engine_asymmetry+wind_gust",
+    "faults_enabled": [
+      "engine_asymmetry",
+      "wind_gust"
+    ],
+    "spawn_distance_nm": 11.84343744185237,
+    "lateral_offset_nm": -1.3745487851054232,
+    "intercept_angle_deg": -4.067557842139811,
+    "initial_speed_kt": 155.1103001122403,
+    "altitude_error_m": 24.21953202518563
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0006",
+    "priority": 76,
+    "priority_reasons": [
+      "focus_fault:engine_asymmetry",
+      "altitude_error",
+      "wind_or_gust",
+      "holdout_unseen"
+    ],
+    "dataset_layer": "holdout_unseen",
+    "fault_category": "control_degradation+engine_asymmetry",
+    "faults_enabled": [
+      "control_degradation",
+      "engine_asymmetry"
+    ],
+    "spawn_distance_nm": 13.212882283546731,
+    "lateral_offset_nm": 0.3873722375369555,
+    "intercept_angle_deg": -4.293312851335891,
+    "initial_speed_kt": 163.54828783080404,
+    "altitude_error_m": -58.095980769578205
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0008",
+    "priority": 76,
+    "priority_reasons": [
+      "focus_fault:stabilizer_bias",
+      "altitude_error",
+      "wind_or_gust",
+      "holdout_unseen"
+    ],
+    "dataset_layer": "holdout_unseen",
+    "fault_category": "stabilizer_bias",
+    "faults_enabled": [
+      "stabilizer_bias"
+    ],
+    "spawn_distance_nm": 12.665221044523214,
+    "lateral_offset_nm": 0.5540018215403175,
+    "intercept_angle_deg": 10.354627577975204,
+    "initial_speed_kt": 157.6006715669559,
+    "altitude_error_m": -56.63060386037733
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0005",
+    "priority": 74,
+    "priority_reasons": [
+      "focus_fault:sensor_bias+sensor_noise",
+      "wind_or_gust",
+      "holdout_unseen"
+    ],
+    "dataset_layer": "holdout_unseen",
+    "fault_category": "control_degradation+sensor_bias+sensor_noise",
+    "faults_enabled": [
+      "control_degradation",
+      "sensor_bias",
+      "sensor_noise"
+    ],
+    "spawn_distance_nm": 12.963873110001359,
+    "lateral_offset_nm": -0.1990911804635045,
+    "intercept_angle_deg": 6.937195878659068,
+    "initial_speed_kt": 165.20891771145162,
+    "altitude_error_m": 3.9500820073568264
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0010",
+    "priority": 74,
+    "priority_reasons": [
+      "focus_fault:engine_asymmetry+stabilizer_bias",
+      "wind_or_gust",
+      "holdout_unseen"
+    ],
+    "dataset_layer": "holdout_unseen",
+    "fault_category": "engine_asymmetry+stabilizer_bias",
+    "faults_enabled": [
+      "engine_asymmetry",
+      "stabilizer_bias"
+    ],
+    "spawn_distance_nm": 13.505412505374006,
+    "lateral_offset_nm": -1.1463672138010734,
+    "intercept_angle_deg": -14.307363820023838,
+    "initial_speed_kt": 160.84730562560569,
+    "altitude_error_m": 9.15029708745638
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0002",
+    "priority": 73,
+    "priority_reasons": [
+      "focus_fault:stabilizer_bias",
+      "high_low_energy_speed",
+      "wind_or_gust"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "stabilizer_bias",
+    "faults_enabled": [
+      "stabilizer_bias"
+    ],
+    "spawn_distance_nm": 10.515201444844644,
+    "lateral_offset_nm": 1.134949272402398,
+    "intercept_angle_deg": -10.566934642049798,
+    "initial_speed_kt": 167.73484995238698,
+    "altitude_error_m": -17.78098951810263
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0006",
+    "priority": 68,
+    "priority_reasons": [
+      "focus_fault:stabilizer_bias",
+      "large_lateral_offset"
+    ],
+    "dataset_layer": "combined_approach_faults",
+    "fault_category": "gs_bias+loc_bias+stabilizer_bias",
+    "faults_enabled": [
+      "gs_bias",
+      "loc_bias",
+      "stabilizer_bias"
+    ],
+    "spawn_distance_nm": 14.173222178878465,
+    "lateral_offset_nm": -1.3328167853865969,
+    "intercept_angle_deg": 3.1668338897886876,
+    "initial_speed_kt": 158.19693624625802,
+    "altitude_error_m": 29.981322932774276
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0019",
+    "priority": 68,
+    "priority_reasons": [
+      "focus_fault:wind_gust",
+      "large_lateral_offset"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "wind_gust",
+    "faults_enabled": [
+      "wind_gust"
+    ],
+    "spawn_distance_nm": 11.302895162279164,
+    "lateral_offset_nm": -1.2400612745866522,
+    "intercept_angle_deg": 4.651190817043073,
+    "initial_speed_kt": 160.97420990896757,
+    "altitude_error_m": -21.63431724417591
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0035",
+    "priority": 68,
+    "priority_reasons": [
+      "focus_fault:engine_asymmetry",
+      "altitude_error",
+      "wind_or_gust"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "engine_asymmetry",
+    "faults_enabled": [
+      "engine_asymmetry"
+    ],
+    "spawn_distance_nm": 12.727959344146043,
+    "lateral_offset_nm": 0.5722961217164662,
+    "intercept_angle_deg": 8.331773453634284,
+    "initial_speed_kt": 154.14487448036473,
+    "altitude_error_m": 44.238808753928836
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0003",
+    "priority": 66,
+    "priority_reasons": [
+      "focus_fault:engine_asymmetry",
+      "wind_or_gust",
+      "holdout_unseen"
+    ],
+    "dataset_layer": "holdout_unseen",
+    "fault_category": "engine_asymmetry+loc_invalid",
+    "faults_enabled": [
+      "engine_asymmetry",
+      "loc_invalid"
+    ],
+    "spawn_distance_nm": 14.301605033407757,
+    "lateral_offset_nm": -0.577757601943762,
+    "intercept_angle_deg": -13.28131270628295,
+    "initial_speed_kt": 155.5350300872966,
+    "altitude_error_m": 4.259058936091037
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0022",
+    "priority": 66,
+    "priority_reasons": [
+      "focus_fault:sensor_bias+sensor_noise",
+      "altitude_error"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "sensor_bias+sensor_noise",
+    "faults_enabled": [
+      "sensor_bias",
+      "sensor_noise"
+    ],
+    "spawn_distance_nm": 10.633766276061587,
+    "lateral_offset_nm": 1.1332367113460997,
+    "intercept_angle_deg": 13.275995334949556,
+    "initial_speed_kt": 161.61322641064203,
+    "altitude_error_m": 35.434120996575004
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0007",
+    "priority": 58,
+    "priority_reasons": [
+      "focus_fault:stabilizer_bias",
+      "wind_or_gust"
+    ],
+    "dataset_layer": "combined_approach_faults",
+    "fault_category": "control_degradation+stabilizer_bias",
+    "faults_enabled": [
+      "control_degradation",
+      "stabilizer_bias"
+    ],
+    "spawn_distance_nm": 10.638542858190569,
+    "lateral_offset_nm": 0.7813533708096114,
+    "intercept_angle_deg": 0.03535689016478116,
+    "initial_speed_kt": 165.70270813082695,
+    "altitude_error_m": -14.00076966844247
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0000",
+    "priority": 53,
+    "priority_reasons": [
+      "large_lateral_offset",
+      "high_low_energy_speed",
+      "wind_or_gust",
+      "holdout_unseen"
+    ],
+    "dataset_layer": "holdout_unseen",
+    "fault_category": "gs_bias+loc_bias",
+    "faults_enabled": [
+      "gs_bias",
+      "loc_bias"
+    ],
+    "spawn_distance_nm": 10.326314079648563,
+    "lateral_offset_nm": -1.4913004877147102,
+    "intercept_angle_deg": -3.280469101874395,
+    "initial_speed_kt": 167.81625041500652,
+    "altitude_error_m": -17.2638386715497
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0016",
+    "priority": 48,
+    "priority_reasons": [
+      "focus_fault:stabilizer_bias"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "stabilizer_bias",
+    "faults_enabled": [
+      "stabilizer_bias"
+    ],
+    "spawn_distance_nm": 11.367858398530533,
+    "lateral_offset_nm": -0.5646095232698115,
+    "intercept_angle_deg": -5.469471795806122,
+    "initial_speed_kt": 153.7042100195976,
+    "altitude_error_m": -18.365473438842038
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0044",
+    "priority": 48,
+    "priority_reasons": [
+      "focus_fault:stabilizer_bias"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "stabilizer_bias",
+    "faults_enabled": [
+      "stabilizer_bias"
+    ],
+    "spawn_distance_nm": 14.4717196547763,
+    "lateral_offset_nm": 0.9949142756664948,
+    "intercept_angle_deg": 11.74964692261424,
+    "initial_speed_kt": 163.27005747272776,
+    "altitude_error_m": -7.575707262293619
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0012",
+    "priority": 30,
+    "priority_reasons": [
+      "large_lateral_offset",
+      "altitude_error"
+    ],
+    "dataset_layer": "combined_approach_faults",
+    "fault_category": "control_degradation+gs_invalid",
+    "faults_enabled": [
+      "control_degradation",
+      "gs_invalid"
+    ],
+    "spawn_distance_nm": 13.760607910332444,
+    "lateral_offset_nm": 1.5469258425604273,
+    "intercept_angle_deg": 8.266174621177058,
+    "initial_speed_kt": 152.77920144469988,
+    "altitude_error_m": -37.16589735810897
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0031",
+    "priority": 30,
+    "priority_reasons": [
+      "large_lateral_offset",
+      "altitude_error"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "control_degradation",
+    "faults_enabled": [
+      "control_degradation"
+    ],
+    "spawn_distance_nm": 13.513380832024259,
+    "lateral_offset_nm": 1.3501295158688669,
+    "intercept_angle_deg": 13.265676316362871,
+    "initial_speed_kt": 157.01818330785198,
+    "altitude_error_m": -41.10064314619317
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0041",
+    "priority": 30,
+    "priority_reasons": [
+      "large_lateral_offset",
+      "altitude_error"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "loc_invalid",
+    "faults_enabled": [
+      "loc_invalid"
+    ],
+    "spawn_distance_nm": 13.049475055020016,
+    "lateral_offset_nm": 1.2901068431169163,
+    "intercept_angle_deg": -12.323914213442697,
+    "initial_speed_kt": 165.7482198061315,
+    "altitude_error_m": 36.10145317411627
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0014",
+    "priority": 28,
+    "priority_reasons": [
+      "altitude_error",
+      "wind_or_gust",
+      "holdout_unseen"
+    ],
+    "dataset_layer": "holdout_unseen",
+    "fault_category": "control_degradation+loc_invalid",
+    "faults_enabled": [
+      "control_degradation",
+      "loc_invalid"
+    ],
+    "spawn_distance_nm": 10.446433915841219,
+    "lateral_offset_nm": 0.47998458095888363,
+    "intercept_angle_deg": -9.10186655185317,
+    "initial_speed_kt": 160.40566703875933,
+    "altitude_error_m": 45.71541261655963
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0024",
+    "priority": 25,
+    "priority_reasons": [
+      "high_low_energy_speed",
+      "wind_or_gust"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "control_degradation",
+    "faults_enabled": [
+      "control_degradation"
+    ],
+    "spawn_distance_nm": 13.837868544752933,
+    "lateral_offset_nm": 9.504080891442612e-05,
+    "intercept_angle_deg": 9.660139338019604,
+    "initial_speed_kt": 150.0140549837291,
+    "altitude_error_m": -15.19940353178465
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0012",
+    "priority": 25,
+    "priority_reasons": [
+      "high_low_energy_speed",
+      "wind_or_gust"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.084986025870458,
+    "lateral_offset_nm": -0.39079646327759043,
+    "intercept_angle_deg": -6.877203158078897,
+    "initial_speed_kt": 151.5745917200093,
+    "altitude_error_m": 32.09950602010605
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0022",
+    "priority": 25,
+    "priority_reasons": [
+      "high_low_energy_speed",
+      "wind_or_gust"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 11.817716621825628,
+    "lateral_offset_nm": -0.6858325571633531,
+    "intercept_angle_deg": -13.993987115415795,
+    "initial_speed_kt": 167.99385486520046,
+    "altitude_error_m": 9.509674779149002
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0004",
+    "priority": 20,
+    "priority_reasons": [
+      "large_lateral_offset"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "flap_misconfig",
+    "faults_enabled": [
+      "flap_misconfig"
+    ],
+    "spawn_distance_nm": 10.344780194798812,
+    "lateral_offset_nm": -1.5452263466940448,
+    "intercept_angle_deg": 11.047098468029645,
+    "initial_speed_kt": 162.86294278252413,
+    "altitude_error_m": 32.940788129324005
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0018",
+    "priority": 20,
+    "priority_reasons": [
+      "large_lateral_offset"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "gear_misconfig",
+    "faults_enabled": [
+      "gear_misconfig"
+    ],
+    "spawn_distance_nm": 13.730400069534465,
+    "lateral_offset_nm": -1.4892413872532222,
+    "intercept_angle_deg": -3.44620023165019,
+    "initial_speed_kt": 158.25617260314215,
+    "altitude_error_m": 31.64086311088417
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0007",
+    "priority": 20,
+    "priority_reasons": [
+      "large_lateral_offset"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.643900834162283,
+    "lateral_offset_nm": -1.5206075970812727,
+    "intercept_angle_deg": -1.1895370000160153,
+    "initial_speed_kt": 153.84084724633604,
+    "altitude_error_m": 15.071571870424158
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0015",
+    "priority": 20,
+    "priority_reasons": [
+      "altitude_error",
+      "wind_or_gust"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 10.454696890234562,
+    "lateral_offset_nm": -0.02678328500960303,
+    "intercept_angle_deg": 4.837744663881523,
+    "initial_speed_kt": 156.18214838678165,
+    "altitude_error_m": 40.582900284583815
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0016",
+    "priority": 20,
+    "priority_reasons": [
+      "large_lateral_offset"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 10.88656985318851,
+    "lateral_offset_nm": -1.568052904594387,
+    "intercept_angle_deg": 10.286101288570475,
+    "initial_speed_kt": 152.5662265316351,
+    "altitude_error_m": 29.492888848010708
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0009",
+    "priority": 18,
+    "priority_reasons": [
+      "wind_or_gust",
+      "holdout_unseen"
+    ],
+    "dataset_layer": "holdout_unseen",
+    "fault_category": "gear_misconfig",
+    "faults_enabled": [
+      "gear_misconfig"
+    ],
+    "spawn_distance_nm": 12.166179186036139,
+    "lateral_offset_nm": -0.5103686376523007,
+    "intercept_angle_deg": -1.3810598389628126,
+    "initial_speed_kt": 163.47851805438165,
+    "altitude_error_m": 15.268499904054366
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0034",
+    "priority": 15,
+    "priority_reasons": [
+      "high_low_energy_speed"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "loc_invalid",
+    "faults_enabled": [
+      "loc_invalid"
+    ],
+    "spawn_distance_nm": 10.301715774075666,
+    "lateral_offset_nm": 0.3818826740536103,
+    "intercept_angle_deg": -8.472279553773017,
+    "initial_speed_kt": 167.75324689409436,
+    "altitude_error_m": -3.264824886353182
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0022",
+    "priority": 15,
+    "priority_reasons": [
+      "high_low_energy_speed"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.061195213624325,
+    "lateral_offset_nm": -0.2512067070152276,
+    "intercept_angle_deg": 0.7022231073681535,
+    "initial_speed_kt": 150.47756639390943,
+    "altitude_error_m": -13.54033401731389
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0026",
+    "priority": 15,
+    "priority_reasons": [
+      "high_low_energy_speed"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.905964783067834,
+    "lateral_offset_nm": 0.32403886988061015,
+    "intercept_angle_deg": -0.1064427233808587,
+    "initial_speed_kt": 151.3377360922629,
+    "altitude_error_m": 10.028928060645757
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0059",
+    "priority": 15,
+    "priority_reasons": [
+      "high_low_energy_speed"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.116494978323338,
+    "lateral_offset_nm": 0.6226821665308385,
+    "intercept_angle_deg": 0.40527796806858163,
+    "initial_speed_kt": 151.6182942570939,
+    "altitude_error_m": 12.922289186552792
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0062",
+    "priority": 15,
+    "priority_reasons": [
+      "high_low_energy_speed"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.605346539083236,
+    "lateral_offset_nm": -0.0868480839763004,
+    "intercept_angle_deg": 4.303478409835623,
+    "initial_speed_kt": 150.31742984585182,
+    "altitude_error_m": 14.721597428759608
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0072",
+    "priority": 15,
+    "priority_reasons": [
+      "high_low_energy_speed"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.303788714707753,
+    "lateral_offset_nm": 0.4788995578686236,
+    "intercept_angle_deg": 6.775830101164978,
+    "initial_speed_kt": 151.40982404720128,
+    "altitude_error_m": 12.017553987767489
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0045",
+    "priority": 15,
+    "priority_reasons": [
+      "high_low_energy_speed"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.914109405571905,
+    "lateral_offset_nm": 0.003035263551386891,
+    "intercept_angle_deg": 2.3048010369224166,
+    "initial_speed_kt": 151.0126675599559,
+    "altitude_error_m": -5.665033839307647
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0010",
+    "priority": 10,
+    "priority_reasons": [
+      "altitude_error"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "control_degradation",
+    "faults_enabled": [
+      "control_degradation"
+    ],
+    "spawn_distance_nm": 10.569060042296913,
+    "lateral_offset_nm": 0.3757125032833013,
+    "intercept_angle_deg": 12.859248194973716,
+    "initial_speed_kt": 157.2895680831683,
+    "altitude_error_m": -40.82619682533132
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0020",
+    "priority": 10,
+    "priority_reasons": [
+      "altitude_error"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "loc_bias",
+    "faults_enabled": [
+      "loc_bias"
+    ],
+    "spawn_distance_nm": 10.789207662510481,
+    "lateral_offset_nm": 1.1524044665760693,
+    "intercept_angle_deg": 8.62669349531312,
+    "initial_speed_kt": 165.41309878292984,
+    "altitude_error_m": 40.24629209468638
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0027",
+    "priority": 10,
+    "priority_reasons": [
+      "altitude_error"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "loc_invalid",
+    "faults_enabled": [
+      "loc_invalid"
+    ],
+    "spawn_distance_nm": 12.057421469135896,
+    "lateral_offset_nm": -0.4549624414062299,
+    "intercept_angle_deg": 9.471337117938635,
+    "initial_speed_kt": 165.82994627533404,
+    "altitude_error_m": 38.37370229097
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0003",
+    "priority": 10,
+    "priority_reasons": [
+      "wind_or_gust"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 10.184730850803357,
+    "lateral_offset_nm": -0.08449109419952294,
+    "intercept_angle_deg": -4.3228184190214165,
+    "initial_speed_kt": 153.51334510306754,
+    "altitude_error_m": -4.87364669805477
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0005",
+    "priority": 10,
+    "priority_reasons": [
+      "wind_or_gust"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 11.085025354349217,
+    "lateral_offset_nm": 0.5637039442032692,
+    "intercept_angle_deg": -11.304967335425832,
+    "initial_speed_kt": 160.89753033602597,
+    "altitude_error_m": -11.109634294684199
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0008",
+    "priority": 10,
+    "priority_reasons": [
+      "altitude_error"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.240585543026077,
+    "lateral_offset_nm": 0.3048065369865347,
+    "intercept_angle_deg": 8.533283370701557,
+    "initial_speed_kt": 161.85125530688003,
+    "altitude_error_m": 36.080132168765985
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0010",
+    "priority": 10,
+    "priority_reasons": [
+      "wind_or_gust"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 10.124876868254278,
+    "lateral_offset_nm": 0.29809706650516876,
+    "intercept_angle_deg": -12.156363440550088,
+    "initial_speed_kt": 164.2054348672513,
+    "altitude_error_m": -25.52796525217324
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0011",
+    "priority": 10,
+    "priority_reasons": [
+      "wind_or_gust"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 10.356106342660073,
+    "lateral_offset_nm": -0.002159107283501438,
+    "intercept_angle_deg": 7.774023075576434,
+    "initial_speed_kt": 152.62782255436298,
+    "altitude_error_m": 24.776241287741705
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0017",
+    "priority": 10,
+    "priority_reasons": [
+      "wind_or_gust"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.270193121663816,
+    "lateral_offset_nm": 0.866908704456359,
+    "intercept_angle_deg": -3.8782354773523764,
+    "initial_speed_kt": 158.20139849898368,
+    "altitude_error_m": 23.35779288409053
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0023",
+    "priority": 10,
+    "priority_reasons": [
+      "wind_or_gust"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 11.342466071519643,
+    "lateral_offset_nm": 0.4194997004013268,
+    "intercept_angle_deg": 0.23142182399893763,
+    "initial_speed_kt": 158.79459472556124,
+    "altitude_error_m": 18.04762047591268
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0024",
+    "priority": 10,
+    "priority_reasons": [
+      "wind_or_gust"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.812916194617776,
+    "lateral_offset_nm": 0.8164840251411412,
+    "intercept_angle_deg": -8.392452908577821,
+    "initial_speed_kt": 155.34619776602554,
+    "altitude_error_m": -15.026272802934635
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_clean_baseline_0004",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "clean_baseline",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 10.772935942805036,
+    "lateral_offset_nm": -0.6912423279251481,
+    "intercept_angle_deg": 7.8580147557348745,
+    "initial_speed_kt": 163.3933373561658,
+    "altitude_error_m": 8.264055046644305
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_clean_baseline_0006",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "clean_baseline",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.850415453754554,
+    "lateral_offset_nm": -1.1464048878601993,
+    "intercept_angle_deg": 5.791797358706432,
+    "initial_speed_kt": 161.01819817271232,
+    "altitude_error_m": -5.715986884383897
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_clean_baseline_0007",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "clean_baseline",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.481031060072205,
+    "lateral_offset_nm": 0.3156598761671363,
+    "intercept_angle_deg": 0.8122921309031224,
+    "initial_speed_kt": 158.65375408672494,
+    "altitude_error_m": 17.490751315424042
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_clean_baseline_0008",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "clean_baseline",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.120283176853604,
+    "lateral_offset_nm": 0.056888369613031564,
+    "intercept_angle_deg": 2.0239044539711664,
+    "initial_speed_kt": 163.3147955080858,
+    "altitude_error_m": 3.508005534562411
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_clean_baseline_0009",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "clean_baseline",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.143749389487787,
+    "lateral_offset_nm": -0.6224841973743267,
+    "intercept_angle_deg": -9.908988757973594,
+    "initial_speed_kt": 155.68518952252288,
+    "altitude_error_m": 6.498399104574599
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_clean_baseline_0010",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "clean_baseline",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 10.77758743468334,
+    "lateral_offset_nm": -0.23696955814598786,
+    "intercept_angle_deg": -8.463046943202093,
+    "initial_speed_kt": 158.9171841938107,
+    "altitude_error_m": -9.799954433029624
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_clean_baseline_0011",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "clean_baseline",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 11.40245851533801,
+    "lateral_offset_nm": 0.39346302417344403,
+    "intercept_angle_deg": 1.2541661868689005,
+    "initial_speed_kt": 156.64124696031826,
+    "altitude_error_m": -5.127575186801652
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_clean_baseline_0012",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "clean_baseline",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.088345230980678,
+    "lateral_offset_nm": -1.185492664955231,
+    "intercept_angle_deg": -3.870299165450499,
+    "initial_speed_kt": 157.93852152502566,
+    "altitude_error_m": 2.662667774781955
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_clean_baseline_0013",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "clean_baseline",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 11.903622126961446,
+    "lateral_offset_nm": 0.4625721396062694,
+    "intercept_angle_deg": -9.994042124364286,
+    "initial_speed_kt": 160.90401556330087,
+    "altitude_error_m": 18.204632208075346
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_clean_baseline_0014",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "clean_baseline",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.950418118421851,
+    "lateral_offset_nm": 0.5733589753478165,
+    "intercept_angle_deg": 6.326214283732071,
+    "initial_speed_kt": 154.12687180745357,
+    "altitude_error_m": 18.474936511596354
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0004",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "combined_approach_faults",
+    "fault_category": "flap_misconfig+gs_bias",
+    "faults_enabled": [
+      "flap_misconfig",
+      "gs_bias"
+    ],
+    "spawn_distance_nm": 10.098809575474462,
+    "lateral_offset_nm": 0.5621448684381221,
+    "intercept_angle_deg": 1.8187334197139968,
+    "initial_speed_kt": 154.9044754250204,
+    "altitude_error_m": 6.1137204579713185
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0006",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "loc_invalid",
+    "faults_enabled": [
+      "loc_invalid"
+    ],
+    "spawn_distance_nm": 13.912287182185967,
+    "lateral_offset_nm": -0.35005321145646384,
+    "intercept_angle_deg": -1.4098433976208433,
+    "initial_speed_kt": 153.29565000722587,
+    "altitude_error_m": -8.089429992166707
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0013",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "loc_bias+gs_bias",
+    "faults_enabled": [
+      "loc_bias",
+      "gs_bias"
+    ],
+    "spawn_distance_nm": 11.125582133186882,
+    "lateral_offset_nm": 0.754233217156117,
+    "intercept_angle_deg": 0.6560909273819053,
+    "initial_speed_kt": 157.94473431617297,
+    "altitude_error_m": 4.231654157557173
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0017",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "control_degradation",
+    "faults_enabled": [
+      "control_degradation"
+    ],
+    "spawn_distance_nm": 11.652841829056719,
+    "lateral_offset_nm": 1.0271870195714528,
+    "intercept_angle_deg": -7.860574676158399,
+    "initial_speed_kt": 159.40425572158466,
+    "altitude_error_m": 34.847105439502755
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0025",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "single_approach_faults",
+    "fault_category": "gear_misconfig",
+    "faults_enabled": [
+      "gear_misconfig"
+    ],
+    "spawn_distance_nm": 14.21667565178532,
+    "lateral_offset_nm": 0.787403982903651,
+    "intercept_angle_deg": -9.257064610740173,
+    "initial_speed_kt": 165.13699589446983,
+    "altitude_error_m": -15.17409236876069
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0000",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.492655550077446,
+    "lateral_offset_nm": 0.059065009933831236,
+    "intercept_angle_deg": -7.882074688395803,
+    "initial_speed_kt": 153.9254167396175,
+    "altitude_error_m": -12.017494984504154
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0004",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.233114585053961,
+    "lateral_offset_nm": 0.024669124693241118,
+    "intercept_angle_deg": -1.143813532332965,
+    "initial_speed_kt": 152.7667549451663,
+    "altitude_error_m": 25.936960733623536
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0014",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 10.696101679661982,
+    "lateral_offset_nm": 0.5631485557097773,
+    "intercept_angle_deg": 8.031412957760875,
+    "initial_speed_kt": 162.7362576933752,
+    "altitude_error_m": -27.551057634600618
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0018",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.786465054101052,
+    "lateral_offset_nm": -1.1300762221723386,
+    "intercept_angle_deg": 9.425955557451292,
+    "initial_speed_kt": 154.8030952696036,
+    "altitude_error_m": 20.711444423879747
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0019",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.166973621938252,
+    "lateral_offset_nm": -0.6004362448173883,
+    "intercept_angle_deg": 12.965967955541835,
+    "initial_speed_kt": 161.00459221058574,
+    "altitude_error_m": -31.076848043894767
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0020",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 10.714517976354735,
+    "lateral_offset_nm": 0.44534896162872206,
+    "intercept_angle_deg": 0.6126959729818644,
+    "initial_speed_kt": 156.30045659721316,
+    "altitude_error_m": -0.34224431786105924
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0027",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.303472050388294,
+    "lateral_offset_nm": 0.8861006021709183,
+    "intercept_angle_deg": -11.480934524990454,
+    "initial_speed_kt": 154.68310786963906,
+    "altitude_error_m": -4.833532118278335
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0028",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.55506205339734,
+    "lateral_offset_nm": 0.7868403085788249,
+    "intercept_angle_deg": -6.9259343340776205,
+    "initial_speed_kt": 162.3118534825344,
+    "altitude_error_m": 5.8094296243958965
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0029",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.089512519556123,
+    "lateral_offset_nm": 0.41435426122157004,
+    "intercept_angle_deg": -6.3569694807844,
+    "initial_speed_kt": 161.62772332678816,
+    "altitude_error_m": 29.070825564183266
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0000",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.74264640451088,
+    "lateral_offset_nm": -0.09107365894235764,
+    "intercept_angle_deg": -2.762647079590101,
+    "initial_speed_kt": 154.96060562696655,
+    "altitude_error_m": 27.978724561668905
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0001",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.456221927892969,
+    "lateral_offset_nm": 0.015804876365838716,
+    "intercept_angle_deg": 5.891818123235794,
+    "initial_speed_kt": 155.13702743924523,
+    "altitude_error_m": -6.488173722975462
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0002",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.375142551827206,
+    "lateral_offset_nm": 0.5727623378519598,
+    "intercept_angle_deg": -1.0449589005374857,
+    "initial_speed_kt": 154.3523406018595,
+    "altitude_error_m": 25.723346097740418
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0003",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.68413888106907,
+    "lateral_offset_nm": -0.548638346949041,
+    "intercept_angle_deg": 5.576388404394457,
+    "initial_speed_kt": 160.36497729266404,
+    "altitude_error_m": -13.95615340037762
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0004",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.907689283277467,
+    "lateral_offset_nm": -0.5169662209277041,
+    "intercept_angle_deg": -2.6380849095197965,
+    "initial_speed_kt": 158.00685508577106,
+    "altitude_error_m": 24.437218856493644
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0005",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.734403325507964,
+    "lateral_offset_nm": 0.5885736814577566,
+    "intercept_angle_deg": 4.122123108430078,
+    "initial_speed_kt": 158.62984582351186,
+    "altitude_error_m": 9.44307261957935
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0006",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.404813185245239,
+    "lateral_offset_nm": -0.21181887592492432,
+    "intercept_angle_deg": 2.5458326983870716,
+    "initial_speed_kt": 154.32527016097353,
+    "altitude_error_m": 26.4613417655069
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0008",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.311058139044855,
+    "lateral_offset_nm": 0.5587079623014234,
+    "intercept_angle_deg": 4.245524463173702,
+    "initial_speed_kt": 156.8649684834341,
+    "altitude_error_m": 26.715967764737023
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0009",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.66631255408479,
+    "lateral_offset_nm": 0.554375973046516,
+    "intercept_angle_deg": -0.6829344038751373,
+    "initial_speed_kt": 161.03175085514815,
+    "altitude_error_m": -2.653561930940482
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0011",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.36934594559638,
+    "lateral_offset_nm": 0.10627999693535728,
+    "intercept_angle_deg": -6.025940559966041,
+    "initial_speed_kt": 155.90822140903407,
+    "altitude_error_m": 29.866051516395693
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0012",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.479133679783533,
+    "lateral_offset_nm": -0.26278293135791103,
+    "intercept_angle_deg": 6.998976655358913,
+    "initial_speed_kt": 158.28572746361382,
+    "altitude_error_m": -13.781867064202585
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0013",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.58148020816349,
+    "lateral_offset_nm": 0.49604701875305224,
+    "intercept_angle_deg": -0.1211250444032963,
+    "initial_speed_kt": 154.81701362155624,
+    "altitude_error_m": -5.879724288931019
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0014",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.946054740078402,
+    "lateral_offset_nm": 0.3838817344711426,
+    "intercept_angle_deg": 1.5874587697871387,
+    "initial_speed_kt": 156.61332461038867,
+    "altitude_error_m": -8.05854105646718
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0015",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.517512015777745,
+    "lateral_offset_nm": 0.07781698629080547,
+    "intercept_angle_deg": 4.289933980489446,
+    "initial_speed_kt": 160.39170607978588,
+    "altitude_error_m": -14.711165403593018
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0016",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.771000092661371,
+    "lateral_offset_nm": -0.569768783236074,
+    "intercept_angle_deg": -5.7852016216132025,
+    "initial_speed_kt": 157.90647498161732,
+    "altitude_error_m": 23.746424338473012
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0017",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.528818632059274,
+    "lateral_offset_nm": 0.26830924840163584,
+    "intercept_angle_deg": -2.369588586171056,
+    "initial_speed_kt": 157.9398376917047,
+    "altitude_error_m": 19.681611681184805
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0018",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.037869934633012,
+    "lateral_offset_nm": 0.44921870294672217,
+    "intercept_angle_deg": -6.312829106427167,
+    "initial_speed_kt": 156.0263256801289,
+    "altitude_error_m": -14.398484633244733
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0020",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.305687976594262,
+    "lateral_offset_nm": -0.08462795590638994,
+    "intercept_angle_deg": -4.383631426662474,
+    "initial_speed_kt": 155.28637199551025,
+    "altitude_error_m": -10.005393296451112
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0021",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.534969185778046,
+    "lateral_offset_nm": 0.3906795731718199,
+    "intercept_angle_deg": 0.8668688268280302,
+    "initial_speed_kt": 159.13432917036045,
+    "altitude_error_m": -5.87467950855466
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0023",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.433373980469609,
+    "lateral_offset_nm": -0.3171348472856368,
+    "intercept_angle_deg": -3.769365665824999,
+    "initial_speed_kt": 161.240809797511,
+    "altitude_error_m": -14.506062374717592
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0024",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.751183027833534,
+    "lateral_offset_nm": -0.14584051851989432,
+    "intercept_angle_deg": -5.655944649489175,
+    "initial_speed_kt": 158.49449047334252,
+    "altitude_error_m": -6.191079238636027
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0025",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.374556082980368,
+    "lateral_offset_nm": -0.09769623940316796,
+    "intercept_angle_deg": 0.25242949841942597,
+    "initial_speed_kt": 155.3578056903224,
+    "altitude_error_m": -13.701207111096771
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0027",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.55894369085777,
+    "lateral_offset_nm": 0.010058140932488913,
+    "intercept_angle_deg": -4.511708279955576,
+    "initial_speed_kt": 159.0006326559293,
+    "altitude_error_m": 4.107151761121834
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0028",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.554056929941519,
+    "lateral_offset_nm": 0.12285570686623559,
+    "intercept_angle_deg": -1.0129430774761259,
+    "initial_speed_kt": 157.5160012754036,
+    "altitude_error_m": 15.35727326920464
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0030",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.06145991573324,
+    "lateral_offset_nm": 0.35292909796205774,
+    "intercept_angle_deg": 1.4374437226840922,
+    "initial_speed_kt": 160.53188137949778,
+    "altitude_error_m": -9.331233068633903
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0031",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.578351114286967,
+    "lateral_offset_nm": -0.3930642850160274,
+    "intercept_angle_deg": 5.625737165013874,
+    "initial_speed_kt": 156.66141241525685,
+    "altitude_error_m": 7.185121168978384
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0032",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.219591157990134,
+    "lateral_offset_nm": -0.22916638575887793,
+    "intercept_angle_deg": -1.605176761305727,
+    "initial_speed_kt": 156.08638628315768,
+    "altitude_error_m": 7.693345921021681
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0033",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.994939090011018,
+    "lateral_offset_nm": 0.43094855858285686,
+    "intercept_angle_deg": -6.869447684456132,
+    "initial_speed_kt": 157.30098588644705,
+    "altitude_error_m": 16.82922609007935
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0034",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.748669059661502,
+    "lateral_offset_nm": 0.2436961772963926,
+    "intercept_angle_deg": -4.73316082510484,
+    "initial_speed_kt": 152.11936279820355,
+    "altitude_error_m": 9.673949588055688
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0035",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.858989285913315,
+    "lateral_offset_nm": -0.37209679781217464,
+    "intercept_angle_deg": -6.980744851161021,
+    "initial_speed_kt": 154.09293691104486,
+    "altitude_error_m": -5.753575023882268
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0036",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.95545552404488,
+    "lateral_offset_nm": -0.09985472177619292,
+    "intercept_angle_deg": -4.173651261085919,
+    "initial_speed_kt": 154.7200227563535,
+    "altitude_error_m": 16.345377067470178
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0037",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.812116639108918,
+    "lateral_offset_nm": -0.5873545292962492,
+    "intercept_angle_deg": 2.3101672739677888,
+    "initial_speed_kt": 154.73107198386208,
+    "altitude_error_m": -14.645358330955421
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0038",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.782950350930477,
+    "lateral_offset_nm": 0.6073529948447455,
+    "intercept_angle_deg": -3.6710097267142494,
+    "initial_speed_kt": 153.98418549942699,
+    "altitude_error_m": 27.125405760217113
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0039",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.65694636094091,
+    "lateral_offset_nm": -0.3580931418158177,
+    "intercept_angle_deg": 2.779710596213688,
+    "initial_speed_kt": 160.2362261987785,
+    "altitude_error_m": 16.474546923203857
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0040",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.882050041116026,
+    "lateral_offset_nm": -0.47187951984593346,
+    "intercept_angle_deg": -0.10745192575772489,
+    "initial_speed_kt": 152.06202974713483,
+    "altitude_error_m": 1.4189881793432413
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0041",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.802006202658093,
+    "lateral_offset_nm": -0.38641377296804674,
+    "intercept_angle_deg": -4.9999686945210335,
+    "initial_speed_kt": 157.1516322085054,
+    "altitude_error_m": 23.409627833654383
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0043",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.935346889564821,
+    "lateral_offset_nm": 0.21485726560833274,
+    "intercept_angle_deg": -0.7860056898300076,
+    "initial_speed_kt": 153.99982246257588,
+    "altitude_error_m": 7.905437985818438
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0044",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.132940926436204,
+    "lateral_offset_nm": -0.3941419697677811,
+    "intercept_angle_deg": 6.54225757308013,
+    "initial_speed_kt": 156.01822201967573,
+    "altitude_error_m": 13.623578575464727
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0045",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.270282862432804,
+    "lateral_offset_nm": 0.22731750032990072,
+    "intercept_angle_deg": -0.24888425593422703,
+    "initial_speed_kt": 156.61250632604697,
+    "altitude_error_m": -5.490960717622274
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0046",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.198050469113909,
+    "lateral_offset_nm": -0.6235993010237978,
+    "intercept_angle_deg": 5.236306799590352,
+    "initial_speed_kt": 160.34195358717585,
+    "altitude_error_m": -2.1720644764347448
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0048",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.750340980880456,
+    "lateral_offset_nm": 0.329313403455047,
+    "intercept_angle_deg": 5.77228542811358,
+    "initial_speed_kt": 155.9026748504347,
+    "altitude_error_m": 23.96096011466004
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0049",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.144938680523431,
+    "lateral_offset_nm": -0.5471616711357005,
+    "intercept_angle_deg": 6.425404079259447,
+    "initial_speed_kt": 153.28661292031404,
+    "altitude_error_m": 16.961806045698538
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0050",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.589465392336052,
+    "lateral_offset_nm": 0.17098069482846945,
+    "intercept_angle_deg": 0.10978085268395077,
+    "initial_speed_kt": 158.07878810366097,
+    "altitude_error_m": -1.1083960194312112
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0051",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.450194080187035,
+    "lateral_offset_nm": 0.19786870425065384,
+    "intercept_angle_deg": 5.012565124379403,
+    "initial_speed_kt": 153.07858886922213,
+    "altitude_error_m": 15.703018043129688
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0054",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.220959763066217,
+    "lateral_offset_nm": -0.18516421792286597,
+    "intercept_angle_deg": -4.68332488750816,
+    "initial_speed_kt": 154.8884848761332,
+    "altitude_error_m": 8.035486586783435
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0055",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.309165015315475,
+    "lateral_offset_nm": 0.2521118604001866,
+    "intercept_angle_deg": -3.4702369701509195,
+    "initial_speed_kt": 160.37786970637228,
+    "altitude_error_m": 4.339875070322677
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0056",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.05060622060593,
+    "lateral_offset_nm": -0.43351911430197987,
+    "intercept_angle_deg": 0.364046893720154,
+    "initial_speed_kt": 154.19158382034473,
+    "altitude_error_m": 7.11229793966508
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0058",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.939876683897545,
+    "lateral_offset_nm": 0.5844131285652604,
+    "intercept_angle_deg": 2.6083270458676626,
+    "initial_speed_kt": 156.33449640611457,
+    "altitude_error_m": -10.41125958944139
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0060",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.187798864977497,
+    "lateral_offset_nm": -0.3523858227415526,
+    "intercept_angle_deg": -0.8204311721385373,
+    "initial_speed_kt": 153.43741584212165,
+    "altitude_error_m": -2.9311939908010434
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0061",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.098206412108302,
+    "lateral_offset_nm": 0.17947908759062348,
+    "intercept_angle_deg": 3.799491158094485,
+    "initial_speed_kt": 154.98270299561221,
+    "altitude_error_m": 12.570504680612988
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0064",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.226512439570397,
+    "lateral_offset_nm": -0.051111099969117446,
+    "intercept_angle_deg": -4.004735346808635,
+    "initial_speed_kt": 157.88439824237665,
+    "altitude_error_m": 26.671234929132048
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0065",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.340587565839057,
+    "lateral_offset_nm": -0.051189638306734064,
+    "intercept_angle_deg": 2.752491196605307,
+    "initial_speed_kt": 158.57390956401417,
+    "altitude_error_m": 27.711181117667238
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0066",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.157324041144001,
+    "lateral_offset_nm": 0.1633992678647075,
+    "intercept_angle_deg": 5.994032599767868,
+    "initial_speed_kt": 152.16932864168078,
+    "altitude_error_m": 21.467197722106178
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0067",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.4352028106652,
+    "lateral_offset_nm": 0.5321156496780374,
+    "intercept_angle_deg": -6.81056029024746,
+    "initial_speed_kt": 154.52223195318632,
+    "altitude_error_m": 1.5642756446096868
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0069",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.849332680705157,
+    "lateral_offset_nm": -0.09501948703867791,
+    "intercept_angle_deg": -5.356977663615376,
+    "initial_speed_kt": 159.79332969190796,
+    "altitude_error_m": 27.296647699745762
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0071",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.8514443126382,
+    "lateral_offset_nm": 0.2425891409475679,
+    "intercept_angle_deg": -1.4404701555327932,
+    "initial_speed_kt": 157.66737246261033,
+    "altitude_error_m": 22.850203918895744
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0073",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.184338150406692,
+    "lateral_offset_nm": -0.04594307898007788,
+    "intercept_angle_deg": 6.3039303408665965,
+    "initial_speed_kt": 155.8629049733151,
+    "altitude_error_m": 26.57333539066333
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0074",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.47802294161364,
+    "lateral_offset_nm": -0.5014102229943734,
+    "intercept_angle_deg": 3.230204212528779,
+    "initial_speed_kt": 160.40848780414817,
+    "altitude_error_m": 24.196774557001156
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0075",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.627304271276808,
+    "lateral_offset_nm": -0.24725487933459334,
+    "intercept_angle_deg": -0.6118077824325319,
+    "initial_speed_kt": 159.64125621732342,
+    "altitude_error_m": 5.852665972013984
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0076",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.59849892948692,
+    "lateral_offset_nm": 0.23967017421007297,
+    "intercept_angle_deg": -5.104613164633505,
+    "initial_speed_kt": 157.48831561736853,
+    "altitude_error_m": 25.828782554523578
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0077",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.934669821703046,
+    "lateral_offset_nm": 0.5708703046703077,
+    "intercept_angle_deg": -3.575335734309939,
+    "initial_speed_kt": 160.27964413753224,
+    "altitude_error_m": -6.141441076039763
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0078",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.448729212714458,
+    "lateral_offset_nm": -0.4124790234696828,
+    "intercept_angle_deg": -2.263652679381206,
+    "initial_speed_kt": 159.3965857364277,
+    "altitude_error_m": -14.607636161336858
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0079",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.585540609582548,
+    "lateral_offset_nm": -0.3264650393245316,
+    "intercept_angle_deg": 1.1742448814516262,
+    "initial_speed_kt": 156.3037693872585,
+    "altitude_error_m": 29.00806255774043
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0080",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.666618278470231,
+    "lateral_offset_nm": 0.5824609868072216,
+    "intercept_angle_deg": -4.226727222114217,
+    "initial_speed_kt": 157.3546603782823,
+    "altitude_error_m": 26.132311686198904
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0082",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.01144023370008,
+    "lateral_offset_nm": 0.4322272440678968,
+    "intercept_angle_deg": -0.6513203946394448,
+    "initial_speed_kt": 152.86773493261933,
+    "altitude_error_m": -8.646207331742435
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0084",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.653553182891763,
+    "lateral_offset_nm": 0.017044292587906296,
+    "intercept_angle_deg": 2.551044447522628,
+    "initial_speed_kt": 158.3250388965773,
+    "altitude_error_m": 2.133942296886161
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0085",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.297781918950736,
+    "lateral_offset_nm": -0.5855399584129578,
+    "intercept_angle_deg": -1.549568293371407,
+    "initial_speed_kt": 154.37606929996525,
+    "altitude_error_m": 13.315620468382125
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0086",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.955875713140927,
+    "lateral_offset_nm": -0.0966385759228322,
+    "intercept_angle_deg": -0.42212446090947076,
+    "initial_speed_kt": 156.74639295583864,
+    "altitude_error_m": -11.759409846469802
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0087",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.800610319005775,
+    "lateral_offset_nm": 0.48893837665711215,
+    "intercept_angle_deg": -0.578651244796176,
+    "initial_speed_kt": 153.2904584466522,
+    "altitude_error_m": -0.35547806335124577
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0088",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.880669434980486,
+    "lateral_offset_nm": -0.43871638746423103,
+    "intercept_angle_deg": -5.897674245275809,
+    "initial_speed_kt": 159.53102570440657,
+    "altitude_error_m": 20.96194140143777
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0089",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.30124455630585,
+    "lateral_offset_nm": -0.39094570835352516,
+    "intercept_angle_deg": 6.846304262665738,
+    "initial_speed_kt": 156.48765358924612,
+    "altitude_error_m": 16.019151940382415
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0000",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.605235598733787,
+    "lateral_offset_nm": 0.4368156054132644,
+    "intercept_angle_deg": -3.8660419342981447,
+    "initial_speed_kt": 154.90610657333772,
+    "altitude_error_m": -5.254090345361238
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0001",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.61238404826968,
+    "lateral_offset_nm": 0.11693687039763995,
+    "intercept_angle_deg": -2.9737442694290825,
+    "initial_speed_kt": 157.13676079874097,
+    "altitude_error_m": -6.441039845667236
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0002",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.772095824115569,
+    "lateral_offset_nm": -0.0927155089015102,
+    "intercept_angle_deg": 0.9627769373840387,
+    "initial_speed_kt": 153.02970323781943,
+    "altitude_error_m": -1.0611625266017413
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0003",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.894920797139335,
+    "lateral_offset_nm": -0.119319992775273,
+    "intercept_angle_deg": 2.7346355601392824,
+    "initial_speed_kt": 157.16289228588568,
+    "altitude_error_m": 5.358776755598836
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0004",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.222534880339682,
+    "lateral_offset_nm": -0.0622093066185887,
+    "intercept_angle_deg": -1.1005376133583122,
+    "initial_speed_kt": 157.66528821377761,
+    "altitude_error_m": -11.043168579879815
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0005",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.751771009299288,
+    "lateral_offset_nm": -0.10770260965347134,
+    "intercept_angle_deg": -3.9102642175157856,
+    "initial_speed_kt": 156.5163084697376,
+    "altitude_error_m": 3.58587662210509
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0006",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.609853229459025,
+    "lateral_offset_nm": 0.025011413180537678,
+    "intercept_angle_deg": 1.133481517248848,
+    "initial_speed_kt": 154.77198137092617,
+    "altitude_error_m": -13.654093213132905
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0009",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.75397910367859,
+    "lateral_offset_nm": 0.1527709860008813,
+    "intercept_angle_deg": 2.4811429125616815,
+    "initial_speed_kt": 152.28651311498265,
+    "altitude_error_m": -0.5836185874307205
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0010",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.90259123124371,
+    "lateral_offset_nm": -0.0364673769947918,
+    "intercept_angle_deg": 2.8988431463987316,
+    "initial_speed_kt": 157.24843419047684,
+    "altitude_error_m": -11.084406111305592
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0011",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.392290060399613,
+    "lateral_offset_nm": -0.06567972360114155,
+    "intercept_angle_deg": 0.14236335518388543,
+    "initial_speed_kt": 154.85124975155307,
+    "altitude_error_m": -9.84600074919931
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0012",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.92350680654799,
+    "lateral_offset_nm": -0.4435226635311126,
+    "intercept_angle_deg": 1.623226633564392,
+    "initial_speed_kt": 154.7522572356977,
+    "altitude_error_m": -0.9367973076682148
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0013",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.705425733294444,
+    "lateral_offset_nm": 0.07209630523604887,
+    "intercept_angle_deg": -0.5893391863112152,
+    "initial_speed_kt": 157.0310485958917,
+    "altitude_error_m": -4.1719259851365
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0014",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.47325488297873,
+    "lateral_offset_nm": -0.09726809379263018,
+    "intercept_angle_deg": 4.8138941779543885,
+    "initial_speed_kt": 156.98550188445563,
+    "altitude_error_m": -12.409126550299948
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0015",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.820654596839493,
+    "lateral_offset_nm": -0.24258884551071055,
+    "intercept_angle_deg": -3.23608546060022,
+    "initial_speed_kt": 157.02679834748218,
+    "altitude_error_m": -10.275477260663905
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0020",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.888072716017987,
+    "lateral_offset_nm": -0.1270754702868956,
+    "intercept_angle_deg": -0.5269689248855105,
+    "initial_speed_kt": 154.62286587640182,
+    "altitude_error_m": 1.3058772105484557
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0022",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.305637046216022,
+    "lateral_offset_nm": -0.4344974272944569,
+    "intercept_angle_deg": -4.013558413083697,
+    "initial_speed_kt": 153.5263645486524,
+    "altitude_error_m": -14.022159949930895
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0023",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.250935095387526,
+    "lateral_offset_nm": 0.2228307302634966,
+    "intercept_angle_deg": 2.9670311566935945,
+    "initial_speed_kt": 155.93501809219393,
+    "altitude_error_m": -12.953691595142345
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0024",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.182501738472475,
+    "lateral_offset_nm": 0.25063638287359774,
+    "intercept_angle_deg": 3.804676134757404,
+    "initial_speed_kt": 153.03489684155045,
+    "altitude_error_m": 2.0353564912337347
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0025",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.11599612219836,
+    "lateral_offset_nm": -0.38288511093133487,
+    "intercept_angle_deg": 4.383012469893407,
+    "initial_speed_kt": 155.75113239098835,
+    "altitude_error_m": 5.040073596206344
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0027",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.317263204755456,
+    "lateral_offset_nm": 0.24293800516569325,
+    "intercept_angle_deg": 3.5556749179414204,
+    "initial_speed_kt": 155.75850155507223,
+    "altitude_error_m": -2.984598808967654
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0028",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.376674388182485,
+    "lateral_offset_nm": -0.361279795884414,
+    "intercept_angle_deg": -4.306549116731927,
+    "initial_speed_kt": 156.69457821597553,
+    "altitude_error_m": 2.3195252116247573
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0029",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.577431491027742,
+    "lateral_offset_nm": 0.3013852856689256,
+    "intercept_angle_deg": -4.173100423619884,
+    "initial_speed_kt": 157.111136176707,
+    "altitude_error_m": 2.000869655826488
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0030",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.77836125771545,
+    "lateral_offset_nm": -0.21521081525757957,
+    "intercept_angle_deg": -1.804989599143807,
+    "initial_speed_kt": 155.35108892689024,
+    "altitude_error_m": 3.397975883692837
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0031",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.705635313552804,
+    "lateral_offset_nm": 0.44744790395474093,
+    "intercept_angle_deg": 1.177798524227943,
+    "initial_speed_kt": 152.3450387080786,
+    "altitude_error_m": 2.4657159469325727
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0033",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.53554454705871,
+    "lateral_offset_nm": -0.3687252149812548,
+    "intercept_angle_deg": 4.763929003426492,
+    "initial_speed_kt": 154.27731109152535,
+    "altitude_error_m": -7.964841373479967
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0034",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.942869345072257,
+    "lateral_offset_nm": 0.19526296395099713,
+    "intercept_angle_deg": -1.5553972282070214,
+    "initial_speed_kt": 154.30634077338726,
+    "altitude_error_m": -11.612647085630044
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0036",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.099893400735045,
+    "lateral_offset_nm": -0.3540000880246904,
+    "intercept_angle_deg": 0.6630505545053831,
+    "initial_speed_kt": 153.56358626932854,
+    "altitude_error_m": -13.80289521633501
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0037",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.280806859109262,
+    "lateral_offset_nm": -0.3916391692289886,
+    "intercept_angle_deg": 2.0532455553871785,
+    "initial_speed_kt": 157.00773586081215,
+    "altitude_error_m": -2.392953169480368
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0039",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.635913503204252,
+    "lateral_offset_nm": 0.4478227067198833,
+    "intercept_angle_deg": -3.8882986362312186,
+    "initial_speed_kt": 157.6913461663143,
+    "altitude_error_m": -0.3627009306934035
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0040",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.238379509139758,
+    "lateral_offset_nm": 0.3310455914912836,
+    "intercept_angle_deg": 0.6680770044917894,
+    "initial_speed_kt": 154.53134154357073,
+    "altitude_error_m": -2.957791128795904
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0041",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.884318518734547,
+    "lateral_offset_nm": 0.10064353331475767,
+    "intercept_angle_deg": 4.723059123717437,
+    "initial_speed_kt": 156.87036630435242,
+    "altitude_error_m": -17.6222194916139
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0042",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.644031355636145,
+    "lateral_offset_nm": 0.09368507791677155,
+    "intercept_angle_deg": 1.7107028148466865,
+    "initial_speed_kt": 153.23627563115085,
+    "altitude_error_m": -11.413623023492555
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0043",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.643941310026749,
+    "lateral_offset_nm": 0.3068034486305175,
+    "intercept_angle_deg": 3.099276247217226,
+    "initial_speed_kt": 153.64178773964494,
+    "altitude_error_m": 2.1623945864350063
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0048",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.68985104871162,
+    "lateral_offset_nm": 0.4166416308441478,
+    "intercept_angle_deg": 3.6539814490555926,
+    "initial_speed_kt": 153.03726973605146,
+    "altitude_error_m": -13.765269374730888
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0050",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.747075989741967,
+    "lateral_offset_nm": -0.3525182226789332,
+    "intercept_angle_deg": -0.911328702571045,
+    "initial_speed_kt": 154.51018376533548,
+    "altitude_error_m": -13.99767128169479
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0051",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 12.742345370330433,
+    "lateral_offset_nm": 0.1372983349570897,
+    "intercept_angle_deg": -3.0878082923112613,
+    "initial_speed_kt": 157.30923808539552,
+    "altitude_error_m": -10.315122807339288
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0052",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.121126634633205,
+    "lateral_offset_nm": 0.37130869551720674,
+    "intercept_angle_deg": -3.857745101027824,
+    "initial_speed_kt": 152.24513332890862,
+    "altitude_error_m": -4.412157561559921
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0053",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.205921834025816,
+    "lateral_offset_nm": -0.334692005937357,
+    "intercept_angle_deg": -4.4568699355907455,
+    "initial_speed_kt": 152.62174647610294,
+    "altitude_error_m": -0.1115971342070523
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0055",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.080250150347165,
+    "lateral_offset_nm": 0.22457989994187938,
+    "intercept_angle_deg": 1.9966340855634641,
+    "initial_speed_kt": 154.3513887654041,
+    "altitude_error_m": -7.131396376140913
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0056",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.046907376722451,
+    "lateral_offset_nm": 0.1458252423753264,
+    "intercept_angle_deg": -0.38086999840015423,
+    "initial_speed_kt": 155.81035146615602,
+    "altitude_error_m": -8.728327037390684
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0058",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 14.513494613484596,
+    "lateral_offset_nm": -0.029008747238869648,
+    "intercept_angle_deg": -1.1969599477904538,
+    "initial_speed_kt": 154.00324373348153,
+    "altitude_error_m": 3.6866080115700193
+  },
+  {
+    "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0059",
+    "priority": 0,
+    "priority_reasons": [
+      "coverage_fill"
+    ],
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "fault_category": "none",
+    "faults_enabled": [],
+    "spawn_distance_nm": 13.014848387335975,
+    "lateral_offset_nm": -0.06447508058055557,
+    "intercept_angle_deg": -2.9840480630007225,
+    "initial_speed_kt": 156.4827525520933,
+    "altitude_error_m": -13.120281910357178
+  }
+]

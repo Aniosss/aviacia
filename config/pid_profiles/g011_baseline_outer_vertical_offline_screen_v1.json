@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only ranking of a small bounded outer-vertical vector against the rejected combined left-crosswind trace. The measured trajectory remains fixed; X-Plane screening is mandatory for every preferred variant.",
+  "profiles": [
+    {
+      "name": "combined_reference",
+      "base_config": "config/pid_profiles/g011_baseline_left_crosswind_combined_base_v3.json",
+      "overrides": {}
+    },
+    {
+      "name": "outer_vs_090_q032_acc020",
+      "base_config": "config/pid_profiles/g011_baseline_left_crosswind_combined_base_v3.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.9,
+        "pitch_rate_damping_gain": 0.32,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.2,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.4
+      }
+    },
+    {
+      "name": "outer_vs_080_q036_acc025",
+      "base_config": "config/pid_profiles/g011_baseline_left_crosswind_combined_base_v3.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.8,
+        "pitch_rate_damping_gain": 0.36,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.25,
+        "vertical_accel_damping_filter_tau_s": 0.3,
+        "vertical_accel_damping_max_abs_deg": 0.5
+      }
+    },
+    {
+      "name": "outer_vs_095_q030_slew065",
+      "base_config": "config/pid_profiles/g011_baseline_left_crosswind_combined_base_v3.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.95,
+        "pitch_rate_damping_gain": 0.3,
+        "max_pitch_command_rate_deg_s": 0.65
+      }
+    }
+  ],
+  "ranking_contract": {
+    "live_approval": false,
+    "preferred_signature": "Lower command peak-to-peak and sign-reversal count without a materially larger fixed-trajectory VS error.",
+    "next_step": "Live-screen at most the top two profiles individually at 1x; retain strict vertical-oscillation and TZ gates."
+  }
+}

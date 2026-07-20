@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only gust screen. It reduces only the existing pitch-command slew limit so a gust-induced vertical-speed deficit cannot turn into a fast alternating elevator demand. All PID gains, ILS/geometric reference, lateral, speed/energy, fault, flare, rollout, shield and acceptance behavior remain frozen.",
+  "base_profile": "baseline_gust_pitch_slew_065",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_gust_pitch_slew_065",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Only max_pitch_command_rate_deg_s changes from 0.85 to 0.65 deg/s. This is a one-coordinate screen selected from the observed 0.85 deg/s command ramp inside the gust-induced VS deficit; it is not a baseline replacement or a Pilot40 label source.",
+      "overrides": {
+        "max_pitch_command_rate_deg_s": 0.65
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only bounded coordinate screen for the repeatable engine-mild final-axis residual. The provisional near-final gain 0.16 is retained because it passed the initial strict screen; repeat replicas showed centerline latch active at RA30 with only 0.8-0.9 deg correction below its 1.5 deg cap. This screen changes only the latched blend weight to increase final-axis authority without raising any command cap. It cannot promote a profile, alter routing, or emit a PID-K label by itself.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "engine_asymmetry"
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_near_gain_016_latch_blend_070",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Sequential bounded coordinate candidate: retain near-final gain 0.16 deg/m and change only centerline-latched final-axis blend 0.55 -> 0.70. Existing correction, rate and bank limits remain authoritative.",
+      "overrides": {
+        "final_axis_convergence_near_gain_deg_per_m": 0.16,
+        "final_axis_convergence_latched_blend_weight": 0.70
+      }
+    }
+  ]
+}

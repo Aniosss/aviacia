@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "purpose": "Common non-PID operational flare envelope for every G011 candidate. It preserves the candidate's lateral, vertical, speed and engine PID gains and changes only the airborne round-out safety law. The envelope is shared across nominal, stabilizer and engine runs; it is never selected per seed.",
+  "base_profile": "frozen_identity",
+  "selection_contract": {
+    "per_scenario_pid_forbidden": true,
+    "live_switching_allowed": false,
+    "allowed_parameter_family": "flare_roundout_safety",
+    "touchdown_pitch_damping_after_wow_forbidden": true
+  },
+  "profiles": [
+    {
+      "name": "frozen_identity",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "overrides": {
+        "flare_radio_altitude_m": 26.0,
+        "flare_touchdown_radio_altitude_m": 3.0,
+        "flare_initial_vs_mps": -3.5,
+        "flare_touchdown_vs_mps": -0.6,
+        "flare_vs_gain": 1.5,
+        "flare_pitch_base_deg": 1.45,
+        "flare_min_pitch_command_deg": 0.5,
+        "flare_max_pitch_command_deg": 4.0,
+        "flare_pitch_recovery_rate_deg_s": 4.0,
+        "flare_max_distance_to_threshold_m": 300.0
+      }
+    },
+    {
+      "name": "bounded_k_01",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "overrides": {
+        "flare_radio_altitude_m": 26.0,
+        "flare_touchdown_radio_altitude_m": 3.0,
+        "flare_initial_vs_mps": -3.5,
+        "flare_touchdown_vs_mps": -0.6,
+        "flare_vs_gain": 1.5,
+        "flare_pitch_base_deg": 1.45,
+        "flare_min_pitch_command_deg": 0.5,
+        "flare_max_pitch_command_deg": 4.0,
+        "flare_pitch_recovery_rate_deg_s": 4.0,
+        "flare_max_distance_to_threshold_m": 300.0
+      }
+    },
+    {
+      "name": "bounded_k_02",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_02.json",
+      "overrides": {
+        "flare_radio_altitude_m": 26.0,
+        "flare_touchdown_radio_altitude_m": 3.0,
+        "flare_initial_vs_mps": -3.5,
+        "flare_touchdown_vs_mps": -0.6,
+        "flare_vs_gain": 1.5,
+        "flare_pitch_base_deg": 1.45,
+        "flare_min_pitch_command_deg": 0.5,
+        "flare_max_pitch_command_deg": 4.0,
+        "flare_pitch_recovery_rate_deg_s": 4.0,
+        "flare_max_distance_to_threshold_m": 300.0
+      }
+    },
+    {
+      "name": "bounded_k_03",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_03.json",
+      "overrides": {
+        "flare_radio_altitude_m": 26.0,
+        "flare_touchdown_radio_altitude_m": 3.0,
+        "flare_initial_vs_mps": -3.5,
+        "flare_touchdown_vs_mps": -0.6,
+        "flare_vs_gain": 1.5,
+        "flare_pitch_base_deg": 1.45,
+        "flare_min_pitch_command_deg": 0.5,
+        "flare_max_pitch_command_deg": 4.0,
+        "flare_pitch_recovery_rate_deg_s": 4.0,
+        "flare_max_distance_to_threshold_m": 300.0
+      }
+    },
+    {
+      "name": "bounded_k_04",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "overrides": {
+        "flare_radio_altitude_m": 26.0,
+        "flare_touchdown_radio_altitude_m": 3.0,
+        "flare_initial_vs_mps": -3.5,
+        "flare_touchdown_vs_mps": -0.6,
+        "flare_vs_gain": 1.5,
+        "flare_pitch_base_deg": 1.45,
+        "flare_min_pitch_command_deg": 0.5,
+        "flare_max_pitch_command_deg": 4.0,
+        "flare_pitch_recovery_rate_deg_s": 4.0,
+        "flare_max_distance_to_threshold_m": 300.0
+      }
+    }
+  ]
+}

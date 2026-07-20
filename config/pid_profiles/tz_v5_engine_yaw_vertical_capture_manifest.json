@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused diagnostic only: retain the bounded engine-asymmetry yaw assist and enable the existing gentle above-profile capture in APPROACH when the aircraft remains materially above the real geometric glidepath. All baseline safety, lateral, speed, and flare limits remain unchanged.",
+  "routes": [
+    {
+      "id": "engine_yaw_vertical_capture_v5",
+      "match": {
+        "tz_case": "engine_asymmetry"
+      },
+      "base_config": "baselines/xppython_udp_uuee06r_auto_intercept_capture_nominal_20260711/config/pid_ils_auto_intercept_capture.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.18,
+        "rudder_yaw_rate_damping_gain": 0.08,
+        "max_rudder_command_deg": 3.0,
+        "max_rudder_command_rate_deg_s": 2.0,
+        "above_profile_capture_distance_m": 9000.0,
+        "above_profile_capture_error_m": 20.0,
+        "above_profile_capture_min_vs_mps": -6.0,
+        "above_profile_capture_min_ias_mps": 68.0,
+        "above_profile_capture_target_vs_mps": -5.6,
+        "above_profile_capture_max_descent_mps": 6.0,
+        "above_profile_capture_max_throttle": 0.1,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -3.0
+      }
+    }
+  ]
+}

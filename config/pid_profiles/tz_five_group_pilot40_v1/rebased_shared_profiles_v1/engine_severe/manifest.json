@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "purpose": "Measured strict-TZ candidate sweep for bounded adaptive PID K evidence.",
+  "base_profile": "frozen_center",
+  "baseline_config": "config\\pid_profiles\\tz_five_group_pilot40_v1\\frozen_baseline_steady_headwind_120.json",
+  "baseline_sha256": "9b7e7b379d5eafb1d58c4462bd0b2e9293bce3012e327422956e192cb921995f",
+  "random_seed": 2026071901,
+  "target_vector": [
+    "localizer_intercept_gain",
+    "geometric_lateral_gain",
+    "roll_heading_gain",
+    "glideslope_error_gain",
+    "geometric_profile_gain",
+    "vertical_speed_tracking_gain",
+    "speed_pid_kp",
+    "speed_pid_ki",
+    "speedbrake_authority"
+  ],
+  "search_kind": "local_bounded_neighborhood",
+  "tunable_keys": [
+    "localizer_intercept_gain",
+    "geometric_lateral_gain",
+    "roll_heading_gain",
+    "glideslope_error_gain",
+    "geometric_profile_gain",
+    "vertical_speed_tracking_gain",
+    "speed_pid_kp",
+    "speed_pid_ki",
+    "speedbrake_authority"
+  ],
+  "neighborhood_radius": 0.01,
+  "profiles": [
+    {
+      "name": "frozen_center",
+      "config": "config\\pid_profiles\\tz_five_group_pilot40_v1\\rebased_shared_profiles_v1\\engine_severe\\configs\\frozen_center.json",
+      "notes": "Frozen measured center K.",
+      "adaptive_gain_vector": {
+        "localizer_intercept_gain": 0.7720870239621515,
+        "geometric_lateral_gain": 1.1261223965402116,
+        "roll_heading_gain": 1.048815887182807,
+        "glideslope_error_gain": 0.9453522541891766,
+        "geometric_profile_gain": 0.8627548217500216,
+        "vertical_speed_tracking_gain": 1.1818624699671276,
+        "speed_pid_kp": 0.9399709774528759,
+        "speed_pid_ki": 1.0646980547071905,
+        "speedbrake_authority": 1.0537267203034641
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "training_label_allowed": false,
+      "routing_promotion_allowed": false
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "frozen_center",
+      "gain_vector": {
+        "localizer_intercept_gain": 0.7720870239621515,
+        "geometric_lateral_gain": 1.1261223965402116,
+        "roll_heading_gain": 1.048815887182807,
+        "glideslope_error_gain": 0.9453522541891766,
+        "geometric_profile_gain": 0.8627548217500216,
+        "vertical_speed_tracking_gain": 1.1818624699671276,
+        "speed_pid_kp": 0.9399709774528759,
+        "speed_pid_ki": 1.0646980547071905,
+        "speedbrake_authority": 1.0537267203034641
+      },
+      "config": "config\\pid_profiles\\tz_five_group_pilot40_v1\\rebased_shared_profiles_v1\\engine_severe\\configs\\frozen_center.json",
+      "config_sha256": "d64efec9f14173e11cb47ac93f97b62f7a302c4ee7c96704718acf2231053748",
+      "live_switching_allowed": false
+    }
+  ],
+  "selection_contract": {
+    "require_strict_tz": true,
+    "measured_telemetry_required": true,
+    "best_gain_vector_required": true,
+    "live_switching_allowed": false,
+    "diagnostic_only": true,
+    "training_label_allowed": false,
+    "routing_promotion_allowed": false,
+    "require_three_replicas": true,
+    "require_reference_agreement": true
+  }
+}

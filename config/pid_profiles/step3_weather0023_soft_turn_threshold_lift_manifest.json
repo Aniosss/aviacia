@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused repair for weather_mass_speed_offset_0023. The broad weather final-axis sweep found pid_weather_axis_soft_turn with good lateral/heading at threshold but too low crossing height. These candidates keep the soft-turn lateral law and only raise/soften final vertical behavior.",
+  "base_profile": "pid_weather_axis_soft_turn",
+  "profiles": [
+    {
+      "name": "pid_weather0023_soft_turn_raise12",
+      "base_config": "runs/sweeps/readiness_weather0023_20260707/profile_configs/pid_weather_axis_soft_turn.json",
+      "notes": "Primary repair: lift final profile by about 12 m and soften late descent while preserving the successful lateral law.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -16.0,
+        "geometric_profile_vs_gain": 0.046,
+        "geometric_profile_vs_correction_limit_mps": 5.4,
+        "final_below_profile_guard_distance_m": 26000.0,
+        "final_below_profile_guard_error_m": 8.0,
+        "final_below_profile_min_vs_mps": 0.8,
+        "final_above_profile_guard_distance_m": 6500.0,
+        "final_above_profile_guard_error_m": 24.0,
+        "final_above_profile_target_vs_mps": -4.2,
+        "max_glideslope_descent_mps": 5.6,
+        "max_glideslope_climb_mps": 0.8,
+        "glideslope_vs_gain": 1.85,
+        "approach_pitch_base_deg": -0.55,
+        "max_pitch_command_rate_deg_s": 1.45,
+        "flare_radio_altitude_m": 55.0,
+        "flare_touchdown_radio_altitude_m": 4.5,
+        "flare_initial_vs_mps": -1.8,
+        "flare_touchdown_vs_mps": -0.3,
+        "flare_vs_gain": 1.2,
+        "flare_pitch_base_deg": 2.1,
+        "flare_max_pitch_command_deg": 5.8,
+        "flare_max_distance_to_threshold_m": 1250.0
+      }
+    },
+    {
+      "name": "pid_weather0023_soft_turn_raise18_smooth",
+      "base_config": "runs/sweeps/readiness_weather0023_20260707/profile_configs/pid_weather_axis_soft_turn.json",
+      "notes": "More conservative vertical lift: higher profile, earlier flare, and lower descent cap for the final kilometer.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -10.0,
+        "geometric_profile_vs_gain": 0.042,
+        "geometric_profile_vs_correction_limit_mps": 5.0,
+        "final_below_profile_guard_distance_m": 26000.0,
+        "final_below_profile_guard_error_m": 6.0,
+        "final_below_profile_min_vs_mps": 1.0,
+        "final_above_profile_guard_distance_m": 6500.0,
+        "final_above_profile_guard_error_m": 30.0,
+        "final_above_profile_target_vs_mps": -3.8,
+        "max_glideslope_descent_mps": 5.2,
+        "max_glideslope_climb_mps": 1.0,
+        "glideslope_vs_gain": 1.7,
+        "approach_pitch_base_deg": -0.35,
+        "max_pitch_command_rate_deg_s": 1.35,
+        "flare_radio_altitude_m": 60.0,
+        "flare_touchdown_radio_altitude_m": 5.0,
+        "flare_initial_vs_mps": -1.6,
+        "flare_touchdown_vs_mps": -0.25,
+        "flare_vs_gain": 1.15,
+        "flare_pitch_base_deg": 2.25,
+        "flare_max_pitch_command_deg": 6.0,
+        "flare_max_distance_to_threshold_m": 1350.0
+      }
+    }
+  ]
+}

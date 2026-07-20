@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "purpose": "Development-only reference-only follow-up to G090. It retains the bounded engine allocator and final-axis hold that cleared the physical lateral gate, then applies only the ILS-centred geometric reference fit measured from 764 G090 APPROACH samples. It changes no PID-K, actuator allocation, lateral term, speed/energy term, flare term, safety limit, runway/NAV setting, or fault injection.",
+  "scope": {
+    "fault_groups": ["engine"],
+    "engine_side": "left",
+    "engine_asymmetry_ratio": 0.096,
+    "pid_k_changes_allowed": false,
+    "pilot40_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "diagnostic_only": true,
+    "live_switching_allowed": false,
+    "allowed_change_family": "measured_geometric_reference_only_on_g090_lateral_repair",
+    "tunable_pid_parameter_count": 0,
+    "calibration_artifact": "runs/g090_current_engine_final_axis_hold_live_20260720/ils_geometry_reference_only.json"
+  },
+  "base_profile": "engine_left_axis_hold_ils_geometry_reference",
+  "profiles": [
+    {
+      "name": "engine_left_axis_hold_ils_geometry_reference",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.18,
+        "rudder_yaw_rate_damping_gain": 0.08,
+        "max_rudder_command_deg": 3.0,
+        "max_rudder_command_rate_deg_s": 2.0,
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "left",
+        "engine_asymmetry_weak_engine_command_scale": 0.904,
+        "final_axis_hold_enabled": true,
+        "final_axis_hold_distance_m": 11000.0,
+        "final_axis_hold_min_lateral_m": 8.0,
+        "final_axis_hold_max_lateral_m": 90.0,
+        "final_axis_hold_max_heading_error_deg": 5.0,
+        "final_axis_hold_min_closure_rate_mps": 0.2,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.04,
+        "final_axis_hold_crosswind_gain_deg_per_mps": 0.0,
+        "final_axis_hold_heading_damping_gain": 0.12,
+        "final_axis_hold_max_correction_deg": 4.0,
+        "final_axis_hold_min_correction_deg": 0.5,
+        "final_axis_hold_blend_weight": 0.75,
+        "final_axis_hold_preserve_stronger_existing": false,
+        "final_axis_hold_near_centerline_enabled": true,
+        "final_axis_hold_near_centerline_max_lateral_m": 25.0,
+        "final_axis_hold_near_centerline_min_divergence_rate_mps": 0.15,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.6,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.8,
+        "final_axis_hold_near_centerline_blend_weight": 0.85,
+        "final_axis_hold_cross_track_convergence_enabled": true,
+        "final_axis_hold_cross_track_max_distance_m": 10000.0,
+        "final_axis_hold_cross_track_min_lateral_m": 20.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 5.0,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.15,
+        "final_axis_hold_cross_track_min_intercept_deg": 3.2,
+        "final_axis_hold_cross_track_max_intercept_deg": 4.0,
+        "final_axis_hold_cross_track_blend_weight": 0.85,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.4,
+        "geometric_profile_glideslope_deg": 3.027,
+        "geometric_profile_altitude_bias_m": 7.448
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The two reference values come directly from G090's ILS-centred fit. They are not an optimiser result and must pass an independent live strict receipt before any further replication."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Live-screen only: second offline-ranked outer-vertical candidate, retaining more glideslope authority while bounding pitch-command slew.",
+  "base_profile": "baseline_left_crosswind_outer_vs095",
+  "profiles": [
+    {
+      "name": "baseline_left_crosswind_outer_vs095",
+      "base_config": "config/pid_profiles/g011_baseline_left_crosswind_combined_base_v3.json",
+      "diagnostic_only": true,
+      "notes": "Only three bounded outer-vertical fields differ from the fixed combined base. Lateral policy, energy priority, flare, actuator, reverse, brake, and rollout logic are inherited unchanged.",
+      "overrides": {
+        "glideslope_vs_gain": 0.95,
+        "pitch_rate_damping_gain": 0.3,
+        "max_pitch_command_rate_deg_s": 0.65
+      }
+    }
+  ],
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "next_step_if_screen_passes": "Repeat this exact configuration for three strict 1x replicas, then validate independent wind cells before profile-library consideration."
+  }
+}

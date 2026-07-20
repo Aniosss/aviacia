@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "Three-replica strict validation of the selected bounded K01 final-axis repair. This manifest deliberately contains one profile only.",
+  "base_profile": "engine_mild_k01_latch3",
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "requires_three_replicas_for_label": true,
+    "per_scenario_pid_forbidden": true
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_k01_latch3",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 12.0
+      },
+      "notes": "Selected in the one-replica diagnostic screen; only final-axis latch thresholds differ from immutable mild K01."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "purpose": "Record the reproducible shared final-axis repair for 11.2% right-engine asymmetry. This evidence artifact is immutable, uses one fixed controller across both seeds, and remains out of runtime routing until a second label with this exact controller hash is admitted.",
+  "scope": {
+    "fault_group": "engine_asymmetry",
+    "severity_band": "medium",
+    "scenario_family": "tz_three_group_pilot40_v3_engine_calibrated",
+    "engine_asymmetry_side": "right",
+    "engine_asymmetry_ratio": 0.112,
+    "evaluation_scope": "approach_and_first_touchdown_only",
+    "simulation_speed": 1
+  },
+  "selection_contract": {
+    "require_strict_tz": true,
+    "requires_reference_agreement": true,
+    "requires_three_replicas_per_seed": true,
+    "requires_two_independent_seeds": true,
+    "requires_byte_identical_immutable_config": true,
+    "per_scenario_pid_forbidden": true,
+    "live_neural_switching_allowed": false,
+    "library_route_status": "frozen_pending_second_label_with_same_config"
+  },
+  "candidate": {
+    "candidate_id": "engine_mild_k01_latch3_release6",
+    "source_profile": "engine_mild_k01_latch3_release6_validation",
+    "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_medium_k01_latch_release6.json",
+    "config_sha256": "3e3b1f97aae1bb35fa8391225b50e7a221f374081c964a53e10ec3ca1918b6d6",
+    "gain_vector": {
+      "localizer_intercept_gain": 1.1866117383293633,
+      "geometric_lateral_gain": 0.958277081621346,
+      "roll_heading_gain": 0.9831578454071908,
+      "glideslope_error_gain": 0.7727506872570418,
+      "geometric_profile_gain": 1.0374780593085393,
+      "vertical_speed_tracking_gain": 1.0005069733799583,
+      "speed_pid_kp": 0.7634621268959656,
+      "speed_pid_ki": 0.7537046737678188,
+      "speedbrake_authority": 1.0947066831673853
+    },
+    "fixed_overrides": {
+      "final_axis_convergence_latch_capture_lateral_m": 3.0,
+      "final_axis_convergence_latch_release_lateral_m": 6.0
+    },
+    "requires_reference_agreement": true,
+    "live_switching_allowed": false
+  },
+  "candidates": [
+    {
+      "candidate_id": "engine_mild_k01_latch3_release6",
+      "gain_vector": {
+        "localizer_intercept_gain": 1.1866117383293633,
+        "geometric_lateral_gain": 0.958277081621346,
+        "roll_heading_gain": 0.9831578454071908,
+        "glideslope_error_gain": 0.7727506872570418,
+        "geometric_profile_gain": 1.0374780593085393,
+        "vertical_speed_tracking_gain": 1.0005069733799583,
+        "speed_pid_kp": 0.7634621268959656,
+        "speed_pid_ki": 0.7537046737678188,
+        "speedbrake_authority": 1.0947066831673853
+      },
+      "config_sha256": "3e3b1f97aae1bb35fa8391225b50e7a221f374081c964a53e10ec3ca1918b6d6",
+      "requires_reference_agreement": true,
+      "live_switching_allowed": false
+    }
+  ],
+  "source_evidence": [
+    {
+      "profile_results": "runs/g011_pilot40_v3_train_0021_engine_latch_release6_three_replicas_20260715/sweep/profile_results.json",
+      "scenario": "tz_three_group_pilot40_v3_engine_calibrated_train_0021",
+      "random_seed": 2026071322,
+      "accepted_replicas": 3,
+      "reference_agreement_failures": 0
+    },
+    {
+      "profile_results": "runs/g011_pilot40_v3_train_0023_engine_latch_release6_three_replicas_20260715/sweep/profile_results.json",
+      "scenario": "tz_three_group_pilot40_v3_engine_calibrated_train_0023",
+      "random_seed": 2026071324,
+      "accepted_replicas": 3,
+      "reference_agreement_failures": 0
+    }
+  ]
+}

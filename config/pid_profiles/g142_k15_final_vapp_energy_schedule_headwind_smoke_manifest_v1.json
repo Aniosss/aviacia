@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "purpose": "One-replica diagnostic after G140. It keeps the smooth K14 vertical/lateral/reference package and changes only the speed-reference demand: a C1 final schedule lowers the fixed 153.6 kt target toward the configured 140 kt VAPP-equivalent. This tests whether excess speed demand and resulting thrust prevent the measured late descent from tracking ILS.",
+  "base_profile": "k15_final_vapp_energy_schedule_headwind_smoke",
+  "selection_contract": {
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "requires_reference_agreement": true,
+    "per_scenario_pid_forbidden": true,
+    "pid_gain_change_allowed": false,
+    "runtime_switching_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "k15_final_vapp_energy_schedule_headwind_smoke",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "notes": "Retains G140 K14 exactly, including its already bounded high-path arbitration. The only new behavior is speed-reference scheduling in APPROACH: remain at 79.0 m/s outside 8.5 km, smoothstep to 72.0 m/s by 2.5 km, then remain at the final target. It is excluded from Pilot40, profile promotion, optimizer labels, neural targets, and any acceptance relaxation.",
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55,
+        "approach_target_vs_governor_enabled": true,
+        "approach_target_vs_rate_limit_mps2": 0.35,
+        "high_path_geometry_blend_guard_enabled": true,
+        "high_path_geometry_blend_guard_start_error_m": 6.0,
+        "high_path_geometry_blend_guard_full_error_m": 12.0,
+        "high_path_geometry_blend_guard_min_ils_blend": 0.0,
+        "final_speed_target_mps": 72.0,
+        "final_speed_schedule_start_distance_m": 8500.0,
+        "final_speed_schedule_full_distance_m": 2500.0
+      }
+    }
+  ]
+}

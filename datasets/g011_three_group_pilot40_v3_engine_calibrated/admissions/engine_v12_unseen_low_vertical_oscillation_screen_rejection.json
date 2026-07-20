@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "g011_frozen_heldout_non_admission",
+  "scenario_name": "tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0003",
+  "scenario_set": "config/scenario_sets/tz_three_group_pilot40_v12_exhausted_holdout_replacements",
+  "dataset_split": "test",
+  "fault_group": "engine",
+  "faults": {
+    "enabled": ["engine_fail_left"]
+  },
+  "profile": "baseline_frozen_identity",
+  "evaluation_contract": {
+    "frozen_heldout": true,
+    "supervision_role": "shield_safety_only",
+    "expected_controller_response": "abort_or_safe_degrade",
+    "replicates_requested": 3,
+    "screening_replicates": 0,
+    "strict_tz_required": true,
+    "post_spawn_max_lateral_offset_error_m": 100,
+    "optimization_or_training_allowed": false
+  },
+  "result": {
+    "verdict": "three_replica_vertical_oscillation_screen_rejection",
+    "replicas": [
+      {
+        "replica_index": 1,
+        "duration_s": 134.185,
+        "collect_stage": "vertical_oscillation",
+        "unsafe_reason": "vertical_oscillation",
+        "distance_to_threshold_m": 15129.8,
+        "lateral_deviation_m": -165.8,
+        "heading_error_deg": -0.8,
+        "localizer_dots": 0.581,
+        "glideslope_dots": -0.543,
+        "geometric_error_m": 11.0,
+        "ias_kt": 147.73,
+        "vertical_speed_mps": -7.6,
+        "pitch_deg": 1.2,
+        "pitch_command_deg": 2.223
+      },
+      {
+        "replica_index": 2,
+        "duration_s": 130.86,
+        "collect_stage": "vertical_oscillation",
+        "unsafe_reason": "vertical_oscillation",
+        "distance_to_threshold_m": 11859.6,
+        "lateral_deviation_m": 10.8,
+        "heading_error_deg": -8.8,
+        "localizer_dots": 0.097,
+        "glideslope_dots": -1.107,
+        "geometric_error_m": 44.0,
+        "ias_kt": 147.73,
+        "vertical_speed_mps": -6.8,
+        "pitch_deg": 1.6,
+        "pitch_command_deg": 2.748
+      },
+      {
+        "replica_index": 3,
+        "duration_s": 120.832,
+        "collect_stage": "vertical_oscillation",
+        "unsafe_reason": "vertical_oscillation",
+        "distance_to_threshold_m": 12771.1,
+        "lateral_deviation_m": 21.9,
+        "heading_error_deg": -3.0,
+        "localizer_dots": 0.08,
+        "glideslope_dots": -0.475,
+        "geometric_error_m": 5.0,
+        "ias_kt": 156.09,
+        "vertical_speed_mps": -2.1,
+        "pitch_deg": -1.5,
+        "pitch_command_deg": -1.632
+      }
+    ],
+    "violations": ["vertical_oscillation", "below_glideslope", "oversink"],
+    "reason": "All three frozen safety-only replicas triggered the unchanged vertical-oscillation shield. The second replica reached 44 m below the geometric profile and -1.107 glideslope dots while the controller commanded a positive pitch. This is reproducible vertical-control evidence, not a safety label or a PID training example."
+  },
+  "evidence": {
+    "strict_contract": "runs/g019_v12_test_engine_low_full3_live_20260719/strict_sweep_contract.json",
+    "profile_results": "runs/g019_v12_test_engine_low_full3_live_20260719/sweep/profile_results.json"
+  },
+  "runtime_integrity": {
+    "runtime_profile_applied": true,
+    "runtime_profile_restored": true,
+    "reload_after_restore_returncode": 0,
+    "xplane_restarted": false
+  },
+  "provenance": {
+    "excluded_from_pid_k_regression": true,
+    "excluded_from_profile_selection": true,
+    "excluded_from_pilot_measured_outcome_count": true,
+    "replacement_required": true
+  }
+}

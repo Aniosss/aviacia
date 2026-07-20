@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "supersedes": "approach_closed_loop_pitch_energy_hold_local_vs_matched_probe_v6.json",
+  "purpose": "Diagnostic-only matched closed-loop APPROACH pitch-target v7. G152 completed the v6 triad but one negative arm crossed the pitch-rate stationarity limit during prehold before the first active tick. v7 inherits the materialized v6 parameters exactly and exercises only the repaired controller admission: quasi-stationarity must remain valid through prehold, otherwise the diagnostic returns to idle without emitting a pulse. It cannot change the baseline, create Pilot40 labels, retune PID gains, or authorize neural control.",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false,
+    "requires_three_replicas_per_arm": true,
+    "requires_matched_negative_zero_positive_traces": true,
+    "requires_full_window_energy_hold_delivery_check": true,
+    "requires_stationary_trace_analysis": true,
+    "requires_offline_reduced_order_model_review": true,
+    "requires_independent_normal_approach_oscillation_screen": true,
+    "live_runs_allowed_only_after_dry_run_contract_check": true
+  },
+  "profiles": [
+    {
+      "name": "approach_closed_loop_pitch_energy_hold_local_vs_matched_negative_v7",
+      "base_config": "runs/g152_approach_local_vs_matched_v6_full_live_20260720/sweep/profile_configs/approach_closed_loop_pitch_energy_hold_local_vs_matched_negative_v6.json",
+      "diagnostic_only": true,
+      "notes": "Negative arm with materialized v6 parameters; the only change is the source-level prehold stationarity repair.",
+      "overrides": {}
+    },
+    {
+      "name": "approach_closed_loop_pitch_energy_hold_local_vs_matched_zero_v7",
+      "base_config": "runs/g152_approach_local_vs_matched_v6_full_live_20260720/sweep/profile_configs/approach_closed_loop_pitch_energy_hold_local_vs_matched_zero_v6.json",
+      "diagnostic_only": true,
+      "notes": "Explicit zero-input control with materialized v6 parameters and the repaired prehold admission.",
+      "overrides": {}
+    },
+    {
+      "name": "approach_closed_loop_pitch_energy_hold_local_vs_matched_positive_v7",
+      "base_config": "runs/g152_approach_local_vs_matched_v6_full_live_20260720/sweep/profile_configs/approach_closed_loop_pitch_energy_hold_local_vs_matched_positive_v6.json",
+      "diagnostic_only": true,
+      "notes": "Positive arm with materialized v6 parameters; the only change is the source-level prehold stationarity repair.",
+      "overrides": {}
+    }
+  ]
+}

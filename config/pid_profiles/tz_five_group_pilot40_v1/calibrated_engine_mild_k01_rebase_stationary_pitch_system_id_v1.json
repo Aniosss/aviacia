@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only local pitch-response measurement for the current calibrated K01 profile under the Pilot40 mild left-engine-asymmetry scenario. It cannot change PID gains, profile routing, the frozen baseline, or training labels.",
+  "base_profile": "calibrated_engine_mild_k01_rebase_stationary_pitch_system_id_v1",
+  "source_k01_config": "config/pid_profiles/tz_five_group_pilot40_v1/calibrated_engine_mild_k01_rebase_v1/configs/frozen_center.json",
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "pid_gain_change_allowed": false,
+    "diagnostic_only": true,
+    "shared_fault_group": "engine_asymmetry"
+  },
+  "profiles": [
+    {
+      "name": "calibrated_engine_mild_k01_rebase_stationary_pitch_system_id_v1",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/calibrated_engine_mild_k01_rebase_v1/configs/frozen_center.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Only the existing bounded system-identification pulse is enabled. A one-shot -0.30 deg pitch perturbation may run only in the 7-9 km quasi-stationary APPROACH window while the normal base pitch demand is held. All standard safety gates, saturation, slew limits, engine fault injection, and the strict runtime restoration transaction remain active.",
+      "overrides": {
+        "system_id_pitch_pulse_enabled": true,
+        "system_id_pitch_pulse_amplitude_deg": -0.3,
+        "system_id_pitch_pulse_duration_s": 1.0,
+        "system_id_pitch_pulse_required_stable_s": 3.0,
+        "system_id_pitch_pulse_max_abs_vs_mps": 5.0,
+        "system_id_pitch_pulse_min_ias_mps": 67.0,
+        "system_id_pitch_pulse_max_ias_mps": 88.0,
+        "system_id_pitch_pulse_min_distance_m": 7000.0,
+        "system_id_pitch_pulse_max_distance_m": 9000.0,
+        "system_id_pitch_pulse_allow_approach": true,
+        "system_id_pitch_pulse_hold_base_demand_enabled": true,
+        "system_id_pitch_pulse_hold_pre_s": 0.5,
+        "system_id_pitch_pulse_hold_post_s": 0.75,
+        "system_id_pitch_pulse_max_abs_geometric_error_m": 20.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_rate_mps": 0.2,
+        "system_id_pitch_pulse_max_abs_base_command_tracking_error_deg": 0.1,
+        "system_id_pitch_pulse_require_quasi_stationary": true,
+        "system_id_pitch_pulse_max_abs_target_vs_error_mps": 0.35,
+        "system_id_pitch_pulse_max_abs_vs_accel_mps2": 0.2,
+        "system_id_pitch_pulse_max_abs_pitch_rate_deg_s": 0.15
+      }
+    }
+  ]
+}

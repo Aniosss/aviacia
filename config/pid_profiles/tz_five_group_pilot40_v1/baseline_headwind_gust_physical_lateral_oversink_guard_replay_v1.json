@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only diagnostic after the physical lateral capture gate delayed APPROACH correctly but the recorded headwind/gust run still exceeded the vertical-oscillation guard during INTERCEPT. The candidate retains the physical gate and enables only the existing arrest-only intercept oversink shield.",
+  "selection_contract": {
+    "diagnostic_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_fresh_live_screen": true
+  },
+  "profiles": [
+    {
+      "name": "physical_lateral_gate_100m_reference",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "intercept_lateral_arm_m": 100.0
+      }
+    },
+    {
+      "name": "physical_lateral_gate_100m_intercept_oversink_guard",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "intercept_lateral_arm_m": 100.0,
+        "intercept_geometric_oversink_guard_enabled": true,
+        "intercept_geometric_oversink_guard_margin_mps": 0.3,
+        "intercept_geometric_oversink_guard_gain_deg_per_mps": 0.8,
+        "intercept_geometric_oversink_guard_max_pitch_deg": 1.5,
+        "intercept_geometric_oversink_guard_pitch_rate_damping_gain": 0.2,
+        "intercept_geometric_oversink_guard_max_descent_mps": 4.9,
+        "intercept_geometric_oversink_guard_pitch_rate_deg_s": 2.0
+      }
+    }
+  ]
+}

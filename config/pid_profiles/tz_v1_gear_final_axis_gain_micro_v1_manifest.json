@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only single-parameter micro-screen for the controlled gear-fault lateral residual. The 12 km / 0.18 deg/m schedule reached -5.2 m XTE with smooth vertical behavior; this changes only its near-field gain to 0.20 deg/m. It does not move activation timing or alter vertical, energy, speed, flare, actuator, wind, or safety settings.",
+  "base_profile": "axis_early_near_gain_refine",
+  "profiles": [
+    {
+      "name": "axis_early_near_gain_micro",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "The prior best activation schedule with a single bounded 0.02 deg/m near-field gain increment.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 12000.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.20,
+        "final_axis_convergence_near_max_correction_deg": 3.2,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.88,
+        "final_axis_convergence_closure_boost_near_deg": 0.8,
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 9.0
+      }
+    }
+  ]
+}

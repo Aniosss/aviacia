@@ -1,0 +1,1140 @@
+[
+  {
+    "name": "xppython_06r_quality_v1_clean_baseline_0000",
+    "random_seed": 2026063001,
+    "dataset_layer": "clean_baseline",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 11.00373074202539,
+    "lateral_offset_nm": 0.6473352972457092,
+    "intercept_angle_deg": -9.033633718113212,
+    "altitude_error_m": 13.667635775345094,
+    "initial_speed_kt": 163.865803037424,
+    "gross_weight_kg": 187070.93374855688,
+    "fuel_total_kg": 37266.6210622307,
+    "cg_offset_m": 0.14488316906953466,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.20662004244356322,
+    "weather": {
+      "wind_dir_deg": 160.7616415792665,
+      "wind_speed_kt": 1.1393531059621356,
+      "gust_kt": 1.0598728963352664,
+      "turbulence": 0.0038667730300938306
+    },
+    "faults": {
+      "enabled": [],
+      "events": []
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "clean"
+  },
+  {
+    "name": "xppython_06r_quality_v1_clean_baseline_0001",
+    "random_seed": 2026063002,
+    "dataset_layer": "clean_baseline",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 12.493043374079745,
+    "lateral_offset_nm": 0.7362840272320992,
+    "intercept_angle_deg": 2.1058178617821177,
+    "altitude_error_m": 15.485888998760458,
+    "initial_speed_kt": 157.9951446372425,
+    "gross_weight_kg": 175524.82588787764,
+    "fuel_total_kg": 38339.00950673672,
+    "cg_offset_m": 0.07570687723336061,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.18635614556919056,
+    "weather": {
+      "wind_dir_deg": 61.42970260023615,
+      "wind_speed_kt": 2.7746387507368206,
+      "gust_kt": 3.1720241975454706,
+      "turbulence": 0.05830500849493226
+    },
+    "faults": {
+      "enabled": [],
+      "events": []
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "clean"
+  },
+  {
+    "name": "xppython_06r_quality_v1_clean_baseline_0002",
+    "random_seed": 2026063003,
+    "dataset_layer": "clean_baseline",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 13.392124605466707,
+    "lateral_offset_nm": 1.1959495195126548,
+    "intercept_angle_deg": 5.368057653697534,
+    "altitude_error_m": 26.304684631603955,
+    "initial_speed_kt": 163.32483060271556,
+    "gross_weight_kg": 168740.045269719,
+    "fuel_total_kg": 34147.78980535389,
+    "cg_offset_m": 0.1495540835757692,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.23797664202029722,
+    "weather": {
+      "wind_dir_deg": 150.82440360642775,
+      "wind_speed_kt": 4.958937594157204,
+      "gust_kt": 0.8912155193250437,
+      "turbulence": 0.05302352789639477
+    },
+    "faults": {
+      "enabled": [],
+      "events": []
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "clean"
+  },
+  {
+    "name": "xppython_06r_quality_v1_clean_baseline_0003",
+    "random_seed": 2026063004,
+    "dataset_layer": "clean_baseline",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 13.010257233813109,
+    "lateral_offset_nm": -0.030158686968581705,
+    "intercept_angle_deg": -3.3023252397354756,
+    "altitude_error_m": -5.265808256435394,
+    "initial_speed_kt": 154.11744631264216,
+    "gross_weight_kg": 186967.12941822436,
+    "fuel_total_kg": 38095.0536038865,
+    "cg_offset_m": -0.1383080318193179,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.22713884297194226,
+    "weather": {
+      "wind_dir_deg": 190.6902351436785,
+      "wind_speed_kt": 1.6016878727442285,
+      "gust_kt": 3.823046490719698,
+      "turbulence": 0.02659804945238037
+    },
+    "faults": {
+      "enabled": [],
+      "events": []
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "clean"
+  },
+  {
+    "name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0019",
+    "random_seed": 2026063140,
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 14.460823910754558,
+    "lateral_offset_nm": -0.6429898830056308,
+    "intercept_angle_deg": 0.17091257394998305,
+    "altitude_error_m": 27.960698018903912,
+    "initial_speed_kt": 151.5881781914825,
+    "gross_weight_kg": 182357.76442575114,
+    "fuel_total_kg": 37201.291243993175,
+    "cg_offset_m": -0.04145592664918328,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.23929907352855062,
+    "weather": {
+      "wind_dir_deg": 52.88239588247428,
+      "wind_speed_kt": 9.837694385761791,
+      "gust_kt": 3.9603056047056024,
+      "turbulence": 0.0327029507525851
+    },
+    "faults": {
+      "enabled": [],
+      "events": []
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "weather_mass_speed_offset"
+  },
+  {
+    "name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0081",
+    "random_seed": 2026063202,
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 12.794196377595016,
+    "lateral_offset_nm": -0.634377976776056,
+    "intercept_angle_deg": -5.679977269224046,
+    "altitude_error_m": 28.4764147251217,
+    "initial_speed_kt": 151.31979957106495,
+    "gross_weight_kg": 192291.4489104293,
+    "fuel_total_kg": 36320.47439044643,
+    "cg_offset_m": -0.02848361762074056,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.18162183817534613,
+    "weather": {
+      "wind_dir_deg": 217.62002610069143,
+      "wind_speed_kt": 1.007067294999846,
+      "gust_kt": 2.2133914908635894,
+      "turbulence": 0.054435873683736244
+    },
+    "faults": {
+      "enabled": [],
+      "events": []
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "weather_mass_speed_offset"
+  },
+  {
+    "name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0070",
+    "random_seed": 2026063191,
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 13.093877684731428,
+    "lateral_offset_nm": 0.6342453406644061,
+    "intercept_angle_deg": -6.98069426979535,
+    "altitude_error_m": 11.269888365712923,
+    "initial_speed_kt": 155.87056439038588,
+    "gross_weight_kg": 186018.3028424315,
+    "fuel_total_kg": 29208.14292039845,
+    "cg_offset_m": 0.11071672518338707,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.23165426884670975,
+    "weather": {
+      "wind_dir_deg": 123.54743241943605,
+      "wind_speed_kt": 5.346384557379764,
+      "gust_kt": 1.3274081132767508,
+      "turbulence": 0.07249987244005386
+    },
+    "faults": {
+      "enabled": [],
+      "events": []
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "weather_mass_speed_offset"
+  },
+  {
+    "name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0083",
+    "random_seed": 2026063204,
+    "dataset_layer": "weather_mass_speed_offset_refined",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 12.74158362807373,
+    "lateral_offset_nm": -0.6320636170715757,
+    "intercept_angle_deg": -4.4570968629273064,
+    "altitude_error_m": 19.593306974538045,
+    "initial_speed_kt": 159.78443009662578,
+    "gross_weight_kg": 172426.469246404,
+    "fuel_total_kg": 38953.172848506336,
+    "cg_offset_m": 0.04695581392289125,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.2302781987169994,
+    "weather": {
+      "wind_dir_deg": 51.45668916332925,
+      "wind_speed_kt": 0.22738090582950288,
+      "gust_kt": 2.8113526800711646,
+      "turbulence": 0.017702775706988624
+    },
+    "faults": {
+      "enabled": [],
+      "events": []
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "weather_mass_speed_offset"
+  },
+  {
+    "name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0016",
+    "random_seed": 2026063227,
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 12.421489919529291,
+    "lateral_offset_nm": -0.21782386388533923,
+    "intercept_angle_deg": 3.4973250269691842,
+    "altitude_error_m": -12.811404319197099,
+    "initial_speed_kt": 157.8255488236949,
+    "gross_weight_kg": 183469.2636697893,
+    "fuel_total_kg": 29118.354241375484,
+    "cg_offset_m": 0.021391790926205217,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.2051198580621196,
+    "weather": {
+      "wind_dir_deg": 257.15754344993076,
+      "wind_speed_kt": 3.2771036559176903,
+      "gust_kt": 0.9428008044076606,
+      "turbulence": 0.029357475854032908
+    },
+    "faults": {
+      "enabled": [],
+      "events": []
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "stable_weather_mass_speed_offset"
+  },
+  {
+    "name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0017",
+    "random_seed": 2026063228,
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 13.298432811853928,
+    "lateral_offset_nm": -0.133719468050709,
+    "intercept_angle_deg": 3.5885741551156016,
+    "altitude_error_m": -10.330135885504532,
+    "initial_speed_kt": 155.98953418907075,
+    "gross_weight_kg": 171886.6360966788,
+    "fuel_total_kg": 39624.436637588224,
+    "cg_offset_m": -0.0910978085071446,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.2045401242033613,
+    "weather": {
+      "wind_dir_deg": 90.03860467059936,
+      "wind_speed_kt": 1.0504801503267727,
+      "gust_kt": 0.8891781160555504,
+      "turbulence": 0.03174687447858423
+    },
+    "faults": {
+      "enabled": [],
+      "events": []
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "stable_weather_mass_speed_offset"
+  },
+  {
+    "name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0018",
+    "random_seed": 2026063229,
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 13.793312619820561,
+    "lateral_offset_nm": 0.33045433654982687,
+    "intercept_angle_deg": -2.9078987441200557,
+    "altitude_error_m": -14.241474166678513,
+    "initial_speed_kt": 155.20536987424796,
+    "gross_weight_kg": 165710.17432660636,
+    "fuel_total_kg": 39685.16309017809,
+    "cg_offset_m": 0.005589652155896824,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.1882286627421424,
+    "weather": {
+      "wind_dir_deg": 230.36332666959424,
+      "wind_speed_kt": 1.7435774625479468,
+      "gust_kt": 2.6910430256009663,
+      "turbulence": 0.014814661519656087
+    },
+    "faults": {
+      "enabled": [],
+      "events": []
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "stable_weather_mass_speed_offset"
+  },
+  {
+    "name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0019",
+    "random_seed": 2026063230,
+    "dataset_layer": "weather_mass_speed_offset_stable_refill",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 13.288549286848962,
+    "lateral_offset_nm": 0.29799975855181166,
+    "intercept_angle_deg": -3.9348275433293667,
+    "altitude_error_m": -5.308954535450267,
+    "initial_speed_kt": 156.48201918645051,
+    "gross_weight_kg": 175476.83957896725,
+    "fuel_total_kg": 29365.515823919748,
+    "cg_offset_m": 0.06252732116661158,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.23026793289417427,
+    "weather": {
+      "wind_dir_deg": 176.0128630133933,
+      "wind_speed_kt": 1.3286650790636765,
+      "gust_kt": 2.11263379644022,
+      "turbulence": 0.044208671928964945
+    },
+    "faults": {
+      "enabled": [],
+      "events": []
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "stable_weather_mass_speed_offset"
+  },
+  {
+    "name": "xppython_06r_quality_v1_single_approach_faults_0000",
+    "random_seed": 2026063046,
+    "dataset_layer": "single_approach_faults",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 12.07366400087918,
+    "lateral_offset_nm": 0.4395683171900395,
+    "intercept_angle_deg": -10.648127318797949,
+    "altitude_error_m": -1.4663337240733298,
+    "initial_speed_kt": 155.17732477934703,
+    "gross_weight_kg": 172876.71957274614,
+    "fuel_total_kg": 36468.34312958557,
+    "cg_offset_m": -0.05510504967110742,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.23302922900327738,
+    "weather": {
+      "wind_dir_deg": 291.29141339485636,
+      "wind_speed_kt": 7.335557668339826,
+      "gust_kt": 7.404018760871114,
+      "turbulence": 0.07114320113913478
+    },
+    "faults": {
+      "enabled": [
+        "engine_asymmetry"
+      ],
+      "engine_asymmetry_side": "right",
+      "engine_asymmetry_ratio": 0.25741516013377885
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "engine_asymmetry"
+  },
+  {
+    "name": "xppython_06r_quality_v1_single_approach_faults_0007",
+    "random_seed": 2026063053,
+    "dataset_layer": "single_approach_faults",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 12.102254191017737,
+    "lateral_offset_nm": 0.7931754677502771,
+    "intercept_angle_deg": 10.677075044329495,
+    "altitude_error_m": 25.868841142090545,
+    "initial_speed_kt": 157.13528142007647,
+    "gross_weight_kg": 162319.29442780645,
+    "fuel_total_kg": 34816.177947672666,
+    "cg_offset_m": -0.05215845660131126,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.22962191137807914,
+    "weather": {
+      "wind_dir_deg": 290.2921264838087,
+      "wind_speed_kt": 8.136201887571458,
+      "gust_kt": 4.925828456142957,
+      "turbulence": 0.08290738853593664
+    },
+    "faults": {
+      "enabled": [
+        "engine_asymmetry"
+      ],
+      "engine_asymmetry_side": "left",
+      "engine_asymmetry_ratio": 0.23717436164203137
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "engine_asymmetry"
+  },
+  {
+    "name": "xppython_06r_quality_v1_single_approach_faults_0014",
+    "random_seed": 2026063060,
+    "dataset_layer": "single_approach_faults",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 10.634858886776156,
+    "lateral_offset_nm": 1.2934428618667877,
+    "intercept_angle_deg": -8.059160453539882,
+    "altitude_error_m": 21.884822545216466,
+    "initial_speed_kt": 166.72303672587623,
+    "gross_weight_kg": 183856.49513630202,
+    "fuel_total_kg": 33028.21599885589,
+    "cg_offset_m": 0.0697777378733733,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.21725237919309268,
+    "weather": {
+      "wind_dir_deg": 257.7226997863391,
+      "wind_speed_kt": 15.868747850310298,
+      "gust_kt": 2.401077451884823,
+      "turbulence": 0.12265060444026724
+    },
+    "faults": {
+      "enabled": [
+        "engine_asymmetry"
+      ],
+      "engine_asymmetry_side": "left",
+      "engine_asymmetry_ratio": 0.25674827635591135
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "engine_asymmetry"
+  },
+  {
+    "name": "xppython_06r_quality_v1_single_approach_faults_0021",
+    "random_seed": 2026063067,
+    "dataset_layer": "single_approach_faults",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 10.849175240568552,
+    "lateral_offset_nm": -0.2693943558698204,
+    "intercept_angle_deg": 7.365409488831489,
+    "altitude_error_m": 31.274944588163507,
+    "initial_speed_kt": 164.97179431414315,
+    "gross_weight_kg": 172561.41310713196,
+    "fuel_total_kg": 34348.5141352053,
+    "cg_offset_m": 0.01583675174512661,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.22611526348362948,
+    "weather": {
+      "wind_dir_deg": 68.60153457667286,
+      "wind_speed_kt": 5.381283599971981,
+      "gust_kt": 4.3737312452337225,
+      "turbulence": 0.08184605786178768
+    },
+    "faults": {
+      "enabled": [
+        "engine_asymmetry"
+      ],
+      "engine_asymmetry_side": "left",
+      "engine_asymmetry_ratio": 0.2383669926249692
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "engine_asymmetry"
+  },
+  {
+    "name": "xppython_06r_quality_v1_single_approach_faults_0001",
+    "random_seed": 2026063047,
+    "dataset_layer": "single_approach_faults",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 11.60417061639984,
+    "lateral_offset_nm": 0.5599648922205607,
+    "intercept_angle_deg": 13.881534151910323,
+    "altitude_error_m": -29.226337522742774,
+    "initial_speed_kt": 155.63419423910216,
+    "gross_weight_kg": 186626.7555003746,
+    "fuel_total_kg": 38159.78019954393,
+    "cg_offset_m": -0.047577777924609266,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.22660251785958946,
+    "weather": {
+      "wind_dir_deg": 339.94176979103594,
+      "wind_speed_kt": 0.6063361238013929,
+      "gust_kt": 5.283184032034724,
+      "turbulence": 0.009131264928765094
+    },
+    "faults": {
+      "enabled": [
+        "sensor_bias",
+        "sensor_noise"
+      ],
+      "sensor_noise_std": 0.042593685340461915,
+      "sensor_biases": {
+        "hdef_dots": -0.13637439561796688,
+        "vdef_dots": -0.15736003888487413,
+        "ias_mps": -0.7848786092823467,
+        "altitude_m": -7.019878809562886
+      }
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "sensor_bias_noise"
+  },
+  {
+    "name": "xppython_06r_quality_v1_single_approach_faults_0008",
+    "random_seed": 2026063054,
+    "dataset_layer": "single_approach_faults",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 11.625902099024103,
+    "lateral_offset_nm": 1.5465301460301253,
+    "intercept_angle_deg": 4.6732972594068976,
+    "altitude_error_m": -37.96419019019002,
+    "initial_speed_kt": 159.88947350547534,
+    "gross_weight_kg": 202744.68131000357,
+    "fuel_total_kg": 35228.70096189015,
+    "cg_offset_m": 0.03804040600716668,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.19224759799353094,
+    "weather": {
+      "wind_dir_deg": 279.46566589659005,
+      "wind_speed_kt": 6.93483284231305,
+      "gust_kt": 4.599151158610993,
+      "turbulence": 0.11615542125257719
+    },
+    "faults": {
+      "enabled": [
+        "sensor_bias",
+        "sensor_noise"
+      ],
+      "sensor_noise_std": 0.030175003892423006,
+      "sensor_biases": {
+        "hdef_dots": 0.0558507794380306,
+        "vdef_dots": -0.05994969746170424,
+        "ias_mps": 0.6883038447454579,
+        "altitude_m": -7.463623660596577
+      }
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "sensor_bias_noise"
+  },
+  {
+    "name": "xppython_06r_quality_v1_single_approach_faults_0015",
+    "random_seed": 2026063061,
+    "dataset_layer": "single_approach_faults",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 11.159120219282975,
+    "lateral_offset_nm": -0.11186324869014963,
+    "intercept_angle_deg": 2.393596179320266,
+    "altitude_error_m": 19.52237528974112,
+    "initial_speed_kt": 152.89775645797747,
+    "gross_weight_kg": 164431.23601017034,
+    "fuel_total_kg": 34478.592157542866,
+    "cg_offset_m": -0.06775610348672373,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.22175783726400183,
+    "weather": {
+      "wind_dir_deg": 294.2801929903387,
+      "wind_speed_kt": 6.454711556893683,
+      "gust_kt": 1.5527828515229531,
+      "turbulence": 0.041389727198919354
+    },
+    "faults": {
+      "enabled": [
+        "sensor_bias",
+        "sensor_noise"
+      ],
+      "sensor_noise_std": 0.041679677318463546,
+      "sensor_biases": {
+        "hdef_dots": 0.10150619001834968,
+        "vdef_dots": -0.06576966086720613,
+        "ias_mps": 0.06612412310113758,
+        "altitude_m": 0.2765873910595058
+      }
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "sensor_bias_noise"
+  },
+  {
+    "name": "xppython_06r_quality_v1_single_approach_faults_0022",
+    "random_seed": 2026063068,
+    "dataset_layer": "single_approach_faults",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 10.633766276061587,
+    "lateral_offset_nm": 1.1332367113460997,
+    "intercept_angle_deg": 13.275995334949556,
+    "altitude_error_m": 35.434120996575004,
+    "initial_speed_kt": 161.61322641064203,
+    "gross_weight_kg": 161113.4035669667,
+    "fuel_total_kg": 29176.66829829967,
+    "cg_offset_m": -0.04898445585119035,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.21370563624650854,
+    "weather": {
+      "wind_dir_deg": 199.464963898002,
+      "wind_speed_kt": 3.9443396713677963,
+      "gust_kt": 4.010936791324283,
+      "turbulence": 0.0780338662426833
+    },
+    "faults": {
+      "enabled": [
+        "sensor_bias",
+        "sensor_noise"
+      ],
+      "sensor_noise_std": 0.02523956210429567,
+      "sensor_biases": {
+        "hdef_dots": 0.14166507127783337,
+        "vdef_dots": 0.03232812185118053,
+        "ias_mps": 0.20607487698282823,
+        "altitude_m": 0.5544726618587905
+      }
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "sensor_bias_noise"
+  },
+  {
+    "name": "xppython_06r_quality_v1_holdout_unseen_0004",
+    "random_seed": 2026063110,
+    "dataset_layer": "holdout_unseen",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 10.819369982741131,
+    "lateral_offset_nm": 1.8441820962804227,
+    "intercept_angle_deg": 14.96103514856619,
+    "altitude_error_m": 31.267362418617026,
+    "initial_speed_kt": 150.73550131116744,
+    "gross_weight_kg": 162099.25854301767,
+    "fuel_total_kg": 29180.63556973215,
+    "cg_offset_m": 0.04987172155311706,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.23980539949882165,
+    "weather": {
+      "wind_dir_deg": 109.69980109202955,
+      "wind_speed_kt": 14.495526320223394,
+      "gust_kt": 2.5659596736015606,
+      "turbulence": 0.08418607446738856
+    },
+    "faults": {
+      "enabled": [
+        "engine_asymmetry",
+        "stabilizer_bias"
+      ],
+      "events": [],
+      "stabilizer_bias_deg": -0.2681462218386418,
+      "pitch_effectiveness": 0.8988910717015979,
+      "engine_asymmetry_side": "left",
+      "engine_asymmetry_ratio": 0.16093731388249155
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "large_lateral_offset_holdout"
+  },
+  {
+    "name": "xppython_06r_quality_v1_holdout_unseen_0001",
+    "random_seed": 2026063107,
+    "dataset_layer": "holdout_unseen",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 11.583533811458347,
+    "lateral_offset_nm": 1.8114831976134829,
+    "intercept_angle_deg": 0.5694070604115673,
+    "altitude_error_m": -59.00872191806937,
+    "initial_speed_kt": 158.4296152821639,
+    "gross_weight_kg": 157970.93398673285,
+    "fuel_total_kg": 28203.760693261866,
+    "cg_offset_m": 0.11014849327647572,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.22832116239892444,
+    "weather": {
+      "wind_dir_deg": 231.06174466358416,
+      "wind_speed_kt": 9.472445185438758,
+      "gust_kt": 6.906244680697638,
+      "turbulence": 0.0632698268934547
+    },
+    "faults": {
+      "enabled": [
+        "gs_bias",
+        "loc_bias",
+        "sensor_bias",
+        "sensor_noise"
+      ],
+      "events": [],
+      "sensor_noise_std": 0.0506993558759667,
+      "sensor_biases": {
+        "hdef_dots": 0.14742807305298253,
+        "vdef_dots": 0.08137616605075043,
+        "ias_mps": -1.132782857158897,
+        "altitude_m": -2.001593259831642
+      },
+      "loc_bias_dots": -0.20060017862578106,
+      "gs_bias_dots": -0.0699614719560907
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "large_lateral_offset_holdout"
+  },
+  {
+    "name": "xppython_06r_quality_v1_holdout_unseen_0002",
+    "random_seed": 2026063108,
+    "dataset_layer": "holdout_unseen",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 13.029345106565266,
+    "lateral_offset_nm": 1.7916751727476434,
+    "intercept_angle_deg": 9.759159325913156,
+    "altitude_error_m": 34.39730925462922,
+    "initial_speed_kt": 168.22945569622664,
+    "gross_weight_kg": 190910.71229669804,
+    "fuel_total_kg": 33520.925874175795,
+    "cg_offset_m": -0.01310743831381328,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.23486490788709743,
+    "weather": {
+      "wind_dir_deg": 356.73049351179543,
+      "wind_speed_kt": 10.042639075907136,
+      "gust_kt": 10.321194548864742,
+      "turbulence": 0.06568764625451068
+    },
+    "faults": {
+      "enabled": [
+        "gs_bias",
+        "loc_bias",
+        "stabilizer_bias"
+      ],
+      "events": [],
+      "loc_bias_dots": -0.15021566729926483,
+      "gs_bias_dots": -0.18183401171301147,
+      "stabilizer_bias_deg": -0.23370995357306779,
+      "pitch_effectiveness": 0.8946667257922318
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "large_lateral_offset_holdout"
+  },
+  {
+    "name": "xppython_06r_quality_v1_holdout_unseen_0000",
+    "random_seed": 2026063106,
+    "dataset_layer": "holdout_unseen",
+    "target_endpoint": "threshold",
+    "spawn_distance_nm": 10.326314079648563,
+    "lateral_offset_nm": -1.4913004877147102,
+    "intercept_angle_deg": -3.280469101874395,
+    "altitude_error_m": -17.2638386715497,
+    "initial_speed_kt": 167.81625041500652,
+    "gross_weight_kg": 201943.8045455567,
+    "fuel_total_kg": 34529.779494571936,
+    "cg_offset_m": -0.01965421298686848,
+    "gear_down": true,
+    "flaps_ratio": 0.75,
+    "speedbrake_ratio": -0.5,
+    "settle_after_load_s": 10.0,
+    "settle_throttle_norm": 0.1826499127052567,
+    "weather": {
+      "wind_dir_deg": 352.20172891312757,
+      "wind_speed_kt": 4.543105244530091,
+      "gust_kt": 11.350216895797704,
+      "turbulence": 0.04268691731583418
+    },
+    "faults": {
+      "enabled": [
+        "gs_bias",
+        "loc_bias"
+      ],
+      "events": [],
+      "loc_bias_dots": -0.01944602252524219,
+      "gs_bias_dots": 0.2790831954618331
+    },
+    "approach": {
+      "airport": "UUEE",
+      "runway": "06R",
+      "ils_ident": "INL",
+      "nav1_freq_hz_10khz": 10910,
+      "runway_heading_deg": 75.079,
+      "threshold_lat_deg": 55.96715,
+      "threshold_lon_deg": 37.3865417,
+      "runway_elevation_ft_msl": 600.0,
+      "runway_length_m": 3700.0,
+      "runway_width_m": 60.0,
+      "glideslope_deg": 3.0,
+      "threshold_crossing_height_ft": 50.0
+    },
+    "validation_category": "large_lateral_offset_holdout"
+  }
+]

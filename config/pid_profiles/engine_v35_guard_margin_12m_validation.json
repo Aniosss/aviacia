@@ -1,0 +1,14 @@
+{
+  "description": "Three-replica diagnostic validation of the V35 physical sink-guard winner. The profile remains diagnostic-only because cockpit ILS and the geometric reference still disagree; it must not be exported as a supervised PID label.",
+  "profiles": [
+    {
+      "name": "engine_v35_guard_margin_12m_validation",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_sink_guard_above_line_margin_m": 12.0
+      },
+      "diagnostic_only": true,
+      "notes": "Exact V30 physical-gated setting. Validate repeatability before any reference-source repair or promotion decision."
+    }
+  ]
+}

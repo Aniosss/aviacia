@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "V61 preserves V60's bounded high-path capture gains and safety limits, but arms the same capture 3 km earlier. V60 first entered at 5.98 km with a 46 m high-path error, which was too late to meet the glideslope safety gate.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "profiles": [
+    {
+      "name": "gear_v61_early_above_profile_capture",
+      "base_config": "config/pid_profiles/gear_v59_final_axis_heading_damp.json",
+      "notes": "The only behavioural difference from V60 is capture eligibility inside 10 km rather than 7 km. The error, IAS, vertical-speed gates, -6.7 m/s target, -7.2 m/s descent cap, -3.5 deg pitch floor, 0.10 throttle cap, and zero airbrake are unchanged.",
+      "overrides": {
+        "above_profile_capture_distance_m": 10000.0,
+        "above_profile_capture_error_m": 12.0,
+        "above_profile_capture_min_vs_mps": -6.8,
+        "above_profile_capture_target_vs_mps": -6.7,
+        "above_profile_capture_max_descent_mps": 7.2,
+        "above_profile_capture_max_throttle": 0.10,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -3.5
+      }
+    }
+  ]
+}

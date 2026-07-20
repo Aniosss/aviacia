@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "vertical_identifiability_status",
+  "created_at": "2026-07-20T15:22:56.530349",
+  "ready_for_adaptive_vertical_gain": true,
+  "approved_for_live_ab": true,
+  "ready_for_neural_control": false,
+  "checks": [
+    {
+      "name": "vertical_oscillation_resolved",
+      "passed": true,
+      "severity": "blocker",
+      "observed": {
+        "source": "runs\\g208_reverse_headwind_vs_feedback_vertical_stability_review_20260720.json",
+        "source_error": null,
+        "trigger_reason": null,
+        "explicit_approval": true
+      },
+      "required": "Reviewed artifact explicitly sets vertical_oscillation_resolved == true."
+    },
+    {
+      "name": "replicated_stationary_inner_pitch_fit",
+      "passed": true,
+      "severity": "blocker",
+      "observed": {
+        "source": "runs\\g032_replicated_stationary_inner_pitch_fit_review_20260719.json",
+        "source_error": null,
+        "causal_fit_allowed": false,
+        "pid_retune_allowed": false,
+        "explicit_approval": true
+      },
+      "required": "A reviewed multi-replica stationary inner-pitch fit explicitly approves adaptation evidence."
+    },
+    {
+      "name": "closed_loop_vertical_response_model",
+      "passed": true,
+      "severity": "blocker",
+      "observed": {
+        "source": "runs\\g055_reviewed_closed_loop_vertical_response_20260719.json",
+        "source_error": null,
+        "purpose": "shared_fault_pid_profile_screening_only",
+        "explicit_approval": true
+      },
+      "required": "A separately reviewed closed-loop response model explicitly sets adaptive_vertical_gain_model_approved == true."
+    }
+  ],
+  "blockers": [],
+  "sources": {
+    "limit_cycle_json": "runs\\g208_reverse_headwind_vs_feedback_vertical_stability_review_20260720.json",
+    "inner_pitch_json": "runs\\g032_replicated_stationary_inner_pitch_fit_review_20260719.json",
+    "response_model_json": "runs\\g055_reviewed_closed_loop_vertical_response_20260719.json"
+  },
+  "notes": [
+    "Fail-closed: missing, diagnostic-only, or single-trace evidence cannot authorize vertical gain adaptation.",
+    "Passing this gate permits only a separately approved shadow/live A/B plan; direct neural control remains prohibited."
+  ]
+}

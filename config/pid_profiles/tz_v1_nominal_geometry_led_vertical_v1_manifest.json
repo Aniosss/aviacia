@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only nominal vertical-reference screen. It reduces raw ILS authority while preserving the frozen strict controller's polarity, gains, geometry, energy law, lateral law, actuator limits, and safety envelope.",
+  "base_profile": "tz_v1_frozen_strict_nominal",
+  "profiles": [
+    {
+      "name": "tz_v1_nominal_geometry_led_vertical_v1",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "The sole override changes vertical reference authority from 100% raw ILS to 8% raw ILS plus 92% geometric profile. glideslope_vertical_sign remains the frozen default (+1), and all PID gains and safety limits are unchanged.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Damp the long-period vertical oscillation observed in the V14 gear/wind live run while retaining its bounded final lateral capture law. The outer vertical-speed response is reduced and attitude/rate damping is increased; safety abort limits, energy logic, and lateral guidance are unchanged.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "tunable_bounds": {
+    "glideslope_vs_gain": [0.75, 0.90],
+    "pitch_attitude_damping_gain": [0.18, 0.26],
+    "pitch_rate_damping_gain": [0.30, 0.40]
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_vertical_v15_damped",
+      "base_config": "runs/sweeps/tz_v14_final_capture_after_crab_dryrun_20260710/profile_configs/spawn_capture_lateral_v14_final_capture_after_crab.json",
+      "notes": "V14 reached the final window with bounded lateral control but the vertical loop oscillated between high sink and climb, repeatedly crossing the geometric path and triggering the unchanged 25 m unstable-approach gate. This conservative candidate lowers vertical-speed feedback from 1.15 to 0.82 and raises pitch/rate damping without modifying any safety, phase, throttle, or lateral parameter.",
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_attitude_damping_gain": 0.22,
+        "pitch_rate_damping_gain": 0.34
+      }
+    }
+  ]
+}

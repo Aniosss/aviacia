@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "Real-time three-replica acceptance of the existing bounded K01 controller with the screened 7-percent ILS reference blend for mild nose-up stabilizer bias.",
+  "scope": {
+    "fault_group": "stabilizer_bias",
+    "fault_direction": "nose_up",
+    "scenario": "g011_profile_coverage_stabilizer_nose_up_frozen_identity_calm_nominal",
+    "simulation_speed": 1
+  },
+  "base_profile": "bounded_k_01_geometry_led_ils07",
+  "profiles": [
+    {
+      "name": "bounded_k_01_geometry_led_ils07",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "notes": "The PID-K vector and all fault, approach, flare, release, reverse, brake, spoiler, and rollout-scoring behavior are frozen. The sole override is the independently screened 7-percent ILS vertical-reference blend.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.07
+      }
+    }
+  ],
+  "selection_contract": {
+    "require_strict_tz": true,
+    "requires_real_time_simulation": true,
+    "requires_nav_ils_post_spawn_admission": true,
+    "requires_reference_agreement": true,
+    "requires_three_replicas_for_label": true,
+    "historical_diagnostic_runs_are_evidence_only": true,
+    "live_neural_switching_allowed": false,
+    "ground_steering_scored": false
+  }
+}

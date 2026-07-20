@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused engine-asymmetry diagnostic: retain the nominal candidate's bounded auto intercept-capture line, which kept the V4 lateral path controllable, while adding V13's bounded startup-energy recovery and physical final-entry gate. This is not a baseline replacement or PID training label.",
+  "routes": [
+    {
+      "id": "engine_yaw_auto_capture_startup_v14",
+      "match": {
+        "tz_case": "engine_asymmetry"
+      },
+      "base_config": "baselines/xppython_udp_uuee06r_auto_intercept_capture_nominal_20260711/config/pid_ils_auto_intercept_capture.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.22,
+        "rudder_yaw_rate_damping_gain": 0.09,
+        "max_rudder_command_deg": 3.2,
+        "max_rudder_command_rate_deg_s": 2.2,
+        "intercept_heading_arm_deg": 4.0,
+        "intercept_lateral_arm_m": 20.0,
+        "startup_command_stabilize_pitch_deg": 1.25,
+        "startup_command_stabilize_handoff_min_ias_mps": 70.0,
+        "startup_command_stabilize_handoff_max_abs_vs_mps": 4.5,
+        "startup_command_stabilize_handoff_max_abs_pitch_deg": 8.0,
+        "startup_command_stabilize_handoff_stable_s": 3.0,
+        "collection_startup_recovery": {
+          "startup_command_stabilize_target_vs_mps": -1.0,
+          "startup_command_stabilize_vs_gain_deg_per_mps": 0.65,
+          "startup_command_stabilize_pitch_rate_damping_gain": 0.16,
+          "startup_command_stabilize_max_abs_pitch_rate_deg_s": 6.0,
+          "startup_command_stabilize_overshoot_damping_gain": 0.45,
+          "startup_command_stabilize_min_pitch_deg": 0.0,
+          "startup_command_stabilize_max_pitch_deg": 7.5,
+          "startup_command_stabilize_speed_throttle_gain": 0.025,
+          "startup_command_stabilize_min_throttle_norm": 0.0,
+          "startup_command_stabilize_max_throttle_norm": 0.42
+        }
+      }
+    }
+  ]
+}

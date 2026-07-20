@@ -1,0 +1,18 @@
+{
+  "profiles": [
+    {
+      "name": "vertical_admission_gentle_probe",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Single-candidate live probe. PID is armed only after the tightened post-spawn vertical-stability gate; this profile is not a training label or baseline promotion.",
+      "overrides": {
+        "max_glideslope_descent_mps": 7.0,
+        "glideslope_vs_gain": 1.05,
+        "pitch_rate_damping_gain": 0.27,
+        "max_pitch_command_rate_deg_s": 0.78,
+        "glideslope_vs_error_gain_mps_per_dot": 1.15,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.8
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "diagnostic_vertical_structure_non_admission",
+  "experiment": "G022",
+  "scenario_name": "tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0003_fault_off_counterfactual",
+  "scenario_source": "config/development_scenarios/g020_engine_fail_left_fault_off_counterfactual_20260719.json",
+  "fault_group": "engine",
+  "fault_state": "off_counterfactual",
+  "profile": "g020_frozen_identity_vertical_handoff_3000m",
+  "profile_manifest": "config/pid_profiles/g020_vertical_handoff_live_screen_v1.json",
+  "single_structural_change": {
+    "intercept_approach_vertical_blend_distance_m": 3000.0
+  },
+  "controls_unchanged": [
+    "frozen PID gains",
+    "speed and energy policy",
+    "lateral guidance",
+    "fault state",
+    "ILS and runway reference",
+    "safety shields"
+  ],
+  "result": {
+    "verdict": "vertical_oscillation_screen_rejection",
+    "duration_s": 194.523,
+    "phase_at_trigger": "INTERCEPT",
+    "distance_to_threshold_m": 6971.4,
+    "vertical_oscillation_window_s": 30.0,
+    "pitch_peak_to_peak_deg": 2.6,
+    "pitch_command_peak_to_peak_deg": 3.052,
+    "pitch_direction_reversals": 6,
+    "vertical_speed_peak_to_peak_mps": 6.6,
+    "geometric_error_range_m": [-27.0, -1.0],
+    "reason": "The 9 km to 6 km INTERCEPT-to-APPROACH blend was active, but it did not prevent a sustained vertical response oscillation before release."
+  },
+  "decision": {
+    "baseline_change_allowed": false,
+    "pid_gain_change_allowed": false,
+    "profile_promotion_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "supervised_label_allowed": false,
+    "neural_target_allowed": false,
+    "next_action": "Keep the vertical-identifiability gate closed. Do not repeat target-VS-governor, oversink-floor, acceleration-damping, or PID-K branches already rejected by independent evidence."
+  },
+  "interrupted_predecessor": {
+    "experiment": "G021",
+    "path": "runs/g021_g020_vertical_handoff_live_screen_20260719/interruption_receipt.json",
+    "verdict": "invalid_manual_interruption_before_handoff",
+    "used_for_decision": false
+  },
+  "evidence": {
+    "strict_contract": "runs/g022_g020_vertical_handoff_live_screen_retry_20260719/strict_sweep_contract.json",
+    "profile_results": "runs/g022_g020_vertical_handoff_live_screen_retry_20260719/sweep/profile_results.json",
+    "oscillation_trigger": "runs/g022_g020_vertical_handoff_live_screen_retry_20260719/sweep/runs/g020_frozen_identity_vertical_handoff_3000m/0000_tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0003_fault_off_counterfactual/0000_tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0003_fault_off_counterfactual/vertical_oscillation.json",
+    "oscillation_diagnosis": "runs/g022_g020_vertical_handoff_live_screen_retry_20260719/sweep/runs/g020_frozen_identity_vertical_handoff_3000m/0000_tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0003_fault_off_counterfactual/0000_tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0003_fault_off_counterfactual/vertical_limit_cycle_diagnosis.json"
+  },
+  "runtime_integrity": {
+    "runtime_profile_restored": true,
+    "reload_after_restore_returncode": 0,
+    "xplane_restarted": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "purpose": "One-variable real-time diagnostic after the V3 engine 8% 1x run showed full ILS vertical authority conflicting with the independently logged 3-degree geometry.",
+  "scope": {
+    "fault_group": "engine_asymmetry",
+    "scenario": "tz_three_group_pilot40_v3_engine_calibrated_train_0018",
+    "engine_asymmetry_side": "left",
+    "engine_asymmetry_ratio": 0.08,
+    "simulation_speed": 1
+  },
+  "base_profile": "bounded_k_01",
+  "profiles": [
+    {
+      "name": "bounded_k_01_geometry_led_ils08",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "diagnostic_only": true,
+      "notes": "Preserves all nine bounded K01 PID multipliers and safety envelopes. Only reduces raw ILS vertical authority from 1.00 to 0.08, retaining a valid ILS contribution while making the independently calculated 3-degree path the dominant reference.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08
+      }
+    }
+  ],
+  "selection_contract": {
+    "diagnostic_only": true,
+    "requires_real_time_simulation": true,
+    "requires_nav_ils_post_spawn_admission": true,
+    "requires_three_fresh_replicas_before_promotion": true,
+    "may_not_create_a_dataset_label": true
+  }
+}

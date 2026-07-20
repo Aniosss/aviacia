@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only, one-shot held-demand pitch experiment. V8 retains V7's two-second dwell and 8 m geometric path gate, and adds a 0.10 deg desired-versus-applied pitch-command tracking gate so slew backlog cannot contaminate the pulse response. It is excluded from frozen-baseline evaluation and K-label collection.",
+  "base_profile": "geometric_vertical_system_id_hold_v8",
+  "profiles": [
+    {
+      "name": "geometric_vertical_system_id_hold_v8",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "system_id_pitch_pulse_enabled": true,
+        "system_id_pitch_pulse_amplitude_deg": 0.3,
+        "system_id_pitch_pulse_duration_s": 1.0,
+        "system_id_pitch_pulse_required_stable_s": 2.0,
+        "system_id_pitch_pulse_max_abs_vs_mps": 5.0,
+        "system_id_pitch_pulse_min_ias_mps": 67.0,
+        "system_id_pitch_pulse_max_ias_mps": 88.0,
+        "system_id_pitch_pulse_min_distance_m": 12000.0,
+        "system_id_pitch_pulse_max_distance_m": 23000.0,
+        "system_id_pitch_pulse_allow_approach": true,
+        "system_id_pitch_pulse_hold_base_demand_enabled": true,
+        "system_id_pitch_pulse_max_abs_geometric_error_m": 8.0,
+        "system_id_pitch_pulse_max_abs_base_command_tracking_error_deg": 0.1
+      }
+    }
+  ]
+}

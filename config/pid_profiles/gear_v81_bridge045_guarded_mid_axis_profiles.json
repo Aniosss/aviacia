@@ -1,0 +1,29 @@
+{
+  "profiles": [
+    {
+      "name": "guard12_mid_axis",
+      "base_config": "config/pid_profiles/gear_v75_bridge045_recovery_base.json",
+      "diagnostic_only": true,
+      "notes": "V81 combines only two measured components: V80's 12 m anticipatory capture sink guard and V78's soft mid-distance final-axis convergence. Wind crab remains disabled so the interaction is identifiable.",
+      "overrides": {
+        "intercept_capture_sink_guard_require_geometric_line": false,
+        "intercept_capture_sink_guard_above_line_margin_m": 12.0,
+        "intercept_capture_sink_guard_descent_mps": 5.4,
+        "intercept_capture_sink_guard_release_descent_mps": 4.8,
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_min_lateral_m": 3.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 7500.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.06,
+        "final_axis_convergence_near_max_correction_deg": 2.8,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.64
+      }
+    }
+  ]
+}

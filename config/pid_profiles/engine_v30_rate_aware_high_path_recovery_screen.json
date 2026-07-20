@@ -1,0 +1,11 @@
+{
+  "description": "Diagnostic-only screen for rate-aware engine high-path recovery. It retains the V28 9 km recovery boundary, prevents extra nose-down demand while already oversinking, and keeps the sink guard armed near the physical glidepath.",
+  "profiles": [
+    {
+      "name": "engine_v30_rate_aware_high_path_recovery",
+      "config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "diagnostic_only": true,
+      "notes": "V28 recovery range with a 5 m/s oversink limiter and geometry-aware sink guard retained within 12 m of the real glidepath."
+    }
+  ]
+}

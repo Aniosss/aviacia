@@ -1,0 +1,14 @@
+{
+  "faults_enabled": true,
+  "fault_profile": {
+    "enabled": ["loc_bias", "gs_bias", "sensor_noise", "sensor_bias"],
+    "loc_bias_dots": 0.2,
+    "gs_bias_dots": -0.25,
+    "sensor_noise_std": 0.04,
+    "sensor_biases": {
+      "ias_mps": 1.5,
+      "altitude_m": -8.0,
+      "radio_altitude_m": -3.0
+    }
+  }
+}

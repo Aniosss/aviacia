@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only screen for the universal phase-capture defect observed when radio LOC enters its dot gate while the aircraft remains materially displaced from the runway axis. It adds one physical cross-track gate to the existing frozen baseline; PID K, vertical gains, energy, flare, rollout, faults, and acceptance remain unchanged.",
+  "selection_contract": {
+    "diagnostic_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "frozen_baseline",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {}
+    },
+    {
+      "name": "baseline_headwind_gust_physical_lateral_gate_100m",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "intercept_lateral_arm_m": 100.0
+      }
+    }
+  ]
+}

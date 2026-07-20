@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only live screen of one structural vertical-handoff change on the rejected train_0003 12-degree large-offset plus 0.95 VS-gain composition. The handoff blends the existing INTERCEPT and APPROACH vertical laws from 9 km to the unchanged 6 km capture release boundary. It does not modify ILS/reference geometry, speed/energy control, flare, faults, safety shields, acceptance criteria, or pitch/roll envelopes.",
+  "base_profile": "frozen_baseline_midcourse_navdata_tch_soft_flare_screen",
+  "profiles": [
+    {
+      "name": "frozen_baseline_midcourse_navdata_tch_large_offset_authority12_vertical095_handoff3000_screen",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "This candidate is exactly the rejected 12-degree large-offset plus glideslope_vs_gain=0.95 screen with one added controller-state-machine coordinate: a 3 km continuous INTERCEPT-to-APPROACH vertical blend. The unchanged max-intercept envelope remains 18 degrees, bank stays limited to 12 degrees, and roll command rate to 2.2 degrees/s.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_ils_blend_final_start_distance_m": 4000.0,
+        "geometric_profile_ils_blend_final_full_distance_m": 1500.0,
+        "geometric_profile_ils_blend_final_min": 1.0,
+        "soft_flare_enabled": true,
+        "soft_flare_start_ra_m": 18.0,
+        "soft_flare_full_ra_m": 3.0,
+        "soft_flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "large_offset_lateral_enabled": true,
+        "geometric_lateral_max_correction_deg": 12.0,
+        "glideslope_vs_gain": 0.95,
+        "intercept_approach_vertical_blend_distance_m": 3000.0
+      }
+    }
+  ]
+}

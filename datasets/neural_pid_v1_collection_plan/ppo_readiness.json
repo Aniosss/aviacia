@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-10T07:28:28.436559",
+  "contract": "config\\neural_pid_ppo_contract_v1.json",
+  "strategy_status": "datasets\\neural_pid_v1_collection_plan\\strategy_status.json",
+  "readiness_gate": "datasets\\neural_pid_v1_collection_plan\\readiness_gate.json",
+  "dataset_summary": "datasets\\step3_pid_corrections_v0\\summary.json",
+  "model_evaluation": "models\\neural_pid_tuner_v1_core\\evaluation_metrics.json",
+  "observer_manifest": null,
+  "observer_model": "models\\neural_pid_observer_v1\\model.json",
+  "observer_metrics": "models\\neural_pid_observer_v1\\metrics.json",
+  "training_allowed": false,
+  "direct_neural_control_allowed": false,
+  "actor_output_contract": {
+    "output_kind": "pid_correction_deltas",
+    "target_keys_config": "config/neural_pid_target_v1.json",
+    "may_output_direct_controls": false,
+    "forbidden_outputs": [
+      "pitch_cmd_deg",
+      "roll_cmd_deg",
+      "throttle_norm",
+      "speedbrake_cmd_ratio",
+      "gear_cmd",
+      "flaps_cmd",
+      "wheel_brake_ratio",
+      "reverse_ratio"
+    ]
+  },
+  "checks": {
+    "contract_training_enabled": false,
+    "actor_outputs_pid_corrections_only": true,
+    "strategy_allows_ppo": false,
+    "dataset_min_labels": false,
+    "dataset_objective_coverage": true,
+    "supervised_pidnn_complete": false,
+    "shield_complete": true,
+    "shadow_mode_complete": false,
+    "live_ab_ready": false,
+    "observer_model_ready": true,
+    "observer_pinn_ready": false,
+    "model_test_rows_nontrivial": false
+  },
+  "blockers": [
+    "contract_training_enabled",
+    "strategy_allows_ppo",
+    "dataset_min_labels",
+    "supervised_pidnn_complete",
+    "shadow_mode_complete",
+    "live_ab_ready",
+    "observer_pinn_ready",
+    "model_test_rows_nontrivial"
+  ],
+  "observed": {
+    "label_count": 80,
+    "min_labels": 120,
+    "rows_with_objective": 80,
+    "rows_missing_objective": 0,
+    "model_test_rows": 16,
+    "strategy_active_stage": "optimizer_dataset",
+    "observer_model_algorithm": "supervised_observer_ridge_pd_pinn_scaffold",
+    "observer_model_targets": 43,
+    "observer_model_test_weighted_normalized_mae": 0.5584612613918343,
+    "observer_trained_pinn": false,
+    "observer_uses_physics_residual_auxiliary_loss": true
+  },
+  "loss_terms": {
+    "L_ppo": {
+      "enabled_for_offline_diagnostics": false,
+      "enabled_for_ppo_training": false,
+      "source": null,
+      "objective_components": [],
+      "blocked_reason": "No live A/B or trained observer/PINN gate has passed yet."
+    },
+    "L_smooth": {
+      "enabled_for_offline_diagnostics": true,
+      "enabled_for_ppo_training": false,
+      "source": "scripts/neural_pid_objective.py",
+      "objective_components": [
+        "smooth",
+        "saturation"
+      ],
+      "blocked_reason": null
+    },
+    "L_phys": {
+      "enabled_for_offline_diagnostics": true,
+      "enabled_for_ppo_training": false,
+      "source": "scripts/neural_pid_objective.py + scripts/neural_pid_observer.py",
+      "objective_components": [
+        "physics_residual"
+      ],
+      "blocked_reason": null
+    },
+    "L_shield": {
+      "enabled_for_offline_diagnostics": true,
+      "enabled_for_ppo_training": false,
+      "source": "scripts/neural_pid_shield.py",
+      "objective_components": [
+        "shield"
+      ],
+      "blocked_reason": null
+    }
+  },
+  "notes": [
+    "This readiness report does not train PPO and does not create a PPO manifest.",
+    "L_smooth, L_phys, and L_shield are already usable as offline diagnostics through neural_pid_objective/observer/shield.",
+    "L_ppo remains disabled until the hard gates pass, the observer/PINN gate passes, and training_enabled is explicitly changed in the contract.",
+    "The actor is limited to PID correction deltas/multipliers; direct aircraft controls remain forbidden."
+  ]
+}

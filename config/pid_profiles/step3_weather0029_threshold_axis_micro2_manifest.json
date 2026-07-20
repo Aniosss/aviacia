@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "purpose": "Second micro repair for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029. Previous best live evidence: shaped_xte_near_pull was centered but too low at threshold; later axis_followup_roll fixed threshold height and heading but missed lateral by about 0.8 m and showed upward threshold VS in one run. These candidates preserve the successful large-offset/final-axis behavior, add a small centerline margin, and reduce flare ballooning.",
+  "base_profile": "pid_weather0029_threshold_axis_micro2",
+  "profiles": [
+    {
+      "name": "pid_weather0029_micro2_roll_center_antiballoon",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1411_s009_axis_followup/profile_configs_large_offset/pid_weather0029_axis_followup_roll.json",
+      "notes": "Use the best recent near-accepted axis profile, add a small near-axis pull, and reduce flare pitch-up so threshold VS does not go positive.",
+      "overrides": {
+        "final_axis_convergence_near_gain_deg_per_m": 0.255,
+        "final_axis_convergence_near_max_correction_deg": 12.2,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.155,
+        "final_course_hold_near_heading_error_gain": 0.035,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 2.65,
+        "final_course_hold_near_max_correction_deg": 10.2,
+        "flare_radio_altitude_m": 39.0,
+        "flare_touchdown_radio_altitude_m": 3.0,
+        "flare_initial_vs_mps": -2.85,
+        "flare_touchdown_vs_mps": -0.65,
+        "flare_vs_gain": 1.12,
+        "flare_pitch_base_deg": 1.35,
+        "flare_max_pitch_command_deg": 5.2,
+        "flare_max_distance_to_threshold_m": 720.0
+      }
+    },
+    {
+      "name": "pid_weather0029_micro2_roll_center_sinkhold",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1411_s009_axis_followup/profile_configs_large_offset/pid_weather0029_axis_followup_roll.json",
+      "notes": "Slightly stronger lateral convergence plus a late sink-hold envelope. Target: lateral under 10 m, heading under 3 deg, threshold RA still inside the gate.",
+      "overrides": {
+        "final_axis_convergence_near_gain_deg_per_m": 0.265,
+        "final_axis_convergence_near_max_correction_deg": 12.5,
+        "final_axis_convergence_near_blend_weight": 1.0,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.165,
+        "final_course_hold_near_heading_error_gain": 0.03,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 2.8,
+        "final_course_hold_near_max_correction_deg": 10.8,
+        "max_glideslope_descent_mps": 5.9,
+        "final_above_profile_guard_distance_m": 9000.0,
+        "final_above_profile_guard_error_m": 16.0,
+        "final_above_profile_target_vs_mps": -4.8,
+        "flare_radio_altitude_m": 38.0,
+        "flare_initial_vs_mps": -3.05,
+        "flare_touchdown_vs_mps": -0.75,
+        "flare_vs_gain": 1.08,
+        "flare_pitch_base_deg": 1.25,
+        "flare_max_pitch_command_deg": 5.0,
+        "flare_max_distance_to_threshold_m": 680.0
+      }
+    },
+    {
+      "name": "pid_weather0029_micro2_nearpull_lift_only",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_114801_s009_n01/profile_configs_large_offset/pid_weather0029_shaped_xte_near_pull.json",
+      "notes": "Return to the best centered profile and apply only a very small real-profile lift with conservative flare. Target: keep -3 m lateral and move RA from 9.6 m into the gate.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -14.5,
+        "threshold_crossing_height_m": 16.2,
+        "max_glideslope_descent_mps": 6.0,
+        "flare_radio_altitude_m": 43.0,
+        "flare_touchdown_radio_altitude_m": 3.5,
+        "flare_initial_vs_mps": -2.45,
+        "flare_touchdown_vs_mps": -0.40,
+        "flare_vs_gain": 1.22,
+        "flare_pitch_base_deg": 1.85,
+        "flare_max_pitch_command_deg": 5.8,
+        "flare_max_distance_to_threshold_m": 760.0
+      }
+    },
+    {
+      "name": "pid_weather0029_micro2_nearpull_lift_antispike",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_114801_s009_n01/profile_configs_large_offset/pid_weather0029_shaped_xte_near_pull.json",
+      "notes": "Centered-profile variant with tiny lift and stricter final VS cap to remove the vertical_speed_spike flag.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -14.0,
+        "threshold_crossing_height_m": 16.8,
+        "max_glideslope_descent_mps": 5.7,
+        "final_below_profile_guard_error_m": 6.0,
+        "final_below_profile_min_vs_mps": 0.65,
+        "flare_radio_altitude_m": 41.0,
+        "flare_touchdown_radio_altitude_m": 3.5,
+        "flare_initial_vs_mps": -2.55,
+        "flare_touchdown_vs_mps": -0.50,
+        "flare_vs_gain": 1.15,
+        "flare_pitch_base_deg": 1.65,
+        "flare_max_pitch_command_deg": 5.5,
+        "flare_max_distance_to_threshold_m": 700.0
+      }
+    }
+  ]
+}

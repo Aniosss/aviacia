@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Retry the lost ILS-blend experiment for xppython_06r_quality_v1_combined_approach_faults_0002. The previous final_lift_hold seed was laterally close but cockpit GS was -0.66 dot with geometric_profile_ils_blend=0.0; the first ILS blend microtrim did not fly because post-spawn IAS telemetry was still in a transient. These profiles keep the final_lift_hold lateral/flare behavior and only blend a small amount of cockpit ILS vertical-speed guidance into the geometric path.",
+  "base_profile": "pid_engine_stab_wind_final_lift_hold_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_wind_ilsblend08_retry_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_final_energy_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_final_lift_hold_20260709.json",
+      "notes": "Small cockpit ILS blend. This should nudge threshold GS dots toward zero while preserving the final_lift_hold axis behavior.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_ilsblend14_retry_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_final_energy_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_final_lift_hold_20260709.json",
+      "notes": "Moderate cockpit ILS blend. This is a bounded check in case 0.08 is too weak to move the GS needle inside the acceptance gate.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.14
+      }
+    }
+  ]
+}

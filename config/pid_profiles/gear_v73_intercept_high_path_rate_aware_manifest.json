@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic only. V73 preserves the V70 lateral final-axis and wind feed-forward settings, then enables a stateful high-path recovery during temporary INTERCEPT capture. A 0.1 m auto-capture threshold ensures the controller keeps that phase to the normal 6 km release point even when the first post-spawn sample is almost exactly on path. Recovery arms inside 14 km when the aircraft is at least 20 m above the geometric path, IAS is at least 70 m/s, and the initial descent is within the existing capture envelope. It remains active until the geometric excess shrinks below 10 m, rather than switching off because vertical speed briefly becomes large. Extra sink and pitch assist fade proportionally with excess height, are limited to 0.5 m/s and -0.35 deg. The capture-line anti-sink guard is bounded at -6.2 m/s and +0.8 deg, and this route arbitrates it against the geometric glidepath: while the temporary line is deliberately above that real path, it cannot issue an artificial nose-up reversal. It remains active for a real at-or-below-glidepath sink. The existing -5.6 m/s recovery cap, 0.10 throttle cap, and -2.0 deg pitch ceiling remain in force. Default controller behaviour remains unchanged outside this explicit profile.",
+  "routes": [
+    {
+      "id": "gear_wind_crab_intercept_high_path_rate_aware_v73",
+      "match": {"tz_case": "gear"},
+      "controller_config": "config/pid_profiles/gear_v73_intercept_high_path_rate_aware.json"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "a330_uuee06c_v1",
+  "created_unix_s": 1781634484.4757926,
+  "source_run_dir": "C:\\Users\\user\\Documents\\Aviacia\\runs\\20260616_201957_uuee06c_a330_xpcx_baseline",
+  "replay_command": "python .\\scripts\\run_xpcx_approach.py --scenario .\\baselines\\a330_uuee06c_v1\\scenario.json --controller-config .\\baselines\\a330_uuee06c_v1\\controller_config.json --max-seconds 330 --rate-hz 20 --print-rate-hz 0.2",
+  "acceptance": {
+    "accepted_v1": true,
+    "threshold_lateral_m": 4.578851225937626,
+    "threshold_heading_error_deg": -0.09723913574219978,
+    "threshold_geometric_gs_dots": 0.02608704298889819,
+    "threshold_ias_kt": 156.5142822265625,
+    "threshold_vapp_kt": 148.0,
+    "threshold_vs_mps": -4.0675272941589355,
+    "warning_count": 0
+  },
+  "files": {
+    "scenario": {
+      "path": "scenario.json",
+      "sha256": "4cc5c417b0f18542211a462295c088bc247ceb948f934f08e4a81f39c7d8cff5"
+    },
+    "controller_config": {
+      "path": "controller_config.json",
+      "sha256": "062f6f1f4e24827c296306e4063b016ea836b44c5562d207bc69bb58a8b51bc0"
+    },
+    "metrics": {
+      "path": "metrics.json",
+      "sha256": "b2e99a661b71a24e62b7349cab0e0660c505594c7f5faa0af0a80c6d26c05567"
+    },
+    "report": {
+      "path": "report.md",
+      "sha256": "0d6dec1da12f90036ae2bbfccb797c303a11a70d5962284e1ff56ecf5a4f833f"
+    }
+  }
+}

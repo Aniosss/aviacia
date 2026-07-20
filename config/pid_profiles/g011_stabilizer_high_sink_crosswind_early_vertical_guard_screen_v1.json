@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only severe stabilizer vertical-recovery screen. It retains the established lateral comparator and brings the existing final-above-profile guard forward to prevent the observed 4 km high-path residual from reaching the terminal abort envelope.",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true
+  },
+  "profiles": [
+    {
+      "name": "k02_soft_axis_hold_early_final_above_guard",
+      "base_config": "config/pid_profiles/g011_stabilizer_high_sink_crosswind_soft_vertical_guard_screen_v1_base.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_stabilizer_crosswind_early_vertical_guard_only",
+      "notes": "The only change is the existing high-path guard: it arms inside 6 km at 8 m high-path excess and blends toward -5.2 m/s over 14 m. Lateral guidance, PID coefficients, actuator authority, speed, flare, rollout, and safety bounds remain frozen.",
+      "overrides": {
+        "final_above_profile_guard_distance_m": 6000.0,
+        "final_above_profile_guard_error_m": 8.0,
+        "final_above_profile_target_vs_mps": -5.2,
+        "final_above_profile_guard_blend_width_m": 14.0
+      }
+    }
+  ]
+}

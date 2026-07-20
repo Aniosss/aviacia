@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-first, diagnostic-only command-surface screen for the rejected tz_five_group_v1_train_0028 stabilizer-jam run. It cannot authorize a label, a baseline promotion, or adaptive live switching.",
+  "base_profile": "frozen_identity_compare",
+  "profiles": [
+    {
+      "name": "frozen_identity_compare",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Frozen reference surface. The explicit blend value only materializes the inherited frozen value for the profile runner.",
+      "overrides": {
+        "geometric_profile_ils_blend": 1.0
+      }
+    },
+    {
+      "name": "stabilizer_jam_vs_soft_090",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Reduces only outer glideslope VS feedback from 1.15 to 0.90. The goal is to screen command hunting on the fixed observed trajectory, not to accept a live control law.",
+      "overrides": {
+        "glideslope_vs_gain": 0.9
+      }
+    },
+    {
+      "name": "stabilizer_jam_vs_soft_090_damped",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Keeps the bounded VS reduction and adds modest attitude, pitch-rate, and vertical-acceleration damping. No actuator, safety, reference, fault, or rate limit is changed.",
+      "overrides": {
+        "glideslope_vs_gain": 0.9,
+        "pitch_attitude_damping_gain": 0.2,
+        "pitch_rate_damping_gain": 0.32,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.2,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.5
+      }
+    }
+  ]
+}

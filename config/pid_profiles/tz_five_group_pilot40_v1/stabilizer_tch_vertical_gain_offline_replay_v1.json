@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only command-surface ranking for the mild stabilizer-bias residual. All profiles retain the current TCH/soft-flare reference; only the outer glideslope vertical-speed gain varies after identity and historical K04 live evidence showed that the larger K04 gain worsens RA100.",
+  "profiles": [
+    {
+      "name": "identity_115",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "glideslope_vs_gain": 1.15
+      }
+    },
+    {
+      "name": "reduced_105",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "glideslope_vs_gain": 1.05
+      }
+    },
+    {
+      "name": "reduced_095",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "glideslope_vs_gain": 0.95
+      }
+    },
+    {
+      "name": "reduced_085",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "glideslope_vs_gain": 0.85
+      }
+    }
+  ]
+}

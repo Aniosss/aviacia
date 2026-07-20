@@ -1,0 +1,52 @@
+[
+  {
+    "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_0004",
+    "ok": true,
+    "stage": "complete",
+    "timed_out_at_max_seconds": false,
+    "first_telemetry_timed_out": false,
+    "duration_s": 319.52158975601196,
+    "controller_returncode": 1,
+    "unsafe_reason": null,
+    "fault_reply": {
+      "ok": true,
+      "action": "set_fault_profile",
+      "faults_enabled": false,
+      "enabled": []
+    },
+    "spawn_reply": {
+      "ok": true,
+      "action": "spawn",
+      "version": "vudp-20260629",
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0004",
+      "runway": "06R",
+      "speed_kt": 152.7667549451663
+    },
+    "stdout_path": "optimized_pid_v2_live_20260701_185157\\0000_xppython_06r_quality_v1_weather_mass_speed_offset_0004\\controller_stdout.txt"
+  },
+  {
+    "scenario": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0016",
+    "ok": true,
+    "stage": "complete",
+    "timed_out_at_max_seconds": false,
+    "first_telemetry_timed_out": false,
+    "duration_s": 305.26368021965027,
+    "controller_returncode": 1,
+    "unsafe_reason": null,
+    "fault_reply": {
+      "ok": true,
+      "action": "set_fault_profile",
+      "faults_enabled": false,
+      "enabled": []
+    },
+    "spawn_reply": {
+      "ok": true,
+      "action": "spawn",
+      "version": "vudp-20260629",
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0016",
+      "runway": "06R",
+      "speed_kt": 157.8255488236949
+    },
+    "stdout_path": "optimized_pid_v2_live_20260701_185157\\0001_xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0016\\controller_stdout.txt"
+  }
+]

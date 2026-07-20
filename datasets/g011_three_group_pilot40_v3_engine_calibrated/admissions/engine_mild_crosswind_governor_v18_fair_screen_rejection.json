@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "negative_profile_screen_evidence",
+  "created_at": "2026-07-16T06:15:39+03:00",
+  "profile": "engine_mild_crosswind_governor_soft_v18",
+  "source_run": "runs/g011_engine_mild_crosswind_governor_v18_fair_screen_1x_20260716",
+  "source_profile_results_sha256": "3e08494c57202007479c4d1f2ea3b9a83c9ea085bce2c9daeea30cead6cc90ca",
+  "scenario_set": "config/scenario_sets/g011_engine_wind_repair_train_v1/suite.json",
+  "attempt": {
+    "strict_contract_ok": true,
+    "runtime_profile_applied": true,
+    "runtime_profile_restored": true,
+    "xplane_restarted": false,
+    "result": "rejected",
+    "reason": "right-direction crosswind scenario reached the inner safety gate with a converging XTE but aborted on heading_error before the threshold",
+    "left_mild_crosswind": {
+      "selection_accepted": true,
+      "lateral_at_30m_m": 0.4,
+      "glideslope_at_30m_dots": 0.238,
+      "heading_at_30m_deg": 0.6,
+      "touchdown_after_threshold_m": 391.1
+    },
+    "right_mild_crosswind": {
+      "selection_accepted": false,
+      "unsafe_reason": "controller_abort:unstable_heading_error",
+      "distance_to_threshold_m": 5218.9,
+      "radio_altitude_m": 283.6,
+      "lateral_deviation_m": 29.6,
+      "heading_error_deg": -3.2,
+      "geometric_error_m": 0.0
+    }
+  },
+  "admission": {
+    "pid_label": false,
+    "profile_promotion": false,
+    "routing_change": false,
+    "next_action": "screen_one_shared_converging_lateral_recovery_guard_with_no_pid_gain_change"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run strict diagnostic of the least-aggressive high-descent-rate VS-feedback schedule that reduced the rejected mild engine-asymmetry headwind command surface offline. It is not a frozen profile, route change, or training label.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "glideslope_vs_gain_high_rate_start_mps": 3.6,
+        "glideslope_vs_gain_high_rate_full_mps": 5.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.65,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_headwind_high_descent_rate_vs_schedule_only",
+      "notes": "The fixed VS082 headwind trajectory replay reduced command peak-to-peak from 3.929 to 3.656 deg and sign reversals from 8 to 6 with this least-aggressive schedule. The schedule is active only above 3.6 m/s descent and preserves the full VS-feedback gain when geometric error is at least +10 m below path. PID routing, lateral authority, speed/energy logic, flare, fault severity, rollout, and all acceptance limits remain unchanged."
+    }
+  ]
+}

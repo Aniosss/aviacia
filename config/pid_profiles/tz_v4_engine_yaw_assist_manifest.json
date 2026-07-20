@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused diagnostic only: enable the existing bounded rudder/yaw-rate channel for the deterministic left-engine thrust-asymmetry TZ case. The profile keeps the accepted nominal auto-intercept capture configuration and all vertical, energy, roll, abort, and bridge limits unchanged.",
+  "routes": [
+    {
+      "id": "engine_yaw_assist_v4",
+      "match": {
+        "tz_case": "engine_asymmetry"
+      },
+      "base_config": "baselines/xppython_udp_uuee06r_auto_intercept_capture_nominal_20260711/config/pid_ils_auto_intercept_capture.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.18,
+        "rudder_yaw_rate_damping_gain": 0.08,
+        "max_rudder_command_deg": 3.0,
+        "max_rudder_command_rate_deg_s": 2.0
+      }
+    }
+  ]
+}

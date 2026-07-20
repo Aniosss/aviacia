@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "purpose": "One-replica strict live screen of an earlier bounded final-above-profile guard for mild engine asymmetry. It follows the failed late-guard screen and does not modify PID gains, speed/throttle logic, flare, actuator limits, fault injection, or acceptance gates.",
+  "base_profile": "engine_mild_tch_early_highpath_guard",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "requires_strict_tz": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "engine_asymmetry"
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_tch_early_highpath_guard",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Preserves the shared identity TCH/soft-flare and final-axis closure policy. The sole change from the closure control is the existing final-above-profile guard: within 3 km and more than 2 m high, its target vertical speed blends toward -5.5 m/s over a 6 m high-path excess range.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 4.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 3.0,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.6,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.4,
+        "final_axis_convergence_closure_boost_deg": 0.3,
+        "final_axis_convergence_closure_boost_near_deg": 0.5,
+        "final_above_profile_guard_distance_m": 3000.0,
+        "final_above_profile_guard_error_m": 2.0,
+        "final_above_profile_target_vs_mps": -5.5,
+        "final_above_profile_guard_blend_width_m": 6.0
+      }
+    }
+  ]
+}

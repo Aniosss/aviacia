@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only structural screen for the stabilizer vertical-capture failure. The candidate enables the existing geometric capture line so an above-path spawn converges gradually before the final ILS law. It does not change PID gains, speed, lateral guidance, faults, or acceptance limits.",
+  "base_profile": "stabilizer_k04_control",
+  "selection_contract": {
+    "offline_replay_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "stabilizer_bias",
+    "structural_change": "intercept_capture_line"
+  },
+  "profiles": [
+    {
+      "name": "stabilizer_k04_control",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Frozen K04 control surface.",
+      "overrides": {}
+    },
+    {
+      "name": "stabilizer_k04_auto_capture_line",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Latches the measured initial above-path offset and dissipates it over the existing 6 km release distance. The capture target remains bounded by the existing 4.6 m/s maximum descent.",
+      "overrides": {
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0
+      }
+    }
+  ]
+}

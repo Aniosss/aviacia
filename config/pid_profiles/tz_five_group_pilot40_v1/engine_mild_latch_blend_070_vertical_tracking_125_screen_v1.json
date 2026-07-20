@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only one-dimensional vertical recovery screen after the repeatable engine-mild latch-blend candidate passed calm replicas but remained above glideslope on independent headwind. It retains the proven lateral coordinates and changes only glideslope VS tracking gain. It cannot promote a profile, alter routing, or emit a PID-K label by itself.",
+  "base_profile": "engine_mild_near_gain_016_latch_blend_070",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "engine_asymmetry"
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_latch_blend_070_vertical_tracking_125",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Sequential bounded coordinate candidate: retain near-final gain 0.16 deg/m and latch blend 0.70, then raise only glideslope VS tracking gain 1.15 -> 1.25 after independent headwind showed 0.693-dot high path at RA30. All lateral, energy, ILS, speed, flare and safety limits remain inherited.",
+      "overrides": {
+        "final_axis_convergence_near_gain_deg_per_m": 0.16,
+        "final_axis_convergence_latched_blend_weight": 0.70,
+        "glideslope_vs_gain": 1.25
+      }
+    }
+  ]
+}

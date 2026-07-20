@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "purpose": "Balanced follow-up for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029. The rollsafe profile fixed early roll-command saturation but crossed left of centerline; the finalpush profile centered after threshold but too late and too low. This candidate keeps rollsafe early intercept and adds a moderate earlier final-course correction.",
+  "base_profile": "pid_weather0029_axis_lead_early_rollsafe_balanced",
+  "profiles": [
+    {
+      "name": "pid_weather0029_axis_lead_early_rollsafe_balanced",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_102559_s009_n01/profile_configs_large_offset/pid_weather0029_axis_lead_early_rollsafe.json",
+      "notes": "Middle path between rollsafe and finalpush: earlier runway-axis capture than rollsafe, less late authority than finalpush, with the same early roll-saturation guard.",
+      "overrides": {
+        "final_course_hold_enabled": true,
+        "final_course_hold_distance_m": 11200.0,
+        "final_course_hold_lateral_m": 340.0,
+        "final_course_hold_hdef_dots": 1.45,
+        "final_course_hold_heading_error_deg": 11.0,
+        "final_course_hold_lateral_gain_deg_per_m": 0.098,
+        "final_course_hold_heading_error_gain": 0.028,
+        "final_course_hold_localizer_gain_deg_per_dot": 1.62,
+        "final_course_hold_max_correction_deg": 9.0,
+        "final_course_hold_blend_weight": 0.92,
+        "final_course_hold_preserve_converging_geometry": true,
+        "large_offset_lateral_roll_scale": 0.74,
+        "large_offset_lateral_overshoot_scale": 0.2,
+        "roll_heading_gain": 0.70,
+        "max_roll_command_deg": 16.0,
+        "max_roll_command_rate_deg_s": 2.8,
+        "plugin.max_yoke_roll_ratio": 0.64,
+        "plugin.smooth_lateral_large_offset_bank_scale": 0.74,
+        "plugin.smooth_lateral_large_offset_overshoot_scale": 0.2
+      }
+    }
+  ]
+}

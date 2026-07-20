@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline causal replay for K13. K12 is physically stable but its high-sink schedule reduces effective vertical authority at the RA100 ILS gate; K13 moves only that schedule envelope upward while retaining K12's approach-only pitch slew.",
+  "profiles": [
+    {
+      "name": "k12_live_reference",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55
+      }
+    },
+    {
+      "name": "k13_high_sink_envelope_shift",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 4.5,
+        "glideslope_vs_gain_high_rate_full_mps": 6.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "purpose": "Targeted final-axis repair for xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0032. The previous sweep had good speed, VS, heading, and threshold height, but every candidate crossed about 12-15 m off centerline. These candidates keep pid_v3_balanced_vertical vertical/energy behavior and only add a bounded late centerline convergence layer.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_weather0032_v3_control",
+      "config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Control from the previous sweep: best score, but threshold lateral deviation was 14.1 m."
+    },
+    {
+      "name": "pid_weather0032_axis_conv_gentle",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Small final-axis pull only when already near runway heading. Intended to remove the residual 4-6 m miss without changing the descent law.",
+      "overrides": {
+        "final_axis_convergence_enabled": true,
+        "final_axis_convergence_distance_m": 6500.0,
+        "final_axis_convergence_min_lateral_m": 6.0,
+        "final_axis_convergence_max_lateral_m": 80.0,
+        "final_axis_convergence_heading_error_deg": 4.0,
+        "final_axis_convergence_gain_deg_per_m": 0.055,
+        "final_axis_convergence_max_correction_deg": 2.6,
+        "final_axis_convergence_blend_weight": 0.58,
+        "final_axis_convergence_shape_start_distance_m": 3600.0,
+        "final_axis_convergence_shape_full_distance_m": 900.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.085,
+        "final_axis_convergence_near_max_correction_deg": 3.4,
+        "final_axis_convergence_near_blend_weight": 0.72
+      }
+    },
+    {
+      "name": "pid_weather0032_axis_conv_firm",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Firmer version for the persistent 12-15 m threshold offset, still capped to avoid the late oscillation/overshoot problem.",
+      "overrides": {
+        "final_axis_convergence_enabled": true,
+        "final_axis_convergence_distance_m": 7600.0,
+        "final_axis_convergence_min_lateral_m": 5.0,
+        "final_axis_convergence_max_lateral_m": 95.0,
+        "final_axis_convergence_heading_error_deg": 4.5,
+        "final_axis_convergence_gain_deg_per_m": 0.075,
+        "final_axis_convergence_max_correction_deg": 3.3,
+        "final_axis_convergence_blend_weight": 0.68,
+        "final_axis_convergence_shape_start_distance_m": 4200.0,
+        "final_axis_convergence_shape_full_distance_m": 900.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.115,
+        "final_axis_convergence_near_max_correction_deg": 4.5,
+        "final_axis_convergence_near_blend_weight": 0.82,
+        "max_roll_command_rate_deg_s": 2.6,
+        "plugin.max_yoke_roll_ratio": 0.52
+      }
+    },
+    {
+      "name": "pid_weather0032_coursehold_micro",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Micro final-course hold uses both lateral and localizer residuals. It starts earlier than axis_conv but with smaller authority.",
+      "overrides": {
+        "final_course_hold_enabled": true,
+        "final_course_hold_distance_m": 8200.0,
+        "final_course_hold_lateral_m": 120.0,
+        "final_course_hold_hdef_dots": 0.7,
+        "final_course_hold_heading_error_deg": 5.0,
+        "final_course_hold_lateral_gain_deg_per_m": 0.035,
+        "final_course_hold_heading_error_gain": 0.02,
+        "final_course_hold_localizer_gain_deg_per_dot": 0.65,
+        "final_course_hold_max_correction_deg": 3.0,
+        "final_course_hold_blend_weight": 0.55,
+        "final_course_hold_shape_start_distance_m": 3800.0,
+        "final_course_hold_shape_full_distance_m": 900.0,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.06,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 1.05,
+        "final_course_hold_near_max_correction_deg": 4.0,
+        "final_course_hold_near_blend_weight": 0.72,
+        "final_course_hold_preserve_converging_geometry": true,
+        "max_roll_command_rate_deg_s": 2.5
+      }
+    },
+    {
+      "name": "pid_weather0032_axis_course_balanced",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Balanced combined candidate: a very small course-hold nudge plus gentle near-threshold axis convergence.",
+      "overrides": {
+        "final_course_hold_enabled": true,
+        "final_course_hold_distance_m": 7600.0,
+        "final_course_hold_lateral_m": 110.0,
+        "final_course_hold_hdef_dots": 0.65,
+        "final_course_hold_heading_error_deg": 4.5,
+        "final_course_hold_lateral_gain_deg_per_m": 0.026,
+        "final_course_hold_heading_error_gain": 0.018,
+        "final_course_hold_localizer_gain_deg_per_dot": 0.5,
+        "final_course_hold_max_correction_deg": 2.4,
+        "final_course_hold_blend_weight": 0.48,
+        "final_course_hold_preserve_converging_geometry": true,
+        "final_axis_convergence_enabled": true,
+        "final_axis_convergence_distance_m": 5200.0,
+        "final_axis_convergence_min_lateral_m": 5.0,
+        "final_axis_convergence_max_lateral_m": 75.0,
+        "final_axis_convergence_heading_error_deg": 4.0,
+        "final_axis_convergence_gain_deg_per_m": 0.05,
+        "final_axis_convergence_max_correction_deg": 2.5,
+        "final_axis_convergence_blend_weight": 0.58,
+        "final_axis_convergence_shape_start_distance_m": 3200.0,
+        "final_axis_convergence_shape_full_distance_m": 850.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.095,
+        "final_axis_convergence_near_max_correction_deg": 3.8,
+        "final_axis_convergence_near_blend_weight": 0.76,
+        "max_roll_command_rate_deg_s": 2.5,
+        "plugin.max_yoke_roll_ratio": 0.52
+      }
+    }
+  ]
+}

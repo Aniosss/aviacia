@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only gust handoff screen. It enables only the existing smoothstep INTERCEPT-to-APPROACH vertical-command blend, preventing a discontinuous outer-loop authority transfer while retaining frozen reference, PID, lateral, energy, flare, rollout and shield behavior.",
+  "base_profile": "baseline_gust_vertical_handoff_blend_3000m",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_gust_vertical_handoff_blend_3000m",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Only intercept_approach_vertical_blend_distance_m changes from disabled to 3000 m. The existing controller holds INTERCEPT until the end of this window and smoothsteps its vertical command toward the final law. No PID gain, ILS/reference, lateral, speed/energy, fault, flare, rollout or acceptance setting changes.",
+      "overrides": {
+        "intercept_approach_vertical_blend_distance_m": 3000.0
+      }
+    }
+  ]
+}

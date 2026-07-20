@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "purpose": "Narrow lateral restore after final-window repair for xppython_06r_quality_v1_combined_approach_faults_0002. The headingtrim candidate improved threshold RA, speed, GS, and heading but missed lateral deviation by 36.1 m. Preserve its final vertical behavior and restore final-axis lateral behavior toward the earlier centered vertical-guard profile.",
+  "base_profile": "pid_engine_stab_wind_finalwin_headingtrim_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_wind_latrestore_revert_axis_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_final_window_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_finalwin_headingtrim_20260709.json",
+      "notes": "Keep the improved headingtrim vertical/flare schedule but revert final-axis lateral damping/correction to the earlier centered vertical-guard profile.",
+      "overrides": {
+        "final_axis_hold_heading_damping_gain": 0.3,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.68,
+        "final_axis_hold_cross_track_min_intercept_deg": 5.0,
+        "final_axis_hold_cross_track_max_intercept_deg": 9.5,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.6,
+        "final_axis_hold_near_centerline_blend_weight": 0.94
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_latrestore_soft_damp_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_final_window_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_finalwin_headingtrim_20260709.json",
+      "notes": "Middle point between headingtrim and the centered vertical-guard axis law. This should keep most heading improvement without causing the 36 m final lateral miss.",
+      "overrides": {
+        "final_axis_hold_heading_damping_gain": 0.34,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.82,
+        "final_axis_hold_cross_track_min_intercept_deg": 5.0,
+        "final_axis_hold_cross_track_max_intercept_deg": 9.7,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.2,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.7,
+        "final_axis_hold_near_centerline_blend_weight": 0.94
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_latrestore_gain_bias_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_final_window_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_finalwin_headingtrim_20260709.json",
+      "notes": "Keep softer damping and add a small final-axis lateral gain bias to pull the remaining cross-track error without widening the roll envelope.",
+      "overrides": {
+        "final_axis_hold_heading_damping_gain": 0.32,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.72,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.135,
+        "final_axis_hold_crosswind_gain_deg_per_mps": 0.035,
+        "final_axis_hold_cross_track_min_intercept_deg": 5.0,
+        "final_axis_hold_cross_track_max_intercept_deg": 9.7,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.1,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.65,
+        "final_axis_hold_near_centerline_blend_weight": 0.94
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "purpose": "Roll-cap early-lead repair for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0068. The threshold_float_guard profile crossed the threshold cleanly (lat -1.5 m, heading +0.5 deg, RA 26.1 m, real gerr -9.8 m, IAS 141.9 kt) and failed only on the dataset roll-command saturation gate. Simple roll-cap attempts removed saturation but broke threshold lateral/heading, so these candidates preserve the successful vertical profile and make lateral convergence start earlier while keeping max_roll_command_deg below the 12.5 deg quality gate.",
+  "base_profile": "pid_weather0068_threshold_float_guard",
+  "profiles": [
+    {
+      "name": "pid_weather0068_rollcap_earlylead",
+      "base_config": "runs/sweeps/live_weather0068_late_flare_micro_20260708_0459/profile_configs/pid_weather0068_threshold_float_guard.json",
+      "notes": "Primary repair: cap commanded roll below the acceptance threshold, increase lookahead, and start final-axis/course-hold shaping earlier so the aircraft does not need a late roll peak.",
+      "overrides": {
+        "max_roll_command_deg": 12.4,
+        "max_roll_command_rate_deg_s": 2.65,
+        "geometric_lateral_lookahead_ratio": 0.044,
+        "geometric_lateral_lookahead_max_m": 1450.0,
+        "final_axis_convergence_distance_m": 11200.0,
+        "final_axis_convergence_shape_start_distance_m": 9800.0,
+        "final_axis_convergence_shape_full_distance_m": 2200.0,
+        "final_course_hold_distance_m": 7000.0,
+        "final_course_hold_shape_start_distance_m": 6200.0,
+        "final_course_hold_shape_full_distance_m": 1300.0
+      }
+    },
+    {
+      "name": "pid_weather0068_rollcap_earlylead_near",
+      "base_config": "runs/sweeps/live_weather0068_late_flare_micro_20260708_0459/profile_configs/pid_weather0068_threshold_float_guard.json",
+      "notes": "Earlier lead with slightly stronger near-axis authority to recover the heading/lateral precision lost by the first roll-cap-only follow-up.",
+      "overrides": {
+        "max_roll_command_deg": 12.4,
+        "max_roll_command_rate_deg_s": 2.65,
+        "geometric_lateral_lookahead_ratio": 0.042,
+        "geometric_lateral_lookahead_max_m": 1350.0,
+        "final_axis_convergence_distance_m": 10800.0,
+        "final_axis_convergence_shape_start_distance_m": 9400.0,
+        "final_axis_convergence_shape_full_distance_m": 2000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.30,
+        "final_axis_convergence_near_max_correction_deg": 12.8,
+        "final_course_hold_distance_m": 6800.0,
+        "final_course_hold_shape_start_distance_m": 5900.0,
+        "final_course_hold_shape_full_distance_m": 1100.0,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.18,
+        "final_course_hold_near_heading_error_gain": 0.30,
+        "final_course_hold_near_max_correction_deg": 11.8
+      }
+    },
+    {
+      "name": "pid_weather0068_rollcap_longlook_smooth",
+      "base_config": "runs/sweeps/live_weather0068_late_flare_micro_20260708_0459/profile_configs/pid_weather0068_threshold_float_guard.json",
+      "notes": "Smoother long-lookahead variant: lower commanded turn angle earlier, with earlier convergence gates to keep final alignment from drifting.",
+      "overrides": {
+        "max_roll_command_deg": 12.35,
+        "max_roll_command_rate_deg_s": 2.45,
+        "geometric_lateral_lookahead_ratio": 0.052,
+        "geometric_lateral_lookahead_max_m": 1750.0,
+        "geometric_lateral_max_correction_deg": 32.0,
+        "final_axis_convergence_distance_m": 12000.0,
+        "final_axis_convergence_shape_start_distance_m": 10500.0,
+        "final_axis_convergence_shape_full_distance_m": 2600.0,
+        "final_axis_convergence_gain_deg_per_m": 0.19,
+        "final_course_hold_distance_m": 7600.0,
+        "final_course_hold_shape_start_distance_m": 6800.0,
+        "final_course_hold_shape_full_distance_m": 1600.0,
+        "final_course_hold_lateral_gain_deg_per_m": 0.10
+      }
+    }
+  ]
+}

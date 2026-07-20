@@ -1,0 +1,39 @@
+{
+  "name": "xppython_06r_tz_acceptance_v1",
+  "controller_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+  "controller_config_sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d",
+  "required_cases": [
+    "engine_asymmetry",
+    "gear",
+    "nominal",
+    "stabilizer",
+    "unseen"
+  ],
+  "scenario_count": 5,
+  "scenario_names": [
+    "tz_v1_nominal__xppython_06r_quality_v1_clean_baseline_0000",
+    "tz_v1_gear__xppython_06r_quality_v1_single_approach_faults_0039",
+    "tz_v1_stabilizer__xppython_06r_quality_v1_single_approach_faults_0037",
+    "tz_v1_engine_asymmetry__xppython_06r_quality_v1_single_approach_faults_0042",
+    "tz_v1_unseen__xppython_06r_quality_v1_holdout_unseen_0012"
+  ],
+  "validation": {
+    "ok": true,
+    "required_cases": [
+      "engine_asymmetry",
+      "gear",
+      "nominal",
+      "stabilizer",
+      "unseen"
+    ],
+    "present_cases": [
+      "engine_asymmetry",
+      "gear",
+      "nominal",
+      "stabilizer",
+      "unseen"
+    ],
+    "scenario_count": 5,
+    "errors": []
+  }
+}

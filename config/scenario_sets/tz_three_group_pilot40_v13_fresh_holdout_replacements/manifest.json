@@ -1,0 +1,161 @@
+{
+  "name": "tz_three_group_pilot40_v13_fresh_holdout_replacements",
+  "dataset_tier": "pilot",
+  "scenario_envelope": "flight_validated_capture_bounded_holdout",
+  "engine_loss_range": [
+    0.04,
+    0.2
+  ],
+  "created_utc": "2026-07-19T20:43:04.101271+00:00",
+  "generation_seed": 2026071905,
+  "target_measured_labels": 40,
+  "scope": {
+    "fault_groups": [
+      "gear",
+      "stabilizer",
+      "engine"
+    ],
+    "excluded": [
+      "nose-gear steering",
+      "rollout thrust/reverse",
+      "ILS validity failures",
+      "LOC/GS bias or invalidity",
+      "sensor fault labels"
+    ],
+    "ils_role": "guidance_only"
+  },
+  "approach": {
+    "airport": "UUEE",
+    "runway": "06R",
+    "ils_ident": "INL",
+    "nav1_freq_hz_10khz": 10910,
+    "runway_heading_deg": 75.079,
+    "threshold_lat_deg": 55.96715,
+    "threshold_lon_deg": 37.3865417,
+    "runway_elevation_ft_msl": 600.0,
+    "runway_length_m": 3700.0,
+    "runway_width_m": 60.0,
+    "glideslope_deg": 3.0,
+    "threshold_crossing_height_ft": 50.0
+  },
+  "baseline": {
+    "snapshot": "baselines\\xppython_udp_uuee06r_ils_strict_20260710",
+    "manifest": "baselines\\xppython_udp_uuee06r_ils_strict_20260710\\manifest.json",
+    "scenario": "baselines\\xppython_udp_uuee06r_ils_strict_20260710\\scenario\\live_nominal_direct_glidepath_probe.json",
+    "controller_config": "baselines\\xppython_udp_uuee06r_ils_strict_20260710\\config\\pid_ils_strict.json",
+    "bridge_runtime_profile": "baselines\\xppython_udp_uuee06r_ils_strict_20260710\\plugin\\PI_ISMPU_UDP_Bridge.runtime_compat.json",
+    "sha256": {
+      "baseline_manifest": "256f9b6b6749f15673312076e89fbd156a3d7ddef0e17be2c0a35d30b61dffa6",
+      "scenario": "264380771050e264de9ff6e5743fc0721d7f325fa5f251a58c1df59ff076af9b",
+      "controller_config": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d",
+      "bridge_runtime_profile": "b7c78e6718483c90e8f58e2e98dd1bb89cf50acd206057aeebf972e8e4c4956f"
+    }
+  },
+  "runtime_contract": {
+    "required_for_live_collection": true,
+    "application": "transactional_only",
+    "apply_restore_tool": "scripts/manage_tz_baseline_runtime.py",
+    "reload_tool": "scripts/reload_xppython_scripts.py --execute",
+    "normal_bridge_profile_is_not_compatible_with_frozen_controller": true,
+    "xplane_reboot_allowed": false
+  },
+  "splits": {
+    "train": {
+      "file": "train.json",
+      "count": 27
+    },
+    "validation": {
+      "file": "validation.json",
+      "count": 6
+    },
+    "test": {
+      "file": "test.json",
+      "count": 7
+    }
+  },
+  "all": {
+    "file": "all.json",
+    "count": 40
+  },
+  "provenance": {
+    "file": "provenance.json",
+    "count": 40
+  },
+  "label_contract": {
+    "required_after_measurement": [
+      "scenario_name",
+      "random_seed",
+      "fault_groups",
+      "observer_estimates",
+      "best_gain_vector",
+      "metrics",
+      "acceptance",
+      "controller_config_sha256"
+    ],
+    "measured_label_count": 0,
+    "planned_scenario_count": 40,
+    "planned_is_not_measured": true,
+    "supervision_roles": {
+      "pid_correction": "strict three-replica positive PID-K labels only",
+      "shield_safety_only": "measured safety outcomes; excluded from positive PID-K regression"
+    }
+  },
+  "training_contract": {
+    "classical_pid_is_live_controller": true,
+    "neural_output": "bounded_pid_correction_only",
+    "test_is_frozen_and_excluded_from_optimizer_and_training": true,
+    "safe_degrade_rows_are_not_positive_tuning_labels": true
+  },
+  "pilot_protocol": {
+    "purpose": "early evidence for bounded PID correction, not final statistical proof",
+    "train": "27 = 3 scoped faults x 3 severity levels x 3 independent seeds",
+    "validation": "6 new-seed conditions, two per scoped fault",
+    "test": "7 held-out mass/wind/spawn/fault combinations; frozen from optimization and training",
+    "calibration_runs_are_excluded": true,
+    "safe_degrade_rows_train_the_shield_not_pid_k": true
+  },
+  "lineage": {
+    "source_scenario_set": "config\\scenario_sets\\tz_three_group_pilot40_v12_exhausted_holdout_replacements",
+    "replaced_scenarios": [
+      "tz_three_group_pilot40_v3_engine_calibrated_validation_0004",
+      "tz_three_group_pilot40_v4_bounded_holdout_test_0002",
+      "tz_three_group_pilot40_v4_bounded_holdout_test_0003",
+      "tz_three_group_pilot40_v4_bounded_holdout_test_0005",
+      "tz_three_group_pilot40_v5_non_admission_replacements_test_replacement_0001",
+      "tz_three_group_pilot40_v6_stabilizer_holdout_replacement_test_replacement_0000",
+      "tz_three_group_pilot40_v5_non_admission_replacements_test_replacement_0002",
+      "tz_three_group_pilot40_v5_non_admission_replacements_test_replacement_0003",
+      "tz_three_group_pilot40_v7_stabilizer_holdout_replacement_test_replacement_0000",
+      "tz_three_group_pilot40_v8_stabilizer_medium_holdout_replacement_test_replacement_0000",
+      "tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000",
+      "tz_three_group_pilot40_v11_stabilizer_medium_holdout_replacement_test_replacement_0000",
+      "tz_three_group_pilot40_v4_bounded_holdout_test_0006",
+      "tz_three_group_pilot40_v9_engine_fail_left_holdout_replacement_test_replacement_0000",
+      "tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0000",
+      "tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0001",
+      "tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0003"
+    ],
+    "non_admission_replacement_map": {
+      "tz_three_group_pilot40_v3_engine_calibrated_validation_0004": "tz_three_group_pilot40_v5_non_admission_replacements_validation_replacement_0000",
+      "tz_three_group_pilot40_v4_bounded_holdout_test_0002": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0000",
+      "tz_three_group_pilot40_v4_bounded_holdout_test_0003": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0001",
+      "tz_three_group_pilot40_v4_bounded_holdout_test_0005": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0002",
+      "tz_three_group_pilot40_v5_non_admission_replacements_test_replacement_0001": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0000",
+      "tz_three_group_pilot40_v6_stabilizer_holdout_replacement_test_replacement_0000": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0000",
+      "tz_three_group_pilot40_v5_non_admission_replacements_test_replacement_0002": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0001",
+      "tz_three_group_pilot40_v5_non_admission_replacements_test_replacement_0003": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0002",
+      "tz_three_group_pilot40_v7_stabilizer_holdout_replacement_test_replacement_0000": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0000",
+      "tz_three_group_pilot40_v8_stabilizer_medium_holdout_replacement_test_replacement_0000": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0001",
+      "tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0000",
+      "tz_three_group_pilot40_v11_stabilizer_medium_holdout_replacement_test_replacement_0000": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0001",
+      "tz_three_group_pilot40_v4_bounded_holdout_test_0006": "tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0002",
+      "tz_three_group_pilot40_v9_engine_fail_left_holdout_replacement_test_replacement_0000": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0002",
+      "tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0000": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0000",
+      "tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0001": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0001",
+      "tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0003": "tz_three_group_pilot40_v13_fresh_holdout_replacements_test_replacement_0002"
+    },
+    "replacement_count": 17,
+    "reason": "strict_non_admission_evidence_retained_with_fresh_leakage_safe_replacements",
+    "replacement_seed": 2026071905
+  }
+}

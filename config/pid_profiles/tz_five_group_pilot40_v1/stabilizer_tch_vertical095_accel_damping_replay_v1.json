@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only replay screen for the shared Pilot40 mild stabilizer profile. It holds the accepted calm-case TCH/flare and glideslope gain configuration fixed, then adds only bounded measured vertical-speed acceleration damping to screen the crosswind hunting observed before live simulation.",
+  "base_profile": "stabilizer_tch_vertical095_control",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "stabilizer_bias",
+    "tunable_pid_parameter_count": 1,
+    "diagnostic_only": true,
+    "measured_telemetry_required": true,
+    "live_switching_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "stabilizer_tch_vertical095_control",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "glideslope_vs_gain": 0.95
+      },
+      "diagnostic_only": true,
+      "notes": "Exact shared mild-stabilizer profile that passed the three calm replicas; vertical acceleration damping stays disabled."
+    },
+    {
+      "name": "stabilizer_tch_vertical095_accel_damping_010",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "glideslope_vs_gain": 0.95,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.1,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.5
+      },
+      "diagnostic_only": true,
+      "notes": "Only a light, filtered, bounded vertical-acceleration damping addition to the exact control profile."
+    },
+    {
+      "name": "stabilizer_tch_vertical095_accel_damping_020",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "glideslope_vs_gain": 0.95,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.2,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.5
+      },
+      "diagnostic_only": true,
+      "notes": "Second bounded damping level. It changes no PID gain, reference, safety gate, fault setting, or lateral law."
+    }
+  ]
+}

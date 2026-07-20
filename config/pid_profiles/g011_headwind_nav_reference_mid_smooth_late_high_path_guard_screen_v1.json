@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only headwind screen. Move the measured-effective geometric high-path guard behind the 100 m cockpit-ILS acceptance point, retaining the same bounded terminal descent request. This profile cannot update routing or create a Pilot40 label.",
+  "base_profile": "headwind_capture_only_nav_reference_1675_mid_smooth_late_high_path_guard",
+  "profiles": [
+    {
+      "name": "headwind_capture_only_nav_reference_1675_mid_smooth_late_high_path_guard",
+      "base_config": "config/pid_profiles/g011_headwind_nav_reference_1675_base.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The 1.25 km guard improved real threshold geometry from -16 m to -10 m but disturbed the measured 100 m cockpit-ILS point. This profile changes only its activation distance to 1.0 km, which is after the 1.13-1.19 km 100 m evidence window. The guard's 6 m threshold, 6 m blend, -4.8 m/s limit, terminal smoothing, PID gains, ILS capture, speed, lateral guidance, flare, rollout, faults, and safety limits remain unchanged.",
+      "overrides": {
+        "geometric_profile_final_bias_start_distance_m": 2250.0,
+        "geometric_profile_final_bias_full_distance_m": 1200.0,
+        "final_pitch_relax_distance_m": 1500.0,
+        "final_pitch_relax_abs_error_m": 20.0,
+        "final_pitch_relax_min_cmd_deg": -2.2,
+        "final_pitch_relax_max_cmd_deg": 2.2,
+        "final_pitch_relax_max_rate_deg_s": 0.5,
+        "final_above_profile_guard_distance_m": 1000.0,
+        "final_above_profile_guard_error_m": 6.0,
+        "final_above_profile_target_vs_mps": -4.8,
+        "final_above_profile_guard_blend_width_m": 6.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused Step 3 repair for xppython_06r_quality_v1_combined_approach_faults_0008 after threshold-lift sweep. The previous best, pid_ctrl_flapgear_threshold_lift32, aligned laterally and crossed the threshold at 11.1 m RA, but failed on threshold RA >= 12 m and a post-spawn vertical-speed transient. These candidates keep lateral tuning fixed and only test early descent limiting plus softer flare.",
+  "base_profile": "pid_ctrl_flapgear_flare_spawn_combined",
+  "profiles": [
+    {
+      "name": "pid_ctrl_flapgear_spawn_guard",
+      "base_config": "runs/sweeps/step3_control_flapgear_threshold_lift_20260706_110000/profile_configs/pid_ctrl_flapgear_threshold_lift32.json",
+      "notes": "Keep lift32 flare, but soften the above-profile catch-up during INTERCEPT so the aircraft does not dive immediately after spawn.",
+      "overrides": {
+        "altitude_hold_vs_gain": 0.48,
+        "max_pitch_command_rate_deg_s": 2.8,
+        "above_profile_capture_distance_m": 24000.0,
+        "above_profile_capture_error_m": 12.0,
+        "above_profile_capture_min_vs_mps": -18.0,
+        "above_profile_capture_min_ias_mps": 60.0,
+        "above_profile_capture_target_vs_mps": -7.5,
+        "above_profile_capture_max_descent_mps": 18.0,
+        "above_profile_capture_max_throttle": 0.22,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": 2.5,
+        "above_profile_capture_use_unbiased_error": true
+      }
+    },
+    {
+      "name": "pid_ctrl_flapgear_flare_raise",
+      "base_config": "runs/sweeps/step3_control_flapgear_threshold_lift_20260706_110000/profile_configs/pid_ctrl_flapgear_threshold_lift32.json",
+      "notes": "Keep early behavior from lift32, but start flare earlier and reduce touchdown sink to move threshold RA from 11.1 m into the accepted 12+ m window.",
+      "overrides": {
+        "flare_radio_altitude_m": 55.0,
+        "flare_touchdown_radio_altitude_m": 10.0,
+        "flare_initial_vs_mps": -1.8,
+        "flare_touchdown_vs_mps": -0.05,
+        "flare_vs_gain": 1.45,
+        "flare_pitch_base_deg": 2.2,
+        "flare_max_pitch_command_deg": 6.7
+      }
+    },
+    {
+      "name": "pid_ctrl_flapgear_flare_spawn_combined",
+      "base_config": "runs/sweeps/step3_control_flapgear_threshold_lift_20260706_110000/profile_configs/pid_ctrl_flapgear_threshold_lift32.json",
+      "notes": "Combined candidate: early descent cap plus earlier/softer flare. This is the intended label candidate if both failure modes are coupled.",
+      "overrides": {
+        "altitude_hold_vs_gain": 0.48,
+        "max_pitch_command_rate_deg_s": 2.8,
+        "above_profile_capture_distance_m": 24000.0,
+        "above_profile_capture_error_m": 12.0,
+        "above_profile_capture_min_vs_mps": -18.0,
+        "above_profile_capture_min_ias_mps": 60.0,
+        "above_profile_capture_target_vs_mps": -7.5,
+        "above_profile_capture_max_descent_mps": 18.0,
+        "above_profile_capture_max_throttle": 0.22,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": 2.5,
+        "above_profile_capture_use_unbiased_error": true,
+        "flare_radio_altitude_m": 55.0,
+        "flare_touchdown_radio_altitude_m": 10.0,
+        "flare_initial_vs_mps": -1.8,
+        "flare_touchdown_vs_mps": -0.05,
+        "flare_vs_gain": 1.45,
+        "flare_pitch_base_deg": 2.2,
+        "flare_max_pitch_command_deg": 6.7
+      }
+    }
+  ]
+}

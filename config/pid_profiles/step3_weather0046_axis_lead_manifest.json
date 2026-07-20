@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "purpose": "0046 weather/mass/speed/offset lateral-axis lead sweep. Previous micro-axis run reduced lateral error from about 26 m at 2.5 km to 12.9 m at threshold, but the final-axis intercept angle stayed too shallow. This bank only increases final lateral lead; vertical and speed policy are inherited.",
+  "base_profile": "pid_weather_axis_conv_firm46_micro_axis",
+  "profiles": [
+    {
+      "name": "pid_weather_axis_conv_firm46_micro_axis",
+      "config": "runs/sweeps/neural_pid_v1_batch_20260708_151316_s000_n01/profile_configs/pid_weather_axis_conv_firm46_micro_axis.json",
+      "notes": "Best previous near-miss profile for comparison."
+    },
+    {
+      "name": "pid_weather0046_axis_lead_early",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260708_151316_s000_n01/profile_configs/pid_weather_axis_conv_firm46_micro_axis.json",
+      "notes": "Earlier and stronger final-axis lead to remove the remaining 2-3 m lateral miss before threshold.",
+      "overrides": {
+        "final_axis_convergence_gain_deg_per_m": 0.1,
+        "final_axis_convergence_max_correction_deg": 5.0,
+        "final_axis_convergence_blend_weight": 0.86,
+        "final_axis_convergence_shape_start_distance_m": 3600.0,
+        "final_axis_convergence_shape_full_distance_m": 700.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.18,
+        "final_axis_convergence_near_max_correction_deg": 6.4,
+        "final_axis_convergence_near_blend_weight": 0.98,
+        "max_roll_command_rate_deg_s": 2.9
+      }
+    },
+    {
+      "name": "pid_weather0046_axis_lead_course",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260708_151316_s000_n01/profile_configs/pid_weather_axis_conv_firm46_micro_axis.json",
+      "notes": "Axis lead plus course/localizer blend with heading damping reduced so it does not fight the needed centerline cut.",
+      "overrides": {
+        "final_course_hold_enabled": true,
+        "final_course_hold_distance_m": 7200.0,
+        "final_course_hold_lateral_m": 95.0,
+        "final_course_hold_hdef_dots": 0.55,
+        "final_course_hold_heading_error_deg": 5.0,
+        "final_course_hold_lateral_gain_deg_per_m": 0.026,
+        "final_course_hold_heading_error_gain": 0.0,
+        "final_course_hold_localizer_gain_deg_per_dot": 0.55,
+        "final_course_hold_max_correction_deg": 2.5,
+        "final_course_hold_blend_weight": 0.42,
+        "final_course_hold_shape_start_distance_m": 3600.0,
+        "final_course_hold_shape_full_distance_m": 750.0,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.058,
+        "final_course_hold_near_heading_error_gain": 0.0,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 0.95,
+        "final_course_hold_near_max_correction_deg": 3.8,
+        "final_course_hold_near_blend_weight": 0.7,
+        "final_course_hold_preserve_converging_geometry": true,
+        "final_axis_convergence_gain_deg_per_m": 0.105,
+        "final_axis_convergence_max_correction_deg": 5.2,
+        "final_axis_convergence_blend_weight": 0.9,
+        "final_axis_convergence_shape_start_distance_m": 3600.0,
+        "final_axis_convergence_shape_full_distance_m": 700.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.185,
+        "final_axis_convergence_near_max_correction_deg": 6.6,
+        "final_axis_convergence_near_blend_weight": 0.98,
+        "max_roll_command_rate_deg_s": 2.9
+      }
+    },
+    {
+      "name": "pid_weather0046_axis_lead_response",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260708_151316_s000_n01/profile_configs/pid_weather_axis_conv_firm46_micro_axis.json",
+      "notes": "Same lead direction with slightly faster heading response, bounded to avoid late oscillation.",
+      "overrides": {
+        "roll_heading_gain": 0.64,
+        "max_roll_command_rate_deg_s": 3.1,
+        "final_axis_convergence_gain_deg_per_m": 0.108,
+        "final_axis_convergence_max_correction_deg": 5.3,
+        "final_axis_convergence_blend_weight": 0.9,
+        "final_axis_convergence_shape_start_distance_m": 3700.0,
+        "final_axis_convergence_shape_full_distance_m": 750.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.19,
+        "final_axis_convergence_near_max_correction_deg": 6.7,
+        "final_axis_convergence_near_blend_weight": 0.99
+      }
+    }
+  ]
+}

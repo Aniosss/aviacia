@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "purpose": "Follow-up final-axis convergence sweep for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029. The previous best candidate pid_weather0029_axis_conv_nearshape passed speed, RA, heading, and real glidepath gates but missed the threshold lateral gate with -21.4 m. These candidates preserve vertical/energy behavior and only strengthen late cross-track convergence.",
+  "base_profile": "pid_weather0029_final_axis_followup",
+  "profiles": [
+    {
+      "name": "pid_weather0029_axis_followup_pull",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1348_s009_axis_conv/profile_configs_large_offset/pid_weather0029_axis_conv_nearshape.json",
+      "notes": "Earlier and stronger final-axis pull, with the near-threshold shape fully active by 1.6 km so the residual -20 m XTE is corrected before threshold.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 9000.0,
+        "final_axis_convergence_min_lateral_m": 4.0,
+        "final_axis_convergence_max_lateral_m": 170.0,
+        "final_axis_convergence_heading_error_deg": 8.0,
+        "final_axis_convergence_gain_deg_per_m": 0.115,
+        "final_axis_convergence_max_correction_deg": 7.6,
+        "final_axis_convergence_blend_weight": 0.86,
+        "final_axis_convergence_shape_start_distance_m": 6500.0,
+        "final_axis_convergence_shape_full_distance_m": 1600.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.235,
+        "final_axis_convergence_near_max_correction_deg": 11.5,
+        "final_axis_convergence_near_blend_weight": 0.98,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.145,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 2.45,
+        "final_course_hold_near_max_correction_deg": 9.4,
+        "final_course_hold_near_blend_weight": 0.95
+      }
+    },
+    {
+      "name": "pid_weather0029_axis_followup_roll",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1348_s009_axis_conv/profile_configs_large_offset/pid_weather0029_axis_conv_nearshape.json",
+      "notes": "Same XTE pull as pull, plus a slightly more responsive roll loop so the demanded near-threshold correction is actually flown before threshold.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 9000.0,
+        "final_axis_convergence_min_lateral_m": 4.0,
+        "final_axis_convergence_max_lateral_m": 170.0,
+        "final_axis_convergence_heading_error_deg": 8.0,
+        "final_axis_convergence_gain_deg_per_m": 0.115,
+        "final_axis_convergence_max_correction_deg": 7.6,
+        "final_axis_convergence_blend_weight": 0.86,
+        "final_axis_convergence_shape_start_distance_m": 6500.0,
+        "final_axis_convergence_shape_full_distance_m": 1600.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.235,
+        "final_axis_convergence_near_max_correction_deg": 11.5,
+        "final_axis_convergence_near_blend_weight": 0.98,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.145,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 2.45,
+        "final_course_hold_near_max_correction_deg": 9.4,
+        "final_course_hold_near_blend_weight": 0.95,
+        "roll_heading_gain": 0.78,
+        "max_roll_command_rate_deg_s": 3.2
+      }
+    },
+    {
+      "name": "pid_weather0029_axis_followup_hdgsoft",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1348_s009_axis_conv/profile_configs_large_offset/pid_weather0029_axis_conv_nearshape.json",
+      "notes": "Reduce near-threshold heading cancellation and rely more on XTE/localizer pull; intended for the case where heading is acceptable but residual lateral error remains.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 9500.0,
+        "final_axis_convergence_min_lateral_m": 3.0,
+        "final_axis_convergence_max_lateral_m": 180.0,
+        "final_axis_convergence_heading_error_deg": 8.5,
+        "final_axis_convergence_gain_deg_per_m": 0.105,
+        "final_axis_convergence_max_correction_deg": 7.2,
+        "final_axis_convergence_blend_weight": 0.86,
+        "final_axis_convergence_shape_start_distance_m": 7000.0,
+        "final_axis_convergence_shape_full_distance_m": 1800.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.215,
+        "final_axis_convergence_near_max_correction_deg": 10.8,
+        "final_axis_convergence_near_blend_weight": 0.98,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.155,
+        "final_course_hold_near_heading_error_gain": 0.02,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 2.75,
+        "final_course_hold_near_max_correction_deg": 10.2,
+        "final_course_hold_near_blend_weight": 0.96,
+        "roll_heading_gain": 0.74,
+        "max_roll_command_rate_deg_s": 3.0
+      }
+    }
+  ]
+}

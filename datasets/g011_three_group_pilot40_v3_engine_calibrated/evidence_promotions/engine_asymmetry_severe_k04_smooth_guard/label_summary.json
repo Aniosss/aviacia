@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "measured_label_count": 2,
+  "rejected_count": 0,
+  "rejected": [],
+  "candidate_manifest": "config\\pid_profiles\\g011_library_v1\\engine_asymmetry_severe_k04_smooth_guard_promotion.json",
+  "scenario_catalog": "config\\scenario_sets\\tz_three_group_pilot40_v3_engine_calibrated\\all.json",
+  "sweep_dirs": [
+    "datasets\\g011_three_group_pilot40_v3_engine_calibrated\\evidence_promotions\\engine_asymmetry_severe_k04_smooth_guard"
+  ],
+  "labels": "datasets\\g011_three_group_pilot40_v3_engine_calibrated\\evidence_promotions\\engine_asymmetry_severe_k04_smooth_guard\\measured_labels.jsonl",
+  "label_namespace": "g011",
+  "positive_label_contract": {
+    "strict_tz_accepted": true,
+    "measured_telemetry_required": true,
+    "complete_gain_vector_required": true,
+    "config_checksum_required": true,
+    "non_nominal_fault_runtime_evidence_required": true,
+    "observer_uses_true_fault_labels": false
+  }
+}

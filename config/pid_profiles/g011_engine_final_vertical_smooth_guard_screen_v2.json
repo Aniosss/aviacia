@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only high-engine vertical-residual screen. Preserve the validated shared lateral closure policy and replace the discontinuous final-above-profile target-VS step with the existing guard ramp parameter.",
+  "base_profile": "k04_closure_boost_smooth_above_guard",
+  "profiles": [
+    {
+      "name": "k04_closure_boost_smooth_above_guard",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "No PID-K, throttle, speed, flare, brake, rollout, or lateral closure value changes. The high-path descent request reaches -4.9 m/s only after 20 m beyond the 8 m high-path threshold.",
+      "overrides": {
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 4.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 3.0,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.6,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.4,
+        "final_axis_convergence_closure_boost_deg": 0.3,
+        "final_axis_convergence_closure_boost_near_deg": 0.5,
+        "final_above_profile_guard_distance_m": 3000.0,
+        "final_above_profile_guard_error_m": 8.0,
+        "final_above_profile_target_vs_mps": -4.9,
+        "final_above_profile_guard_blend_width_m": 20.0
+      }
+    }
+  ],
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "next_step_if_screen_passes": "Run three independent strict replicas before considering a separate high-engine profile; preserve the existing lateral closure policy unchanged."
+  }
+}

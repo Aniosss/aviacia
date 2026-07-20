@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused follow-up after neural_pid_v1_live_wind_engine_near_antidrift_20260709_n01. Those profiles stabilized near-centerline drift but still allowed a 55-66 m parallel offset with near-zero heading error. These profiles add bounded cross-track convergence inside final_axis_hold: if the aircraft is almost runway-aligned but lateral error is not closing, require a small intercept angle toward the centerline.",
+  "base_profile": "pid_engine_stab_cross_track_main_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_cross_track_main_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_near_antidrift_20260709_n01/profile_configs/pid_engine_stab_near_antidrift_main_20260709.json",
+      "notes": "Main cross-track convergence profile: enforce a modest centerline intercept when |latdev| remains large and closure is weak, with most heading damping preserved.",
+      "overrides": {
+        "final_axis_hold_cross_track_convergence_enabled": true,
+        "final_axis_hold_cross_track_min_lateral_m": 42.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 6.5,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.6,
+        "final_axis_hold_cross_track_min_intercept_deg": 5.2,
+        "final_axis_hold_cross_track_max_intercept_deg": 8.0,
+        "final_axis_hold_cross_track_blend_weight": 0.96,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.20,
+        "final_axis_hold_max_heading_error_deg": 6.5,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.070,
+        "final_axis_hold_heading_damping_gain": 0.12,
+        "final_axis_hold_max_correction_deg": 8.0,
+        "final_axis_hold_min_correction_deg": 4.5,
+        "final_axis_hold_blend_weight": 0.86,
+        "plugin.max_yoke_roll_ratio": 0.58
+      }
+    },
+    {
+      "name": "pid_engine_stab_cross_track_firm_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_near_antidrift_20260709_n01/profile_configs/pid_engine_stab_near_antidrift_firm_20260709.json",
+      "notes": "Firmer cross-track profile for persistent wind/asymmetry offsets: stronger minimum intercept and almost no heading damping while the convergence guard is active.",
+      "overrides": {
+        "final_axis_hold_cross_track_convergence_enabled": true,
+        "final_axis_hold_cross_track_min_lateral_m": 38.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 7.0,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.8,
+        "final_axis_hold_cross_track_min_intercept_deg": 6.2,
+        "final_axis_hold_cross_track_max_intercept_deg": 9.0,
+        "final_axis_hold_cross_track_blend_weight": 1.0,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.0,
+        "final_axis_hold_max_heading_error_deg": 7.0,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.076,
+        "final_axis_hold_heading_damping_gain": 0.08,
+        "final_axis_hold_max_correction_deg": 9.0,
+        "final_axis_hold_min_correction_deg": 5.0,
+        "final_axis_hold_blend_weight": 0.92,
+        "plugin.max_yoke_roll_ratio": 0.60
+      }
+    },
+    {
+      "name": "pid_engine_stab_cross_track_damped_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_near_antidrift_20260709_n01/profile_configs/pid_engine_stab_near_antidrift_soft_20260709.json",
+      "notes": "Damped cross-track profile: smaller convergence authority for comparison if the firm variants overcorrect or weave.",
+      "overrides": {
+        "final_axis_hold_cross_track_convergence_enabled": true,
+        "final_axis_hold_cross_track_min_lateral_m": 48.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 6.0,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.4,
+        "final_axis_hold_cross_track_min_intercept_deg": 4.8,
+        "final_axis_hold_cross_track_max_intercept_deg": 7.0,
+        "final_axis_hold_cross_track_blend_weight": 0.92,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.35,
+        "final_axis_hold_max_heading_error_deg": 6.0,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.064,
+        "final_axis_hold_heading_damping_gain": 0.15,
+        "final_axis_hold_max_correction_deg": 7.0,
+        "final_axis_hold_min_correction_deg": 4.0,
+        "final_axis_hold_blend_weight": 0.80,
+        "plugin.max_yoke_roll_ratio": 0.55
+      }
+    }
+  ]
+}

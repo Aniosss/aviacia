@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only paired steady-headwind screen: preserve the bounded anti-hunt damping and restore the calm-proven glideslope vertical-speed gain to test whether the prior 0.90 gain attenuation caused the persistent terminal high path.",
+  "base_profile": "calibrated_headwind_damping_nominal_vs_gain",
+  "profiles": [
+    {
+      "name": "calibrated_headwind_damping_nominal_vs_gain",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Changes exactly one value relative to calibrated_headwind_vertical_damping: glideslope_vs_gain 0.90 -> 1.15. It retains source-derived TCH, geometry-to-ILS handoff, gentle flare, pitch-rate damping, and bounded vertical-acceleration damping. No lateral, speed, throttle, flap/gear, fault, touchdown, rollout, routing, or acceptance setting changes.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "glideslope_vs_gain": 1.15,
+        "pitch_rate_damping_gain": 0.32,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.2,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.5
+      }
+    }
+  ]
+}

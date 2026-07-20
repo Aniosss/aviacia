@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused longitudinal/pitch-response grid for UUEE 06R stabilizer-bias cases.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen v2 reference candidate."
+    },
+    {
+      "name": "pid_v2_early_guard_soft",
+      "config": "config/pid_profiles/pid_v2_early_guard_soft.json",
+      "notes": "Existing softer early-sink guard for longitudinal transients."
+    },
+    {
+      "name": "pid_v2_energy_smooth",
+      "config": "config/pid_profiles/pid_v2_energy_smooth.json",
+      "notes": "Existing smoother pitch/vertical-speed response."
+    },
+    {
+      "name": "pid_v3_balanced_vertical",
+      "config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Best general vertical target from recent sensor-bias sweeps."
+    },
+    {
+      "name": "pid_stab_v3_damped_soft",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "More pitch damping and lower command rate to absorb small stabilizer bias without chasing it.",
+      "overrides": {
+        "max_pitch_command_rate_deg_s": 1.65,
+        "pitch_attitude_damping_gain": 0.095,
+        "pitch_rate_damping_gain": 0.145,
+        "max_glideslope_descent_mps": 5.8,
+        "max_glideslope_climb_mps": 0.85,
+        "glideslope_vs_gain": 1.95,
+        "geometric_profile_vs_gain": 0.049,
+        "geometric_profile_vs_correction_limit_mps": 5.8,
+        "final_below_profile_guard_error_m": 20.0,
+        "final_below_profile_min_vs_mps": 0.55
+      }
+    },
+    {
+      "name": "pid_stab_v3_authority_balanced",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Keeps v3 geometry but gives modest extra pitch authority for nose-up/down bias compensation.",
+      "overrides": {
+        "max_pitch_command_rate_deg_s": 2.0,
+        "pitch_attitude_damping_gain": 0.085,
+        "pitch_rate_damping_gain": 0.13,
+        "max_glideslope_descent_mps": 6.6,
+        "max_glideslope_climb_mps": 1.15,
+        "glideslope_vs_gain": 2.2,
+        "geometric_profile_vs_gain": 0.054,
+        "geometric_profile_vs_correction_limit_mps": 7.2,
+        "final_below_profile_guard_error_m": 22.0,
+        "final_below_profile_min_vs_mps": 0.25
+      }
+    },
+    {
+      "name": "pid_stab_v3_fast_recovery",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "More aggressive vertical recovery candidate for strong stabilizer bias, bounded by damping.",
+      "overrides": {
+        "max_pitch_command_rate_deg_s": 2.35,
+        "pitch_attitude_damping_gain": 0.09,
+        "pitch_rate_damping_gain": 0.14,
+        "max_glideslope_descent_mps": 7.2,
+        "max_glideslope_climb_mps": 1.35,
+        "glideslope_vs_gain": 2.45,
+        "geometric_profile_vs_gain": 0.058,
+        "geometric_profile_vs_correction_limit_mps": 8.0,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": 0.05
+      }
+    }
+  ]
+}

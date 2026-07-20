@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only reproduction of the previously three-replica validated nominal reference arbitration. It starts from the active strict PID baseline and changes only the ILS-versus-geometric vertical-reference blend before any Pilot40 safety receipt is repeated.",
+  "base_profile": "baseline_ils35_reference_recovery",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_ils35_reference_recovery",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Only geometric_profile_ils_blend changes from 0.50 to 0.35. This exact one-coordinate reference setting passed three strict nominal replicas in runs/g011_baseline_ils35_reference_screen_3x_live_20260716 using the same strict PID baseline and runtime bridge hash. It is a reproducibility screen, not per-scenario tuning or a baseline replacement.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35
+      }
+    }
+  ]
+}

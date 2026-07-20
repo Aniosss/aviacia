@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only, one-replica strict screen following G210. It keeps G210's reviewed calm outer vertical-speed layer and K04 lateral/energy coordinates, then enables only the existing bounded latched high-path recovery director. The director is evaluated because G210 was already 10.6 m above the geometric path at RA250 but had no early recovery owner.",
+  "base_profile": "stabilizer_rebased_k04_vs_feedback_060_high_path_recovery",
+  "selection_contract": {
+    "coverage_only": true,
+    "shared_fault_group": "stabilizer_bias",
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "requires_three_replicas_for_promotion": true,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "ground_steering_scored": false
+  },
+  "profiles": [
+    {
+      "name": "stabilizer_rebased_k04_vs_feedback_060_high_path_recovery",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Retains exactly G210's K04 lateral/energy coordinates and its 0.60 outer VS gain with 0.35 s causal feedback filtering. The only additional family is the pre-existing latched high-path recovery director: it may enter inside 6 km once the aircraft is 8 m above the geometric path, retains its latch until the error is within 4 m, adds no more than 0.45 m/s target descent and -0.35 deg pitch assist, ramps through the APPROACH handoff over 800 m, and adds no further descent at or faster than 5.4 m/s sink. No PID coefficient, ILS receiver setting, reference geometry, speed schedule, flare, actuator limit, fault, or acceptance threshold is changed relative to G210.",
+      "overrides": {
+        "localizer_intercept_deg_per_dot": 4.632522143772909,
+        "geometric_lateral_max_correction_deg": 5.630611982701058,
+        "roll_heading_gain": 0.5034316258477474,
+        "glideslope_vs_error_gain_mps_per_dot": 1.1816903177364706,
+        "geometric_profile_vs_gain": 0.034510192870000865,
+        "glideslope_vs_gain": 0.6,
+        "pid.speed.kp": 0.0234992744363219,
+        "pid.speed.ki": 0.0008517584437657524,
+        "max_airbrake_cmd_mm": 40.041615371531634,
+        "approach_vs_feedback_filter_enabled": true,
+        "approach_vs_feedback_filter_tau_s": 0.35,
+        "approach_vs_feedback_filter_oversink_margin_mps": 0.7,
+        "above_profile_capture_distance_m": 6000.0,
+        "above_profile_capture_error_m": 8.0,
+        "above_profile_capture_min_vs_mps": -5.4,
+        "above_profile_capture_min_ias_mps": 66.0,
+        "above_profile_capture_max_descent_mps": 6.2,
+        "above_profile_capture_max_throttle": 0.1,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "intercept_capture_high_path_recovery_enabled": true,
+        "intercept_capture_high_path_recovery_apply_in_approach": true,
+        "intercept_capture_high_path_recovery_release_error_m": 4.0,
+        "intercept_capture_high_path_recovery_demand_start_error_m": 6.0,
+        "intercept_capture_high_path_recovery_target_vs_gain_per_m": 0.04,
+        "intercept_capture_high_path_recovery_max_extra_descent_mps": 0.45,
+        "intercept_capture_high_path_recovery_pitch_gain_deg_per_m": 0.02,
+        "intercept_capture_high_path_recovery_max_pitch_assist_deg": 0.35,
+        "intercept_capture_high_path_recovery_oversink_limit_mps": 5.4,
+        "intercept_capture_high_path_recovery_approach_blend_distance_m": 800.0
+      }
+    }
+  ]
+}

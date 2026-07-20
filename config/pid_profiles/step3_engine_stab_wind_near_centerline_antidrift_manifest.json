@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused follow-up after neural_pid_v1_live_wind_engine_centerline_latch_20260709_n01. The previous candidates could acquire the centerline, but final_axis_hold was gated off near the axis and allowed a wind/engine-asymmetry parallel drift to rebuild. These profiles enable the near-centerline anti-drift law only when |latdev| is small but diverging.",
+  "base_profile": "pid_engine_stab_near_antidrift_main_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_near_antidrift_main_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_centerline_latch_20260709_n01/profile_configs/pid_engine_stab_centerline_latch_main_20260709.json",
+      "notes": "Main bounded anti-drift profile: retain normal final_axis_hold behavior, but add a small near-centerline correction when lateral error starts diverging below the ordinary hold gate.",
+      "overrides": {
+        "final_axis_hold_near_centerline_enabled": true,
+        "final_axis_hold_near_centerline_max_lateral_m": 28.0,
+        "final_axis_hold_near_centerline_min_divergence_rate_mps": 0.08,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.4,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.55,
+        "final_axis_hold_near_centerline_blend_weight": 0.90,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.060,
+        "final_axis_hold_heading_damping_gain": 0.17,
+        "final_axis_hold_blend_weight": 0.78,
+        "plugin.max_yoke_roll_ratio": 0.54
+      }
+    },
+    {
+      "name": "pid_engine_stab_near_antidrift_firm_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_centerline_latch_20260709_n01/profile_configs/pid_engine_stab_centerline_latch_firm_20260709.json",
+      "notes": "Firmer near-axis hold for the 55 m misses: activates earlier and allows a slightly larger bounded correction, still below normal final-axis authority.",
+      "overrides": {
+        "final_axis_hold_near_centerline_enabled": true,
+        "final_axis_hold_near_centerline_max_lateral_m": 32.0,
+        "final_axis_hold_near_centerline_min_divergence_rate_mps": 0.05,
+        "final_axis_hold_near_centerline_max_correction_deg": 3.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.75,
+        "final_axis_hold_near_centerline_blend_weight": 0.95,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.066,
+        "final_axis_hold_heading_damping_gain": 0.16,
+        "final_axis_hold_blend_weight": 0.84,
+        "plugin.max_yoke_roll_ratio": 0.56
+      }
+    },
+    {
+      "name": "pid_engine_stab_near_antidrift_soft_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_centerline_latch_20260709_n01/profile_configs/pid_engine_stab_centerline_latch_damped_20260709.json",
+      "notes": "Soft anti-drift profile: lower near-axis authority to avoid weaving if the firmer variants overshoot.",
+      "overrides": {
+        "final_axis_hold_near_centerline_enabled": true,
+        "final_axis_hold_near_centerline_max_lateral_m": 22.0,
+        "final_axis_hold_near_centerline_min_divergence_rate_mps": 0.12,
+        "final_axis_hold_near_centerline_max_correction_deg": 1.8,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.35,
+        "final_axis_hold_near_centerline_blend_weight": 0.82,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.054,
+        "final_axis_hold_heading_damping_gain": 0.23,
+        "final_axis_hold_blend_weight": 0.72,
+        "plugin.max_yoke_roll_ratio": 0.50
+      }
+    }
+  ]
+}

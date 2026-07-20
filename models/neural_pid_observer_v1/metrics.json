@@ -1,0 +1,2337 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-10T07:28:28.217452",
+  "dataset": "datasets\\neural_pid_v1_collection_plan\\observer_targets.jsonl",
+  "model": "models\\neural_pid_observer_v1\\model.json",
+  "algorithm": "supervised_observer_ridge_pd_pinn_scaffold",
+  "row_count": 80,
+  "feature_count": 64,
+  "target_count": 43,
+  "split_counts": {
+    "train": 64,
+    "test": 16
+  },
+  "fault_categories": {
+    "none": 44,
+    "gs_bias+loc_bias+wind_gust": 1,
+    "sensor_bias+sensor_noise+wind_gust": 2,
+    "wind_gust": 4,
+    "stabilizer_bias": 3,
+    "engine_asymmetry": 7,
+    "engine_asymmetry+stabilizer_bias": 3,
+    "control_degradation+wind_gust": 1,
+    "loc_invalid+wind_gust": 1,
+    "sensor_bias_noise": 6,
+    "control_degradation+gs_bias": 1,
+    "control_degradation": 2,
+    "flap_misconfig": 1,
+    "flap_gear_config": 1,
+    "gear_misconfig": 1,
+    "control_degradation+flap_misconfig+gear_misconfig": 1,
+    "gear_misconfig+loc_bias": 1
+  },
+  "constant_targets": [
+    "spawn_altitude_bias_m"
+  ],
+  "excluded_missing_targets": [
+    "cg_offset_m",
+    "gross_weight_kg"
+  ],
+  "training_contract": {
+    "observer_output_kind": "hidden_state_estimates",
+    "live_control_consumes_observer": false,
+    "ppo_training_allowed": false,
+    "direct_neural_control_allowed": false
+  },
+  "pd_pinn_status": {
+    "trained_pinn": false,
+    "uses_physics_residual_auxiliary_loss": true,
+    "auxiliary_residual_model": "weighted_ridge_residual_head",
+    "physics_residual_targets_available": {
+      "energy_residual_rms": 80,
+      "glideslope_bias_removed_residual_max_m": 80,
+      "glideslope_bias_removed_residual_mean_m": 80
+    },
+    "physics_residual_target_count": 3
+  },
+  "physics_residual_auxiliary": {
+    "enabled": true,
+    "target_count": 3,
+    "target_keys": [
+      "energy_residual_rms",
+      "glideslope_bias_removed_residual_max_m",
+      "glideslope_bias_removed_residual_mean_m"
+    ],
+    "train": {
+      "row_count": 64,
+      "enabled": true,
+      "model": {
+        "weighted_mae": 0.1682934987056123,
+        "weighted_rmse": 0.399573274554234,
+        "weighted_normalized_mae": 0.05802256254445177,
+        "weighted_normalized_rmse": 0.13776090872333424,
+        "unweighted_mae": 0.1682934987056123,
+        "unweighted_rmse": 0.399573274554234,
+        "per_target": {
+          "energy_residual_rms": {
+            "weighted_mae": 0.5048804961168367,
+            "unweighted_mae": 0.5048804961168367,
+            "target_std": 2.900483731249905
+          },
+          "glideslope_bias_removed_residual_max_m": {
+            "weighted_mae": 1.3029540388613028e-16,
+            "unweighted_mae": 1.3029540388613028e-16,
+            "target_std": 1.0
+          },
+          "glideslope_bias_removed_residual_mean_m": {
+            "weighted_mae": 6.031797115651172e-17,
+            "unweighted_mae": 6.031797115651172e-17,
+            "target_std": 1.0
+          }
+        }
+      },
+      "zero_baseline": {
+        "weighted_mae": 4.355666923089127,
+        "weighted_rmse": 7.727856860718881,
+        "weighted_normalized_mae": 1.5017036214204655,
+        "weighted_normalized_rmse": 2.6643338066194633,
+        "unweighted_mae": 4.355666923089127,
+        "unweighted_rmse": 7.727856860718881,
+        "per_target": {
+          "energy_residual_rms": {
+            "weighted_mae": 13.06700076926738,
+            "unweighted_mae": 13.06700076926738,
+            "target_std": 2.900483731249905
+          },
+          "glideslope_bias_removed_residual_max_m": {
+            "weighted_mae": 5.551115123125783e-17,
+            "unweighted_mae": 5.551115123125783e-17,
+            "target_std": 1.0
+          },
+          "glideslope_bias_removed_residual_mean_m": {
+            "weighted_mae": 2.5697913502443905e-17,
+            "unweighted_mae": 2.5697913502443905e-17,
+            "target_std": 1.0
+          }
+        }
+      },
+      "train_mean_baseline": {
+        "weighted_mae": 0.7575486391895808,
+        "weighted_rmse": 1.6745950630172626,
+        "weighted_normalized_mae": 0.26118010283172,
+        "weighted_normalized_rmse": 0.5773502691896257,
+        "unweighted_mae": 0.7575486391895808,
+        "unweighted_rmse": 1.6745950630172626,
+        "per_target": {
+          "energy_residual_rms": {
+            "weighted_mae": 2.2726459175687426,
+            "unweighted_mae": 2.2726459175687426,
+            "target_std": 2.900483731249905
+          },
+          "glideslope_bias_removed_residual_max_m": {
+            "weighted_mae": 1.0928757898653885e-16,
+            "unweighted_mae": 1.0928757898653885e-16,
+            "target_std": 1.0
+          },
+          "glideslope_bias_removed_residual_mean_m": {
+            "weighted_mae": 5.0592767207936435e-17,
+            "unweighted_mae": 5.0592767207936435e-17,
+            "target_std": 1.0
+          }
+        }
+      }
+    },
+    "test": {
+      "row_count": 16,
+      "enabled": true,
+      "model": {
+        "weighted_mae": 0.15597088481506,
+        "weighted_rmse": 0.30678177716572524,
+        "weighted_normalized_mae": 0.07810127754863004,
+        "weighted_normalized_rmse": 0.1536187266853844,
+        "unweighted_mae": 0.15597088481506,
+        "unweighted_rmse": 0.30678177716572524,
+        "per_target": {
+          "energy_residual_rms": {
+            "weighted_mae": 0.4679126544451798,
+            "unweighted_mae": 0.4679126544451798,
+            "target_std": 1.9970337196846009
+          },
+          "glideslope_bias_removed_residual_max_m": {
+            "weighted_mae": 1.182791547237967e-16,
+            "unweighted_mae": 1.182791547237967e-16,
+            "target_std": 1.0
+          },
+          "glideslope_bias_removed_residual_mean_m": {
+            "weighted_mae": 5.475525943556322e-17,
+            "unweighted_mae": 5.475525943556322e-17,
+            "target_std": 1.0
+          }
+        }
+      },
+      "zero_baseline": {
+        "weighted_mae": 4.284259731306639,
+        "weighted_rmse": 7.509595565790433,
+        "weighted_normalized_mae": 2.145311663532285,
+        "weighted_normalized_rmse": 3.7603749459856153,
+        "unweighted_mae": 4.284259731306639,
+        "unweighted_rmse": 7.509595565790433,
+        "per_target": {
+          "energy_residual_rms": {
+            "weighted_mae": 12.852779193919915,
+            "unweighted_mae": 12.852779193919915,
+            "target_std": 1.9970337196846009
+          },
+          "glideslope_bias_removed_residual_max_m": {
+            "weighted_mae": 0.0,
+            "unweighted_mae": 0.0,
+            "target_std": 1.0
+          },
+          "glideslope_bias_removed_residual_mean_m": {
+            "weighted_mae": 0.0,
+            "unweighted_mae": 0.0,
+            "target_std": 1.0
+          }
+        }
+      },
+      "train_mean_baseline": {
+        "weighted_mae": 0.5214023884749801,
+        "weighted_rmse": 1.1596025987238991,
+        "weighted_normalized_mae": 0.2610884249652666,
+        "weighted_normalized_rmse": 0.580662503238573,
+        "unweighted_mae": 0.5214023884749801,
+        "unweighted_rmse": 1.1596025987238991,
+        "per_target": {
+          "energy_residual_rms": {
+            "weighted_mae": 1.5642071654249405,
+            "unweighted_mae": 1.5642071654249405,
+            "target_std": 1.9970337196846009
+          },
+          "glideslope_bias_removed_residual_max_m": {
+            "weighted_mae": 5.551115123125783e-17,
+            "unweighted_mae": 5.551115123125783e-17,
+            "target_std": 1.0
+          },
+          "glideslope_bias_removed_residual_mean_m": {
+            "weighted_mae": 2.5697913502443905e-17,
+            "unweighted_mae": 2.5697913502443905e-17,
+            "target_std": 1.0
+          }
+        }
+      }
+    },
+    "all": {
+      "row_count": 80,
+      "enabled": true,
+      "model": {
+        "weighted_mae": 0.16582897592750181,
+        "weighted_rmse": 0.38281856427110056,
+        "weighted_normalized_mae": 0.06041051893609003,
+        "weighted_normalized_rmse": 0.1394585475586401,
+        "unweighted_mae": 0.16582897592750181,
+        "unweighted_rmse": 0.38281856427110056,
+        "per_target": {
+          "energy_residual_rms": {
+            "weighted_mae": 0.49748692778250536,
+            "unweighted_mae": 0.49748692778250536,
+            "target_std": 2.745034786126189
+          },
+          "glideslope_bias_removed_residual_max_m": {
+            "weighted_mae": 1.2789215405366357e-16,
+            "unweighted_mae": 1.2789215405366357e-16,
+            "target_std": 1.0
+          },
+          "glideslope_bias_removed_residual_mean_m": {
+            "weighted_mae": 5.920542881232202e-17,
+            "unweighted_mae": 5.920542881232202e-17,
+            "target_std": 1.0
+          }
+        }
+      },
+      "zero_baseline": {
+        "weighted_mae": 4.341385484732629,
+        "weighted_rmse": 7.684700543297428,
+        "weighted_normalized_mae": 1.5815411544781264,
+        "weighted_normalized_rmse": 2.7994911329127916,
+        "unweighted_mae": 4.341385484732629,
+        "unweighted_rmse": 7.684700543297428,
+        "per_target": {
+          "energy_residual_rms": {
+            "weighted_mae": 13.024156454197888,
+            "unweighted_mae": 13.024156454197888,
+            "target_std": 2.745034786126189
+          },
+          "glideslope_bias_removed_residual_max_m": {
+            "weighted_mae": 4.4408920985006264e-17,
+            "unweighted_mae": 4.4408920985006264e-17,
+            "target_std": 1.0
+          },
+          "glideslope_bias_removed_residual_mean_m": {
+            "weighted_mae": 2.0558330801955124e-17,
+            "unweighted_mae": 2.0558330801955124e-17,
+            "target_std": 1.0
+          }
+        }
+      },
+      "train_mean_baseline": {
+        "weighted_mae": 0.7103193890466607,
+        "weighted_rmse": 1.5850396012273245,
+        "weighted_normalized_mae": 0.25876516852781606,
+        "weighted_normalized_rmse": 0.5774205883431236,
+        "unweighted_mae": 0.7103193890466607,
+        "unweighted_rmse": 1.5850396012273245,
+        "per_target": {
+          "energy_residual_rms": {
+            "weighted_mae": 2.130958167139982,
+            "unweighted_mae": 2.130958167139982,
+            "target_std": 2.745034786126189
+          },
+          "glideslope_bias_removed_residual_max_m": {
+            "weighted_mae": 9.853229343548264e-17,
+            "unweighted_mae": 9.853229343548264e-17,
+            "target_std": 1.0
+          },
+          "glideslope_bias_removed_residual_mean_m": {
+            "weighted_mae": 4.561379646683793e-17,
+            "unweighted_mae": 4.561379646683793e-17,
+            "target_std": 1.0
+          }
+        }
+      }
+    }
+  },
+  "train": {
+    "row_count": 64,
+    "model": {
+      "weighted_mae": 0.5584016432356289,
+      "weighted_rmse": 2.0329934509267718,
+      "weighted_normalized_mae": 0.43230292655226543,
+      "weighted_normalized_rmse": 0.7864393983621597,
+      "unweighted_mae": 0.5584016432356289,
+      "unweighted_rmse": 2.0329934509267718,
+      "per_target": {
+        "control_degradation_fraction": {
+          "weighted_mae": 0.011447541968792514,
+          "unweighted_mae": 0.011447541968792514,
+          "target_std": 0.031497833539622745
+        },
+        "control_effectiveness": {
+          "weighted_mae": 0.011447541968792496,
+          "unweighted_mae": 0.011447541968792496,
+          "target_std": 0.031497833539622745
+        },
+        "engine_asymmetry_ratio": {
+          "weighted_mae": 0.03200321404542379,
+          "unweighted_mae": 0.03200321404542379,
+          "target_std": 0.06828888099407109
+        },
+        "engine_asymmetry_side_is_left": {
+          "weighted_mae": 0.11797735859847366,
+          "unweighted_mae": 0.11797735859847366,
+          "target_std": 0.26836818808308854
+        },
+        "engine_asymmetry_side_is_right": {
+          "weighted_mae": 0.06059754307047422,
+          "unweighted_mae": 0.06059754307047422,
+          "target_std": 0.17399263633843817
+        },
+        "flap_limit_ratio": {
+          "weighted_mae": 0.045805534182431926,
+          "unweighted_mae": 0.045805534182431926,
+          "target_std": 0.11267347735824966
+        },
+        "gear_fault_block_down": {
+          "weighted_mae": 0.11458463359266366,
+          "unweighted_mae": 0.11458463359266366,
+          "target_std": 0.26836818808308854
+        },
+        "gs_bias_dots": {
+          "weighted_mae": 0.0015446175272920814,
+          "unweighted_mae": 0.0015446175272920814,
+          "target_std": 0.005695878920164916
+        },
+        "gust_kt": {
+          "weighted_mae": 1.5204865548299473,
+          "unweighted_mae": 1.5204865548299473,
+          "target_std": 2.235234447181462
+        },
+        "has_control_degradation": {
+          "weighted_mae": 0.0793080527724421,
+          "unweighted_mae": 0.0793080527724421,
+          "target_std": 0.21137108216357317
+        },
+        "has_engine_asymmetry": {
+          "weighted_mae": 0.14968344168080389,
+          "unweighted_mae": 0.14968344168080389,
+          "target_std": 0.3121091305537215
+        },
+        "has_flap_misconfig": {
+          "weighted_mae": 0.07622151810229891,
+          "unweighted_mae": 0.07622151810229891,
+          "target_std": 0.21137108216357317
+        },
+        "has_gear_misconfig": {
+          "weighted_mae": 0.10695376482893944,
+          "unweighted_mae": 0.10695376482893944,
+          "target_std": 0.24206145913796356
+        },
+        "has_gs_bias": {
+          "weighted_mae": 0.03363183089151799,
+          "unweighted_mae": 0.03363183089151799,
+          "target_std": 0.12401959270615269
+        },
+        "has_loc_bias": {
+          "weighted_mae": 0.06342402466306701,
+          "unweighted_mae": 0.06342402466306701,
+          "target_std": 0.17399263633843817
+        },
+        "has_loc_invalid": {
+          "weighted_mae": 0.03537260199293807,
+          "unweighted_mae": 0.03537260199293807,
+          "target_std": 0.12401959270615269
+        },
+        "has_sensor_bias": {
+          "weighted_mae": 0.1220727835990155,
+          "unweighted_mae": 0.1220727835990155,
+          "target_std": 0.2914805954090255
+        },
+        "has_sensor_noise": {
+          "weighted_mae": 0.1220727835990155,
+          "unweighted_mae": 0.1220727835990155,
+          "target_std": 0.2914805954090255
+        },
+        "has_stabilizer_bias": {
+          "weighted_mae": 0.1417457189731202,
+          "unweighted_mae": 0.1417457189731202,
+          "target_std": 0.2914805954090255
+        },
+        "has_wind_gust_fault": {
+          "weighted_mae": 0.16467363752077102,
+          "unweighted_mae": 0.16467363752077102,
+          "target_std": 0.3121091305537215
+        },
+        "initial_speed_kt": {
+          "weighted_mae": 3.2221185273937563,
+          "unweighted_mae": 3.2221185273937563,
+          "target_std": 5.688489729674048
+        },
+        "intercept_angle_deg": {
+          "weighted_mae": 4.290309912476788,
+          "unweighted_mae": 4.290309912476788,
+          "target_std": 5.946182751673575
+        },
+        "lateral_offset_nm": {
+          "weighted_mae": 0.40676418312491364,
+          "unweighted_mae": 0.40676418312491364,
+          "target_std": 0.6910066668996767
+        },
+        "loc_bias_dots": {
+          "weighted_mae": 0.005100500757608721,
+          "unweighted_mae": 0.005100500757608721,
+          "target_std": 0.018759788534207265
+        },
+        "loc_invalid_after_s": {
+          "weighted_mae": 3.156836440518611,
+          "unweighted_mae": 3.156836440518611,
+          "target_std": 11.068158618108486
+        },
+        "pitch_degradation_fraction": {
+          "weighted_mae": 0.021466530238703277,
+          "unweighted_mae": 0.021466530238703277,
+          "target_std": 0.0414109041420595
+        },
+        "pitch_effectiveness": {
+          "weighted_mae": 0.021466530238703353,
+          "unweighted_mae": 0.021466530238703353,
+          "target_std": 0.0414109041420595
+        },
+        "roll_degradation_fraction": {
+          "weighted_mae": 0.013918535336302326,
+          "unweighted_mae": 0.013918535336302326,
+          "target_std": 0.039388354532381854
+        },
+        "roll_effectiveness": {
+          "weighted_mae": 0.013918535336302355,
+          "unweighted_mae": 0.013918535336302355,
+          "target_std": 0.03938835453238185
+        },
+        "runway_crosswind_kt": {
+          "weighted_mae": 1.4994371013649153,
+          "unweighted_mae": 1.4994371013649153,
+          "target_std": 2.959751141302364
+        },
+        "runway_headwind_kt": {
+          "weighted_mae": 3.430825421202036,
+          "unweighted_mae": 3.430825421202036,
+          "target_std": 5.826034274619823
+        },
+        "sensor_bias_altitude_m": {
+          "weighted_mae": 0.5232123287371181,
+          "unweighted_mae": 0.5232123287371181,
+          "target_std": 1.4503866206805178
+        },
+        "sensor_bias_hdef_dots": {
+          "weighted_mae": 0.01013762133567734,
+          "unweighted_mae": 0.01013762133567734,
+          "target_std": 0.025922982071466035
+        },
+        "sensor_bias_ias_mps": {
+          "weighted_mae": 0.08105389151987885,
+          "unweighted_mae": 0.08105389151987885,
+          "target_std": 0.20896132559585642
+        },
+        "sensor_bias_vdef_dots": {
+          "weighted_mae": 0.009922072864199563,
+          "unweighted_mae": 0.009922072864199563,
+          "target_std": 0.028000961577613444
+        },
+        "sensor_noise_std": {
+          "weighted_mae": 0.00426228994663877,
+          "unweighted_mae": 0.00426228994663877,
+          "target_std": 0.010908267223295335
+        },
+        "spawn_altitude_bias_m": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "spawn_distance_nm": {
+          "weighted_mae": 0.6238880901009393,
+          "unweighted_mae": 0.6238880901009393,
+          "target_std": 1.1101928353845676
+        },
+        "stabilizer_bias_deg": {
+          "weighted_mae": 0.03382969496214272,
+          "unweighted_mae": 0.03382969496214272,
+          "target_std": 0.08831035277043664
+        },
+        "turbulence": {
+          "weighted_mae": 0.008866025803958186,
+          "unweighted_mae": 0.008866025803958186,
+          "target_std": 0.0387572721957843
+        },
+        "wind_dir_cos": {
+          "weighted_mae": 0.41273095197937226,
+          "unweighted_mae": 0.41273095197937226,
+          "target_std": 0.6070810391348522
+        },
+        "wind_dir_sin": {
+          "weighted_mae": 0.6003585321872498,
+          "unweighted_mae": 0.6003585321872498,
+          "target_std": 0.791220974174283
+        },
+        "wind_speed_kt": {
+          "weighted_mae": 2.6097922432980045,
+          "unweighted_mae": 2.6097922432980045,
+          "target_std": 4.201814244497602
+        }
+      }
+    },
+    "zero_baseline": {
+      "weighted_mae": 4.5941522844216065,
+      "weighted_rmse": 24.1568704771417,
+      "weighted_normalized_mae": 3.341924290859633,
+      "weighted_normalized_rmse": 8.640477468175641,
+      "unweighted_mae": 4.5941522844216065,
+      "unweighted_rmse": 24.1568704771417,
+      "per_target": {
+        "control_degradation_fraction": {
+          "weighted_mae": 0.0067473544246221,
+          "unweighted_mae": 0.0067473544246221,
+          "target_std": 0.031497833539622745
+        },
+        "control_effectiveness": {
+          "weighted_mae": 0.9932526455753778,
+          "unweighted_mae": 0.9932526455753778,
+          "target_std": 0.031497833539622745
+        },
+        "engine_asymmetry_ratio": {
+          "weighted_mae": 0.023359551369549682,
+          "unweighted_mae": 0.023359551369549682,
+          "target_std": 0.06828888099407109
+        },
+        "engine_asymmetry_side_is_left": {
+          "weighted_mae": 0.078125,
+          "unweighted_mae": 0.078125,
+          "target_std": 0.26836818808308854
+        },
+        "engine_asymmetry_side_is_right": {
+          "weighted_mae": 0.03125,
+          "unweighted_mae": 0.03125,
+          "target_std": 0.17399263633843817
+        },
+        "flap_limit_ratio": {
+          "weighted_mae": 0.96875,
+          "unweighted_mae": 0.96875,
+          "target_std": 0.11267347735824966
+        },
+        "gear_fault_block_down": {
+          "weighted_mae": 0.078125,
+          "unweighted_mae": 0.078125,
+          "target_std": 0.26836818808308854
+        },
+        "gs_bias_dots": {
+          "weighted_mae": 0.0007176132914614997,
+          "unweighted_mae": 0.0007176132914614997,
+          "target_std": 0.005695878920164916
+        },
+        "gust_kt": {
+          "weighted_mae": 3.0982932852756466,
+          "unweighted_mae": 3.0982932852756466,
+          "target_std": 2.235234447181462
+        },
+        "has_control_degradation": {
+          "weighted_mae": 0.046875,
+          "unweighted_mae": 0.046875,
+          "target_std": 0.21137108216357317
+        },
+        "has_engine_asymmetry": {
+          "weighted_mae": 0.109375,
+          "unweighted_mae": 0.109375,
+          "target_std": 0.3121091305537215
+        },
+        "has_flap_misconfig": {
+          "weighted_mae": 0.046875,
+          "unweighted_mae": 0.046875,
+          "target_std": 0.21137108216357317
+        },
+        "has_gear_misconfig": {
+          "weighted_mae": 0.0625,
+          "unweighted_mae": 0.0625,
+          "target_std": 0.24206145913796356
+        },
+        "has_gs_bias": {
+          "weighted_mae": 0.015625,
+          "unweighted_mae": 0.015625,
+          "target_std": 0.12401959270615269
+        },
+        "has_loc_bias": {
+          "weighted_mae": 0.03125,
+          "unweighted_mae": 0.03125,
+          "target_std": 0.17399263633843817
+        },
+        "has_loc_invalid": {
+          "weighted_mae": 0.015625,
+          "unweighted_mae": 0.015625,
+          "target_std": 0.12401959270615269
+        },
+        "has_sensor_bias": {
+          "weighted_mae": 0.09375,
+          "unweighted_mae": 0.09375,
+          "target_std": 0.2914805954090255
+        },
+        "has_sensor_noise": {
+          "weighted_mae": 0.09375,
+          "unweighted_mae": 0.09375,
+          "target_std": 0.2914805954090255
+        },
+        "has_stabilizer_bias": {
+          "weighted_mae": 0.09375,
+          "unweighted_mae": 0.09375,
+          "target_std": 0.2914805954090255
+        },
+        "has_wind_gust_fault": {
+          "weighted_mae": 0.109375,
+          "unweighted_mae": 0.109375,
+          "target_std": 0.3121091305537215
+        },
+        "initial_speed_kt": {
+          "weighted_mae": 156.93265045989438,
+          "unweighted_mae": 156.93265045989438,
+          "target_std": 5.688489729674048
+        },
+        "intercept_angle_deg": {
+          "weighted_mae": 5.089880615484093,
+          "unweighted_mae": 5.089880615484093,
+          "target_std": 5.946182751673575
+        },
+        "lateral_offset_nm": {
+          "weighted_mae": 0.5246465687371302,
+          "unweighted_mae": 0.5246465687371302,
+          "target_std": 0.6910066668996767
+        },
+        "loc_bias_dots": {
+          "weighted_mae": 0.002616273549461196,
+          "unweighted_mae": 0.002616273549461196,
+          "target_std": 0.018759788534207265
+        },
+        "loc_invalid_after_s": {
+          "weighted_mae": 1.3944569130919704,
+          "unweighted_mae": 1.3944569130919704,
+          "target_std": 11.068158618108486
+        },
+        "pitch_degradation_fraction": {
+          "weighted_mae": 0.014513956704572879,
+          "unweighted_mae": 0.014513956704572879,
+          "target_std": 0.0414109041420595
+        },
+        "pitch_effectiveness": {
+          "weighted_mae": 0.9854860432954271,
+          "unweighted_mae": 0.9854860432954271,
+          "target_std": 0.0414109041420595
+        },
+        "roll_degradation_fraction": {
+          "weighted_mae": 0.007894813500172085,
+          "unweighted_mae": 0.007894813500172085,
+          "target_std": 0.039388354532381854
+        },
+        "roll_effectiveness": {
+          "weighted_mae": 0.9921051864998279,
+          "unweighted_mae": 0.9921051864998279,
+          "target_std": 0.03938835453238185
+        },
+        "runway_crosswind_kt": {
+          "weighted_mae": 2.0838251050091454,
+          "unweighted_mae": 2.0838251050091454,
+          "target_std": 2.959751141302364
+        },
+        "runway_headwind_kt": {
+          "weighted_mae": 4.02564319460537,
+          "unweighted_mae": 4.02564319460537,
+          "target_std": 5.826034274619823
+        },
+        "sensor_bias_altitude_m": {
+          "weighted_mae": 0.3597218618221174,
+          "unweighted_mae": 0.3597218618221174,
+          "target_std": 1.4503866206805178
+        },
+        "sensor_bias_hdef_dots": {
+          "weighted_mae": 0.008134802038517385,
+          "unweighted_mae": 0.008134802038517385,
+          "target_std": 0.025922982071466035
+        },
+        "sensor_bias_ias_mps": {
+          "weighted_mae": 0.05569498532751855,
+          "unweighted_mae": 0.05569498532751855,
+          "target_std": 0.20896132559585642
+        },
+        "sensor_bias_vdef_dots": {
+          "weighted_mae": 0.008093640864186432,
+          "unweighted_mae": 0.008093640864186432,
+          "target_std": 0.028000961577613444
+        },
+        "sensor_noise_std": {
+          "weighted_mae": 0.003394885080079032,
+          "unweighted_mae": 0.003394885080079032,
+          "target_std": 0.010908267223295335
+        },
+        "spawn_altitude_bias_m": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "spawn_distance_nm": {
+          "weighted_mae": 12.702353430954279,
+          "unweighted_mae": 12.702353430954279,
+          "target_std": 1.1101928353845676
+        },
+        "stabilizer_bias_deg": {
+          "weighted_mae": 0.02127974689536851,
+          "unweighted_mae": 0.02127974689536851,
+          "target_std": 0.08831035277043664
+        },
+        "turbulence": {
+          "weighted_mae": 0.05583771135460995,
+          "unweighted_mae": 0.05583771135460995,
+          "target_std": 0.0387572721957843
+        },
+        "wind_dir_cos": {
+          "weighted_mae": 0.5211248862173002,
+          "unweighted_mae": 0.5211248862173002,
+          "target_std": 0.6070810391348522
+        },
+        "wind_dir_sin": {
+          "weighted_mae": 0.7409434789273238,
+          "unweighted_mae": 0.7409434789273238,
+          "target_std": 0.791220974174283
+        },
+        "wind_speed_kt": {
+          "weighted_mae": 5.020879220339578,
+          "unweighted_mae": 5.020879220339578,
+          "target_std": 4.201814244497602
+        }
+      }
+    },
+    "train_mean_baseline": {
+      "weighted_mae": 0.6753428904636387,
+      "weighted_rmse": 2.465088725363331,
+      "weighted_normalized_mae": 0.5314973179466509,
+      "weighted_normalized_rmse": 0.9883036912035246,
+      "unweighted_mae": 0.6753428904636387,
+      "unweighted_rmse": 2.465088725363331,
+      "per_target": {
+        "control_degradation_fraction": {
+          "weighted_mae": 0.012862144371935877,
+          "unweighted_mae": 0.012862144371935877,
+          "target_std": 0.031497833539622745
+        },
+        "control_effectiveness": {
+          "weighted_mae": 0.012862144371935827,
+          "unweighted_mae": 0.012862144371935827,
+          "target_std": 0.031497833539622745
+        },
+        "engine_asymmetry_ratio": {
+          "weighted_mae": 0.04160920087701037,
+          "unweighted_mae": 0.04160920087701037,
+          "target_std": 0.06828888099407109
+        },
+        "engine_asymmetry_side_is_left": {
+          "weighted_mae": 0.14404296875,
+          "unweighted_mae": 0.14404296875,
+          "target_std": 0.26836818808308854
+        },
+        "engine_asymmetry_side_is_right": {
+          "weighted_mae": 0.060546875,
+          "unweighted_mae": 0.060546875,
+          "target_std": 0.17399263633843817
+        },
+        "flap_limit_ratio": {
+          "weighted_mae": 0.0576171875,
+          "unweighted_mae": 0.0576171875,
+          "target_std": 0.11267347735824966
+        },
+        "gear_fault_block_down": {
+          "weighted_mae": 0.14404296875,
+          "unweighted_mae": 0.14404296875,
+          "target_std": 0.26836818808308854
+        },
+        "gs_bias_dots": {
+          "weighted_mae": 0.0014128011675648275,
+          "unweighted_mae": 0.0014128011675648275,
+          "target_std": 0.005695878920164916
+        },
+        "gust_kt": {
+          "weighted_mae": 1.8046601780944693,
+          "unweighted_mae": 1.8046601780944693,
+          "target_std": 2.235234447181462
+        },
+        "has_control_degradation": {
+          "weighted_mae": 0.08935546875,
+          "unweighted_mae": 0.08935546875,
+          "target_std": 0.21137108216357317
+        },
+        "has_engine_asymmetry": {
+          "weighted_mae": 0.19482421875,
+          "unweighted_mae": 0.19482421875,
+          "target_std": 0.3121091305537215
+        },
+        "has_flap_misconfig": {
+          "weighted_mae": 0.08935546875,
+          "unweighted_mae": 0.08935546875,
+          "target_std": 0.21137108216357317
+        },
+        "has_gear_misconfig": {
+          "weighted_mae": 0.1171875,
+          "unweighted_mae": 0.1171875,
+          "target_std": 0.24206145913796356
+        },
+        "has_gs_bias": {
+          "weighted_mae": 0.03076171875,
+          "unweighted_mae": 0.03076171875,
+          "target_std": 0.12401959270615269
+        },
+        "has_loc_bias": {
+          "weighted_mae": 0.060546875,
+          "unweighted_mae": 0.060546875,
+          "target_std": 0.17399263633843817
+        },
+        "has_loc_invalid": {
+          "weighted_mae": 0.03076171875,
+          "unweighted_mae": 0.03076171875,
+          "target_std": 0.12401959270615269
+        },
+        "has_sensor_bias": {
+          "weighted_mae": 0.169921875,
+          "unweighted_mae": 0.169921875,
+          "target_std": 0.2914805954090255
+        },
+        "has_sensor_noise": {
+          "weighted_mae": 0.169921875,
+          "unweighted_mae": 0.169921875,
+          "target_std": 0.2914805954090255
+        },
+        "has_stabilizer_bias": {
+          "weighted_mae": 0.169921875,
+          "unweighted_mae": 0.169921875,
+          "target_std": 0.2914805954090255
+        },
+        "has_wind_gust_fault": {
+          "weighted_mae": 0.19482421875,
+          "unweighted_mae": 0.19482421875,
+          "target_std": 0.3121091305537215
+        },
+        "initial_speed_kt": {
+          "weighted_mae": 5.068296061398485,
+          "unweighted_mae": 5.068296061398485,
+          "target_std": 5.688489729674048
+        },
+        "intercept_angle_deg": {
+          "weighted_mae": 4.891930479711732,
+          "unweighted_mae": 4.891930479711732,
+          "target_std": 5.946182751673575
+        },
+        "lateral_offset_nm": {
+          "weighted_mae": 0.5214857002233209,
+          "unweighted_mae": 0.5214857002233209,
+          "target_std": 0.6910066668996767
+        },
+        "loc_bias_dots": {
+          "weighted_mae": 0.0050690300020810675,
+          "unweighted_mae": 0.0050690300020810675,
+          "target_std": 0.018759788534207265
+        },
+        "loc_invalid_after_s": {
+          "weighted_mae": 2.7453370476498167,
+          "unweighted_mae": 2.7453370476498167,
+          "target_std": 11.068158618108486
+        },
+        "pitch_degradation_fraction": {
+          "weighted_mae": 0.025399424233002538,
+          "unweighted_mae": 0.025399424233002538,
+          "target_std": 0.0414109041420595
+        },
+        "pitch_effectiveness": {
+          "weighted_mae": 0.025399424233002635,
+          "unweighted_mae": 0.025399424233002635,
+          "target_std": 0.0414109041420595
+        },
+        "roll_degradation_fraction": {
+          "weighted_mae": 0.015049488234703035,
+          "unweighted_mae": 0.015049488234703035,
+          "target_std": 0.039388354532381854
+        },
+        "roll_effectiveness": {
+          "weighted_mae": 0.015049488234703125,
+          "unweighted_mae": 0.015049488234703125,
+          "target_std": 0.03938835453238185
+        },
+        "runway_crosswind_kt": {
+          "weighted_mae": 2.0988229431847616,
+          "unweighted_mae": 2.0988229431847616,
+          "target_std": 2.959751141302364
+        },
+        "runway_headwind_kt": {
+          "weighted_mae": 4.004392009509847,
+          "unweighted_mae": 4.004392009509847,
+          "target_std": 5.826034274619823
+        },
+        "sensor_bias_altitude_m": {
+          "weighted_mae": 0.36069524411831366,
+          "unweighted_mae": 0.36069524411831366,
+          "target_std": 1.4503866206805178
+        },
+        "sensor_bias_hdef_dots": {
+          "weighted_mae": 0.01474432869481276,
+          "unweighted_mae": 0.01474432869481276,
+          "target_std": 0.025922982071466035
+        },
+        "sensor_bias_ias_mps": {
+          "weighted_mae": 0.10094716090612738,
+          "unweighted_mae": 0.10094716090612738,
+          "target_std": 0.20896132559585642
+        },
+        "sensor_bias_vdef_dots": {
+          "weighted_mae": 0.01196248611765013,
+          "unweighted_mae": 0.01196248611765013,
+          "target_std": 0.028000961577613444
+        },
+        "sensor_noise_std": {
+          "weighted_mae": 0.006153229207643246,
+          "unweighted_mae": 0.006153229207643246,
+          "target_std": 0.010908267223295335
+        },
+        "spawn_altitude_bias_m": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "spawn_distance_nm": {
+          "weighted_mae": 0.9012179877767694,
+          "unweighted_mae": 0.9012179877767694,
+          "target_std": 1.1101928353845676
+        },
+        "stabilizer_bias_deg": {
+          "weighted_mae": 0.03528978930609764,
+          "unweighted_mae": 0.03528978930609764,
+          "target_std": 0.08831035277043664
+        },
+        "turbulence": {
+          "weighted_mae": 0.03143702026509957,
+          "unweighted_mae": 0.03143702026509957,
+          "target_std": 0.0387572721957843
+        },
+        "wind_dir_cos": {
+          "weighted_mae": 0.523157799654256,
+          "unweighted_mae": 0.523157799654256,
+          "target_std": 0.6070810391348522
+        },
+        "wind_dir_sin": {
+          "weighted_mae": 0.7383200003020784,
+          "unweighted_mae": 0.7383200003020784,
+          "target_std": 0.791220974174283
+        },
+        "wind_speed_kt": {
+          "weighted_mae": 3.302548865589241,
+          "unweighted_mae": 3.302548865589241,
+          "target_std": 4.201814244497602
+        }
+      }
+    }
+  },
+  "test": {
+    "row_count": 16,
+    "model": {
+      "weighted_mae": 0.7699753690416867,
+      "weighted_rmse": 2.145875119158289,
+      "weighted_normalized_mae": 0.5584612613918343,
+      "weighted_normalized_rmse": 1.1717444703712894,
+      "unweighted_mae": 0.7699753690416867,
+      "unweighted_rmse": 2.145875119158289,
+      "per_target": {
+        "control_degradation_fraction": {
+          "weighted_mae": 0.024995065666654395,
+          "unweighted_mae": 0.024995065666654395,
+          "target_std": 0.05304617513369817
+        },
+        "control_effectiveness": {
+          "weighted_mae": 0.02499506566665436,
+          "unweighted_mae": 0.02499506566665436,
+          "target_std": 0.05304617513369817
+        },
+        "engine_asymmetry_ratio": {
+          "weighted_mae": 0.05006151410996261,
+          "unweighted_mae": 0.05006151410996261,
+          "target_std": 0.09475210378686302
+        },
+        "engine_asymmetry_side_is_left": {
+          "weighted_mae": 0.16952875274946522,
+          "unweighted_mae": 0.16952875274946522,
+          "target_std": 0.24206145913796356
+        },
+        "engine_asymmetry_side_is_right": {
+          "weighted_mae": 0.15854410943989217,
+          "unweighted_mae": 0.15854410943989217,
+          "target_std": 0.33071891388307384
+        },
+        "flap_limit_ratio": {
+          "weighted_mae": 0.03719788192505187,
+          "unweighted_mae": 0.03719788192505187,
+          "target_std": 1.0
+        },
+        "gear_fault_block_down": {
+          "weighted_mae": 0.09251456635042138,
+          "unweighted_mae": 0.09251456635042138,
+          "target_std": 1.0
+        },
+        "gs_bias_dots": {
+          "weighted_mae": 0.007182189744993388,
+          "unweighted_mae": 0.007182189744993388,
+          "target_std": 0.02226356533824338
+        },
+        "gust_kt": {
+          "weighted_mae": 2.2787597717462633,
+          "unweighted_mae": 2.2787597717462633,
+          "target_std": 3.0631355110936243
+        },
+        "has_control_degradation": {
+          "weighted_mae": 0.15942079127259462,
+          "unweighted_mae": 0.15942079127259462,
+          "target_std": 0.33071891388307384
+        },
+        "has_engine_asymmetry": {
+          "weighted_mae": 0.22397347627178785,
+          "unweighted_mae": 0.22397347627178785,
+          "target_std": 0.3903123748998999
+        },
+        "has_flap_misconfig": {
+          "weighted_mae": 0.07248962225878275,
+          "unweighted_mae": 0.07248962225878275,
+          "target_std": 1.0
+        },
+        "has_gear_misconfig": {
+          "weighted_mae": 0.06745059087542396,
+          "unweighted_mae": 0.06745059087542396,
+          "target_std": 1.0
+        },
+        "has_gs_bias": {
+          "weighted_mae": 0.09371810847467264,
+          "unweighted_mae": 0.09371810847467264,
+          "target_std": 0.24206145913796356
+        },
+        "has_loc_bias": {
+          "weighted_mae": 0.05561470782956125,
+          "unweighted_mae": 0.05561470782956125,
+          "target_std": 1.0
+        },
+        "has_loc_invalid": {
+          "weighted_mae": 0.04046501323580121,
+          "unweighted_mae": 0.04046501323580121,
+          "target_std": 1.0
+        },
+        "has_sensor_bias": {
+          "weighted_mae": 0.22590042902935673,
+          "unweighted_mae": 0.22590042902935673,
+          "target_std": 0.33071891388307384
+        },
+        "has_sensor_noise": {
+          "weighted_mae": 0.22590042902935673,
+          "unweighted_mae": 0.22590042902935673,
+          "target_std": 0.33071891388307384
+        },
+        "has_stabilizer_bias": {
+          "weighted_mae": 0.14361168477325764,
+          "unweighted_mae": 0.14361168477325764,
+          "target_std": 1.0
+        },
+        "has_wind_gust_fault": {
+          "weighted_mae": 0.23719405635896124,
+          "unweighted_mae": 0.23719405635896124,
+          "target_std": 0.33071891388307384
+        },
+        "initial_speed_kt": {
+          "weighted_mae": 4.943976749175166,
+          "unweighted_mae": 4.943976749175166,
+          "target_std": 4.708229086006684
+        },
+        "intercept_angle_deg": {
+          "weighted_mae": 6.635822491479295,
+          "unweighted_mae": 6.635822491479295,
+          "target_std": 7.976903953422702
+        },
+        "lateral_offset_nm": {
+          "weighted_mae": 0.611523278746021,
+          "unweighted_mae": 0.611523278746021,
+          "target_std": 0.6669525515418042
+        },
+        "loc_bias_dots": {
+          "weighted_mae": 0.005333552296901004,
+          "unweighted_mae": 0.005333552296901004,
+          "target_std": 1.0
+        },
+        "loc_invalid_after_s": {
+          "weighted_mae": 3.6113099164813485,
+          "unweighted_mae": 3.6113099164813485,
+          "target_std": 1.0
+        },
+        "pitch_degradation_fraction": {
+          "weighted_mae": 0.03524587856776348,
+          "unweighted_mae": 0.03524587856776348,
+          "target_std": 0.06836796931374868
+        },
+        "pitch_effectiveness": {
+          "weighted_mae": 0.03524587856776355,
+          "unweighted_mae": 0.03524587856776355,
+          "target_std": 0.06836796931374867
+        },
+        "roll_degradation_fraction": {
+          "weighted_mae": 0.025343062269246784,
+          "unweighted_mae": 0.025343062269246784,
+          "target_std": 0.053081578618327234
+        },
+        "roll_effectiveness": {
+          "weighted_mae": 0.025343062269246847,
+          "unweighted_mae": 0.025343062269246847,
+          "target_std": 0.053081578618327234
+        },
+        "runway_crosswind_kt": {
+          "weighted_mae": 3.1099176118473197,
+          "unweighted_mae": 3.1099176118473197,
+          "target_std": 4.8710978897313275
+        },
+        "runway_headwind_kt": {
+          "weighted_mae": 2.843440576142561,
+          "unweighted_mae": 2.843440576142561,
+          "target_std": 3.030161393805732
+        },
+        "sensor_bias_altitude_m": {
+          "weighted_mae": 1.2607705818034853,
+          "unweighted_mae": 1.2607705818034853,
+          "target_std": 2.8232839058928074
+        },
+        "sensor_bias_hdef_dots": {
+          "weighted_mae": 0.017471061487055087,
+          "unweighted_mae": 0.017471061487055087,
+          "target_std": 0.033529326167452585
+        },
+        "sensor_bias_ias_mps": {
+          "weighted_mae": 0.13565701519050677,
+          "unweighted_mae": 0.13565701519050677,
+          "target_std": 0.2095356667458675
+        },
+        "sensor_bias_vdef_dots": {
+          "weighted_mae": 0.025555220939260617,
+          "unweighted_mae": 0.025555220939260617,
+          "target_std": 0.05718286553891212
+        },
+        "sensor_noise_std": {
+          "weighted_mae": 0.008660557020380641,
+          "unweighted_mae": 0.008660557020380641,
+          "target_std": 0.013649014241618957
+        },
+        "spawn_altitude_bias_m": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "spawn_distance_nm": {
+          "weighted_mae": 0.7479341675471904,
+          "unweighted_mae": 0.7479341675471904,
+          "target_std": 1.1717960917649777
+        },
+        "stabilizer_bias_deg": {
+          "weighted_mae": 0.030313026484675314,
+          "unweighted_mae": 0.030313026484675314,
+          "target_std": 1.0
+        },
+        "turbulence": {
+          "weighted_mae": 0.02277194884417499,
+          "unweighted_mae": 0.02277194884417499,
+          "target_std": 0.057654509215704294
+        },
+        "wind_dir_cos": {
+          "weighted_mae": 0.6995574011850048,
+          "unweighted_mae": 0.6995574011850048,
+          "target_std": 0.8140289584034267
+        },
+        "wind_dir_sin": {
+          "weighted_mae": 0.5213135172841549,
+          "unweighted_mae": 0.5213135172841549,
+          "target_std": 0.5805322028490882
+        },
+        "wind_speed_kt": {
+          "weighted_mae": 3.3669164863550893,
+          "unweighted_mae": 3.3669164863550893,
+          "target_std": 4.398499060015966
+        }
+      }
+    },
+    "zero_baseline": {
+      "weighted_mae": 4.480315103361992,
+      "weighted_rmse": 23.614127664254642,
+      "weighted_normalized_mae": 2.5459676284674932,
+      "weighted_normalized_rmse": 6.986220830080761,
+      "unweighted_mae": 4.480315103361992,
+      "unweighted_rmse": 23.614127664254642,
+      "per_target": {
+        "control_degradation_fraction": {
+          "weighted_mae": 0.01998423608347122,
+          "unweighted_mae": 0.01998423608347122,
+          "target_std": 0.05304617513369817
+        },
+        "control_effectiveness": {
+          "weighted_mae": 0.9800157639165288,
+          "unweighted_mae": 0.9800157639165288,
+          "target_std": 0.05304617513369817
+        },
+        "engine_asymmetry_ratio": {
+          "weighted_mae": 0.04284778574154654,
+          "unweighted_mae": 0.04284778574154654,
+          "target_std": 0.09475210378686302
+        },
+        "engine_asymmetry_side_is_left": {
+          "weighted_mae": 0.0625,
+          "unweighted_mae": 0.0625,
+          "target_std": 0.24206145913796356
+        },
+        "engine_asymmetry_side_is_right": {
+          "weighted_mae": 0.125,
+          "unweighted_mae": 0.125,
+          "target_std": 0.33071891388307384
+        },
+        "flap_limit_ratio": {
+          "weighted_mae": 1.0,
+          "unweighted_mae": 1.0,
+          "target_std": 1.0
+        },
+        "gear_fault_block_down": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "gs_bias_dots": {
+          "weighted_mae": 0.0057484278521478215,
+          "unweighted_mae": 0.0057484278521478215,
+          "target_std": 0.02226356533824338
+        },
+        "gust_kt": {
+          "weighted_mae": 3.3825378282467833,
+          "unweighted_mae": 3.3825378282467833,
+          "target_std": 3.0631355110936243
+        },
+        "has_control_degradation": {
+          "weighted_mae": 0.125,
+          "unweighted_mae": 0.125,
+          "target_std": 0.33071891388307384
+        },
+        "has_engine_asymmetry": {
+          "weighted_mae": 0.1875,
+          "unweighted_mae": 0.1875,
+          "target_std": 0.3903123748998999
+        },
+        "has_flap_misconfig": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "has_gear_misconfig": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "has_gs_bias": {
+          "weighted_mae": 0.0625,
+          "unweighted_mae": 0.0625,
+          "target_std": 0.24206145913796356
+        },
+        "has_loc_bias": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "has_loc_invalid": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "has_sensor_bias": {
+          "weighted_mae": 0.125,
+          "unweighted_mae": 0.125,
+          "target_std": 0.33071891388307384
+        },
+        "has_sensor_noise": {
+          "weighted_mae": 0.125,
+          "unweighted_mae": 0.125,
+          "target_std": 0.33071891388307384
+        },
+        "has_stabilizer_bias": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "has_wind_gust_fault": {
+          "weighted_mae": 0.125,
+          "unweighted_mae": 0.125,
+          "target_std": 0.33071891388307384
+        },
+        "initial_speed_kt": {
+          "weighted_mae": 153.74884557366818,
+          "unweighted_mae": 153.74884557366818,
+          "target_std": 4.708229086006684
+        },
+        "intercept_angle_deg": {
+          "weighted_mae": 6.703443700826645,
+          "unweighted_mae": 6.703443700826645,
+          "target_std": 7.976903953422702
+        },
+        "lateral_offset_nm": {
+          "weighted_mae": 0.5592183720813206,
+          "unweighted_mae": 0.5592183720813206,
+          "target_std": 0.6669525515418042
+        },
+        "loc_bias_dots": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "loc_invalid_after_s": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "pitch_degradation_fraction": {
+          "weighted_mae": 0.02428084579683705,
+          "unweighted_mae": 0.02428084579683705,
+          "target_std": 0.06836796931374868
+        },
+        "pitch_effectiveness": {
+          "weighted_mae": 0.9757191542031629,
+          "unweighted_mae": 0.9757191542031629,
+          "target_std": 0.06836796931374867
+        },
+        "roll_degradation_fraction": {
+          "weighted_mae": 0.019684450693530767,
+          "unweighted_mae": 0.019684450693530767,
+          "target_std": 0.053081578618327234
+        },
+        "roll_effectiveness": {
+          "weighted_mae": 0.9803155493064692,
+          "unweighted_mae": 0.9803155493064692,
+          "target_std": 0.053081578618327234
+        },
+        "runway_crosswind_kt": {
+          "weighted_mae": 3.031520405003654,
+          "unweighted_mae": 3.031520405003654,
+          "target_std": 4.8710978897313275
+        },
+        "runway_headwind_kt": {
+          "weighted_mae": 1.8873256162051208,
+          "unweighted_mae": 1.8873256162051208,
+          "target_std": 3.030161393805732
+        },
+        "sensor_bias_altitude_m": {
+          "weighted_mae": 0.9923789266945635,
+          "unweighted_mae": 0.9923789266945635,
+          "target_std": 2.8232839058928074
+        },
+        "sensor_bias_hdef_dots": {
+          "weighted_mae": 0.009574510241160565,
+          "unweighted_mae": 0.009574510241160565,
+          "target_std": 0.033529326167452585
+        },
+        "sensor_bias_ias_mps": {
+          "weighted_mae": 0.0688350429661107,
+          "unweighted_mae": 0.0688350429661107,
+          "target_std": 0.2095356667458675
+        },
+        "sensor_bias_vdef_dots": {
+          "weighted_mae": 0.020210864670709996,
+          "unweighted_mae": 0.020210864670709996,
+          "target_std": 0.05718286553891212
+        },
+        "sensor_noise_std": {
+          "weighted_mae": 0.005155696050537867,
+          "unweighted_mae": 0.005155696050537867,
+          "target_std": 0.013649014241618957
+        },
+        "spawn_altitude_bias_m": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "spawn_distance_nm": {
+          "weighted_mae": 12.173458615033221,
+          "unweighted_mae": 12.173458615033221,
+          "target_std": 1.1717960917649777
+        },
+        "stabilizer_bias_deg": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "turbulence": {
+          "weighted_mae": 0.06656649089881626,
+          "unweighted_mae": 0.06656649089881626,
+          "target_std": 0.057654509215704294
+        },
+        "wind_dir_cos": {
+          "weighted_mae": 0.7544717959960593,
+          "unweighted_mae": 0.7544717959960593,
+          "target_std": 0.8140289584034267
+        },
+        "wind_dir_sin": {
+          "weighted_mae": 0.4966021192455144,
+          "unweighted_mae": 0.4966021192455144,
+          "target_std": 0.5805322028490882
+        },
+        "wind_speed_kt": {
+          "weighted_mae": 3.7673076731435993,
+          "unweighted_mae": 3.7673076731435993,
+          "target_std": 4.398499060015966
+        }
+      }
+    },
+    "train_mean_baseline": {
+      "weighted_mae": 0.713649521793231,
+      "weighted_rmse": 2.044069916864487,
+      "weighted_normalized_mae": 0.4989812705030971,
+      "weighted_normalized_rmse": 0.9143062026382973,
+      "unweighted_mae": 0.713649521793231,
+      "unweighted_rmse": 2.044069916864487,
+      "per_target": {
+        "control_degradation_fraction": {
+          "weighted_mae": 0.025044751901937792,
+          "unweighted_mae": 0.025044751901937792,
+          "target_std": 0.05304617513369817
+        },
+        "control_effectiveness": {
+          "weighted_mae": 0.02504475190193775,
+          "unweighted_mae": 0.02504475190193775,
+          "target_std": 0.05304617513369817
+        },
+        "engine_asymmetry_ratio": {
+          "weighted_mae": 0.057447505347515096,
+          "unweighted_mae": 0.057447505347515096,
+          "target_std": 0.09475210378686302
+        },
+        "engine_asymmetry_side_is_left": {
+          "weighted_mae": 0.130859375,
+          "unweighted_mae": 0.130859375,
+          "target_std": 0.24206145913796356
+        },
+        "engine_asymmetry_side_is_right": {
+          "weighted_mae": 0.1484375,
+          "unweighted_mae": 0.1484375,
+          "target_std": 0.33071891388307384
+        },
+        "flap_limit_ratio": {
+          "weighted_mae": 0.03125,
+          "unweighted_mae": 0.03125,
+          "target_std": 1.0
+        },
+        "gear_fault_block_down": {
+          "weighted_mae": 0.078125,
+          "unweighted_mae": 0.078125,
+          "target_std": 1.0
+        },
+        "gs_bias_dots": {
+          "weighted_mae": 0.006376339482176634,
+          "unweighted_mae": 0.006376339482176634,
+          "target_std": 0.02226356533824338
+        },
+        "gust_kt": {
+          "weighted_mae": 2.389930178592331,
+          "unweighted_mae": 2.389930178592331,
+          "target_std": 3.0631355110936243
+        },
+        "has_control_degradation": {
+          "weighted_mae": 0.16015625,
+          "unweighted_mae": 0.16015625,
+          "target_std": 0.33071891388307384
+        },
+        "has_engine_asymmetry": {
+          "weighted_mae": 0.255859375,
+          "unweighted_mae": 0.255859375,
+          "target_std": 0.3903123748998999
+        },
+        "has_flap_misconfig": {
+          "weighted_mae": 0.046875,
+          "unweighted_mae": 0.046875,
+          "target_std": 1.0
+        },
+        "has_gear_misconfig": {
+          "weighted_mae": 0.0625,
+          "unweighted_mae": 0.0625,
+          "target_std": 1.0
+        },
+        "has_gs_bias": {
+          "weighted_mae": 0.076171875,
+          "unweighted_mae": 0.076171875,
+          "target_std": 0.24206145913796356
+        },
+        "has_loc_bias": {
+          "weighted_mae": 0.03125,
+          "unweighted_mae": 0.03125,
+          "target_std": 1.0
+        },
+        "has_loc_invalid": {
+          "weighted_mae": 0.015625,
+          "unweighted_mae": 0.015625,
+          "target_std": 1.0
+        },
+        "has_sensor_bias": {
+          "weighted_mae": 0.1953125,
+          "unweighted_mae": 0.1953125,
+          "target_std": 0.33071891388307384
+        },
+        "has_sensor_noise": {
+          "weighted_mae": 0.1953125,
+          "unweighted_mae": 0.1953125,
+          "target_std": 0.33071891388307384
+        },
+        "has_stabilizer_bias": {
+          "weighted_mae": 0.09375,
+          "unweighted_mae": 0.09375,
+          "target_std": 1.0
+        },
+        "has_wind_gust_fault": {
+          "weighted_mae": 0.20703125,
+          "unweighted_mae": 0.20703125,
+          "target_std": 0.33071891388307384
+        },
+        "initial_speed_kt": {
+          "weighted_mae": 4.865974862692436,
+          "unweighted_mae": 4.865974862692436,
+          "target_std": 4.708229086006684
+        },
+        "intercept_angle_deg": {
+          "weighted_mae": 6.853019905305004,
+          "unweighted_mae": 6.853019905305004,
+          "target_std": 7.976903953422702
+        },
+        "lateral_offset_nm": {
+          "weighted_mae": 0.5679227802449254,
+          "unweighted_mae": 0.5679227802449254,
+          "target_std": 0.6669525515418042
+        },
+        "loc_bias_dots": {
+          "weighted_mae": 0.002616273549461196,
+          "unweighted_mae": 0.002616273549461196,
+          "target_std": 1.0
+        },
+        "loc_invalid_after_s": {
+          "weighted_mae": 1.3944569130919704,
+          "unweighted_mae": 1.3944569130919704,
+          "target_std": 1.0
+        },
+        "pitch_degradation_fraction": {
+          "weighted_mae": 0.03516631332526671,
+          "unweighted_mae": 0.03516631332526671,
+          "target_std": 0.06836796931374868
+        },
+        "pitch_effectiveness": {
+          "weighted_mae": 0.035166313325266804,
+          "unweighted_mae": 0.035166313325266804,
+          "target_std": 0.06836796931374867
+        },
+        "roll_degradation_fraction": {
+          "weighted_mae": 0.02560556081865983,
+          "unweighted_mae": 0.02560556081865983,
+          "target_std": 0.053081578618327234
+        },
+        "roll_effectiveness": {
+          "weighted_mae": 0.025605560818659903,
+          "unweighted_mae": 0.025605560818659903,
+          "target_std": 0.053081578618327234
+        },
+        "runway_crosswind_kt": {
+          "weighted_mae": 3.066119550144411,
+          "unweighted_mae": 3.066119550144411,
+          "target_std": 4.8710978897313275
+        },
+        "runway_headwind_kt": {
+          "weighted_mae": 1.9529390361773231,
+          "unweighted_mae": 1.9529390361773231,
+          "target_std": 3.030161393805732
+        },
+        "sensor_bias_altitude_m": {
+          "weighted_mae": 0.9933187440839943,
+          "unweighted_mae": 0.9933187440839943,
+          "target_std": 2.8232839058928074
+        },
+        "sensor_bias_hdef_dots": {
+          "weighted_mae": 0.016692462024863276,
+          "unweighted_mae": 0.016692462024863276,
+          "target_std": 0.033529326167452585
+        },
+        "sensor_bias_ias_mps": {
+          "weighted_mae": 0.11756815512768945,
+          "unweighted_mae": 0.11756815512768945,
+          "target_std": 0.2095356667458675
+        },
+        "sensor_bias_vdef_dots": {
+          "weighted_mae": 0.024223000489116794,
+          "unweighted_mae": 0.024223000489116794,
+          "target_std": 0.05718286553891212
+        },
+        "sensor_noise_std": {
+          "weighted_mae": 0.007701859860597141,
+          "unweighted_mae": 0.007701859860597141,
+          "target_std": 0.013649014241618957
+        },
+        "spawn_altitude_bias_m": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "spawn_distance_nm": {
+          "weighted_mae": 1.063596540456367,
+          "unweighted_mae": 1.063596540456367,
+          "target_std": 1.1717960917649777
+        },
+        "stabilizer_bias_deg": {
+          "weighted_mae": 0.01584764618156905,
+          "unweighted_mae": 0.01584764618156905,
+          "target_std": 1.0
+        },
+        "turbulence": {
+          "weighted_mae": 0.04580185451670449,
+          "unweighted_mae": 0.04580185451670449,
+          "target_std": 0.057654509215704294
+        },
+        "wind_dir_cos": {
+          "weighted_mae": 0.7576299618131371,
+          "unweighted_mae": 0.7576299618131371,
+          "target_std": 0.8140289584034267
+        },
+        "wind_dir_sin": {
+          "weighted_mae": 0.4879878643657417,
+          "unweighted_mae": 0.4879878643657417,
+          "target_std": 0.5805322028490882
+        },
+        "wind_speed_kt": {
+          "weighted_mae": 4.099609126469867,
+          "unweighted_mae": 4.099609126469867,
+          "target_std": 4.398499060015966
+        }
+      }
+    }
+  },
+  "all": {
+    "row_count": 80,
+    "model": {
+      "weighted_mae": 0.6007163883968404,
+      "weighted_rmse": 2.0560656367473866,
+      "weighted_normalized_mae": 0.4581828718911085,
+      "weighted_normalized_rmse": 0.8418666896360666,
+      "unweighted_mae": 0.6007163883968404,
+      "unweighted_rmse": 2.0560656367473866,
+      "per_target": {
+        "control_degradation_fraction": {
+          "weighted_mae": 0.01415704670836489,
+          "unweighted_mae": 0.01415704670836489,
+          "target_std": 0.03720893117495963
+        },
+        "control_effectiveness": {
+          "weighted_mae": 0.014157046708364868,
+          "unweighted_mae": 0.014157046708364868,
+          "target_std": 0.03720893117495963
+        },
+        "engine_asymmetry_ratio": {
+          "weighted_mae": 0.03561487405833156,
+          "unweighted_mae": 0.03561487405833156,
+          "target_std": 0.074746610979865
+        },
+        "engine_asymmetry_side_is_left": {
+          "weighted_mae": 0.12828763742867197,
+          "unweighted_mae": 0.12828763742867197,
+          "target_std": 0.26339134382131846
+        },
+        "engine_asymmetry_side_is_right": {
+          "weighted_mae": 0.08018685634435782,
+          "unweighted_mae": 0.08018685634435782,
+          "target_std": 0.21794494717703367
+        },
+        "flap_limit_ratio": {
+          "weighted_mae": 0.04408400373095591,
+          "unweighted_mae": 0.04408400373095591,
+          "target_std": 0.10155048005794952
+        },
+        "gear_fault_block_down": {
+          "weighted_mae": 0.11017062014421519,
+          "unweighted_mae": 0.11017062014421519,
+          "target_std": 0.24206145913796356
+        },
+        "gs_bias_dots": {
+          "weighted_mae": 0.0026721319708323424,
+          "unweighted_mae": 0.0026721319708323424,
+          "target_std": 0.011363852906282794
+        },
+        "gust_kt": {
+          "weighted_mae": 1.6721411982132104,
+          "unweighted_mae": 1.6721411982132104,
+          "target_std": 2.4262121614960366
+        },
+        "has_control_degradation": {
+          "weighted_mae": 0.09533060047247262,
+          "unweighted_mae": 0.09533060047247262,
+          "target_std": 0.24206145913796356
+        },
+        "has_engine_asymmetry": {
+          "weighted_mae": 0.16454144859900066,
+          "unweighted_mae": 0.16454144859900066,
+          "target_std": 0.33071891388307384
+        },
+        "has_flap_misconfig": {
+          "weighted_mae": 0.07547513893359567,
+          "unweighted_mae": 0.07547513893359567,
+          "target_std": 0.18998355191963331
+        },
+        "has_gear_misconfig": {
+          "weighted_mae": 0.09905313003823633,
+          "unweighted_mae": 0.09905313003823633,
+          "target_std": 0.21794494717703367
+        },
+        "has_gs_bias": {
+          "weighted_mae": 0.04564908640814892,
+          "unweighted_mae": 0.04564908640814892,
+          "target_std": 0.15612494995995993
+        },
+        "has_loc_bias": {
+          "weighted_mae": 0.06186216129636586,
+          "unweighted_mae": 0.06186216129636586,
+          "target_std": 0.15612494995995996
+        },
+        "has_loc_invalid": {
+          "weighted_mae": 0.0363910842415107,
+          "unweighted_mae": 0.0363910842415107,
+          "target_std": 0.11110243021644485
+        },
+        "has_sensor_bias": {
+          "weighted_mae": 0.14283831268508376,
+          "unweighted_mae": 0.14283831268508376,
+          "target_std": 0.30000000000000004
+        },
+        "has_sensor_noise": {
+          "weighted_mae": 0.14283831268508376,
+          "unweighted_mae": 0.14283831268508376,
+          "target_std": 0.30000000000000004
+        },
+        "has_stabilizer_bias": {
+          "weighted_mae": 0.1421189121331477,
+          "unweighted_mae": 0.1421189121331477,
+          "target_std": 0.26339134382131846
+        },
+        "has_wind_gust_fault": {
+          "weighted_mae": 0.17917772128840906,
+          "unweighted_mae": 0.17917772128840906,
+          "target_std": 0.31598061649411346
+        },
+        "initial_speed_kt": {
+          "weighted_mae": 3.5664901717500386,
+          "unweighted_mae": 3.5664901717500386,
+          "target_std": 5.651767397683562
+        },
+        "intercept_angle_deg": {
+          "weighted_mae": 4.759412428277289,
+          "unweighted_mae": 4.759412428277289,
+          "target_std": 6.480644849785695
+        },
+        "lateral_offset_nm": {
+          "weighted_mae": 0.44771600224913505,
+          "unweighted_mae": 0.44771600224913505,
+          "target_std": 0.6885134874769576
+        },
+        "loc_bias_dots": {
+          "weighted_mae": 0.005147111065467178,
+          "unweighted_mae": 0.005147111065467178,
+          "target_std": 0.016811868267513786
+        },
+        "loc_invalid_after_s": {
+          "weighted_mae": 3.2477311357111582,
+          "unweighted_mae": 3.2477311357111582,
+          "target_std": 9.915363320104944
+        },
+        "pitch_degradation_fraction": {
+          "weighted_mae": 0.02422239990451532,
+          "unweighted_mae": 0.02422239990451532,
+          "target_std": 0.04818702077026451
+        },
+        "pitch_effectiveness": {
+          "weighted_mae": 0.024222399904515392,
+          "unweighted_mae": 0.024222399904515392,
+          "target_std": 0.04818702077026451
+        },
+        "roll_degradation_fraction": {
+          "weighted_mae": 0.016203440722891215,
+          "unweighted_mae": 0.016203440722891215,
+          "target_std": 0.042742532250227984
+        },
+        "roll_effectiveness": {
+          "weighted_mae": 0.016203440722891253,
+          "unweighted_mae": 0.016203440722891253,
+          "target_std": 0.042742532250227984
+        },
+        "runway_crosswind_kt": {
+          "weighted_mae": 1.8215332034613965,
+          "unweighted_mae": 1.8215332034613965,
+          "target_std": 3.429191046670688
+        },
+        "runway_headwind_kt": {
+          "weighted_mae": 3.313348452190141,
+          "unweighted_mae": 3.313348452190141,
+          "target_std": 5.387608118550949
+        },
+        "sensor_bias_altitude_m": {
+          "weighted_mae": 0.6707239793503916,
+          "unweighted_mae": 0.6707239793503916,
+          "target_std": 1.810844079688433
+        },
+        "sensor_bias_hdef_dots": {
+          "weighted_mae": 0.01160430936595289,
+          "unweighted_mae": 0.01160430936595289,
+          "target_std": 0.02830930853614181
+        },
+        "sensor_bias_ias_mps": {
+          "weighted_mae": 0.09197451625400443,
+          "unweighted_mae": 0.09197451625400443,
+          "target_std": 0.2118208805891669
+        },
+        "sensor_bias_vdef_dots": {
+          "weighted_mae": 0.013048702479211773,
+          "unweighted_mae": 0.013048702479211773,
+          "target_std": 0.03585280324906743
+        },
+        "sensor_noise_std": {
+          "weighted_mae": 0.0051419433613871445,
+          "unweighted_mae": 0.0051419433613871445,
+          "target_std": 0.011530282990856252
+        },
+        "spawn_altitude_bias_m": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "spawn_distance_nm": {
+          "weighted_mae": 0.6486973055901896,
+          "unweighted_mae": 0.6486973055901896,
+          "target_std": 1.1425412367769587
+        },
+        "stabilizer_bias_deg": {
+          "weighted_mae": 0.03312636126664924,
+          "unweighted_mae": 0.03312636126664924,
+          "target_std": 0.07924114075068939
+        },
+        "turbulence": {
+          "weighted_mae": 0.011647210412001549,
+          "unweighted_mae": 0.011647210412001549,
+          "target_std": 0.04341573998803368
+        },
+        "wind_dir_cos": {
+          "weighted_mae": 0.47009624182049875,
+          "unweighted_mae": 0.47009624182049875,
+          "target_std": 0.6538136349911773
+        },
+        "wind_dir_sin": {
+          "weighted_mae": 0.5845495292066307,
+          "unweighted_mae": 0.5845495292066307,
+          "target_std": 0.7546179744152732
+        },
+        "wind_speed_kt": {
+          "weighted_mae": 2.761217091909421,
+          "unweighted_mae": 2.761217091909421,
+          "target_std": 4.271414731939867
+        }
+      }
+    },
+    "zero_baseline": {
+      "weighted_mae": 4.571384848209684,
+      "weighted_rmse": 24.04930182080685,
+      "weighted_normalized_mae": 3.1112537020764583,
+      "weighted_normalized_rmse": 7.9071242280124725,
+      "unweighted_mae": 4.571384848209684,
+      "unweighted_rmse": 24.04930182080685,
+      "per_target": {
+        "control_degradation_fraction": {
+          "weighted_mae": 0.009394730756391923,
+          "unweighted_mae": 0.009394730756391923,
+          "target_std": 0.03720893117495963
+        },
+        "control_effectiveness": {
+          "weighted_mae": 0.990605269243608,
+          "unweighted_mae": 0.990605269243608,
+          "target_std": 0.03720893117495963
+        },
+        "engine_asymmetry_ratio": {
+          "weighted_mae": 0.027257198243949055,
+          "unweighted_mae": 0.027257198243949055,
+          "target_std": 0.074746610979865
+        },
+        "engine_asymmetry_side_is_left": {
+          "weighted_mae": 0.075,
+          "unweighted_mae": 0.075,
+          "target_std": 0.26339134382131846
+        },
+        "engine_asymmetry_side_is_right": {
+          "weighted_mae": 0.05,
+          "unweighted_mae": 0.05,
+          "target_std": 0.21794494717703367
+        },
+        "flap_limit_ratio": {
+          "weighted_mae": 0.975,
+          "unweighted_mae": 0.975,
+          "target_std": 0.10155048005794952
+        },
+        "gear_fault_block_down": {
+          "weighted_mae": 0.0625,
+          "unweighted_mae": 0.0625,
+          "target_std": 0.24206145913796356
+        },
+        "gs_bias_dots": {
+          "weighted_mae": 0.001723776203598764,
+          "unweighted_mae": 0.001723776203598764,
+          "target_std": 0.011363852906282794
+        },
+        "gust_kt": {
+          "weighted_mae": 3.1551421938698736,
+          "unweighted_mae": 3.1551421938698736,
+          "target_std": 2.4262121614960366
+        },
+        "has_control_degradation": {
+          "weighted_mae": 0.0625,
+          "unweighted_mae": 0.0625,
+          "target_std": 0.24206145913796356
+        },
+        "has_engine_asymmetry": {
+          "weighted_mae": 0.125,
+          "unweighted_mae": 0.125,
+          "target_std": 0.33071891388307384
+        },
+        "has_flap_misconfig": {
+          "weighted_mae": 0.0375,
+          "unweighted_mae": 0.0375,
+          "target_std": 0.18998355191963331
+        },
+        "has_gear_misconfig": {
+          "weighted_mae": 0.05,
+          "unweighted_mae": 0.05,
+          "target_std": 0.21794494717703367
+        },
+        "has_gs_bias": {
+          "weighted_mae": 0.025,
+          "unweighted_mae": 0.025,
+          "target_std": 0.15612494995995993
+        },
+        "has_loc_bias": {
+          "weighted_mae": 0.025,
+          "unweighted_mae": 0.025,
+          "target_std": 0.15612494995995996
+        },
+        "has_loc_invalid": {
+          "weighted_mae": 0.0125,
+          "unweighted_mae": 0.0125,
+          "target_std": 0.11110243021644485
+        },
+        "has_sensor_bias": {
+          "weighted_mae": 0.1,
+          "unweighted_mae": 0.1,
+          "target_std": 0.30000000000000004
+        },
+        "has_sensor_noise": {
+          "weighted_mae": 0.1,
+          "unweighted_mae": 0.1,
+          "target_std": 0.30000000000000004
+        },
+        "has_stabilizer_bias": {
+          "weighted_mae": 0.075,
+          "unweighted_mae": 0.075,
+          "target_std": 0.26339134382131846
+        },
+        "has_wind_gust_fault": {
+          "weighted_mae": 0.1125,
+          "unweighted_mae": 0.1125,
+          "target_std": 0.31598061649411346
+        },
+        "initial_speed_kt": {
+          "weighted_mae": 156.29588948264913,
+          "unweighted_mae": 156.29588948264913,
+          "target_std": 5.651767397683562
+        },
+        "intercept_angle_deg": {
+          "weighted_mae": 5.412593232552604,
+          "unweighted_mae": 5.412593232552604,
+          "target_std": 6.480644849785695
+        },
+        "lateral_offset_nm": {
+          "weighted_mae": 0.5315609294059684,
+          "unweighted_mae": 0.5315609294059684,
+          "target_std": 0.6885134874769576
+        },
+        "loc_bias_dots": {
+          "weighted_mae": 0.0020930188395689568,
+          "unweighted_mae": 0.0020930188395689568,
+          "target_std": 0.016811868267513786
+        },
+        "loc_invalid_after_s": {
+          "weighted_mae": 1.1155655304735763,
+          "unweighted_mae": 1.1155655304735763,
+          "target_std": 9.915363320104944
+        },
+        "pitch_degradation_fraction": {
+          "weighted_mae": 0.016467334523025713,
+          "unweighted_mae": 0.016467334523025713,
+          "target_std": 0.04818702077026451
+        },
+        "pitch_effectiveness": {
+          "weighted_mae": 0.9835326654769745,
+          "unweighted_mae": 0.9835326654769745,
+          "target_std": 0.04818702077026451
+        },
+        "roll_degradation_fraction": {
+          "weighted_mae": 0.010252740938843822,
+          "unweighted_mae": 0.010252740938843822,
+          "target_std": 0.042742532250227984
+        },
+        "roll_effectiveness": {
+          "weighted_mae": 0.9897472590611562,
+          "unweighted_mae": 0.9897472590611562,
+          "target_std": 0.042742532250227984
+        },
+        "runway_crosswind_kt": {
+          "weighted_mae": 2.273364165008047,
+          "unweighted_mae": 2.273364165008047,
+          "target_std": 3.429191046670688
+        },
+        "runway_headwind_kt": {
+          "weighted_mae": 3.59797967892532,
+          "unweighted_mae": 3.59797967892532,
+          "target_std": 5.387608118550949
+        },
+        "sensor_bias_altitude_m": {
+          "weighted_mae": 0.48625327479660657,
+          "unweighted_mae": 0.48625327479660657,
+          "target_std": 1.810844079688433
+        },
+        "sensor_bias_hdef_dots": {
+          "weighted_mae": 0.00842274367904602,
+          "unweighted_mae": 0.00842274367904602,
+          "target_std": 0.02830930853614181
+        },
+        "sensor_bias_ias_mps": {
+          "weighted_mae": 0.05832299685523699,
+          "unweighted_mae": 0.05832299685523699,
+          "target_std": 0.2118208805891669
+        },
+        "sensor_bias_vdef_dots": {
+          "weighted_mae": 0.010517085625491144,
+          "unweighted_mae": 0.010517085625491144,
+          "target_std": 0.03585280324906743
+        },
+        "sensor_noise_std": {
+          "weighted_mae": 0.0037470472741707992,
+          "unweighted_mae": 0.0037470472741707992,
+          "target_std": 0.011530282990856252
+        },
+        "spawn_altitude_bias_m": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "spawn_distance_nm": {
+          "weighted_mae": 12.596574467770067,
+          "unweighted_mae": 12.596574467770067,
+          "target_std": 1.1425412367769587
+        },
+        "stabilizer_bias_deg": {
+          "weighted_mae": 0.01702379751629481,
+          "unweighted_mae": 0.01702379751629481,
+          "target_std": 0.07924114075068939
+        },
+        "turbulence": {
+          "weighted_mae": 0.05798346726345123,
+          "unweighted_mae": 0.05798346726345123,
+          "target_std": 0.04341573998803368
+        },
+        "wind_dir_cos": {
+          "weighted_mae": 0.5677942681730521,
+          "unweighted_mae": 0.5677942681730521,
+          "target_std": 0.6538136349911773
+        },
+        "wind_dir_sin": {
+          "weighted_mae": 0.6920752069909619,
+          "unweighted_mae": 0.6920752069909619,
+          "target_std": 0.7546179744152732
+        },
+        "wind_speed_kt": {
+          "weighted_mae": 4.770164910900382,
+          "unweighted_mae": 4.770164910900382,
+          "target_std": 4.271414731939867
+        }
+      }
+    },
+    "train_mean_baseline": {
+      "weighted_mae": 0.6830042167295571,
+      "weighted_rmse": 2.386833530880779,
+      "weighted_normalized_mae": 0.5280221179425364,
+      "weighted_normalized_rmse": 0.9898297582113824,
+      "unweighted_mae": 0.6830042167295571,
+      "unweighted_rmse": 2.386833530880779,
+      "per_target": {
+        "control_degradation_fraction": {
+          "weighted_mae": 0.01529866587793626,
+          "unweighted_mae": 0.01529866587793626,
+          "target_std": 0.03720893117495963
+        },
+        "control_effectiveness": {
+          "weighted_mae": 0.015298665877936213,
+          "unweighted_mae": 0.015298665877936213,
+          "target_std": 0.03720893117495963
+        },
+        "engine_asymmetry_ratio": {
+          "weighted_mae": 0.04477686177111132,
+          "unweighted_mae": 0.04477686177111132,
+          "target_std": 0.074746610979865
+        },
+        "engine_asymmetry_side_is_left": {
+          "weighted_mae": 0.14140625,
+          "unweighted_mae": 0.14140625,
+          "target_std": 0.26339134382131846
+        },
+        "engine_asymmetry_side_is_right": {
+          "weighted_mae": 0.078125,
+          "unweighted_mae": 0.078125,
+          "target_std": 0.21794494717703367
+        },
+        "flap_limit_ratio": {
+          "weighted_mae": 0.05234375,
+          "unweighted_mae": 0.05234375,
+          "target_std": 0.10155048005794952
+        },
+        "gear_fault_block_down": {
+          "weighted_mae": 0.130859375,
+          "unweighted_mae": 0.130859375,
+          "target_std": 0.24206145913796356
+        },
+        "gs_bias_dots": {
+          "weighted_mae": 0.0024055088304871888,
+          "unweighted_mae": 0.0024055088304871888,
+          "target_std": 0.011363852906282794
+        },
+        "gust_kt": {
+          "weighted_mae": 1.9217141781940419,
+          "unweighted_mae": 1.9217141781940419,
+          "target_std": 2.4262121614960366
+        },
+        "has_control_degradation": {
+          "weighted_mae": 0.103515625,
+          "unweighted_mae": 0.103515625,
+          "target_std": 0.24206145913796356
+        },
+        "has_engine_asymmetry": {
+          "weighted_mae": 0.20703125,
+          "unweighted_mae": 0.20703125,
+          "target_std": 0.33071891388307384
+        },
+        "has_flap_misconfig": {
+          "weighted_mae": 0.080859375,
+          "unweighted_mae": 0.080859375,
+          "target_std": 0.18998355191963331
+        },
+        "has_gear_misconfig": {
+          "weighted_mae": 0.10625,
+          "unweighted_mae": 0.10625,
+          "target_std": 0.21794494717703367
+        },
+        "has_gs_bias": {
+          "weighted_mae": 0.03984375,
+          "unweighted_mae": 0.03984375,
+          "target_std": 0.15612494995995993
+        },
+        "has_loc_bias": {
+          "weighted_mae": 0.0546875,
+          "unweighted_mae": 0.0546875,
+          "target_std": 0.15612494995995996
+        },
+        "has_loc_invalid": {
+          "weighted_mae": 0.027734375,
+          "unweighted_mae": 0.027734375,
+          "target_std": 0.11110243021644485
+        },
+        "has_sensor_bias": {
+          "weighted_mae": 0.175,
+          "unweighted_mae": 0.175,
+          "target_std": 0.30000000000000004
+        },
+        "has_sensor_noise": {
+          "weighted_mae": 0.175,
+          "unweighted_mae": 0.175,
+          "target_std": 0.30000000000000004
+        },
+        "has_stabilizer_bias": {
+          "weighted_mae": 0.1546875,
+          "unweighted_mae": 0.1546875,
+          "target_std": 0.26339134382131846
+        },
+        "has_wind_gust_fault": {
+          "weighted_mae": 0.197265625,
+          "unweighted_mae": 0.197265625,
+          "target_std": 0.31598061649411346
+        },
+        "initial_speed_kt": {
+          "weighted_mae": 5.0278318216572755,
+          "unweighted_mae": 5.0278318216572755,
+          "target_std": 5.651767397683562
+        },
+        "intercept_angle_deg": {
+          "weighted_mae": 5.284148364830386,
+          "unweighted_mae": 5.284148364830386,
+          "target_std": 6.480644849785695
+        },
+        "lateral_offset_nm": {
+          "weighted_mae": 0.5307731162276417,
+          "unweighted_mae": 0.5307731162276417,
+          "target_std": 0.6885134874769576
+        },
+        "loc_bias_dots": {
+          "weighted_mae": 0.004578478711557093,
+          "unweighted_mae": 0.004578478711557093,
+          "target_std": 0.016811868267513786
+        },
+        "loc_invalid_after_s": {
+          "weighted_mae": 2.4751610207382475,
+          "unweighted_mae": 2.4751610207382475,
+          "target_std": 9.915363320104944
+        },
+        "pitch_degradation_fraction": {
+          "weighted_mae": 0.02735280205145537,
+          "unweighted_mae": 0.02735280205145537,
+          "target_std": 0.04818702077026451
+        },
+        "pitch_effectiveness": {
+          "weighted_mae": 0.02735280205145547,
+          "unweighted_mae": 0.02735280205145547,
+          "target_std": 0.04818702077026451
+        },
+        "roll_degradation_fraction": {
+          "weighted_mae": 0.01716070275149439,
+          "unweighted_mae": 0.01716070275149439,
+          "target_std": 0.042742532250227984
+        },
+        "roll_effectiveness": {
+          "weighted_mae": 0.01716070275149448,
+          "unweighted_mae": 0.01716070275149448,
+          "target_std": 0.042742532250227984
+        },
+        "runway_crosswind_kt": {
+          "weighted_mae": 2.2922822645766914,
+          "unweighted_mae": 2.2922822645766914,
+          "target_std": 3.429191046670688
+        },
+        "runway_headwind_kt": {
+          "weighted_mae": 3.5941014148433426,
+          "unweighted_mae": 3.5941014148433426,
+          "target_std": 5.387608118550949
+        },
+        "sensor_bias_altitude_m": {
+          "weighted_mae": 0.4872199441114498,
+          "unweighted_mae": 0.4872199441114498,
+          "target_std": 1.810844079688433
+        },
+        "sensor_bias_hdef_dots": {
+          "weighted_mae": 0.015133955360822862,
+          "unweighted_mae": 0.015133955360822862,
+          "target_std": 0.02830930853614181
+        },
+        "sensor_bias_ias_mps": {
+          "weighted_mae": 0.1042713597504398,
+          "unweighted_mae": 0.1042713597504398,
+          "target_std": 0.2118208805891669
+        },
+        "sensor_bias_vdef_dots": {
+          "weighted_mae": 0.01441458899194346,
+          "unweighted_mae": 0.01441458899194346,
+          "target_std": 0.03585280324906743
+        },
+        "sensor_noise_std": {
+          "weighted_mae": 0.006462955338234025,
+          "unweighted_mae": 0.006462955338234025,
+          "target_std": 0.011530282990856252
+        },
+        "spawn_altitude_bias_m": {
+          "weighted_mae": 0.0,
+          "unweighted_mae": 0.0,
+          "target_std": 1.0
+        },
+        "spawn_distance_nm": {
+          "weighted_mae": 0.933693698312689,
+          "unweighted_mae": 0.933693698312689,
+          "target_std": 1.1425412367769587
+        },
+        "stabilizer_bias_deg": {
+          "weighted_mae": 0.03140136068119193,
+          "unweighted_mae": 0.03140136068119193,
+          "target_std": 0.07924114075068939
+        },
+        "turbulence": {
+          "weighted_mae": 0.03430998711542056,
+          "unweighted_mae": 0.03430998711542056,
+          "target_std": 0.04341573998803368
+        },
+        "wind_dir_cos": {
+          "weighted_mae": 0.5700522320860323,
+          "unweighted_mae": 0.5700522320860323,
+          "target_std": 0.6538136349911773
+        },
+        "wind_dir_sin": {
+          "weighted_mae": 0.688253573114811,
+          "unweighted_mae": 0.688253573114811,
+          "target_std": 0.7546179744152732
+        },
+        "wind_speed_kt": {
+          "weighted_mae": 3.4619609177653663,
+          "unweighted_mae": 3.4619609177653663,
+          "target_std": 4.271414731939867
+        }
+      }
+    }
+  }
+}

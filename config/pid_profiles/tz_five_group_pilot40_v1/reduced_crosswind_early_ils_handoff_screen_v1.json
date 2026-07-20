@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only response-timing screen for the reduced 8-kt crosswind scenario. It tests an earlier, smooth handoff from the geometric vertical reference to the already-active ILS vertical reference so the aircraft can remove its measured high-path residual before the 100-m radio-altitude gate.",
+  "base_profile": "reduced_crosswind_early_ils_handoff",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "reduced_crosswind_early_ils_handoff",
+      "base_config": "runs/reduced_crosswind_revalidation_live_20260717/sweep/profile_configs/calibrated_headwind_120_reduced_crosswind.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The recorded reduced-crosswind trace was still about 11 m above the geometric path at 1.1 km while the full-ILS command was only then beginning to demand additional descent. This screen moves only the existing C1 ILS-blend schedule upstream: it begins at 6.0 km and reaches the unchanged full ILS weight at 3.0 km. PID gains, speed/energy control, lateral/crab law, flare, actuator limits, safety gates, routing, and labels are unchanged.",
+      "overrides": {
+        "geometric_profile_ils_final_blend_start_distance_m": 6000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 3000.0
+      }
+    }
+  ]
+}

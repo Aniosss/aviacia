@@ -1,0 +1,37 @@
+{
+  "purpose": "G016 diagnostic replay on the captured guard trace. This varies only the output-side APPROACH vertical handoff and cannot authorize a PID label.",
+  "profiles": [
+    {
+      "name": "control",
+      "base_config": "runs/g013_vertical_capture_guard08_v10_live_20260719/sweep/profile_configs/vertical_capture_36mps_guard08.json",
+      "overrides": {
+        "approach_vertical_handoff_enabled": false,
+        "approach_vertical_handoff_duration_s": 0.0
+      }
+    },
+    {
+      "name": "handoff_4s",
+      "base_config": "runs/g013_vertical_capture_guard08_v10_live_20260719/sweep/profile_configs/vertical_capture_36mps_guard08.json",
+      "overrides": {
+        "approach_vertical_handoff_enabled": true,
+        "approach_vertical_handoff_duration_s": 4.0
+      }
+    },
+    {
+      "name": "handoff_6s",
+      "base_config": "runs/g013_vertical_capture_guard08_v10_live_20260719/sweep/profile_configs/vertical_capture_36mps_guard08.json",
+      "overrides": {
+        "approach_vertical_handoff_enabled": true,
+        "approach_vertical_handoff_duration_s": 6.0
+      }
+    },
+    {
+      "name": "handoff_8s",
+      "base_config": "runs/g013_vertical_capture_guard08_v10_live_20260719/sweep/profile_configs/vertical_capture_36mps_guard08.json",
+      "overrides": {
+        "approach_vertical_handoff_enabled": true,
+        "approach_vertical_handoff_duration_s": 8.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "purpose": "Deterministic strict-TZ diagnostic neighborhood screen around the rejected K02 train candidate; only the three vertical K entries vary and no result can train or promote a profile.",
+  "base_profile": "frozen_center",
+  "baseline_config": "config\\pid_profiles\\g006_bounded_k_v1\\configs\\bounded_k_04.json",
+  "baseline_sha256": "50dfeea9af0b976d390ef529ca9974a271b1d51356ed66e3ece60175833b169c",
+  "random_seed": 2026071602,
+  "target_vector": [
+    "localizer_intercept_gain",
+    "geometric_lateral_gain",
+    "roll_heading_gain",
+    "glideslope_error_gain",
+    "geometric_profile_gain",
+    "vertical_speed_tracking_gain",
+    "speed_pid_kp",
+    "speed_pid_ki",
+    "speedbrake_authority"
+  ],
+  "search_kind": "local_bounded_neighborhood",
+  "tunable_keys": [
+    "glideslope_error_gain",
+    "geometric_profile_gain",
+    "vertical_speed_tracking_gain"
+  ],
+  "neighborhood_radius": 0.12,
+  "profiles": [
+    {
+      "name": "frozen_center",
+      "config": "config\\pid_profiles\\g011_stabilizer_k02_vertical_neighborhood_v1\\configs\\frozen_center.json",
+      "notes": "Frozen measured center K.",
+      "diagnostic_only": true,
+      "adaptive_gain_vector": {
+        "localizer_intercept_gain": 0.9635185809513922,
+        "geometric_lateral_gain": 0.8697818799851833,
+        "roll_heading_gain": 0.8711432918633257,
+        "glideslope_error_gain": 1.2250126653777205,
+        "geometric_profile_gain": 0.8536735253838276,
+        "vertical_speed_tracking_gain": 0.912080362319634,
+        "speed_pid_kp": 1.1081033134025877,
+        "speed_pid_ki": 0.9865215032461372,
+        "speedbrake_authority": 0.9215779819175196
+      }
+    },
+    {
+      "name": "bounded_k_01",
+      "config": "config\\pid_profiles\\g011_stabilizer_k02_vertical_neighborhood_v1\\configs\\bounded_k_01.json",
+      "notes": "Bounded offline candidate K; selection requires measured strict-TZ evidence.",
+      "diagnostic_only": true,
+      "adaptive_gain_vector": {
+        "localizer_intercept_gain": 0.9635185809513922,
+        "geometric_lateral_gain": 0.8697818799851833,
+        "roll_heading_gain": 0.8711432918633257,
+        "glideslope_error_gain": 1.2310544253792663,
+        "geometric_profile_gain": 0.8651209114742424,
+        "vertical_speed_tracking_gain": 0.8678768524731185,
+        "speed_pid_kp": 1.1081033134025877,
+        "speed_pid_ki": 0.9865215032461372,
+        "speedbrake_authority": 0.9215779819175196
+      }
+    },
+    {
+      "name": "bounded_k_02",
+      "config": "config\\pid_profiles\\g011_stabilizer_k02_vertical_neighborhood_v1\\configs\\bounded_k_02.json",
+      "notes": "Bounded offline candidate K; selection requires measured strict-TZ evidence.",
+      "diagnostic_only": true,
+      "adaptive_gain_vector": {
+        "localizer_intercept_gain": 0.9635185809513922,
+        "geometric_lateral_gain": 0.8697818799851833,
+        "roll_heading_gain": 0.8711432918633257,
+        "glideslope_error_gain": 1.25,
+        "geometric_profile_gain": 0.8178305610280788,
+        "vertical_speed_tracking_gain": 0.8810528733838848,
+        "speed_pid_kp": 1.1081033134025877,
+        "speed_pid_ki": 0.9865215032461372,
+        "speedbrake_authority": 0.9215779819175196
+      }
+    },
+    {
+      "name": "bounded_k_03",
+      "config": "config\\pid_profiles\\g011_stabilizer_k02_vertical_neighborhood_v1\\configs\\bounded_k_03.json",
+      "notes": "Bounded offline candidate K; selection requires measured strict-TZ evidence.",
+      "diagnostic_only": true,
+      "adaptive_gain_vector": {
+        "localizer_intercept_gain": 0.9635185809513922,
+        "geometric_lateral_gain": 0.8697818799851833,
+        "roll_heading_gain": 0.8711432918633257,
+        "glideslope_error_gain": 1.2064916032487027,
+        "geometric_profile_gain": 0.7981302352332172,
+        "vertical_speed_tracking_gain": 0.8709664573210976,
+        "speed_pid_kp": 1.1081033134025877,
+        "speed_pid_ki": 0.9865215032461372,
+        "speedbrake_authority": 0.9215779819175196
+      }
+    },
+    {
+      "name": "bounded_k_04",
+      "config": "config\\pid_profiles\\g011_stabilizer_k02_vertical_neighborhood_v1\\configs\\bounded_k_04.json",
+      "notes": "Bounded offline candidate K; selection requires measured strict-TZ evidence.",
+      "diagnostic_only": true,
+      "adaptive_gain_vector": {
+        "localizer_intercept_gain": 0.9635185809513922,
+        "geometric_lateral_gain": 0.8697818799851833,
+        "roll_heading_gain": 0.8711432918633257,
+        "glideslope_error_gain": 1.25,
+        "geometric_profile_gain": 0.9000188287594907,
+        "vertical_speed_tracking_gain": 0.8802780258874854,
+        "speed_pid_kp": 1.1081033134025877,
+        "speed_pid_ki": 0.9865215032461372,
+        "speedbrake_authority": 0.9215779819175196
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "frozen_center",
+      "gain_vector": {
+        "localizer_intercept_gain": 0.9635185809513922,
+        "geometric_lateral_gain": 0.8697818799851833,
+        "roll_heading_gain": 0.8711432918633257,
+        "glideslope_error_gain": 1.2250126653777205,
+        "geometric_profile_gain": 0.8536735253838276,
+        "vertical_speed_tracking_gain": 0.912080362319634,
+        "speed_pid_kp": 1.1081033134025877,
+        "speed_pid_ki": 0.9865215032461372,
+        "speedbrake_authority": 0.9215779819175196
+      },
+      "config": "config\\pid_profiles\\g011_stabilizer_k02_vertical_neighborhood_v1\\configs\\frozen_center.json",
+      "config_sha256": "9fc589d9b15b7dbc8f51e687f8259e14c9481e2443a34ac271a285e75c24ef9a",
+      "live_switching_allowed": false
+    },
+    {
+      "candidate_id": "bounded_k_01",
+      "gain_vector": {
+        "localizer_intercept_gain": 0.9635185809513922,
+        "geometric_lateral_gain": 0.8697818799851833,
+        "roll_heading_gain": 0.8711432918633257,
+        "glideslope_error_gain": 1.2310544253792663,
+        "geometric_profile_gain": 0.8651209114742424,
+        "vertical_speed_tracking_gain": 0.8678768524731185,
+        "speed_pid_kp": 1.1081033134025877,
+        "speed_pid_ki": 0.9865215032461372,
+        "speedbrake_authority": 0.9215779819175196
+      },
+      "config": "config\\pid_profiles\\g011_stabilizer_k02_vertical_neighborhood_v1\\configs\\bounded_k_01.json",
+      "config_sha256": "d87882ebe7b5c642f801d5259007fc71dfd9b89f29b8d2d1e94cf2f926f2687e",
+      "live_switching_allowed": false
+    },
+    {
+      "candidate_id": "bounded_k_02",
+      "gain_vector": {
+        "localizer_intercept_gain": 0.9635185809513922,
+        "geometric_lateral_gain": 0.8697818799851833,
+        "roll_heading_gain": 0.8711432918633257,
+        "glideslope_error_gain": 1.25,
+        "geometric_profile_gain": 0.8178305610280788,
+        "vertical_speed_tracking_gain": 0.8810528733838848,
+        "speed_pid_kp": 1.1081033134025877,
+        "speed_pid_ki": 0.9865215032461372,
+        "speedbrake_authority": 0.9215779819175196
+      },
+      "config": "config\\pid_profiles\\g011_stabilizer_k02_vertical_neighborhood_v1\\configs\\bounded_k_02.json",
+      "config_sha256": "c33af4a2d39edd7cf428ad6d11af93584e23e6a43700da9a239cea654d5fc553",
+      "live_switching_allowed": false
+    },
+    {
+      "candidate_id": "bounded_k_03",
+      "gain_vector": {
+        "localizer_intercept_gain": 0.9635185809513922,
+        "geometric_lateral_gain": 0.8697818799851833,
+        "roll_heading_gain": 0.8711432918633257,
+        "glideslope_error_gain": 1.2064916032487027,
+        "geometric_profile_gain": 0.7981302352332172,
+        "vertical_speed_tracking_gain": 0.8709664573210976,
+        "speed_pid_kp": 1.1081033134025877,
+        "speed_pid_ki": 0.9865215032461372,
+        "speedbrake_authority": 0.9215779819175196
+      },
+      "config": "config\\pid_profiles\\g011_stabilizer_k02_vertical_neighborhood_v1\\configs\\bounded_k_03.json",
+      "config_sha256": "47e3312dda156f3c26f03b4af322a9aaac7d78baf131bb6a256be17ce383bdef",
+      "live_switching_allowed": false
+    },
+    {
+      "candidate_id": "bounded_k_04",
+      "gain_vector": {
+        "localizer_intercept_gain": 0.9635185809513922,
+        "geometric_lateral_gain": 0.8697818799851833,
+        "roll_heading_gain": 0.8711432918633257,
+        "glideslope_error_gain": 1.25,
+        "geometric_profile_gain": 0.9000188287594907,
+        "vertical_speed_tracking_gain": 0.8802780258874854,
+        "speed_pid_kp": 1.1081033134025877,
+        "speed_pid_ki": 0.9865215032461372,
+        "speedbrake_authority": 0.9215779819175196
+      },
+      "config": "config\\pid_profiles\\g011_stabilizer_k02_vertical_neighborhood_v1\\configs\\bounded_k_04.json",
+      "config_sha256": "6e66f0f379deab515cdbf9ba21ed1c1df9fcd5243a7d5e0a8fd75b09ce1f458c",
+      "live_switching_allowed": false
+    }
+  ],
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "screening_replicas": 1,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "stabilizer_bias",
+    "tunable_pid_parameter_count": 3,
+    "diagnostic_only": true,
+    "measured_telemetry_required": true,
+    "best_gain_vector_required": true,
+    "live_switching_allowed": false
+  }
+}

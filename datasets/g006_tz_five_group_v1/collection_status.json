@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-07-13T09:27:00+03:00",
+  "goal": "G006-generate-100-150-quality-scenario-labels",
+  "target_measured_labels": 120,
+  "measured_label_count": 3,
+  "accepted_positive_labels": 3,
+  "planned_scenario_count": 120,
+  "runtime_evidence": {
+    "nose_gear_jam": {
+      "status": "verified_live",
+      "evidence": "fault_status reported nose_gear_override_active=true and a finite steering command; clear released the override."
+    },
+    "reverse_right_fault": {
+      "status": "verified_live",
+      "run": "runs/ultragoal_g006_reverse_channel_smoke_live_20260712",
+      "evidence": "Nine rollout samples recorded left reverse -0.45 and right reverse -0.18 for reverse_scale=0.4 after touchdown."
+    },
+    "engine_failure": {
+      "status": "verified_live",
+      "run": "runs/ultragoal_g006_engine_channel_probe_diagnostic_live_20260712",
+      "evidence": "engine_fail_left produced throttle_command_norm [0.0, 0.288..0.391] across live samples; the left engine was faulted while the right remained commanded positive. This diagnostic bypassed only the spawn-quality gate and is not a label."
+    },
+    "stabilizer_failure": {
+      "status": "verified_live",
+      "run": "runs/ultragoal_g006_stabilizer_channel_probe_live_20260712",
+      "evidence": "stabilizer_jam held faulted_pitch_command_deg at -0.8932222611587749 in all 16 live runtime samples; run was rejected for vertical oscillation and is not a label."
+    },
+    "gear_misconfiguration": {
+      "status": "verified_live",
+      "run": "runs/ultragoal_g006_gear_channel_probe_live_20260712",
+      "evidence": "gear_misconfig reported gear_down_command_blocked=true in all 14 live runtime samples; run was rejected for vertical oscillation and is not a label."
+    }
+  },
+  "system_identification": {
+    "status": "stationary_reduced_order_replicated_offline_review_complete_diagnostic_only",
+    "scenario": "g006_diagnostic_stabilizer_trajectory_operating_point_v1",
+    "profile": "config/pid_profiles/g006_geometric_vertical_system_id_operating_point_v1.json",
+    "replica_count": 3,
+    "pulse_observed_count": 3,
+    "pulse_completed_count": 3,
+    "evidence": "Three V13 trajectory-relative operating-point strict transactions retained a held pre-pulse base demand, a +0.30 deg bounded perturbation, a 3 s quasi-stationary dwell, and continuous safety gates. They produced contiguous 20-sample pulses lasting 0.9375, 0.953125, and 0.953125 s at a median 0.046875 s cadence. At the first active tick all three met the limits |target-VS error| <= 0.35 m/s, |vertical acceleration| <= 0.20 m/s2, and |pitch rate| <= 0.15 deg/s. Each transaction restored the runtime profile and reloaded XPPython3 without restarting X-Plane; no unsafe abort or vertical-oscillation reject occurred. These are valid repeated diagnostic mechanism traces only. Analyzer blockers remain single_pulse, closed_loop_feedback_active, and nonstationary_geometric_intercept; causal fitting, PID retuning, frozen-baseline changes, and K-label creation remain prohibited.",
+    "prior_summary": "runs/g006_system_id_v2_0034_summary_20260713.json",
+    "prior_high_rate_run": "runs/g006_system_id_v2_0034_highrate_replica1_live_20260713",
+    "prior_high_rate_analysis": "runs/g006_system_id_v2_0034_highrate_replica1_live_20260713/highrate_pulse_analysis.json",
+    "held_demand_run": "runs/g006_system_id_hold_v10_nearpath_v3_live_20260713",
+    "held_demand_analysis": "runs/g006_system_id_hold_v10_nearpath_v3_live_20260713/hold_pulse_analysis.json",
+    "replica_runs": "runs/g006_system_id_hold_v10_nearpath_v3_replicas_20260713",
+    "replica_console_summary": "runs/g006_system_id_hold_v10_nearpath_v3_replicas_20260713/replica_summary_legacy.json",
+    "prior_held_demand_run": "runs/g006_system_id_hold_v6_nearpath_v2_live_20260713",
+    "prior_held_demand_analysis": "runs/g006_system_id_hold_v6_nearpath_v2_live_20260713/hold_pulse_analysis.json",
+    "safety_gate_negative_run": "runs/g006_system_id_hold_v9_nearpath_v3_live_20260713",
+    "safety_gate_negative_analysis": "runs/g006_system_id_hold_v9_nearpath_v3_live_20260713/hold_pulse_analysis.json",
+    "quasi_stationary_admission_runs": {
+      "v11": {
+        "profile": "config/pid_profiles/g006_geometric_vertical_system_id_hold_v11.json",
+        "run": "runs/g006_system_id_hold_v11_quasistationary_live_20260713",
+        "analysis": "runs/g006_system_id_hold_v11_quasistationary_live_20260713/sweep/runs/geometric_vertical_system_id_hold_v11/0000_g006_diagnostic_near_path_stabilizer_0030_v3/0000_g006_diagnostic_near_path_stabilizer_0030_v3/hold_pulse_analysis.json",
+        "strict_transaction_ok": true,
+        "pulse_observed": false,
+        "tick_count": 2067,
+        "trajectory_relative_sample_count": 1097,
+        "nearest_geometric_error_m": -5.960877381455475,
+        "decision": "Do not treat this as a controller failure or K label. The 5 m envelope correctly rejected excitation."
+      },
+      "v12": {
+        "profile": "config/pid_profiles/g006_geometric_vertical_system_id_hold_v12.json",
+        "run": "runs/g006_system_id_hold_v12_quasistationary_live_20260713",
+        "analysis": "runs/g006_system_id_hold_v12_quasistationary_live_20260713/sweep/runs/geometric_vertical_system_id_hold_v12/0000_g006_diagnostic_near_path_stabilizer_0030_v3/0000_g006_diagnostic_near_path_stabilizer_0030_v3/hold_pulse_analysis.json",
+        "strict_transaction_ok": true,
+        "pulse_observed": false,
+        "tick_count": 2071,
+        "trajectory_relative_sample_count": 1120,
+        "nearest_geometric_error_m": -6.39691972129674,
+        "decision": "Do not widen the envelope again. The scenario does not reproducibly create a three-second trajectory-relative operating point."
+      }
+    },
+    "trajectory_relative_operating_point_runs": {
+      "v1_precheck_rejects": {
+        "runs": [
+          "runs/g006_system_id_operating_point_v1_live_20260713",
+          "runs/g006_system_id_operating_point_v2_live_20260713"
+        ],
+        "decision": "Rejected before PID arm because the held vertical-speed dataref had been artificially zeroed by the spawn plugin. The plugin fix removed those writes; neither run is a label or identification trace."
+      },
+      "v3_replicated_response": {
+        "profile": "config/pid_profiles/g006_geometric_vertical_system_id_operating_point_v1.json",
+        "scenario": "config/scenario_sets/g006_system_id/near_path_stabilizer_operating_point_v1.json",
+        "runs": [
+          "runs/g006_system_id_operating_point_v3_live_20260713",
+          "runs/g006_system_id_operating_point_v3_replica1_live_20260713",
+          "runs/g006_system_id_operating_point_v3_replica2_live_20260713"
+        ],
+        "analyses": [
+          "runs/g006_system_id_operating_point_v3_live_20260713/sweep/runs/geometric_vertical_system_id_operating_point_v1/0000_g006_diagnostic_stabilizer_trajectory_operating_point_v1/0000_g006_diagnostic_stabilizer_trajectory_operating_point_v1/hold_pulse_analysis.json",
+          "runs/g006_system_id_operating_point_v3_replica1_live_20260713/sweep/runs/geometric_vertical_system_id_operating_point_v1/0000_g006_diagnostic_stabilizer_trajectory_operating_point_v1/0000_g006_diagnostic_stabilizer_trajectory_operating_point_v1/hold_pulse_analysis.json",
+          "runs/g006_system_id_operating_point_v3_replica2_live_20260713/sweep/runs/geometric_vertical_system_id_operating_point_v1/0000_g006_diagnostic_stabilizer_trajectory_operating_point_v1/0000_g006_diagnostic_stabilizer_trajectory_operating_point_v1/hold_pulse_analysis.json"
+        ],
+        "strict_transaction_ok": true,
+        "pulse_observed_count": 3,
+        "pulse_completed_count": 3,
+        "pulse_contiguous_count": 3,
+        "quasi_stationary_admission_count": 3,
+        "safety_decision": "No unsafe abort and no vertical-oscillation reject in the bounded diagnostic windows. Each episode intentionally timed out before threshold and is not a strict TZ acceptance run.",
+        "analysis_decision": "Repeated diagnostic mechanism evidence only; causal fitting, PID retuning, optimizer input, baseline changes, and K-label creation remain prohibited."
+      },
+      "v14_signed_paired_response": {
+        "profile_pair": [
+          "config/pid_profiles/g006_geometric_vertical_system_id_operating_point_v1.json",
+          "config/pid_profiles/g006_geometric_vertical_system_id_operating_point_negative_v1.json"
+        ],
+        "analysis": "runs/g006_system_id_operating_point_paired_v1_replicas_20260713.json",
+        "pair_count": 3,
+        "paired_incremental_contrast_valid": true,
+        "context_match_count": 3,
+        "attitude_response_expected_direction_count": 3,
+        "pitch_contrast_deg_range": [0.08646724000573158, 0.08994702249765396],
+        "pitch_rate_contrast_deg_s_range": [0.13124621054157615, 0.13655361731071025],
+        "strict_transaction_ok": true,
+        "safety_decision": "All three negative-pulse transactions completed the bounded excitation with no unsafe abort or vertical-oscillation reject. Runtime profiles were restored and XPPython3 was reloaded without restarting X-Plane.",
+        "analysis_decision": "Matched signed-pulse evidence reduces common local trajectory drift and validates a repeatable incremental input-to-attitude contrast. It remains diagnostic-only: causal_fit_allowed=false and pid_retune_allowed=false because the aircraft is still in a closed-loop, nonstationary geometric approach. It is not a K label, optimizer input, or baseline change."
+      }
+    },
+    "stationary_reduced_order_v3": {
+      "profile": "config/pid_profiles/g006_stationary_reduced_order_pitch_hold_v3.json",
+      "scenario": "config/scenario_sets/g006_system_id/near_path_stationary_reduced_order_v2.json",
+      "eligible_runs": [
+        "runs/g006_stationary_reduced_order_pitch_hold_v4_live_20260713",
+        "runs/g006_stationary_reduced_order_pitch_hold_v5_live_20260713",
+        "runs/g006_stationary_reduced_order_pitch_hold_v7_live_20260713"
+      ],
+      "rejected_precheck_run": "runs/g006_stationary_reduced_order_pitch_hold_v6_live_20260713",
+      "replica_gate": "runs/g006_stationary_reduced_order_pitch_hold_v4_v5_v7_replica_gate_20260713.json",
+      "offline_first_order_review": "runs/g006_stationary_reduced_order_first_order_review_20260713.json",
+      "evidence": "V4/V5/V7 produced individually eligible held pre/pulse/post windows of 9/19/14, 9/20/15, and 9/19/16 samples. The offline q_next = intercept + a*q + b*pulse_delta review used 127 transitions, estimated b=0.01526294465126701 deg/s per deg, and leave-one-replica-out R2 values 0.9906459445038168, 0.9936209596795476, and 0.9926223086386481. Strict runtime restoration and XPPython3 reloadScripts succeeded for all eligible transactions. V6 failed the fixed post-spawn vertical-speed gate (5.0 then 4.6 m/s against 4.5 m/s) before PID arm and remains a rejected transport/startup observation.",
+      "decision": "The measurement/model-fit review is reproducible local closed-loop evidence only. causal_fit_allowed, pid_retune_allowed, and k_label_allowed remain false. It is not a K label, candidate-library score, baseline change, or live switching authority."
+    },
+    "next_profile": null,
+    "report": "docs/g006_system_id_pitch_pulse_20260713.md"
+  },
+  "collection_plan": {
+    "artifact": "runs/g006_five_group_collection_plan_20260713.json",
+    "status": "ready_for_guarded_strict_candidate_sweeps",
+    "measured_label_count": 3,
+    "remaining_to_target": 117,
+    "measured_labels_by_fault_group": {
+      "gear": 0,
+      "stabilizer": 0,
+      "engine": 0,
+      "nose_gear": 0,
+      "reverse": 0
+    },
+    "next_train_batch": [
+      "tz_five_group_v1_train_0016",
+      "tz_five_group_v1_train_0028",
+      "tz_five_group_v1_train_0042",
+      "tz_five_group_v1_train_0056",
+      "tz_five_group_v1_train_0068"
+    ],
+    "decision": "The G006-specific planner rejects out-of-catalog and out-of-scope rows, prioritizes one train scenario from each of the five fault groups, keeps validation out of candidate-library expansion, and reserves test for final holdout evaluation. Queue entries remain planned work, never labels."
+  },
+  "rejected_or_diagnostic_runs": [
+    {
+      "run": "runs/ultragoal_g006_reverse_rollout_smoke_live_20260712",
+      "scenario": "tz_five_group_v1_train_0068",
+      "reason": "vertical_oscillation at 5286.1 m before touchdown; reverse never deployed; not a label."
+    },
+    {
+      "run": "runs/ultragoal_g006_reverse_channel_smoke_live_20260712",
+      "scenario": "g006_reverse_right_rollout_channel_smoke",
+      "reason": "runtime-channel diagnostic only; not part of the immutable 120-scenario catalog and never a positive tuning label."
+    },
+    {
+      "run": "runs/ultragoal_g006_engine_channel_probe_diagnostic_live_20260712",
+      "scenario": "tz_five_group_v1_train_0042",
+      "reason": "engine actuator diagnostic used --no-post-spawn-precheck after the standard probe was blocked by an unstable spawn-state gate; timeout at 75 seconds, never a label."
+    },
+    {
+      "run": "runs/ultragoal_g006_vertical_recovery_probe_live_20260712",
+      "scenario": "tz_five_group_v1_train_0026",
+      "reason": "The intercept dynamic sink guard limited the initial oversink, but the APPROACH segment was rejected for vertical_oscillation: physical pitch peak-to-peak 7.0 deg, pitch-command peak-to-peak 3.164 deg, 8 reversals. Diagnostic only; not a label."
+    },
+    {
+      "run": "runs/ultragoal_g006_final_vertical_smoothing_probe_live_20260712",
+      "scenario": "tz_five_group_v1_train_0026",
+      "reason": "Non-comparable spawn/trajectory: requested lateral offset was about 14 m but the first controller snapshot was -134 m and the 60-second health sample was -272.3 m. The run later aborted on unstable_lateral_deviation; it does not evaluate vertical smoothing and is not a label."
+    },
+    {
+      "run": "runs/ultragoal_g006_lateral_gate_smoke_live_20260712",
+      "scenario": "tz_five_group_v1_train_0026",
+      "reason": "Live smoke confirmed the new precheck records expected-versus-observed lateral offset (expected 14.31 m, selected packet 63.7 m, error 49.39 m) and passes it under the explicit 85 m bound. The host runner detached while child controller processes were active; controls were reset and faults cleared, so the interrupted run is diagnostic only and not a label."
+    },
+    {
+      "run": "runs/ultragoal_g006_nominal_0001_frozen_live_20260712",
+      "scenario": "tz_five_group_v1_train_0001",
+      "reason": "Strict transaction restored the bridge successfully, but the episode was stopped before PID arm by an over-strict tail lateral-offset check. The selected spawn packet matched the requested 1203.8 m offset within 29.3 m; the tail reduced |XTE| to about 828 m and was incorrectly rejected as unstable. Fixed with a closure-aware tail gate and regression test; this failed pre-arm run is not a label."
+    },
+    {
+      "run": "runs/ultragoal_g006_engine_asym_0045_frozen_live_20260712",
+      "scenario": "tz_five_group_v1_train_0045",
+      "reason": "Right engine_asymmetry ratio 0.2471069997273972 was verified live, including unequal throttle commands [0.23895, 0.17991]. Frozen identity K reached APPROACH but aborted at 5725.9 m for unstable_lateral_deviation after final-axis XTE grew to about -56 m. Strict runtime restoration and reload succeeded. This is a measured negative baseline for the optimizer, not a positive label."
+    },
+    {
+      "run": "runs/ultragoal_g006_engine_asym_0045_k02_live_20260712",
+      "scenario": "tz_five_group_v1_train_0045",
+      "reason": "Bounded K02 applied the same verified right engine_asymmetry ratio 0.2471069997273972 and reduced final-axis XTE from about -56 m to -29.2 m, with geometric path error within -20..+11 m. It nevertheless aborted at 4804.1 m for unstable_heading_error (3.5 deg). Strict runtime apply, restore, and reload succeeded. This is an optimizer rejection, not a positive label."
+    },
+    {
+      "run": "runs/ultragoal_g006_engine_asym_0045_k03_live_20260712",
+      "scenario": "tz_five_group_v1_train_0045",
+      "reason": "Bounded K03 used the same verified right engine_asymmetry ratio 0.2471069997273972. It captured the localizer but was rejected at 161.41 s for vertical_oscillation; the measured minimum IAS was 90.39 kt and no final-window samples existed. Strict runtime apply, restore, and reload succeeded. This is an optimizer rejection, not a positive label."
+    },
+    {
+      "run": "runs/ultragoal_g006_engine_asym_0045_k01_live_20260712",
+      "scenario": "tz_five_group_v1_train_0045",
+      "reason": "Bounded K01 used the same verified right engine_asymmetry ratio 0.2471069997273972. It maintained a smooth vertical channel but was rejected at 215.80 s and 5485.8 m for unstable_lateral_deviation+heading_error (XTE -54.6 m, heading error 3.7 deg). Strict runtime apply, restore, and reload succeeded. This is an optimizer rejection, not a positive label."
+    },
+    {
+      "run": "runs/ultragoal_g006_engine_asym_0045_k04_live_20260712",
+      "scenario": "tz_five_group_v1_train_0045",
+      "reason": "Bounded K04 used the same verified right engine_asymmetry ratio 0.2471069997273972. It was rejected at 157.91 s for vertical_oscillation; measured minimum IAS was 89.22 kt, geometric path error RMS was 36.63 m, and no final-window samples existed. The strict transaction applied the runtime profile, restored it, and reloaded XPPython3 successfully. This exhausts the initial bounded-K library for this case; it is an optimizer rejection, not a positive label."
+    },
+    {
+      "run": "runs/ultragoal_g006_reverse_0071_frozen_transportfix_live_20260712",
+      "scenario": "tz_five_group_v1_train_0071",
+      "reason": "Frozen identity completed the corrected geometric spawn-precheck and entered APPROACH, reducing final-axis XTE from about +640 m to +143 m. It then correctly aborted at 155.41 s for vertical_oscillation before the final window. The reverse-fault profile was not observed in rollout, so this remains an optimizer rejection and not a positive label. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0029_frozen_screen_live_20260712",
+      "scenario": "tz_five_group_v1_train_0029",
+      "reason": "Frozen identity on the mild stabilizer-bias case entered APPROACH but aborted at 125.27 s for vertical_oscillation. The measured 30-second window had 2.2 deg physical pitch peak-to-peak, 3.175 deg pitch-command peak-to-peak, and five direction reversals. This is a measured baseline rejection, not a positive label."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0029_vertical_damped_k01_screen_live_20260712",
+      "scenario": "tz_five_group_v1_train_0029",
+      "reason": "The bounded vertical-damped K candidate removed the frozen run's vertical_oscillation and reached 5289.8 m from threshold, but correctly aborted at 202.91 s for unstable_lateral_deviation with XTE +43.3 m. The candidate did not meet strict acceptance and is not a positive label. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0029_vertical_lateral_diagnostic_live_20260712",
+      "scenario": "tz_five_group_v1_train_0029",
+      "reason": "Diagnostic-only profile combined vertical damping with a stronger final-axis convergence setting outside the admitted K vector. It reached the final-axis segment with geometric error 0 m and XTE +25.4 m at 6425.4 m, but correctly aborted at 225.38 s for vertical_oscillation (2.7 deg physical pitch peak-to-peak, 3.024 deg command peak-to-peak, six reversals). Strict runtime apply, restore, and both XPPython3 reloads succeeded. This is diagnostic evidence only, never a positive label or a controller-library entry."
+    },
+    {
+      "run": "runs/ultragoal_g006_startup_energy_probe_0000_live_20260712",
+      "scenario": "tz_five_group_v1_train_0000",
+      "reason": "Frozen nominal startup/energy probe completed its planned 125-second limit without unsafe_abort or vertical_oscillation. The controller handoff progressed from STARTUP_STABILIZE through INTERCEPT to APPROACH and wrote 237 time-aligned controller snapshots. It ended about 7.5 km before threshold, so it is diagnostic evidence only and never a positive label. The precheck's 61 packets expose the initial teleport transition, but that older probe consumed buffered stdout and therefore does not provide per-packet receive times."
+    },
+    {
+      "run": "runs/ultragoal_g006_startup_trace_streaming_probe_0000_live_20260712",
+      "scenario": "tz_five_group_v1_train_0000",
+      "reason": "Frozen nominal streaming-trace probe verified the new precheck telemetry path without unsafe_abort or vertical_oscillation. Its 60 startup packets have 60 unique, monotonic collector receive times from 2.360 s to 33.502 s after spawn; peak sink was -7.5 m/s and peak startup pitch command +6.663 deg. It deliberately timed out after 45 seconds of the post-handoff episode, so it is diagnostic evidence only and never a positive label. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_wind_0016_frozen_live_20260712",
+      "scenario": "tz_five_group_v1_train_0016",
+      "reason": "Frozen run with deterministic wind/gust and gear_misconfig was rejected before PID arm by the post-spawn quality gate. Both fresh spawn attempts reproduced post_spawn_tail_vertical_speed_unstable: tail |VS| was 5.0 m/s then 5.1 m/s against the 4.5 m/s bound; the streaming trace recorded peak |VS| 12.7 m/s. The fault had been active during teleport, so this is a non-comparable spawn diagnostic, not a PID or optimizer result and never a positive label. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_gear_0016_deferred_frozen_live_20260712",
+      "scenario": "tz_five_group_v1_train_0016",
+      "reason": "Same immutable wind/gust plus gear_misconfig scenario with the fault deferred until after clean-spawn validation still failed both post-spawn attempts before PID arm. Tail |VS| reached 5.0 m/s then 6.3 m/s (bound 4.5); the second trace peak was 11.3 m/s. Deferral therefore rules out gear-fault activation timing as the cause: the current spawn/weather combination is non-comparable under the frozen startup contract. This is a measured negative, not a PID or optimizer result and never a positive label. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_gear_0019_spawn_screen_live_20260712",
+      "scenario": "tz_five_group_v1_train_0019",
+      "reason": "One-second eligibility screen only. Deferred-fault spawn precheck passed on its first attempt: tail |VS| 3.9 m/s within the 4.5 m/s bound, despite a 9.7 m/s startup peak retained in the streaming trace. It intentionally timed out before a meaningful PID episode, so it is not a label; it authorizes one full strict frozen-baseline run of the same immutable scenario. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_gear_0019_deferred_frozen_live_20260712",
+      "scenario": "tz_five_group_v1_train_0019",
+      "reason": "Deferred-gear full frozen-baseline run passed its spawn gate and entered APPROACH with fault runtime evidence, then correctly aborted at 46.8 s for vertical_oscillation. At abort XTE was +14.1 m, heading error -0.9 deg, glideslope error -0.151 dot, VS -7.2 m/s, pitch command +1.705 deg, and measured pitch rate +2.37 deg/s. This is a measured optimizer negative that isolates vertical behavior after a comparable spawn; it is never a positive label. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_gear_0024_frozen_live_20260712",
+      "scenario": "tz_five_group_v1_train_0024",
+      "reason": "Deferred-gear frozen-identity screen was rejected before fault activation and PID episode by the post-spawn comparability gate. The selected handoff packet had lateral-offset error 99.0 m against the 85 m bound; the stable tail retained a maximum lateral-offset error of 195.5 m. The strict transaction restored the bridge and both XPPython3 reloads succeeded. This is a non-comparable spawn rejection, not a PID/optimizer result and never a positive label."
+    },
+    {
+      "run": "runs/ultragoal_g006_gear_0024_spawn_screen_geometryfix_live_20260712",
+      "scenario": "tz_five_group_v1_train_0024",
+      "reason": "One-second eligibility screen after separating initial spawn geometry from IAS priming. Post-spawn validation passed, then deferred gear_misconfig was verified live with gear_down_command_blocked=true. The run intentionally timed out after the screen window and is diagnostic only; it authorizes one full frozen-baseline measurement of the same immutable scenario. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_gear_0024_geometryfix_frozen_live_20260712",
+      "scenario": "tz_five_group_v1_train_0024",
+      "reason": "Corrected deferred-gear frozen-baseline run passed the comparable geometry/energy spawn gate and verified gear_down_command_blocked=true, then correctly aborted in APPROACH at 47.95 s for vertical_oscillation. The 30-second safety window measured pitch peak-to-peak 3.4 deg, pitch-command peak-to-peak 3.211 deg, and three reversals. At abort: XTE +23.3 m, heading error +0.6 deg, geometric error -18.0 m, VS -6.2 m/s, pitch command +1.437 deg. This is a measured post-fault vertical optimizer negative and never a positive label. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_gear_0024_vertical_damped_k01_live_20260712",
+      "scenario": "tz_five_group_v1_train_0024",
+      "reason": "The allow-listed vertical_damped_k_01 candidate reduced only glideslope_vs_error_gain from 1.25 to 0.9375 and glideslope_vs_gain from 1.15 to 0.92. Comparable deferred-gear spawn passed and gear_down_command_blocked=true was verified live, but APPROACH correctly aborted at 54.64 s for vertical_oscillation. Its 30-second safety window measured pitch peak-to-peak 3.8 deg, pitch-command peak-to-peak 4.726 deg, and three reversals; abort snapshot was XTE +142.7 m, heading error +2.7 deg, geometric error +8.0 m, VS -6.3 m/s. The candidate is rejected for this fault, not a positive label; frozen baseline was not changed. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_gear_0085_spawn_screen_live_20260712",
+      "scenario": "tz_five_group_v1_validation_0005",
+      "reason": "Interrupted diagnostic only. The old sweep invocation used base-profile as a materialization base but did not restrict the manifest, so it began additional candidates. The parent strict runner restored the bridge, remaining child collector/controller processes were stopped, and reloadScripts confirmed the restored XPPython bridge. This run is excluded from all measurements and labels; the runner now requires --only-profile for an explicit one-profile screen."
+    },
+    {
+      "run": "runs/ultragoal_g006_gear_0085_spawn_screen_fixed_live_20260712",
+      "scenario": "tz_five_group_v1_validation_0005",
+      "reason": "Fixed one-profile frozen-identity eligibility screen. It ran exactly frozen_identity, then stopped before PID arm and before deferred gear fault activation: post-spawn tail |VS| reached 5.3 m/s against the 4.5 m/s bound. Geometry was within the explicit bounds, but the startup energy/vertical state is non-comparable. Strict runtime apply, restore, and both XPPython3 reloads succeeded. This is a spawn diagnostic, not a PID or optimizer result and never a label."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0034_spawn_screen_fixed_live_20260713",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "One-profile frozen-identity eligibility screen passed comparable spawn handling, then verified deferred stabilizer_bias live with a finite faulted_pitch_command_deg. It intentionally timed out after one post-arm second and authorizes one full frozen-baseline run only; it is diagnostic, not a label. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0034_frozen_live_20260713",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "Comparable deferred stabilizer_bias frozen-baseline run verified the fault live, then correctly aborted in APPROACH at 50.63 s for vertical_oscillation. The 30-second gate measured pitch peak-to-peak 3.8 deg, pitch-command peak-to-peak 3.239 deg, and three reversals. At abort: XTE +110.6 m, heading error +2.2 deg, geometric error -26.0 m, VS -7.7 m/s, pitch command +2.056 deg. This is a measured post-fault optimizer negative and never a positive label. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0034_vertical_damped_k01_live_20260713",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "The sole allow-listed vertical_damped_k_01 candidate again verified stabilizer_bias live and reduced the frozen vertical amplitudes, but did not clear the safety gate: pitch peak-to-peak fell from 3.8 to 3.0 deg and pitch-command peak-to-peak from 3.239 to 3.011 deg, with three reversals still present. It correctly aborted at 59.87 s in APPROACH for vertical_oscillation; abort XTE +79.0 m, heading error +0.1 deg, geometric error -12.0 m, VS -7.1 m/s. Candidate is rejected for this fault, never a positive label; frozen baseline remains unchanged. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0034_pitchrate032_live_20260713",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "Isolated diagnostic-only pitch-rate damping screen changed only pitch_rate_damping_gain from 0.24 to 0.32 while retaining identity K, all command limits, and all safety gates. Comparable deferred stabilizer_bias spawn and runtime fault evidence passed, but APPROACH correctly aborted at 59.80 s for vertical_oscillation. The 30-second gate measured 4.3 deg physical pitch peak-to-peak, 3.103 deg pitch-command peak-to-peak, and three reversals. This is worse than the 3.8 deg frozen baseline and proves that increasing the internal pitch-rate damping alone does not solve the coupled vertical hunt. It is diagnostic only and never a positive label. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0034_pitchrate028_live_20260713",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "The smaller isolated diagnostic-only pitch-rate damping screen changed only pitch_rate_damping_gain from 0.24 to 0.28 with identity K and unchanged command/safety limits. Comparable deferred stabilizer_bias spawn and runtime fault evidence passed, but APPROACH correctly aborted at 55.02 s for vertical_oscillation. The 30-second gate measured 3.8 deg physical pitch peak-to-peak, 3.45 deg pitch-command peak-to-peak, and three reversals; abort VS was -9.0 m/s. It does not improve the frozen physical amplitude and worsens command amplitude, so rate damping alone is rejected. It is diagnostic only and never a positive label. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0034_k01_pitchrate028_live_20260713",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "Audit correction: despite its historical directory/profile name, this diagnostic started from bounded_k_01, not vertical_damped_k_01. Its materialized configuration retained glideslope_vs_gain=1.150583 and glideslope_vs_error_gain=0.965938, then changed only pitch_rate_damping_gain to 0.28. Comparable deferred stabilizer_bias spawn and runtime fault evidence passed, and it improved final snapshot tracking to XTE +11.8 m, heading +0.1 deg, and geometric error -8.0 m. It nevertheless correctly aborted at 61.60 s for vertical_oscillation: 3.4 deg physical pitch peak-to-peak, 4.303 deg pitch-command peak-to-peak, and three reversals. It is an incomplete coupled diagnostic, not evidence about the actual vertical-damped K plus rate-damping combination, and never a positive label. Strict runtime apply, restore, and both XPPython3 reloads succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0034_geometric_oversink_guard_telemetry_live_20260713",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "Default-off geometric oversink hard-floor diagnostic verified the deferred stabilizer fault and guard telemetry. It correctly aborted at 60.68 s for vertical_oscillation: 2.7 deg physical pitch peak-to-peak, 3.161 deg pitch-command peak-to-peak, and three reversals. The floor activated only after VS had reached -6.8..-7.9 m/s against a -5.9 m/s reference, so it is evidence that a late pitch floor is not a structural fix. Strict runtime apply, restore, and reload succeeded. Diagnostic only, never a label or frozen-baseline change."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0034_geometric_oversink_guard_early_live_20260713",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "Earlier-reference hard-floor diagnostic capped its reference at -5.0 m/s and activated at VS -5.4 m/s, but the global pitch slew still left the actual command nose-down (-0.723 deg). It correctly aborted at 53.47 s for vertical_oscillation: 2.2 deg physical pitch peak-to-peak, 3.067 deg pitch-command peak-to-peak, and three reversals. This excludes a hard floor without a continuous governed reference; diagnostic only, never a label. Strict runtime apply, restore, and reload succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0034_geometric_oversink_guard_rate_live_20260713",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "Hard-floor diagnostic with a 5.0 m/s reference cap and 2.0 deg/s safety slew rate still correctly aborted at 96.90 s for vertical_oscillation: 2.4 deg physical pitch peak-to-peak, 3.388 deg pitch-command peak-to-peak, and three reversals. INTERCEPT had zero measured arrest responses; APPROACH had seven delayed responses before renewed oscillation. This rejects further floor/gain/rate searching as a structural remedy. Strict runtime apply, restore, and reload succeeded. Diagnostic only, never a label or frozen-baseline change."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0034_geometric_vs_governor_live_20260713",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "Default-off smooth geometric target-VS governor verified the requested sink was capped from -5.77 to -5.0 m/s during INTERCEPT, but phase transition still occurred while actual VS was about -7.5 m/s. It correctly aborted at 49.36 s for vertical_oscillation: 3.1 deg physical pitch peak-to-peak, 3.044 deg pitch-command peak-to-peak, and four reversals. The governor is diagnostic only, never a K label or frozen-baseline change. Strict runtime apply, restore, and reload succeeded."
+    },
+    {
+      "run": "runs/ultragoal_g006_stabilizer_0034_geometric_vs_governor_v2_live_20260713",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "The full target-VS governor held INTERCEPT until VS was within its capture margin and attenuated the above-path nose-down altitude contribution during oversink. It delayed failure to 121.065 s, but still correctly aborted for vertical_oscillation: 2.8 deg physical pitch peak-to-peak, 3.148 deg pitch-command peak-to-peak, and six reversals. Phase analysis recorded 48 INTERCEPT nose-up/sink arrests, but APPROACH had five candidates and zero arrests; no safety acceptance, K label, or baseline change. Strict runtime apply, restore, and reload succeeded."
+    },
+    {
+      "run": "runs/g006_vertical_plant_step_response_20260713/20260713_010959",
+      "scenario": "xppython_06r_clean_no_bias_reference",
+      "reason": "High-rate open-loop bridge channel probe only. Pitch-up and pitch-down moved in the expected direction, but the post-spawn state was nonstationary (last pre-pulse VS -6.91 m/s, with a -4.5 m/s identification limit) and the short throttle pulse was confounded by the descending trajectory. This is not a plant estimate, safety result, PID candidate, or label; the scenario restore reply succeeded."
+    },
+    {
+      "run": "runs/g006_stabilizer_0034_pitch_step_response_20260713/20260713_011217",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "Open-loop pitch-only probe was initiated after the bridge accepted the seeded stabilizer-bias profile, but it was already nonstationary before the first pulse (last pre-pulse VS -4.92 m/s, exceeding the -4.5 m/s identification limit) and did not retain an in-run fault-status sample. Its reversed pitch-up observation is therefore invalid for aircraft or fault identification. The fault profile was cleared and the scenario restore reply succeeded; no label or controller conclusion is allowed."
+    },
+    {
+      "run": "runs/g006_system_id_v2_0034_replica{1,2,3}_live_20260713",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "Three strict, deferred stabilizer-bias replicas verified a controller-integrated +0.30 deg pitch pulse: each wrote sida=1 while active and sidc=1 after completion, with faults cleared after the transaction. All three later rejected for vertical_oscillation (physical/command pitch p2p 3.7/4.466, 2.5/3.285, and 3.5/3.743 deg; three reversals each). The console-rate closed-loop responses are inconsistent and cannot identify a plant or justify any PID/K/baseline change. Diagnostic only, never a label."
+    },
+    {
+      "run": "runs/g006_system_id_v2_0034_highrate_replica1_live_20260713",
+      "scenario": "tz_five_group_v1_train_0034",
+      "reason": "Strict 20-Hz controller-tick telemetry diagnostic. The +0.30 deg pulse was observed for 19 samples and fault cleanup/restoration succeeded, but the ordinary closed loop changed median applied pitch command from -0.763 to -1.570 deg across the local response window. The episode then correctly rejected for vertical_oscillation (3.4 deg physical p2p, 3.262 deg command p2p, seven reversals). This validates high-rate logging and rejects causal plant/PID inference until a stationary held-demand experiment exists; never a label."
+    },
+    {
+      "run": "runs/g006_stationary_reduced_order_pitch_hold_v4_v5_v7_replica_gate_20260713.json",
+      "scenario": "g006_diagnostic_clean_stationary_reduced_order_v2",
+      "reason": "Three independently stored strict diagnostic traces passed the held-window and first-order offline review. Their parent approach episodes timed out before threshold by design; the traces are excluded from labels, K optimization inputs, PID retuning, and baseline changes. V6 is separately rejected before PID arm by the fixed post-spawn vertical-speed gate."
+    }
+  ],
+  "positive_label_contract": {
+    "strict_tz_accepted": true,
+    "complete_k_vector": true,
+    "measured_telemetry": true,
+    "fault_runtime_evidence_for_non_nominal": true,
+    "classical_pid_remains_live_executor": true
+  },
+  "next_gate": "The three-replica stationary reduced-order offline review is complete, but is strictly diagnostic-only: it does not authorize causal inference, PID/K changes, candidate-library scoring, or labels. Resume only guarded strict live baseline/candidate sweeps from the five-group collection plan, with independent runtime fault evidence and full acceptance/replica policy. No diagnostic-only setting enters K; append only labels that satisfy strict acceptance, replica policy, and fault-specific runtime evidence."
+}

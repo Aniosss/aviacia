@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only one-dimensional vertical tracking screen for the Pilot40 stabilizer-bias terminal underpath. The reference K04 crossed RA30 correctly but continued below the geometric path and reached first WOW at -4.0 m/s. Candidates change only glideslope vertical-speed tracking gain; lateral, ILS blend, energy, flare, actuator and safety fields stay inherited from K04.",
+  "base_profile": "stabilizer_bias_all_bounded_k_04",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "stabilizer_bias"
+  },
+  "profiles": [
+    {
+      "name": "stabilizer_vertical_tracking_125",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "One-dimensional candidate: reduce glideslope VS tracking gain 1.3591418404621967 -> 1.25. All non-vertical settings remain inherited from K04.",
+      "overrides": {
+        "glideslope_vs_gain": 1.25
+      }
+    },
+    {
+      "name": "stabilizer_vertical_tracking_115",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "One-dimensional candidate: reduce glideslope VS tracking gain 1.3591418404621967 -> 1.15, the frozen-identity value. All non-vertical settings remain inherited from K04.",
+      "overrides": {
+        "glideslope_vs_gain": 1.15
+      }
+    }
+  ]
+}

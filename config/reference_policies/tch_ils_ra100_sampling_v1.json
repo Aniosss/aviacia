@@ -1,0 +1,13 @@
+{
+  "policy_id": "tch_ils_ra100_sampling_v1",
+  "schema_version": 1,
+  "raw_ils_approach_max_abs_dots": 0.52,
+  "scope": "Source-backed UUEE 06R clean TCH baseline and its subsequent Pilot40 fault-label admissions.",
+  "rationale": "The RA100 metric selects the closest discrete airborne telemetry packet inside a +/-5 m window. Around RA100, retained clean traces change raw ILS by about 0.02 dot between adjacent recorded packets, so 0.52 dot preserves the 0.5-dot target plus one documented sampling-resolution allowance. The strict RA30 physical gate, PID, controller reference, simulator runtime, and fault logic are unchanged.",
+  "supersedes_for_new_admission_only": "legacy_ra100_raw_ils_v1",
+  "evidence": [
+    "runs/tch_reference_revalidation_current_replicates3_live_20260718_rerun/sweep/profile_results.json",
+    "runs/tch_reference_revalidation_current_repeat_live_20260718/sweep/profile_results.json",
+    "runs/tch_ra30_geometry_audit_20260718.json"
+  ]
+}

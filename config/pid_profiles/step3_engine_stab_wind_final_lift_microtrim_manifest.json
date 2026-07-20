@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "Narrow microtrim for xppython_06r_quality_v1_combined_approach_faults_0002 after pid_engine_stab_wind_final_lift_hold_20260709 nearly passed: LOC -0.012 dot, heading -1.0 deg, lateral 5.5 m, IAS 146.8 kt, but GS -0.66 dot just outside the +/-0.5 acceptance band. These candidates preserve the successful lateral/energy behavior and only make tiny vertical-reference changes.",
+  "base_profile": "pid_engine_stab_wind_final_lift_hold_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_wind_final_lift_ilsblend08_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_final_energy_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_final_lift_hold_20260709.json",
+      "notes": "Small ILS blend only. Intended to nudge the controller toward the cockpit glideslope needle without changing the successful lateral capture or flare envelope.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_final_lift_raise4_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_final_energy_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_final_lift_hold_20260709.json",
+      "notes": "Raise the geometric vertical reference by 4 m while keeping the same flare/axis logic. This tests whether the -0.66 GS dot was a small below-profile bias.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -24.0
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_final_lift_neargs40_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_final_energy_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_final_lift_hold_20260709.json",
+      "notes": "Slightly stronger near-final glideslope-error correction, with no above-profile guard retune. This is deliberately weaker than the previous gs_trim_aboveguard profile that over-corrected high.",
+      "overrides": {
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.4,
+        "glideslope_vs_error_correction_limit_mps": 0.88
+      }
+    }
+  ]
+}

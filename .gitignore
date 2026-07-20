@@ -1,0 +1,11 @@
+.omx/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+runs/
+
+# Local collection buffers and terminal captures are reproducible artifacts,
+# not source needed to restore the project on another machine.
+datasets/neural_pid_v1_collection_plan/ppo_rollout_buffer*.jsonl
+clean_0008_screen_validate_live_20260711/
+-

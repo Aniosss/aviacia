@@ -1,0 +1,70 @@
+{
+  "name": "xppython_udp_20260602_2203",
+  "created_note": "Snapshot of the older XPPython3 UDP two-phase PID approach baseline from 2026-06-02 around 22:03.",
+  "transport": "XPPython3 UDP",
+  "phases": [
+    "INTERCEPT",
+    "APPROACH"
+  ],
+  "xplane_plugin_target_dir": "D:/Program Files/XP/Resources/plugins/XPPython3",
+  "run_command": "python .\\scripts\\run_pid_controller.py --config .\\baselines\\xppython_udp_20260602_2203\\config\\ismpu_bridge_config.json",
+  "spawn_menu": "Plugins > UUEE 06C Spawn > Spawn 12 NM / right offset / 160 kt",
+  "scenario": {
+    "airport": "UUEE",
+    "runway": "06C",
+    "ils_ident": "IMR",
+    "nav1_freq_mhz": 108.10,
+    "course_deg_true": 75.074,
+    "spawn_distance_nm": 12.0,
+    "lateral_offset_nm": 1.5,
+    "intercept_angle_deg": 20.0,
+    "approach_speed_kt": 160.0,
+    "flaps_ratio": 0.75
+  },
+  "udp": {
+    "state_target": "127.0.0.1:50101",
+    "command_bind": "127.0.0.1:50000"
+  },
+  "files": {
+    "config/ismpu_bridge_config.json": {
+      "sha256": "6c39f47288bfc971df898b8b50262d415fcbfaa1bd55f0156722f20bd9c6b2ef",
+      "bytes": 2824
+    },
+    "plugin/PI_ISMPU_UDP_Bridge.json": {
+      "sha256": "387fece21223360d500d35a707f7de5be8e6d833784fd54dbd86121662848676",
+      "bytes": 1058
+    },
+    "plugin/PI_ISMPU_UDP_Bridge.py": {
+      "sha256": "b270eedc1b06b8bcca2c41e2cd46f18427834589b3ddbd61054f9bd7ffc3d3e8",
+      "bytes": 18545
+    },
+    "plugin/PI_UUEE06C_A330_Spawn.json": {
+      "sha256": "e62f9e794434887bdf3a245b8a24e76a0837a011a0f012e3bbbd5aecd8dc629c",
+      "bytes": 636
+    },
+    "plugin/PI_UUEE06C_A330_Spawn.py": {
+      "sha256": "7f1fd4a3ce67e256b754f92101ea60b82ab904e9c45c97775fe9f85035ecdc16",
+      "bytes": 8686
+    },
+    "scripts/run_pid_controller.py": {
+      "sha256": "7e7e398e6708ddbed2982cc2f0d90c78c4bf045cc2ee8a0b3acb6584e466b945",
+      "bytes": 683
+    },
+    "xp_pid_bridge/glideslope_controller.py": {
+      "sha256": "e64a3ecd4dace5946bc5d0ec3eaf2ad3cc6024bf206c041c40c5ac7fbd938d77",
+      "bytes": 12980
+    },
+    "xp_pid_bridge/packets.py": {
+      "sha256": "46df80881ce74acb816ca0758e3e855527d35dfa9b8892034824e16d81c6fe00",
+      "bytes": 5773
+    },
+    "xp_pid_bridge/pid.py": {
+      "sha256": "0949d3b41242b1db71ddcb57de02d974f4b857385309aae30b404eb8be70c743",
+      "bytes": 1685
+    },
+    "restore_to_xplane.ps1": {
+      "sha256": "6ae6fa4c10d490dacb627c66d0f67cdb2fe05df7d504a40f48eb7bf1a00fa415",
+      "bytes": 775
+    }
+  }
+}

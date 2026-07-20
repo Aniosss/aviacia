@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only terminal lateral correction screen for the measured 10-kt left-crosswind bounded_k_04 trajectory. The profile changes only the near-final-axis lateral gain after the aircraft reached the centerline at 1.15 km then drifted to +11 m by the 30-m gate.",
+  "base_profile": "bounded_k_04_terminal_lateral_gain",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": true,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "bounded_k_04_terminal_lateral_gain",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/crosswind_adaptive_k_screen_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Relative to bounded_k_04, this raises only final_axis_convergence_near_gain_deg_per_m from 0.065 to 0.11. The existing 1.2 deg latched correction cap remains in force. Vertical, energy, speed, flare, touchdown and rollout settings are unchanged.",
+      "overrides": {
+        "final_axis_convergence_near_gain_deg_per_m": 0.11
+      }
+    }
+  ]
+}

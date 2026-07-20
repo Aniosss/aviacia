@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "target": "datasets\\g011_three_group_pilot40_v3_engine_calibrated\\safety_outcomes.jsonl",
+  "incoming": "datasets\\g011_three_group_pilot40_v3_engine_calibrated\\staging\\g011_test_gear_v4_0001_safety.jsonl",
+  "existing_count": 12,
+  "added_count": 1,
+  "merged_count": 13,
+  "added_outcome_ids": [
+    "g011_safety_v4_holdout::tz_three_group_pilot40_v4_bounded_holdout_test_0001"
+  ]
+}

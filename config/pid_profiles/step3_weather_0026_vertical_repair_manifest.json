@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "purpose": "Third targeted repair for xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0026. The coursehold_medium profile fixed the lateral problem at threshold (about 6 m lateral deviation, -0.029 LOC dots, 0.5 deg heading error) but crossed slightly too low (RA 11.7 m vs 50 ft target). Keep the lateral course-hold profile and test small vertical/flare lifts only.",
+  "base_profile": "pid_weather_0026_coursehold_medium",
+  "profiles": [
+    {
+      "name": "pid_weather_0026_medium_control",
+      "config": "runs/sweeps/weather0026_coursehold_repair_20260708_090937/profile_configs/pid_weather_0026_coursehold_medium.json",
+      "notes": "Best lateral candidate from the previous repair sweep; kept as control."
+    },
+    {
+      "name": "pid_weather_0026_medium_bias_lift_soft",
+      "base_config": "runs/sweeps/weather0026_coursehold_repair_20260708_090937/profile_configs/pid_weather_0026_coursehold_medium.json",
+      "notes": "Raise the biased geometric target a little and soften the flare so the threshold crossing moves from about 11.7 m toward 15-18 m without changing lateral tuning.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -18.0,
+        "flare_radio_altitude_m": 42.0,
+        "flare_initial_vs_mps": -1.8,
+        "flare_touchdown_vs_mps": -0.35,
+        "flare_vs_gain": 1.15,
+        "flare_pitch_base_deg": 1.85,
+        "flare_max_pitch_command_deg": 5.8,
+        "final_pitch_relax_min_cmd_deg": -1.0,
+        "final_pitch_relax_max_cmd_deg": 5.2
+      }
+    },
+    {
+      "name": "pid_weather_0026_medium_bias_lift_strong",
+      "base_config": "runs/sweeps/weather0026_coursehold_repair_20260708_090937/profile_configs/pid_weather_0026_coursehold_medium.json",
+      "notes": "A stronger but still bounded vertical lift. This is the main candidate if the soft lift remains a few meters too low.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -15.0,
+        "flare_radio_altitude_m": 44.0,
+        "flare_initial_vs_mps": -1.65,
+        "flare_touchdown_vs_mps": -0.30,
+        "flare_vs_gain": 1.20,
+        "flare_pitch_base_deg": 1.95,
+        "flare_max_pitch_command_deg": 6.0,
+        "final_pitch_relax_min_cmd_deg": -0.8,
+        "final_pitch_relax_max_cmd_deg": 5.4
+      }
+    },
+    {
+      "name": "pid_weather_0026_medium_flare_soft",
+      "base_config": "runs/sweeps/weather0026_coursehold_repair_20260708_090937/profile_configs/pid_weather_0026_coursehold_medium.json",
+      "notes": "Flare-only repair. If this works, the low crossing was mostly late flare/sink behavior, not the geometric path bias.",
+      "overrides": {
+        "flare_radio_altitude_m": 46.0,
+        "flare_touchdown_radio_altitude_m": 5.5,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.25,
+        "flare_vs_gain": 1.25,
+        "flare_pitch_base_deg": 2.05,
+        "flare_max_pitch_command_deg": 6.2,
+        "final_pitch_relax_min_cmd_deg": -0.7,
+        "final_pitch_relax_max_cmd_deg": 5.6
+      }
+    },
+    {
+      "name": "pid_weather_0026_medium_tch_lift_diag",
+      "base_config": "runs/sweeps/weather0026_coursehold_repair_20260708_090937/profile_configs/pid_weather_0026_coursehold_medium.json",
+      "notes": "Diagnostic only: raise controller TCH slightly while preserving profile bias. Use this to see whether the low threshold gate is purely TCH tracking, but do not prefer it for clean labels unless the instrument/reference agreement remains sensible.",
+      "overrides": {
+        "threshold_crossing_height_m": 18.5,
+        "flare_radio_altitude_m": 42.0,
+        "flare_initial_vs_mps": -1.8,
+        "flare_touchdown_vs_mps": -0.35,
+        "flare_pitch_base_deg": 1.85,
+        "flare_max_pitch_command_deg": 5.8
+      }
+    }
+  ]
+}

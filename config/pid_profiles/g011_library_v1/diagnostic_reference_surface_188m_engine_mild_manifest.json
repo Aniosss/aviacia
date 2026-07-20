@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run diagnostic of the frozen mild engine-asymmetry profile with X-Plane-derived UUEE 06R threshold surface elevation. This does not alter the frozen PID library or create a training label.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "runway_elevation_m": 188.2
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_reference_only",
+      "notes": "Temporary runtime overlay derived from baro minus radio altitude at the closest airborne pre-threshold packet. No PID gain, fault severity, flare, touchdown, rollout, or acceptance-limit changes."
+    }
+  ]
+}

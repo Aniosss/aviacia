@@ -1,0 +1,12 @@
+{
+  "faults_enabled": true,
+  "fault_profile": {
+    "enabled": ["reverse_fault", "brake_degradation", "brake_asymmetry", "runway_low_friction", "hydroplaning_risk"],
+    "reverse_scale": 0.0,
+    "brake_scale": 0.65,
+    "left_brake_scale": 0.55,
+    "right_brake_scale": 1.0,
+    "runway_friction_coeff": 0.38,
+    "water_depth_mm": 5.0
+  }
+}

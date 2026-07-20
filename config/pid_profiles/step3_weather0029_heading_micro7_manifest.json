@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "purpose": "Micro7 heading-alignment repair for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029. Micro6 medium crossed close to centerline (lat -5.6 m, real_gerr -3 m) but failed the heading gate (hdg +5.3 deg). These candidates keep the vertical profile and late lateral gains from micro6 medium, then hand off from final_axis_convergence to final_course_hold near centerline so heading damping can align the nose before threshold.",
+  "base_profile": "pid_weather0029_micro6_axis_plus_medium",
+  "profiles": [
+    {
+      "name": "pid_weather0029_micro7_heading_soft",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1649_s009_lateral_micro6/profile_configs_large_offset/pid_weather0029_micro6_axis_plus_medium.json",
+      "notes": "Small repair: final-axis stops inside 9 m so course-hold can reduce heading error without a late S-turn.",
+      "overrides": {
+        "final_axis_convergence_min_lateral_m": 9.0,
+        "final_course_hold_near_heading_error_gain": 0.16,
+        "final_course_hold_heading_error_gain": 0.09,
+        "final_course_hold_near_blend_weight": 1.0
+      }
+    },
+    {
+      "name": "pid_weather0029_micro7_heading_medium",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1649_s009_lateral_micro6/profile_configs_large_offset/pid_weather0029_micro6_axis_plus_medium.json",
+      "notes": "Main candidate: release final-axis inside 12 m and add stronger near-threshold heading damping.",
+      "overrides": {
+        "final_axis_convergence_min_lateral_m": 12.0,
+        "final_course_hold_near_heading_error_gain": 0.22,
+        "final_course_hold_heading_error_gain": 0.11,
+        "final_course_hold_near_blend_weight": 1.0
+      }
+    },
+    {
+      "name": "pid_weather0029_micro7_heading_strong",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1649_s009_lateral_micro6/profile_configs_large_offset/pid_weather0029_micro6_axis_plus_medium.json",
+      "notes": "Diagnostic upper bound: stronger heading damping with slightly softer localizer/axis pull to avoid fighting the yaw alignment.",
+      "overrides": {
+        "final_axis_convergence_min_lateral_m": 12.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.285,
+        "final_course_hold_near_heading_error_gain": 0.28,
+        "final_course_hold_heading_error_gain": 0.13,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 2.75,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.165,
+        "final_course_hold_near_blend_weight": 1.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only controlled gear-fault factorial screen on the current strict nominal geometry-led baseline. It isolates vertical reference blending and intercept descent cap before any lateral/wind migration. No candidate is dataset-eligible or a baseline promotion without the full gust/turbulence TZ gear validation.",
+  "base_profile": "geometry_reference",
+  "profiles": [
+    {
+      "name": "geometry_reference",
+      "config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Current strict nominal candidate unchanged; establishes the controlled-gear reference trajectory.",
+      "overrides": {}
+    },
+    {
+      "name": "geometry_cap50",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Only the intercept capture descent cap is relaxed from 4.6 to 5.0 m/s, matching the bounded mechanism that was previously successful under a different runtime authority.",
+      "overrides": {
+        "intercept_capture_max_descent_mps": 5.0
+      }
+    },
+    {
+      "name": "ils_reference",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Only changes the geometric/ILS vertical guidance blend to ILS-led. This tests reference compatibility, not PID authority.",
+      "overrides": {
+        "geometric_profile_ils_blend": 1.0
+      }
+    },
+    {
+      "name": "ils_reference_cap50",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "The bounded descent cap combined with ILS-led vertical reference. It tests whether the historic cap depended on reference choice.",
+      "overrides": {
+        "geometric_profile_ils_blend": 1.0,
+        "intercept_capture_max_descent_mps": 5.0
+      }
+    }
+  ]
+}

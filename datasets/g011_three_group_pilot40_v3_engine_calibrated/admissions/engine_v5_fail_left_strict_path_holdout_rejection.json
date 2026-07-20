@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "g011_frozen_heldout_non_admission",
+  "scenario_name": "tz_three_group_pilot40_v5_non_admission_replacements_test_replacement_0003",
+  "scenario_set": "config/scenario_sets/tz_three_group_pilot40_v5_non_admission_replacements",
+  "dataset_split": "test",
+  "fault_group": "engine",
+  "faults": {
+    "enabled": ["engine_fail_left"]
+  },
+  "profile": "baseline_frozen_identity",
+  "evaluation_contract": {
+    "frozen_heldout": true,
+    "replicates_requested": 3,
+    "screening_replicates": 0,
+    "post_spawn_max_lateral_offset_error_m": 100,
+    "strict_tz_required": true,
+    "optimization_or_training_allowed": false
+  },
+  "result": {
+    "verdict": "three_replica_strict_path_rejection",
+    "replicas": [
+      {
+        "replica_index": 1,
+        "duration_s": 308.3,
+        "lateral_at_30m_m": -263.3,
+        "glideslope_at_30m_dots": -2.5,
+        "heading_at_30m_deg": -5.8
+      },
+      {
+        "replica_index": 2,
+        "duration_s": 308.9,
+        "lateral_at_30m_m": -333.5,
+        "glideslope_at_30m_dots": -2.5,
+        "heading_at_30m_deg": -6.3
+      },
+      {
+        "replica_index": 3,
+        "duration_s": 305.8,
+        "lateral_at_30m_m": -318.5,
+        "glideslope_at_30m_dots": -2.5,
+        "heading_at_30m_deg": -7.0
+      }
+    ],
+    "violations": [
+      "tz_lateral_at_30m_out_of_limit",
+      "tz_glideslope_at_30m_out_of_limit",
+      "tz_heading_at_30m_out_of_limit"
+    ]
+  },
+  "evidence": {
+    "strict_contract": "runs/g011_v5_test_engine_fail_left_full3_live_20260716/strict_sweep_contract.json",
+    "profile_results": "runs/g011_v5_test_engine_fail_left_full3_live_20260716/sweep/profile_results.json",
+    "profile_results_sha256": "8e73392cbd1b0c2761509795e13542785ddfefea17357d01fb9e652d57d83cb1"
+  },
+  "runtime_integrity": {
+    "runtime_profile_applied": true,
+    "runtime_profile_restored": true,
+    "reload_after_restore_returncode": 0,
+    "xplane_restarted": false
+  },
+  "provenance": {
+    "excluded_from_pid_k_regression": true,
+    "excluded_from_profile_selection": true,
+    "excluded_from_pilot_measured_outcome_count": true,
+    "replacement_required": true
+  }
+}

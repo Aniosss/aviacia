@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "purpose": "Large-offset release repair for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029. The final-window micro sweep showed that flare-only changes do not fix this case: the aircraft can be near the axis around 20 km but still carry a large heading error, then large-offset capture stays engaged and creates a late parallel-offset/heading disagreement. These candidates preserve the good near-pull vertical/flare baseline and only soften or release large-offset lateral capture earlier into final-course hold.",
+  "base_profile": "pid_weather0029_large_offset_release_repair",
+  "profiles": [
+    {
+      "name": "pid_weather0029_lo_release_early",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_114801_s009_n01/profile_configs_large_offset/pid_weather0029_shaped_xte_near_pull.json",
+      "notes": "Release large-offset capture once the aircraft is close to the centerline, even if heading is still several degrees off, so final-course hold can damp the intercept instead of carrying a parallel offset.",
+      "overrides": {
+        "large_offset_lateral_release_m": 75.0,
+        "large_offset_lateral_release_heading_error_deg": 8.5,
+        "large_offset_lateral_release_localizer_dots": 0.32,
+        "large_offset_lateral_overshoot_scale": 0.10,
+        "large_offset_lateral_roll_scale": 0.66,
+        "large_offset_lateral_max_correction_deg": 24.0,
+        "final_course_hold_distance_m": 22000.0,
+        "final_course_hold_lateral_m": 180.0,
+        "final_course_hold_hdef_dots": 0.55,
+        "final_course_hold_heading_error_deg": 10.0,
+        "final_course_hold_lateral_gain_deg_per_m": 0.062,
+        "final_course_hold_heading_error_gain": 0.050,
+        "final_course_hold_localizer_gain_deg_per_dot": 1.25,
+        "final_course_hold_max_correction_deg": 6.0,
+        "final_course_hold_blend_weight": 0.78
+      }
+    },
+    {
+      "name": "pid_weather0029_lo_soft_capture",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_114801_s009_n01/profile_configs_large_offset/pid_weather0029_shaped_xte_near_pull.json",
+      "notes": "Keep large-offset capture active but make it less aggressive and look farther ahead, targeting lower heading overshoot before final-course hold takes over.",
+      "overrides": {
+        "large_offset_lateral_lookahead_ratio": 0.082,
+        "large_offset_lateral_lookahead_min_m": 650.0,
+        "large_offset_lateral_lookahead_max_m": 3400.0,
+        "large_offset_lateral_max_correction_deg": 23.0,
+        "large_offset_lateral_roll_scale": 0.60,
+        "large_offset_lateral_overshoot_scale": 0.07,
+        "large_offset_lateral_release_m": 45.0,
+        "large_offset_lateral_release_heading_error_deg": 6.0,
+        "large_offset_lateral_release_localizer_dots": 0.22,
+        "final_course_hold_distance_m": 18500.0,
+        "final_course_hold_lateral_m": 260.0,
+        "final_course_hold_heading_error_deg": 11.0,
+        "final_course_hold_lateral_gain_deg_per_m": 0.078,
+        "final_course_hold_heading_error_gain": 0.040,
+        "final_course_hold_localizer_gain_deg_per_dot": 1.45,
+        "final_course_hold_max_correction_deg": 7.0,
+        "final_course_hold_blend_weight": 0.82
+      }
+    },
+    {
+      "name": "pid_weather0029_midcourse_hdg_damper",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_114801_s009_n01/profile_configs_large_offset/pid_weather0029_shaped_xte_near_pull.json",
+      "notes": "Add stronger heading damping during the final-course phase while keeping XTE authority modest. This is aimed at the +5 to +8 deg heading disagreement seen late in the rejected runs.",
+      "overrides": {
+        "large_offset_lateral_release_m": 60.0,
+        "large_offset_lateral_release_heading_error_deg": 7.5,
+        "large_offset_lateral_release_localizer_dots": 0.28,
+        "large_offset_lateral_overshoot_scale": 0.11,
+        "large_offset_lateral_roll_scale": 0.68,
+        "final_course_hold_distance_m": 20000.0,
+        "final_course_hold_lateral_m": 220.0,
+        "final_course_hold_hdef_dots": 0.75,
+        "final_course_hold_heading_error_deg": 12.0,
+        "final_course_hold_lateral_gain_deg_per_m": 0.070,
+        "final_course_hold_heading_error_gain": 0.070,
+        "final_course_hold_localizer_gain_deg_per_dot": 1.10,
+        "final_course_hold_max_correction_deg": 6.5,
+        "final_course_hold_blend_weight": 0.76,
+        "final_course_hold_shape_start_distance_m": 4200.0,
+        "final_course_hold_shape_full_distance_m": 850.0,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.125,
+        "final_course_hold_near_heading_error_gain": 0.040,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 2.10,
+        "final_course_hold_near_max_correction_deg": 8.4,
+        "final_course_hold_near_blend_weight": 0.92
+      }
+    }
+  ]
+}

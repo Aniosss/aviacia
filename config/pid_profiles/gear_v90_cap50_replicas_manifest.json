@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "purpose": "Three-replica diagnostic validation of the V90 vertical-capture cap after one full gear-and-wind flight reached the strict 30 m GS/touchdown gates but missed XTE by 0.1 m. This does not alter lateral, energy, or PID gains.",
+  "profiles": [
+    {
+      "name": "gear_v90_cap50",
+      "base_config": "runs/gear_v88_tight_handoff_replicas_20260712/profile_configs/guard12_mid_axis_wind_ff_final_cross_track_v88.json",
+      "diagnostic_only": true,
+      "notes": "Replicate only the bounded intercept descent-cap change before making any lateral decision.",
+      "overrides": {
+        "intercept_capture_max_descent_mps": 5.0
+      }
+    }
+  ]
+}

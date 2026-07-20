@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only train screen for a shared headwind baseline repair. It retains the bounded vertical damping that eliminated the APPROACH oscillation, then adds a small final heading-retention hold inside 2.5 km. It cannot create a label, alter routing, or promote a profile.",
+  "base_profile": "headwind_vertical_heading_hold_022",
+  "selection_contract": {
+    "diagnostic_only": true,
+    "training_only": true,
+    "per_scenario_pid_forbidden": true,
+    "pid_label_forbidden": true,
+    "requires_reference_agreement": true,
+    "requires_three_real_time_replicas_before_promotion": true
+  },
+  "profiles": [
+    {
+      "name": "headwind_vertical_heading_hold_022",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Preserves the successful 0.90 outer VS gain and bounded high-path recovery. The final-axis hold is pure heading damping, armed only inside 2.5 km and limited to 1.2 deg; it does not change localizer, speed, thrust, flare, actuator, fault, or safety limits.",
+      "overrides": {
+        "glideslope_vs_gain": 0.9,
+        "pitch_rate_damping_gain": 0.32,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.2,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.5,
+        "above_profile_capture_distance_m": 9000.0,
+        "above_profile_capture_error_m": 15.0,
+        "above_profile_capture_min_vs_mps": -6.0,
+        "above_profile_capture_min_ias_mps": 68.0,
+        "above_profile_capture_max_descent_mps": 6.2,
+        "above_profile_capture_max_throttle": 0.1,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -3.5,
+        "intercept_capture_high_path_recovery_enabled": true,
+        "intercept_capture_high_path_recovery_apply_in_approach": true,
+        "intercept_capture_high_path_recovery_release_error_m": 10.0,
+        "intercept_capture_high_path_recovery_demand_start_error_m": 15.0,
+        "intercept_capture_high_path_recovery_target_vs_gain_per_m": 0.015,
+        "intercept_capture_high_path_recovery_max_extra_descent_mps": 0.45,
+        "intercept_capture_high_path_recovery_pitch_gain_deg_per_m": 0.008,
+        "intercept_capture_high_path_recovery_max_pitch_assist_deg": 0.25,
+        "intercept_capture_high_path_recovery_oversink_limit_mps": 5.0,
+        "intercept_capture_high_path_recovery_approach_blend_distance_m": 750.0,
+        "final_axis_hold_enabled": true,
+        "final_axis_hold_distance_m": 2500.0,
+        "final_axis_hold_min_lateral_m": 0.0,
+        "final_axis_hold_max_lateral_m": 25.0,
+        "final_axis_hold_max_heading_error_deg": 4.0,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.0,
+        "final_axis_hold_crosswind_gain_deg_per_mps": 0.0,
+        "final_axis_hold_heading_damping_gain": 0.22,
+        "final_axis_hold_max_correction_deg": 1.2,
+        "final_axis_hold_min_correction_deg": 0.0,
+        "final_axis_hold_blend_weight": 0.6,
+        "final_axis_hold_preserve_stronger_existing": false,
+        "final_axis_hold_suppress_drift_enabled": false
+      }
+    }
+  ]
+}

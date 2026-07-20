@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only screen of an existing smooth vertical handoff when lateral capture is still incomplete. It relaxes only the arming alignment checks for the configured 9-to-6 km INTERCEPT-to-approach vertical blend; lateral guidance, PID K, speed, energy, flare, faults, actuator limits, and safety thresholds are unchanged.",
+  "selection_contract": {
+    "diagnostic_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "tunable_pid_parameter_count": 0
+  },
+  "profiles": [
+    {
+      "name": "crosswind_single_owner_v6_current_baseline",
+      "base_config": "runs/crosswind_single_owner_v6_current_baseline_train0003_live_20260718/sweep/profile_configs/crosswind_single_owner_v6_current_baseline.json",
+      "overrides": {}
+    },
+    {
+      "name": "crosswind_vertical_fallback_blend_unaligned",
+      "base_config": "runs/crosswind_single_owner_v6_current_baseline_train0003_live_20260718/sweep/profile_configs/crosswind_single_owner_v6_current_baseline.json",
+      "overrides": {
+        "intercept_approach_vertical_blend_max_vs_error_mps": 999.0,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 999.0
+      }
+    }
+  ]
+}

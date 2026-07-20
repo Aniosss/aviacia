@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-10T07:28:28.330691",
+  "predictions": "models\\neural_pid_tuner_v1_core\\evaluation_predictions.jsonl",
+  "evaluation": "models\\neural_pid_tuner_v1_core\\evaluation_metrics.json",
+  "freeze_allowed": false,
+  "adaptation_not_lookup_evidence": false,
+  "thresholds": {
+    "min_unseen_rows": 20,
+    "min_unseen_fault_categories": 5,
+    "min_improvement_vs_zero": 0.0,
+    "min_improvement_vs_lookup": 0.0,
+    "max_nearest_train_profile_match_rate": 0.25
+  },
+  "observed": {
+    "prediction_rows": 80,
+    "unseen_rows": 3,
+    "unseen_fault_categories": {
+      "control_degradation+wind_gust": 1,
+      "engine_asymmetry": 1,
+      "sensor_bias+sensor_noise+wind_gust": 1
+    },
+    "lookup_fallback_categories": [
+      "control_degradation+wind_gust"
+    ],
+    "nearest_train_profile_match_count": 0,
+    "nearest_train_profile_match_rate": 0.0,
+    "model": {
+      "weighted_normalized_mae": 0.7031160061381251,
+      "weighted_normalized_rmse": 0.9152801340473327,
+      "per_target_weighted_normalized_mae": {
+        "final_below_profile_guard_error_m": 0.8113498876194684,
+        "geometric_profile_altitude_bias_m": 0.42062869146082477,
+        "geometric_profile_vs_correction_limit_mps": 0.32984948866545866,
+        "geometric_profile_vs_gain": 0.33935060072139994,
+        "glideslope_vs_gain": 0.8744821106137836,
+        "localizer_intercept_deg_per_dot": 0.6234752549183233,
+        "max_glideslope_descent_mps": 0.603581479288387,
+        "max_roll_command_deg": 1.3332303462616946,
+        "max_roll_command_rate_deg_s": 1.169131523363605,
+        "roll_heading_gain": 0.6899887783939033,
+        "speedbrake_full_mps": 0.6018573751008695,
+        "speedbrake_trigger_mps": 0.6404665372497822
+      }
+    },
+    "zero_correction_baseline": {
+      "weighted_normalized_mae": 1.3003397841128235,
+      "weighted_normalized_rmse": 1.6209177031264292,
+      "per_target_weighted_normalized_mae": {
+        "final_below_profile_guard_error_m": 0.7490087336244139,
+        "geometric_profile_altitude_bias_m": 0.3093452456644305,
+        "geometric_profile_vs_correction_limit_mps": 0.8307585076346413,
+        "geometric_profile_vs_gain": 0.8456528508347733,
+        "glideslope_vs_gain": 1.300053668948305,
+        "localizer_intercept_deg_per_dot": 0.8942317388907131,
+        "max_glideslope_descent_mps": 1.5569761672668678,
+        "max_roll_command_deg": 2.3024669860809577,
+        "max_roll_command_rate_deg_s": 2.4114153110036654,
+        "roll_heading_gain": 2.0346701838938426,
+        "speedbrake_full_mps": 1.3366106836278113,
+        "speedbrake_trigger_mps": 1.0328873318834602
+      }
+    },
+    "fault_category_lookup_baseline": {
+      "weighted_normalized_mae": 0.995973707394961,
+      "weighted_normalized_rmse": 1.3023658225251256,
+      "per_target_weighted_normalized_mae": {
+        "final_below_profile_guard_error_m": 0.7424199868472813,
+        "geometric_profile_altitude_bias_m": 0.4437165576290128,
+        "geometric_profile_vs_correction_limit_mps": 0.28553509505340663,
+        "geometric_profile_vs_gain": 0.20111448477707072,
+        "glideslope_vs_gain": 0.9364590202448394,
+        "localizer_intercept_deg_per_dot": 0.7543703708622393,
+        "max_glideslope_descent_mps": 0.9282781025403829,
+        "max_roll_command_deg": 2.0109267676548472,
+        "max_roll_command_rate_deg_s": 1.9531021582103403,
+        "roll_heading_gain": 1.5593430531531798,
+        "speedbrake_full_mps": 1.1916518113006729,
+        "speedbrake_trigger_mps": 0.9447670804662591
+      }
+    },
+    "improvements": {
+      "normalized_mae_vs_zero": 0.45928286227292764,
+      "normalized_rmse_vs_zero": 0.43533213791055614,
+      "normalized_mae_vs_lookup": 0.2940415987715437,
+      "normalized_rmse_vs_lookup": 0.2972173269468035
+    }
+  },
+  "checks": [
+    {
+      "name": "unseen_row_count",
+      "passed": false,
+      "severity": "blocker",
+      "observed": 3,
+      "required": ">= 20"
+    },
+    {
+      "name": "unseen_fault_category_coverage",
+      "passed": false,
+      "severity": "blocker",
+      "observed": {
+        "control_degradation+wind_gust": 1,
+        "engine_asymmetry": 1,
+        "sensor_bias+sensor_noise+wind_gust": 1
+      },
+      "required": ">= 5 categories"
+    },
+    {
+      "name": "unseen_model_beats_zero_mae",
+      "passed": true,
+      "severity": "blocker",
+      "observed": 0.45928286227292764,
+      "required": "> 0.0"
+    },
+    {
+      "name": "unseen_model_beats_zero_rmse",
+      "passed": true,
+      "severity": "blocker",
+      "observed": 0.43533213791055614,
+      "required": "> 0.0"
+    },
+    {
+      "name": "unseen_model_beats_lookup_mae",
+      "passed": true,
+      "severity": "blocker",
+      "observed": 0.2940415987715437,
+      "required": "> 0.0"
+    },
+    {
+      "name": "unseen_model_beats_lookup_rmse",
+      "passed": true,
+      "severity": "blocker",
+      "observed": 0.2972173269468035,
+      "required": "> 0.0"
+    },
+    {
+      "name": "unseen_not_profile_lookup",
+      "passed": true,
+      "severity": "warning",
+      "observed": 0.0,
+      "required": "<= 0.25"
+    }
+  ],
+  "blockers": [
+    {
+      "name": "unseen_row_count",
+      "passed": false,
+      "severity": "blocker",
+      "observed": 3,
+      "required": ">= 20"
+    },
+    {
+      "name": "unseen_fault_category_coverage",
+      "passed": false,
+      "severity": "blocker",
+      "observed": {
+        "control_degradation+wind_gust": 1,
+        "engine_asymmetry": 1,
+        "sensor_bias+sensor_noise+wind_gust": 1
+      },
+      "required": ">= 5 categories"
+    }
+  ],
+  "warnings": [],
+  "next_actions": [
+    "Collect more accepted holdout/unseen scenario-labels before freezing neural weights."
+  ],
+  "notes": [
+    "This report is an offline freeze gate for the supervised PIDNN/PPO roadmap.",
+    "Freeze is allowed only when unseen/holdout rows prove the model beats both zero correction and fault-category lookup.",
+    "The live controller remains classical PID; this report does not enable direct neural control."
+  ]
+}

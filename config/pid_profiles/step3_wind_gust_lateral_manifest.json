@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused Step 3 PID candidate sweep for wind/gust approach scenarios on UUEE 06R. The bank keeps the frozen baseline intact and explores bounded lateral authority, energy margin, and smoother command rates for gust rejection.",
+  "base_profile": "pid_wind_v2_gated",
+  "profiles": [
+    {
+      "name": "pid_wind_v2_gated",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen v2 accepted baseline with flare/rollout distance gates.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_wind_v2_energy_smooth_gated",
+      "base_config": "config/pid_profiles/pid_v2_energy_smooth.json",
+      "notes": "Existing smooth-energy profile with the same live safety gates as the current baseline.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_wind_v3_balanced_gated",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Balanced vertical profile retained as a reference in case gust-induced energy errors dominate.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_wind_lateral_soft",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Small lateral authority increase with conservative roll-rate limits for mild gust correction.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "localizer_intercept_deg_per_dot": 6.8,
+        "max_intercept_angle_deg": 19.0,
+        "roll_heading_gain": 0.52,
+        "max_roll_command_deg": 12.8,
+        "max_roll_command_rate_deg_s": 2.45,
+        "plugin.max_yoke_roll_ratio": 0.48,
+        "pid.localizer.kp": 4.5,
+        "pid.localizer.kd": 0.42,
+        "pid.localizer.output_min": -10.8,
+        "pid.localizer.output_max": 10.8
+      }
+    },
+    {
+      "name": "pid_wind_lateral_firm",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Moderate lateral authority for crosswind/gust rejection while staying below aggressive roll limits.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "localizer_intercept_deg_per_dot": 7.4,
+        "max_intercept_angle_deg": 20.5,
+        "roll_heading_gain": 0.56,
+        "max_roll_command_deg": 13.8,
+        "max_roll_command_rate_deg_s": 2.75,
+        "plugin.max_yoke_roll_ratio": 0.52,
+        "pid.localizer.kp": 5.0,
+        "pid.localizer.kd": 0.48,
+        "pid.localizer.output_min": -11.8,
+        "pid.localizer.output_max": 11.8
+      }
+    },
+    {
+      "name": "pid_wind_energy_lateral",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Moderate lateral correction plus small speed/energy margin for gusty approach segments.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "localizer_intercept_deg_per_dot": 7.0,
+        "max_intercept_angle_deg": 20.0,
+        "roll_heading_gain": 0.54,
+        "max_roll_command_deg": 13.2,
+        "max_roll_command_rate_deg_s": 2.6,
+        "plugin.max_yoke_roll_ratio": 0.5,
+        "pid.localizer.kp": 4.8,
+        "pid.localizer.kd": 0.45,
+        "pid.localizer.output_min": -11.2,
+        "pid.localizer.output_max": 11.2,
+        "speed_target_mps": 81.0,
+        "speed_base_throttle": 0.16,
+        "throttle_max": 0.88,
+        "low_ias_guard_mps": 66.0,
+        "low_ias_guard_min_throttle": 0.42,
+        "speedbrake_trigger_mps": 6.0,
+        "max_airbrake_cmd_mm": 34.0,
+        "plugin.max_speedbrake_ratio": 0.58
+      }
+    },
+    {
+      "name": "pid_wind_smooth_lateral",
+      "base_config": "config/pid_profiles/pid_v2_energy_smooth.json",
+      "notes": "Smoother energy profile with bounded lateral authority; intended to reduce gust-induced oscillation.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "localizer_intercept_deg_per_dot": 6.8,
+        "max_intercept_angle_deg": 19.5,
+        "roll_heading_gain": 0.52,
+        "max_roll_command_deg": 12.8,
+        "max_roll_command_rate_deg_s": 2.35,
+        "plugin.max_yoke_roll_ratio": 0.48,
+        "pid.localizer.kp": 4.5,
+        "pid.localizer.kd": 0.42,
+        "pid.localizer.output_min": -10.8,
+        "pid.localizer.output_max": 10.8,
+        "max_pitch_command_rate_deg_s": 2.1
+      }
+    }
+  ]
+}

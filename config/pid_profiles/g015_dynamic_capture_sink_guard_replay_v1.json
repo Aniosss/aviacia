@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only continuation of G013. It keeps the selected 3.6 m/s capture line and guard thresholds, replacing only the fixed 0.8 degree arrest floor with the controller's existing excess-sink-dependent floor. This is a smoothness screen, not a PID label or a live authorization.",
+  "base_profile": "bounded_k_04",
+  "selection_contract": {
+    "offline_replay_only": true,
+    "live_screen_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_change": "intercept_capture_sink_guard_dynamic_shape",
+    "promotion_rule": "A candidate must retain guard activation on the G013 trace, reduce the fixed-floor occupancy, and not worsen counterfactual elevator-command abs_p95, peak-to-peak, or sign reversals on any replay trace. A replay pass still requires a fresh live safety screen."
+  },
+  "profiles": [
+    {
+      "name": "vertical_capture_guard08_static_control",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Exact G013 capture and fixed 0.8 degree floor control.",
+      "overrides": {
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8
+      }
+    },
+    {
+      "name": "vertical_capture_guard08_dynamic_024_d10",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Moderate excess-sink recovery gain with pitch-rate damping.",
+      "overrides": {
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_dynamic_enabled": true,
+        "intercept_capture_sink_guard_recovery_gain_deg_per_mps": 0.24,
+        "intercept_capture_sink_guard_recovery_max_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_recovery_pitch_rate_damping_gain": 0.1
+      }
+    },
+    {
+      "name": "vertical_capture_guard08_dynamic_032_d10",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Existing bounded dynamic guard shape, replayed against G013.",
+      "overrides": {
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_dynamic_enabled": true,
+        "intercept_capture_sink_guard_recovery_gain_deg_per_mps": 0.32,
+        "intercept_capture_sink_guard_recovery_max_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_recovery_pitch_rate_damping_gain": 0.1
+      }
+    },
+    {
+      "name": "vertical_capture_guard08_dynamic_040_d10",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Stronger bounded excess-sink recovery gain with the same rate damping.",
+      "overrides": {
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_dynamic_enabled": true,
+        "intercept_capture_sink_guard_recovery_gain_deg_per_mps": 0.4,
+        "intercept_capture_sink_guard_recovery_max_pitch_deg": 0.8,
+        "intercept_capture_sink_guard_recovery_pitch_rate_damping_gain": 0.1
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only gust screen. It increases only the existing filtered vertical-acceleration damping in the outer pitch command so gust-driven vertical-rate reversals are opposed without changing the reference path or any lateral, energy, fault, flare, rollout or acceptance behavior.",
+  "base_profile": "baseline_gust_vertical_accel_damping_030",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_gust_vertical_accel_damping_030",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Only vertical_accel_damping_gain_deg_per_mps2 changes from the frozen baseline's 0.20 to 0.30. The existing 0.25 s filter and +/-0.50 deg saturation remain unchanged. This is a bounded anti-hunt screen, not a PID-K label or a runtime-baseline replacement.",
+      "overrides": {
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3
+      }
+    }
+  ]
+}

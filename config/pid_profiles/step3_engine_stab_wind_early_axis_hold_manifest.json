@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "purpose": "Follow-up after neural_pid_v1_live_wind_engine_axis_hold_20260709_n01. The final_axis_hold layer activated correctly, but only inside about 7-8 km, after the wind plus engine/stabilizer scenario had already settled into a 55-78 m parallel offset. These candidates move the same bounded axis-hold law earlier into the approach so XTE starts closing before the final window.",
+  "base_profile": "pid_engine_stab_early_axis_hold_main_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_early_axis_hold_main_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_axis_hold_20260709_n01/profile_configs/pid_engine_stab_final_axis_hold_firm_20260709.json",
+      "notes": "Main early candidate: activate axis hold from 18 km when heading is nearly aligned and XTE remains above 42 m.",
+      "overrides": {
+        "final_axis_hold_enabled": true,
+        "final_axis_hold_distance_m": 18000.0,
+        "final_axis_hold_min_lateral_m": 42.0,
+        "final_axis_hold_max_lateral_m": 120.0,
+        "final_axis_hold_max_heading_error_deg": 6.2,
+        "final_axis_hold_min_closure_rate_mps": 1.2,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.055,
+        "final_axis_hold_crosswind_gain_deg_per_mps": 0.05,
+        "final_axis_hold_heading_damping_gain": 0.2,
+        "final_axis_hold_max_correction_deg": 7.2,
+        "final_axis_hold_min_correction_deg": 4.4,
+        "final_axis_hold_blend_weight": 0.9,
+        "final_axis_hold_preserve_stronger_existing": true
+      }
+    },
+    {
+      "name": "pid_engine_stab_early_axis_hold_rollsafe_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_axis_hold_20260709_n01/profile_configs/pid_engine_stab_final_axis_hold_main_20260709.json",
+      "notes": "Roll-safe candidate: earlier than final-only, but with a softer intercept cap to reduce oscillation risk.",
+      "overrides": {
+        "final_axis_hold_enabled": true,
+        "final_axis_hold_distance_m": 17500.0,
+        "final_axis_hold_min_lateral_m": 46.0,
+        "final_axis_hold_max_lateral_m": 115.0,
+        "final_axis_hold_max_heading_error_deg": 5.8,
+        "final_axis_hold_min_closure_rate_mps": 0.95,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.048,
+        "final_axis_hold_crosswind_gain_deg_per_mps": 0.045,
+        "final_axis_hold_heading_damping_gain": 0.18,
+        "final_axis_hold_max_correction_deg": 6.4,
+        "final_axis_hold_min_correction_deg": 3.8,
+        "final_axis_hold_blend_weight": 0.84,
+        "final_axis_hold_preserve_stronger_existing": true
+      }
+    },
+    {
+      "name": "pid_engine_stab_early_axis_hold_firm_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_axis_hold_20260709_n01/profile_configs/pid_engine_stab_final_axis_hold_firm_20260709.json",
+      "notes": "Firm early candidate: strongest bounded intercept for the observed 55-78 m persistent offset.",
+      "overrides": {
+        "final_axis_hold_enabled": true,
+        "final_axis_hold_distance_m": 18500.0,
+        "final_axis_hold_min_lateral_m": 36.0,
+        "final_axis_hold_max_lateral_m": 125.0,
+        "final_axis_hold_max_heading_error_deg": 6.8,
+        "final_axis_hold_min_closure_rate_mps": 1.5,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.068,
+        "final_axis_hold_crosswind_gain_deg_per_mps": 0.06,
+        "final_axis_hold_heading_damping_gain": 0.22,
+        "final_axis_hold_max_correction_deg": 8.2,
+        "final_axis_hold_min_correction_deg": 5.0,
+        "final_axis_hold_blend_weight": 0.94,
+        "final_axis_hold_preserve_stronger_existing": true
+      }
+    }
+  ]
+}

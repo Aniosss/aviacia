@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only replay after G128. The K10 terminal trace shows a 1.65 m/s requested vertical-speed swing, so this compares bounded final-reference slew limits while holding the aircraft trajectory fixed.",
+  "selection_contract": {
+    "offline_replay_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "allowed_change_family": "approach_target_vs_governor_only_on_k10_vertical_surface"
+  },
+  "profiles": [
+    {
+      "name": "k10_unfiltered_reference",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3
+      }
+    },
+    {
+      "name": "k10_target_vs_governor_rate035",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "approach_target_vs_governor_enabled": true,
+        "approach_target_vs_rate_limit_mps2": 0.35
+      }
+    },
+    {
+      "name": "k10_target_vs_governor_rate050",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "approach_target_vs_governor_enabled": true,
+        "approach_target_vs_rate_limit_mps2": 0.5
+      }
+    }
+  ]
+}

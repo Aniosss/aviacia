@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "Replace V10's under-sized linear crosswind bias with a bounded wind-triangle crab correction for the deferred gear case. The correction is asin(crosswind / IAS), persists through centerline capture, and remains capped by the existing intercept envelope. V10's disabled final-axis overrides remain disabled so no later arbitration layer can overwrite the wind-aware track reference.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "tunable_bounds": {
+    "drift_compensation_min_abs_lateral_m": [0.0, 10.0],
+    "drift_compensation_lateral_gain_deg_per_m": [0.012, 0.030],
+    "drift_compensation_wind_triangle_enabled": [1.0, 1.0],
+    "drift_compensation_wind_triangle_scale": [0.85, 1.05],
+    "drift_compensation_max_correction_deg": [3.5, 4.5],
+    "drift_compensation_blend_weight": [0.85, 1.0]
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_lateral_v11_physical_crab",
+      "base_config": "runs/sweeps/tz_v10_wind_without_axis_override_dryrun_20260710/profile_configs/spawn_capture_lateral_v10_wind_without_axis_override.json",
+      "notes": "For the fixed gear-case weather, the legacy 0.32 deg/(m/s) term yields about 0.4 deg crab while the live wind triangle yields about 1.2-1.4 deg. A small proportional XTE term remains active, but crosswind crab is no longer removed by the minimum-XTE gate.",
+      "overrides": {
+        "drift_compensation_min_abs_lateral_m": 0.0,
+        "drift_compensation_lateral_gain_deg_per_m": 0.022,
+        "drift_compensation_wind_triangle_enabled": 1.0,
+        "drift_compensation_wind_triangle_scale": 1.0,
+        "drift_compensation_max_correction_deg": 4.0,
+        "drift_compensation_blend_weight": 1.0
+      }
+    }
+  ]
+}

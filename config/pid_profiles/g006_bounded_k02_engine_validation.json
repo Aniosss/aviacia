@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Single bounded candidate probe for the measured G006 right-engine-asymmetry baseline.",
+  "base_profile": "bounded_k_02",
+  "profiles": [
+    {
+      "name": "bounded_k_02",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_02.json",
+      "notes": "Offline candidate only. It is temporarily applied through the strict transaction and is never switched during a live episode.",
+      "adaptive_gain_vector": {
+        "localizer_intercept_gain": 1.0400215330450346,
+        "geometric_lateral_gain": 1.2336941586823733,
+        "roll_heading_gain": 1.0469872761934615,
+        "glideslope_error_gain": 1.0377116320455548,
+        "geometric_profile_gain": 0.8641149461350884,
+        "vertical_speed_tracking_gain": 1.1196048720610374,
+        "speed_pid_kp": 1.2394258630945154,
+        "speed_pid_ki": 0.9538701984137155,
+        "speedbrake_authority": 0.8985080475547416
+      }
+    }
+  ]
+}

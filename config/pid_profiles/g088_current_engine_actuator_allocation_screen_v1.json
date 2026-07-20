@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "purpose": "Development-only current-baseline engine-left control-allocation screen. It exercises the existing bounded rudder and weak-engine throttle-compensation paths after G083-G087 demonstrated physical post-crossing lateral underclosure. PID-K, lateral guidance, vertical/energy policy, flare, safety limits, runway/reference policy, and fault injection remain unchanged.",
+  "scope": {
+    "fault_groups": ["engine"],
+    "engine_side": "left",
+    "engine_asymmetry_ratio": 0.096,
+    "pid_k_changes_allowed": false,
+    "pilot40_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "diagnostic_only": true,
+    "live_switching_allowed": false,
+    "allowed_change_family": "existing_engine_thrust_allocation_and_rudder_only",
+    "tunable_pid_parameter_count": 0
+  },
+  "base_profile": "frozen_current_control",
+  "profiles": [
+    {
+      "name": "frozen_current_control",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {},
+      "diagnostic_only": true,
+      "requires_reference_agreement": true
+    },
+    {
+      "name": "engine_left_thrust_balance_rudder_018",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.18,
+        "rudder_yaw_rate_damping_gain": 0.08,
+        "max_rudder_command_deg": 3.0,
+        "max_rudder_command_rate_deg_s": 2.0,
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "left",
+        "engine_asymmetry_weak_engine_command_scale": 0.904
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The commanded left throttle is divided by the declared 0.904 effectiveness scale before the bridge applies the simulated 9.6% left-engine degradation. Rudder authority is bounded and rate-limited through the frozen bridge mapping."
+    }
+  ]
+}

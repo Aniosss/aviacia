@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "purpose": "Isolated strict-TZ nominal lateral-capture repair candidate.",
+  "base_profile": "ils_strict_frozen",
+  "profiles": [
+    {
+      "name": "ils_strict_frozen",
+      "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "Immutable 2026-07-10 strict baseline; included only as the comparison source."
+    },
+    {
+      "name": "ils_strict_latch_capture_5m",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "Delays final-axis centerline latch until XTE is within 5 m. No vertical, speed, or actuator parameters change.",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 5.0
+      }
+    },
+    {
+      "name": "ils_strict_latch5_early_near_axis",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "Keeps the 5 m centerline latch and begins the existing near-axis gain/blend ramp at 6.5 km, with no vertical, speed, or actuator changes.",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 5.0,
+        "final_axis_convergence_shape_start_distance_m": 6500.0
+      }
+    },
+    {
+      "name": "ils_strict_latch5_full_axis_ramp",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "Keeps the 5 m centerline latch and starts the existing near-axis ramp when the final director activates at 8.5 km; no vertical, speed, actuator, or roll-limit changes.",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 5.0,
+        "final_axis_convergence_shape_start_distance_m": 8500.0
+      }
+    }
+  ]
+}

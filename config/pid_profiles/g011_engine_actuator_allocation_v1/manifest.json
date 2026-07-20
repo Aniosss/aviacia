@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": "g011_engine_actuator_allocation_v1",
+  "purpose": "Development-only engine-failure actuator-allocation screen. It exercises already implemented bounded rudder and weak-engine thrust compensation; it does not tune PID-K or alter runway/reference/safety policy.",
+  "scope": {
+    "fault_group": "engine",
+    "side": "left",
+    "engine_asymmetry_ratio": 0.096,
+    "pid_k_changes_allowed": false,
+    "pilot40_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "diagnostic_only": true,
+    "replicates": 1,
+    "live_switching_allowed": false
+  },
+  "base_profile": "frozen_identity",
+  "profiles": [
+    {
+      "name": "frozen_identity",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Control allocation disabled; establishes the contemporaneous engine-left control receipt."
+    },
+    {
+      "name": "engine_left_thrust_balance_rudder_v1",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.18,
+        "rudder_yaw_rate_damping_gain": 0.08,
+        "max_rudder_command_deg": 3.0,
+        "max_rudder_command_rate_deg_s": 2.0,
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "left",
+        "engine_asymmetry_weak_engine_command_scale": 0.904
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Only pre-existing physical actuator paths. The 0.904 weak-engine scale is 1 - declared 0.096 thrust loss."
+    }
+  ]
+}

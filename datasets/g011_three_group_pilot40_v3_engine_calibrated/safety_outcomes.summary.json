@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "measured_safety_outcome_count": 9,
+  "rejected_count": 0,
+  "rejected": [],
+  "outcomes": "datasets\\g011_three_group_pilot40_v3_engine_calibrated\\safety_outcomes.jsonl",
+  "sweep_dirs": [
+    "runs\\g011_pilot40_v3_train_0000_gear_retract_verified_live_20260714_bg\\sweep",
+    "runs\\g011_pilot40_v3_train_0001_gear_live_20260714_bg\\sweep",
+    "runs\\g011_pilot40_v3_train_0002_gear_live_20260714_bg\\sweep",
+    "runs\\g011_pilot40_v3_train_0003_gear_live_20260714_bg\\sweep",
+    "runs\\g011_pilot40_v3_train_0004_gear_live_20260714_bg\\sweep",
+    "runs\\g011_pilot40_v3_train_0005_gear_live_20260714_bg\\sweep",
+    "runs\\g011_pilot40_v3_train_0006_gear_live_20260714_bg\\sweep",
+    "runs\\g011_pilot40_v3_train_0007_gear_live_20260714_bg\\sweep",
+    "runs\\g011_pilot40_v3_train_0008_gear_live_20260714_bg\\sweep"
+  ],
+  "outcome_namespace": "g011_safety_20260714",
+  "contract": {
+    "three_replicas": true,
+    "frozen_pid_only": true,
+    "gear_misconfig_requires_fail_closed_abort": true,
+    "excluded_from_pid_k_regression": true
+  }
+}

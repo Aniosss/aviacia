@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic only. V72 keeps the V71 high-path recovery and adds a bounded -0.8 deg pitch bias only while the aircraft remains in INTERCEPT and the existing above-profile capture is active. The bias is subject to the normal pitch-command envelope and slew-rate limiter, disappears when recovery releases, and leaves baseline behavior unchanged.",
+  "routes": [
+    {
+      "id": "gear_wind_crab_intercept_high_path_pitch_bias_v72",
+      "match": {"tz_case": "gear"},
+      "controller_config": "config/pid_profiles/gear_v72_intercept_high_path_pitch_bias.json"
+    }
+  ]
+}

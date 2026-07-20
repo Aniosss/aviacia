@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "measured_safety_outcome_count": 1,
+  "rejected_count": 0,
+  "rejected": [],
+  "outcomes": "datasets\\g011_three_group_pilot40_v3_engine_calibrated\\staging\\g011_test_gear_v4_0000_safety.jsonl",
+  "sweep_dirs": [
+    "runs\\g011_test_gear_v4_0000_3x_20260715\\sweep"
+  ],
+  "outcome_namespace": "g011_safety_v4_holdout",
+  "contract": {
+    "three_replicas": true,
+    "frozen_pid_only": true,
+    "gear_misconfig_requires_fail_closed_abort": true,
+    "excluded_from_pid_k_regression": true
+  }
+}

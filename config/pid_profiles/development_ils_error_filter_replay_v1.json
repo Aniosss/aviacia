@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "Development-only fixed-trajectory comparison of a causal ILS glideslope-deviation input filter. It follows an ILS-dominated vertical-oscillation diagnosis and does not authorize a live run, Pilot40 result, PID label, profile promotion, or baseline change.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": false,
+    "allowed_change_family": "glideslope_error_input_filter_only"
+  },
+  "profiles": [
+    {
+      "name": "recorded_v3_control",
+      "base_config": "runs/vertical_error_gain_latch_release_live_20260719/runs/wide_offset_vertical_error_schedule_early_latch_release/0001_dev_wide_left_crosswind_capture/0000_dev_wide_left_crosswind_capture/controller_runtime_config.json",
+      "overrides": {}
+    },
+    {
+      "name": "ils_error_filter_tau_025",
+      "base_config": "runs/vertical_error_gain_latch_release_live_20260719/runs/wide_offset_vertical_error_schedule_early_latch_release/0001_dev_wide_left_crosswind_capture/0000_dev_wide_left_crosswind_capture/controller_runtime_config.json",
+      "overrides": {
+        "glideslope_error_filter_enabled": true,
+        "glideslope_error_filter_tau_s": 0.25
+      }
+    },
+    {
+      "name": "ils_error_filter_tau_050",
+      "base_config": "runs/vertical_error_gain_latch_release_live_20260719/runs/wide_offset_vertical_error_schedule_early_latch_release/0001_dev_wide_left_crosswind_capture/0000_dev_wide_left_crosswind_capture/controller_runtime_config.json",
+      "overrides": {
+        "glideslope_error_filter_enabled": true,
+        "glideslope_error_filter_tau_s": 0.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only bounded residual-trim screen. It preserves the current source-backed UUEE 06R TCH, upstream geometry-to-ILS handoff, and soft flare while applying existing VS integral action only from 3.0 km to 0.8 km, before the RA30 terminal segment.",
+  "base_profile": "frozen_baseline_midcourse_navdata_tch_soft_flare_screen",
+  "profiles": [
+    {
+      "name": "frozen_baseline_midcourse_navdata_tch_vs_integral_residual",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The bounded integral compensates a sustained target-VS tracking deficit without increasing the ILS error gain. It has 0.10 deg maximum authority, is reset below 0.8 km, and cannot alter frozen behavior unless this diagnostic profile is applied.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "approach_vs_integral_enabled": true,
+        "approach_vs_integral_start_distance_m": 3000.0,
+        "approach_vs_integral_stop_distance_m": 800.0,
+        "approach_vs_integral_gain_deg_per_m": 0.01,
+        "approach_vs_integral_limit_m": 10.0,
+        "approach_vs_integral_max_abs_pitch_deg": 0.1,
+        "approach_vs_integral_deadband_mps": 0.1
+      }
+    }
+  ]
+}

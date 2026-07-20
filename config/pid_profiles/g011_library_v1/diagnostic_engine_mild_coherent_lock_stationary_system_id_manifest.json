@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "purpose": "One-replica diagnostic-only stationary pitch response trace for the coherent spawn-lock, mild left-engine-asymmetry headwind scenario. It is not a PID candidate and cannot promote a profile or create a label.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "system_id_pitch_pulse_enabled": true,
+        "system_id_pitch_pulse_amplitude_deg": 0.3,
+        "system_id_pitch_pulse_duration_s": 1.0,
+        "system_id_pitch_pulse_required_stable_s": 3.0,
+        "system_id_pitch_pulse_max_abs_vs_mps": 5.0,
+        "system_id_pitch_pulse_min_ias_mps": 67.0,
+        "system_id_pitch_pulse_max_ias_mps": 88.0,
+        "system_id_pitch_pulse_min_distance_m": 12000.0,
+        "system_id_pitch_pulse_max_distance_m": 23000.0,
+        "system_id_pitch_pulse_allow_approach": true,
+        "system_id_pitch_pulse_hold_base_demand_enabled": true,
+        "system_id_pitch_pulse_hold_pre_s": 0.5,
+        "system_id_pitch_pulse_hold_post_s": 0.75,
+        "system_id_pitch_pulse_max_abs_geometric_error_m": 6.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_rate_mps": 0.2,
+        "system_id_pitch_pulse_max_abs_base_command_tracking_error_deg": 0.1,
+        "system_id_pitch_pulse_require_quasi_stationary": true,
+        "system_id_pitch_pulse_max_abs_target_vs_error_mps": 0.35,
+        "system_id_pitch_pulse_max_abs_vs_accel_mps2": 0.2,
+        "system_id_pitch_pulse_max_abs_pitch_rate_deg_s": 0.15
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_headwind_stationary_pitch_response_only",
+      "notes": "The held base demand prevents the system-identification pulse from chasing the normal approach law. The pulse is limited to +0.3 deg and runs only inside a trajectory-relative quasi-stationary envelope. It changes no PID gain, lateral authority, energy/speed control, fault severity, reference, flare, rollout, or safety gate."
+    }
+  ]
+}

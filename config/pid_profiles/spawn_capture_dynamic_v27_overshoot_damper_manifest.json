@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "purpose": "Retest strict UUEE 06R gear spawn after V26 showed trim/airframe lag lifting pitch above the fixed spawn anchor. Adds a bounded one-sided damping term only when measured pitch exceeds the 4 degree payload anchor.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_dynamic_v27_overshoot_damper",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "Only STARTUP_STABILIZE changes. For pitch at or below the 4 degree spawn anchor, behavior is identical to V26. Above anchor, target pitch is reduced by 0.55 deg per degree of overshoot. All in-flight PID, speed, actuator, fault, and acceptance limits remain frozen-baseline values.",
+      "overrides": {
+        "startup_command_stabilize_dynamic_enabled": true,
+        "startup_command_stabilize_target_vs_mps": -2.0,
+        "startup_command_stabilize_vs_gain_deg_per_mps": 0.35,
+        "startup_command_stabilize_pitch_rate_damping_gain": 0.12,
+        "startup_command_stabilize_overshoot_damping_gain": 0.55,
+        "startup_command_stabilize_min_pitch_deg": -1.0,
+        "startup_command_stabilize_max_pitch_deg": 7.0,
+        "startup_command_stabilize_target_ias_mps": 79.0,
+        "startup_command_stabilize_speed_throttle_gain": 0.015,
+        "startup_command_stabilize_min_throttle_norm": 0.08,
+        "startup_command_stabilize_max_throttle_norm": 0.35
+      }
+    }
+  ]
+}

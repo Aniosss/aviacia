@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "purpose": "Follow-up after neural_pid_v1_live_wind_engine_final_axis_priority_20260709_n01. All three final-axis-priority candidates rejected with lateral_under_tuned_or_late_capture: heading was mostly acceptable, speed and real glidepath were usable, but the aircraft stayed on a parallel offset of about 56-59 m. These candidates add a minimum final-axis intercept angle while XTE is still large, so a near-correct runway heading cannot mask a large lateral miss.",
+  "base_profile": "pid_engine_stab_final_axis_min_intercept_early_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_final_axis_min_intercept_early_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_final_axis_priority_20260709_n01/profile_configs/pid_engine_stab_final_axis_priority_early_20260709.json",
+      "notes": "Best-score previous candidate plus minimum final-axis intercept in the 32+ m XTE band.",
+      "overrides": {
+        "final_axis_convergence_max_correction_deg": 6.4,
+        "final_axis_convergence_near_max_correction_deg": 5.4,
+        "final_axis_convergence_min_correction_lateral_m": 32.0,
+        "final_axis_convergence_min_correction_deg": 5.2,
+        "final_axis_convergence_near_min_correction_deg": 4.6,
+        "final_axis_convergence_blend_weight": 0.88,
+        "final_axis_convergence_near_blend_weight": 0.88,
+        "final_axis_convergence_suppress_drift_max_lateral_m": 82.0,
+        "final_axis_convergence_suppress_drift_max_heading_error_deg": 11.0
+      }
+    },
+    {
+      "name": "pid_engine_stab_final_axis_min_intercept_no_float_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_final_axis_priority_20260709_n01/profile_configs/pid_engine_stab_final_axis_priority_no_float_20260709.json",
+      "notes": "Previous no-float candidate had the best final heading but kept about 56 m lateral miss; this variant forces a stronger final-axis intercept without changing vertical policy.",
+      "overrides": {
+        "final_axis_convergence_max_correction_deg": 6.2,
+        "final_axis_convergence_near_max_correction_deg": 5.2,
+        "final_axis_convergence_min_correction_lateral_m": 30.0,
+        "final_axis_convergence_min_correction_deg": 5.0,
+        "final_axis_convergence_near_min_correction_deg": 4.5,
+        "final_axis_convergence_blend_weight": 0.88,
+        "final_axis_convergence_near_blend_weight": 0.86,
+        "final_axis_convergence_suppress_drift_max_lateral_m": 78.0,
+        "final_axis_convergence_suppress_drift_max_heading_error_deg": 10.5
+      }
+    },
+    {
+      "name": "pid_engine_stab_final_axis_min_intercept_balanced_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_final_axis_priority_20260709_n01/profile_configs/pid_engine_stab_final_axis_priority_balanced_20260709.json",
+      "notes": "Balanced comparison with a slightly later and softer minimum intercept, intended to avoid overcorrecting after centerline capture.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 14500.0,
+        "final_axis_convergence_max_correction_deg": 6.0,
+        "final_axis_convergence_near_max_correction_deg": 5.0,
+        "final_axis_convergence_min_correction_lateral_m": 36.0,
+        "final_axis_convergence_min_correction_deg": 4.8,
+        "final_axis_convergence_near_min_correction_deg": 4.2,
+        "final_axis_convergence_blend_weight": 0.86,
+        "final_axis_convergence_near_blend_weight": 0.84,
+        "final_axis_convergence_suppress_drift_max_lateral_m": 76.0,
+        "final_axis_convergence_suppress_drift_max_heading_error_deg": 10.0
+      }
+    }
+  ]
+}

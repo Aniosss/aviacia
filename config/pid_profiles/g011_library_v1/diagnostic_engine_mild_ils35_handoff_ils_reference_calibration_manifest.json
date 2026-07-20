@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run strict diagnostic of the mild engine-asymmetry headwind case after the smooth handoff. It calibrates only the simplified geometric reference to the measured live ILS centreline and cannot promote a profile or create a training label.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "geometric_profile_altitude_bias_m": 11.5
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_headwind_ils_reference_calibration_only",
+      "notes": "The completed handoff run showed a stable 3.0 deg HSI receiver but raw ILS saturation beginning 401 m upstream while the flat geometric line was about 11-12 m lower than the inferred ILS centreline. This bounded one-run reference calibration adds 11.5 m only to the geometry line. It changes no PID gain, sign, safety limit, lateral authority, speed/energy logic, flare, rollout, or fault severity. Strict raw-ILS and geometry gates are unchanged."
+    }
+  ]
+}

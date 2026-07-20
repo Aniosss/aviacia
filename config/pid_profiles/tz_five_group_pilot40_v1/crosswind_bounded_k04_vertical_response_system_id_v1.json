@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only local longitudinal-response measurement for the fixed 10-kt left-crosswind K04 midpoint scenario. It does not change a PID gain, candidate selection, baseline state, routing, or label.",
+  "base_profile": "bounded_k_04_vertical_response_system_id_v1",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "bounded_k_04_vertical_response_system_id_v1",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/crosswind_adaptive_k_screen_v1/configs/bounded_k_04_vertical_ils_midpoint.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Relative to bounded_k_04_vertical_ils_midpoint, this changes only the opt-in, one-shot system-identification command. A +0.20 deg pitch pulse is admitted only during a quasi-stationary, on-path 3.5-4.5 km APPROACH window. The normal pitch demand is held for the pre/pulse/post measurement window. The collector ends the diagnostic after the response tail; this trace cannot authorize a PID/K change or training label.",
+      "overrides": {
+        "system_id_pitch_pulse_enabled": true,
+        "system_id_pitch_pulse_amplitude_deg": 0.2,
+        "system_id_pitch_pulse_duration_s": 0.8,
+        "system_id_pitch_pulse_required_stable_s": 2.0,
+        "system_id_pitch_pulse_max_abs_vs_mps": 6.5,
+        "system_id_pitch_pulse_min_ias_mps": 62.0,
+        "system_id_pitch_pulse_max_ias_mps": 88.0,
+        "system_id_pitch_pulse_min_distance_m": 3500.0,
+        "system_id_pitch_pulse_max_distance_m": 4500.0,
+        "system_id_pitch_pulse_allow_approach": true,
+        "system_id_pitch_pulse_hold_base_demand_enabled": true,
+        "system_id_pitch_pulse_hold_pre_s": 0.5,
+        "system_id_pitch_pulse_hold_post_s": 1.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_m": 8.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_rate_mps": 0.4,
+        "system_id_pitch_pulse_max_abs_base_command_tracking_error_deg": 0.15,
+        "system_id_pitch_pulse_require_quasi_stationary": true,
+        "system_id_pitch_pulse_max_abs_target_vs_error_mps": 0.45,
+        "system_id_pitch_pulse_max_abs_vs_accel_mps2": 0.35,
+        "system_id_pitch_pulse_max_abs_pitch_rate_deg_s": 0.25
+      }
+    }
+  ]
+}

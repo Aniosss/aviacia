@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only isolation of vertical reference arbitration after headwind command hunting. It changes only the valid-ILS versus independent-geometric vertical target blend and cannot promote a PID profile or emit a training label.",
+  "base_profile": "headwind_geometry_led_ils08",
+  "profiles": [
+    {
+      "name": "headwind_geometry_led_ils08",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Preserves valid NAV/ILS admission and every frozen PID/actuator setting. ILS remains a measured guidance source at 8 percent; the independently calculated 3-degree reference provides the remaining 92 percent of the VS target.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08
+      }
+    }
+  ]
+}

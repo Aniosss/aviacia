@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only command-surface screen after G213/G214 isolated repeated binary VS-feedback oversink bypasses as the dominant vertical term. The fixed trajectories remain unchanged. A positive blend width replaces only the discontinuous filtered-to-raw measurement switch; it is not a PID label, a promotion candidate, or live authorization.",
+  "selection_contract": {
+    "offline_only": true,
+    "shared_fault_group": "stabilizer_bias",
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "requires_live_diagnostic_after_offline_gate": true
+  },
+  "profiles": [
+    {
+      "name": "g214_recorded_binary_bypass",
+      "base_config": "runs/g214_stabilizer_soft_high_path_recovery_headwind_live_20260720/sweep/profile_configs/stabilizer_rebased_k04_vs_feedback_060_soft_high_path_recovery.json",
+      "overrides": {}
+    },
+    {
+      "name": "g214_blended_bypass_width_040",
+      "base_config": "runs/g214_stabilizer_soft_high_path_recovery_headwind_live_20260720/sweep/profile_configs/stabilizer_rebased_k04_vs_feedback_060_soft_high_path_recovery.json",
+      "overrides": {
+        "approach_vs_feedback_filter_oversink_blend_width_mps": 0.4
+      }
+    },
+    {
+      "name": "g214_blended_bypass_width_080",
+      "base_config": "runs/g214_stabilizer_soft_high_path_recovery_headwind_live_20260720/sweep/profile_configs/stabilizer_rebased_k04_vs_feedback_060_soft_high_path_recovery.json",
+      "overrides": {
+        "approach_vs_feedback_filter_oversink_blend_width_mps": 0.8
+      }
+    },
+    {
+      "name": "g213_recorded_binary_bypass",
+      "base_config": "runs/g213_stabilizer_recovery_hysteresis_headwind_live_20260720/sweep/profile_configs/stabilizer_rebased_k04_vs_feedback_060_recovery_hysteresis.json",
+      "overrides": {}
+    },
+    {
+      "name": "g213_blended_bypass_width_040",
+      "base_config": "runs/g213_stabilizer_recovery_hysteresis_headwind_live_20260720/sweep/profile_configs/stabilizer_rebased_k04_vs_feedback_060_recovery_hysteresis.json",
+      "overrides": {
+        "approach_vs_feedback_filter_oversink_blend_width_mps": 0.4
+      }
+    },
+    {
+      "name": "g213_blended_bypass_width_080",
+      "base_config": "runs/g213_stabilizer_recovery_hysteresis_headwind_live_20260720/sweep/profile_configs/stabilizer_rebased_k04_vs_feedback_060_recovery_hysteresis.json",
+      "overrides": {
+        "approach_vs_feedback_filter_oversink_blend_width_mps": 0.8
+      }
+    }
+  ]
+}

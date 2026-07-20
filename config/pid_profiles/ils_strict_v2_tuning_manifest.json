@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "purpose": "Bounded offline PID candidate sweep for the accepted UUEE 06R ILS strict baseline.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "tunable_bounds": {
+    "glideslope_vs_gain": [0.85, 1.35],
+    "pitch_attitude_damping_gain": [0.1, 0.3],
+    "pitch_rate_damping_gain": [0.15, 0.4],
+    "max_pitch_command_rate_deg_s": [0.65, 1.05],
+    "max_glideslope_descent_mps": [6.5, 7.5],
+    "localizer_intercept_deg_per_dot": [5.0, 7.0],
+    "roll_heading_gain": [0.4, 0.56],
+    "max_roll_command_rate_deg_s": [1.8, 2.6],
+    "final_axis_convergence_near_gain_deg_per_m": [0.05, 0.12],
+    "final_axis_convergence_latched_max_correction_deg": [1.0, 3.5],
+    "final_axis_convergence_latched_blend_weight": [0.3, 0.68],
+    "pid.speed.kp": [0.018, 0.032],
+    "pid.speed.ki": [0.0004, 0.0012],
+    "speed_base_throttle": [0.1, 0.2],
+    "speedbrake_trigger_mps": [3.5, 7.0]
+  },
+  "profiles": [
+    {
+      "name": "baseline_ils_strict",
+      "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "Frozen accepted baseline."
+    },
+    {
+      "name": "vertical_damped",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "glideslope_vs_gain": 1.05,
+        "pitch_attitude_damping_gain": 0.2,
+        "pitch_rate_damping_gain": 0.3,
+        "max_pitch_command_rate_deg_s": 0.75
+      }
+    },
+    {
+      "name": "vertical_firm",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "glideslope_vs_gain": 1.25,
+        "pitch_attitude_damping_gain": 0.13,
+        "pitch_rate_damping_gain": 0.22,
+        "max_pitch_command_rate_deg_s": 0.95
+      }
+    },
+    {
+      "name": "vertical_damped_axis_tight",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "glideslope_vs_gain": 1.05,
+        "pitch_attitude_damping_gain": 0.2,
+        "pitch_rate_damping_gain": 0.3,
+        "max_pitch_command_rate_deg_s": 0.75,
+        "final_axis_convergence_near_gain_deg_per_m": 0.11,
+        "final_axis_convergence_latched_max_correction_deg": 3.0,
+        "final_axis_convergence_latched_blend_weight": 0.68
+      }
+    },
+    {
+      "name": "vertical_damped_axis_tight_plus",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "glideslope_vs_gain": 1.05,
+        "pitch_attitude_damping_gain": 0.2,
+        "pitch_rate_damping_gain": 0.3,
+        "max_pitch_command_rate_deg_s": 0.75,
+        "final_axis_convergence_near_gain_deg_per_m": 0.12,
+        "final_axis_convergence_latched_max_correction_deg": 3.0,
+        "final_axis_convergence_latched_blend_weight": 0.68
+      }
+    },
+    {
+      "name": "vertical_conservative_descent",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.98,
+        "pitch_attitude_damping_gain": 0.24,
+        "pitch_rate_damping_gain": 0.34,
+        "max_glideslope_descent_mps": 6.8
+      }
+    },
+    {
+      "name": "lateral_damped",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "localizer_intercept_deg_per_dot": 5.4,
+        "roll_heading_gain": 0.44,
+        "max_roll_command_rate_deg_s": 2.0
+      }
+    },
+    {
+      "name": "lateral_firm",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "localizer_intercept_deg_per_dot": 6.6,
+        "roll_heading_gain": 0.52,
+        "max_roll_command_rate_deg_s": 2.4
+      }
+    },
+    {
+      "name": "energy_damped",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "pid.speed.kp": 0.022,
+        "pid.speed.ki": 0.0006,
+        "speed_base_throttle": 0.16,
+        "speedbrake_trigger_mps": 6.0
+      }
+    },
+    {
+      "name": "energy_responsive",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "pid.speed.kp": 0.028,
+        "pid.speed.ki": 0.001,
+        "speed_base_throttle": 0.13,
+        "speedbrake_trigger_mps": 4.5
+      }
+    },
+    {
+      "name": "balanced_damped",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "glideslope_vs_gain": 1.08,
+        "pitch_attitude_damping_gain": 0.19,
+        "pitch_rate_damping_gain": 0.29,
+        "max_pitch_command_rate_deg_s": 0.8,
+        "localizer_intercept_deg_per_dot": 5.6,
+        "roll_heading_gain": 0.46,
+        "max_roll_command_rate_deg_s": 2.1
+      }
+    }
+  ]
+}

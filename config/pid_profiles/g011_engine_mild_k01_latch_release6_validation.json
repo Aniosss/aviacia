@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Independent strict validation of a single shared mild right-engine final-axis latch-release candidate. The candidate is selected from a diagnostic-only train_0021 screen and must reproduce unchanged on independent seeds before any profile promotion or label admission.",
+  "base_profile": "engine_mild_k01_latch3_release6",
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "requires_three_replicas": true,
+    "per_scenario_pid_forbidden": true,
+    "live_switching_allowed": false,
+    "allowed_override_fields": [
+      "final_axis_convergence_latch_capture_lateral_m",
+      "final_axis_convergence_latch_release_lateral_m"
+    ]
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_k01_latch3_release6",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 6.0
+      },
+      "notes": "Candidate is fixed across validation seeds. It does not change speed, thrust, pitch, flare, safety, or fault settings."
+    }
+  ]
+}

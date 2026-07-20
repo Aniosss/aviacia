@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "purpose": "Late-flare micro repair for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0068. The prior short-flare candidate crossed almost exactly on centerline (lat -0.1 m, heading -0.4 deg, real gerr +7.4 m) but was too low at threshold (RA 6.8 m) and had positive threshold VS after an early touchdown/bounce. These candidates keep that lateral law and change only late vertical/flare behavior.",
+  "base_profile": "pid_weather0068_lift_short_flare",
+  "profiles": [
+    {
+      "name": "pid_weather0068_late_flare_hold",
+      "base_config": "runs/sweeps/live_weather0068_antiballoon_lift_20260708_0442/profile_configs/pid_weather0068_lift_short_flare.json",
+      "notes": "Delay flare slightly and restore moderate VS damping so the aircraft stays airborne across the threshold without a nose-up bounce.",
+      "overrides": {
+        "threshold_crossing_height_m": 20.8,
+        "geometric_profile_altitude_bias_m": -28.8,
+        "final_below_profile_guard_distance_m": 8800.0,
+        "final_below_profile_guard_error_m": 6.0,
+        "final_below_profile_min_vs_mps": 0.12,
+        "flare_radio_altitude_m": 30.0,
+        "flare_touchdown_radio_altitude_m": 4.6,
+        "flare_initial_vs_mps": -2.65,
+        "flare_touchdown_vs_mps": -0.80,
+        "flare_vs_gain": 0.95,
+        "flare_pitch_base_deg": 1.05,
+        "flare_max_pitch_command_deg": 4.2,
+        "flare_max_distance_to_threshold_m": 430.0
+      }
+    },
+    {
+      "name": "pid_weather0068_threshold_float_guard",
+      "base_config": "runs/sweeps/live_weather0068_antiballoon_lift_20260708_0442/profile_configs/pid_weather0068_lift_short_flare.json",
+      "notes": "A little more threshold lift with a short but stronger sink-rate target, intended to hit RA >= 12 m while keeping threshold VS negative.",
+      "overrides": {
+        "threshold_crossing_height_m": 21.8,
+        "geometric_profile_altitude_bias_m": -28.2,
+        "final_below_profile_guard_distance_m": 9200.0,
+        "final_below_profile_guard_error_m": 5.5,
+        "final_below_profile_min_vs_mps": 0.18,
+        "flare_radio_altitude_m": 33.0,
+        "flare_touchdown_radio_altitude_m": 4.8,
+        "flare_initial_vs_mps": -2.55,
+        "flare_touchdown_vs_mps": -0.72,
+        "flare_vs_gain": 1.05,
+        "flare_pitch_base_deg": 1.25,
+        "flare_max_pitch_command_deg": 4.6,
+        "flare_max_distance_to_threshold_m": 520.0
+      }
+    },
+    {
+      "name": "pid_weather0068_short_flare_pitch_cap",
+      "base_config": "runs/sweeps/live_weather0068_antiballoon_lift_20260708_0442/profile_configs/pid_weather0068_lift_short_flare.json",
+      "notes": "Keep the short-flare timing, but cap pitch-up harder and use the below-profile guard to prevent early pavement contact before threshold.",
+      "overrides": {
+        "threshold_crossing_height_m": 21.0,
+        "geometric_profile_altitude_bias_m": -27.8,
+        "final_below_profile_guard_distance_m": 9800.0,
+        "final_below_profile_guard_error_m": 4.8,
+        "final_below_profile_min_vs_mps": 0.24,
+        "flare_radio_altitude_m": 28.0,
+        "flare_touchdown_radio_altitude_m": 4.2,
+        "flare_initial_vs_mps": -2.85,
+        "flare_touchdown_vs_mps": -0.95,
+        "flare_vs_gain": 0.88,
+        "flare_pitch_base_deg": 0.95,
+        "flare_max_pitch_command_deg": 3.9,
+        "flare_max_distance_to_threshold_m": 390.0
+      }
+    }
+  ]
+}

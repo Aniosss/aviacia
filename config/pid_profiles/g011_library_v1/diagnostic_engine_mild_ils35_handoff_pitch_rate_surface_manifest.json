@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only ranking of bounded pitch-rate damping values on the rejected mild engine-asymmetry headwind trajectory. It cannot alter the frozen profile, authorize a live run, or create a label.",
+  "base_profile": "engine_ils35_low_path_guard_vs082_handoff",
+  "profiles": [
+    {
+      "name": "engine_ils35_low_path_guard_vs082_handoff_current",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "intercept_approach_vertical_blend_distance_m": 3000.0
+      }
+    },
+    {
+      "name": "engine_ils35_low_path_guard_vs082_handoff_q028",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "pitch_rate_damping_gain": 0.28
+      }
+    },
+    {
+      "name": "engine_ils35_low_path_guard_vs082_handoff_q032",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "pitch_rate_damping_gain": 0.32
+      }
+    },
+    {
+      "name": "engine_ils35_low_path_guard_vs082_handoff_q036",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "pitch_rate_damping_gain": 0.36
+      }
+    }
+  ]
+}

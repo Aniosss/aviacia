@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "purpose": "Bounded heading damping during the small-cross-track portion of v6 final capture. This prevents a late heading excursion before the existing v6 axis hold has to recover lateral error.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "tunable_bounds": {
+    "final_course_hold_enabled": [1.0, 1.0],
+    "final_course_hold_distance_m": [8000.0, 8500.0],
+    "final_course_hold_lateral_m": [20.0, 30.0],
+    "final_course_hold_hdef_dots": [0.30, 0.50],
+    "final_course_hold_heading_error_deg": [7.0, 8.0],
+    "final_course_hold_lateral_gain_deg_per_m": [0.010, 0.025],
+    "final_course_hold_heading_error_gain": [0.18, 0.30],
+    "final_course_hold_localizer_gain_deg_per_dot": [0.10, 0.40],
+    "final_course_hold_max_correction_deg": [1.6, 2.5],
+    "final_course_hold_blend_weight": [0.60, 0.80],
+    "final_course_hold_preserve_converging_geometry": [0.0, 0.0]
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_lateral_v7_heading_damper",
+      "base_config": "runs/sweeps/tz_v6_axis_hold_dryrun_r2_20260710/profile_configs/spawn_capture_lateral_v6_axis_hold.json",
+      "notes": "The new course hold acts only while cross-track error is at most 24 m and localizer deviation is at most 0.4 dot. Its maximum 2 degree target correction damps heading before the v6 axis hold must correct a growing XTE. No vertical, energy, roll-limit or abort setting changes.",
+      "overrides": {
+        "final_course_hold_enabled": 1.0,
+        "final_course_hold_distance_m": 8400.0,
+        "final_course_hold_lateral_m": 24.0,
+        "final_course_hold_hdef_dots": 0.40,
+        "final_course_hold_heading_error_deg": 8.0,
+        "final_course_hold_lateral_gain_deg_per_m": 0.018,
+        "final_course_hold_heading_error_gain": 0.24,
+        "final_course_hold_localizer_gain_deg_per_dot": 0.20,
+        "final_course_hold_max_correction_deg": 2.0,
+        "final_course_hold_blend_weight": 0.70,
+        "final_course_hold_preserve_converging_geometry": 0.0
+      }
+    }
+  ]
+}

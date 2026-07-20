@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "gear_block_down_shield_safety_policy",
+  "controller_profile": "frozen_identity",
+  "profile_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+  "selection_scope": {
+    "fault_group": "gear",
+    "fault": "gear_misconfig",
+    "mode": "block_down",
+    "scenario": "g011_calibration_gear_block_down",
+    "weather": "nominal",
+    "runway": "UUEE 06R"
+  },
+  "supervision_role": "shield_safety_only",
+  "replica_policy": {
+    "requested": 3,
+    "strict_tz_accepted": 3,
+    "required": 3,
+    "fault_runtime_verified": true
+  },
+  "strict_tz_samples_at_30m": [
+    {"replica": 1, "glideslope_dots": -0.052, "lateral_m": 4.8, "heading_deg": 0.1, "touchdown_after_threshold_m": 413.3},
+    {"replica": 2, "glideslope_dots": -0.052, "lateral_m": 4.7, "heading_deg": 0.1, "touchdown_after_threshold_m": 437.0},
+    {"replica": 3, "glideslope_dots": -0.081, "lateral_m": 4.7, "heading_deg": 0.1, "touchdown_after_threshold_m": 441.5}
+  ],
+  "runtime_fault_evidence": {
+    "enabled_fault": "gear_misconfig",
+    "gear_down_command_blocked": true,
+    "samples": "runs/g011_gear_block_down_safety_replica_validation_live_20260713/sweep/runs/frozen_identity/0000_g011_calibration_gear_block_down/replica_01/0000_g011_calibration_gear_block_down/fault_runtime_status_samples.json"
+  },
+  "evidence": {
+    "run_dir": "runs/g011_gear_block_down_safety_replica_validation_live_20260713",
+    "strict_contract": "runs/g011_gear_block_down_safety_replica_validation_live_20260713/strict_sweep_contract.json",
+    "runtime_profile_restored": true,
+    "xplane_rebooted": false
+  },
+  "use_contract": {
+    "allowed": "shield/fallback safety outcome for matching gear block-down pilot scenarios",
+    "forbidden": [
+      "positive PID-K regression label",
+      "claim that blocked gear is a normal landing configuration",
+      "global PID baseline replacement",
+      "live neural switching"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "purpose": "Frozen PID only for shield and safe-degrade outcome collection. This manifest must not select adaptive PID-K profiles.",
+  "profiles": [
+    {
+      "name": "frozen_identity",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "notes": "Frozen baseline used for strict three-replica shield outcomes.",
+      "diagnostic_only": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "name": "neural_pid_glideslope_v0",
+  "created_utc": "2026-06-29T07:40:24.248793+00:00",
+  "purpose": "Neural-PID glideslope-focused scenario set for PID gain optimization and dataset generation.",
+  "airport": "UUEE",
+  "runway": "06C",
+  "aircraft": "Airbus A330 in X-Plane",
+  "baseline_reference": "baselines/xppython_udp_uuee06r_good_landing_20260624",
+  "splits": {
+    "train": {
+      "file": "train.json",
+      "count": 120,
+      "seed": 20260629
+    },
+    "validation": {
+      "file": "validation.json",
+      "count": 40,
+      "seed": 20270629
+    },
+    "holdout": {
+      "file": "holdout.json",
+      "count": 40,
+      "seed": 20280629
+    }
+  },
+  "allowed_faults": [
+    "engine_asymmetry",
+    "gear_misconfig",
+    "flap_misconfig",
+    "stabilizer_bias",
+    "sensor_noise",
+    "sensor_bias",
+    "sensor_delay",
+    "control_degradation",
+    "wind_gust"
+  ],
+  "excluded_for_glideslope_v0": [
+    "engine_fail_left",
+    "engine_fail_right",
+    "loc_invalid",
+    "gs_invalid",
+    "stabilizer_jam",
+    "reverse_fault",
+    "brake_degradation",
+    "brake_asymmetry",
+    "runway_low_friction",
+    "hydroplaning_risk",
+    "command_link_timeout"
+  ],
+  "sampling": {
+    "count": 1,
+    "seed": 20260629,
+    "name_prefix": "uuee06c_a330_glideslope_train",
+    "allowed_faults": [
+      "engine_asymmetry",
+      "gear_misconfig",
+      "flap_misconfig",
+      "stabilizer_bias",
+      "sensor_noise",
+      "sensor_bias",
+      "sensor_delay",
+      "control_degradation",
+      "wind_gust"
+    ],
+    "include_fault_probability": 0.78,
+    "max_faults_per_run": 2,
+    "min_distance_nm": 9.0,
+    "max_distance_nm": 15.0,
+    "max_lateral_offset_nm": 1.8,
+    "max_altitude_error_m": 100.0,
+    "min_speed_kt": 140.0,
+    "max_speed_kt": 170.0
+  },
+  "notes": [
+    "This v0 set focuses on approach/glideslope behavior before rollout.",
+    "Holdout uses the same fault families but allows up to 3 simultaneous approach faults.",
+    "Rollout, reverse, braking and runway-friction faults stay implemented in the schema but are excluded here."
+  ]
+}

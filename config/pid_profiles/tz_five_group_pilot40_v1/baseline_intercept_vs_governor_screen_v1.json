@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only adverse-wind intercept-transition screen. It tests the existing geometric intercept VS governor against the measured oversink before INTERCEPT-to-APPROACH handoff. It cannot change routing, promote a profile, or emit a PID-K label.",
+  "base_profile": "baseline_intercept_vs_governor",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_intercept_vs_governor",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Enables only the existing pre-APPROACH geometric VS governor. It caps intercept descent at 5.0 m/s, rate-limits further nose-down demand to 0.5 m/s2, attenuates oversink correction over 5 m/s, and prevents phase handoff until the actual VS is within 0.5 m/s of the governed target. PID gains, ILS blend, lateral control, speed/energy, flare, faults, rollout, shields and acceptance gates remain unchanged.",
+      "overrides": {
+        "intercept_geometric_vs_governor_enabled": true,
+        "intercept_geometric_vs_governor_max_descent_mps": 5.0,
+        "intercept_geometric_vs_governor_descent_rate_mps2": 0.5,
+        "intercept_geometric_vs_governor_oversink_error_scale_mps": 5.0,
+        "intercept_geometric_vs_governor_hold_approach_until_vs_stable": true,
+        "intercept_geometric_vs_governor_approach_vs_margin_mps": 0.5
+      }
+    }
+  ]
+}

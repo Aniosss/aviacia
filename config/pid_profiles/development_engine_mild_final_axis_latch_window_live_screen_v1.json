@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "One development-only lateral screen after G070/G072 showed a premature 12 m final-axis centreline latch retaining its reduced authority after the aircraft crossed the centreline. It narrows the latch window only; no PID, vertical, speed, actuator, fault, or safety term changes.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": true,
+    "allowed_change_family": "final_axis_centerline_latch_window_only",
+    "reference_agreement_required": true
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_final_axis_latch_3m_4m",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "notes": "G072 trace evidence: the prior latch captured before centreline crossing, remained active while XTE grew from +0.7 m at 2 km to +10.7 m near threshold, and constrained the final-axis director. The 3 m capture / 4 m release hysteresis only prevents that prolonged low-authority latch.",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 4.0
+      }
+    }
+  ]
+}

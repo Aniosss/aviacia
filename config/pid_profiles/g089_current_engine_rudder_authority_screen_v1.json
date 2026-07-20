@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "purpose": "Development-only follow-up to G088. G088 verified equalized effective thrust and a directional XTE reduction under the fixed left-engine degradation, but did not clear the unchanged 35 m lateral safety gate. This screen changes only the already exercised bounded rudder authority from 0.18 to 0.22; PID-K, all lateral guidance, vertical/energy policy, thrust compensation, flare, safety limits, runway/reference policy, and fault injection remain unchanged.",
+  "scope": {
+    "fault_groups": ["engine"],
+    "engine_side": "left",
+    "engine_asymmetry_ratio": 0.096,
+    "pid_k_changes_allowed": false,
+    "pilot40_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "diagnostic_only": true,
+    "live_switching_allowed": false,
+    "allowed_change_family": "bounded_rudder_authority_only",
+    "tunable_pid_parameter_count": 0,
+    "candidate_order": ["engine_left_thrust_balance_rudder_018", "engine_left_thrust_balance_rudder_022"]
+  },
+  "base_profile": "engine_left_thrust_balance_rudder_018",
+  "profiles": [
+    {
+      "name": "engine_left_thrust_balance_rudder_018",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.18,
+        "rudder_yaw_rate_damping_gain": 0.08,
+        "max_rudder_command_deg": 3.0,
+        "max_rudder_command_rate_deg_s": 2.0,
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "left",
+        "engine_asymmetry_weak_engine_command_scale": 0.904
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Repetition of G088's current-baseline allocator profile to make authority comparison matched."
+    },
+    {
+      "name": "engine_left_thrust_balance_rudder_022",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.22,
+        "rudder_yaw_rate_damping_gain": 0.09,
+        "max_rudder_command_deg": 3.2,
+        "max_rudder_command_rate_deg_s": 2.2,
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "left",
+        "engine_asymmetry_weak_engine_command_scale": 0.904
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Predeclared bounded authority increment from the engine allocator contract; it does not change the thrust-balance scale or a PID coordinate."
+    }
+  ]
+}

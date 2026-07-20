@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only third screen for the 2026-07-12 nominal final-axis underclosure. V2 held XTE near -4.2 to -4.9 m until its 5 m activation gate disabled the already-bounded closure correction, after which the trace drifted to -5.5 m at the 30 m gate.",
+  "base_profile": "tz_v1_final_axis_underclosure_closure_boost_v2",
+  "profiles": [
+    {
+      "name": "tz_v1_final_axis_underclosure_closure_boost_v3",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Only the closure-boost activation threshold differs from v2: 5.0 to 4.0 m. The 0.40 deg near-final increment, its 1.20 deg latched cap, and all vertical, speed, energy, flare, actuator, and safety settings remain unchanged.",
+      "overrides": {
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 4.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 1.5,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.25,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.25,
+        "final_axis_convergence_closure_boost_deg": 0.2,
+        "final_axis_convergence_closure_boost_near_deg": 0.4
+      }
+    }
+  ]
+}

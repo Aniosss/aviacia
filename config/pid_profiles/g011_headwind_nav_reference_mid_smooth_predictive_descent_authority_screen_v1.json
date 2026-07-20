@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only headwind terminal-vertical screen. Extend the already proven smooth final pitch-authority limiter upstream and restore only enough bounded nose-down authority to prevent the measured high-path residual. This profile cannot update routing or create a Pilot40 label.",
+  "base_profile": "headwind_capture_only_nav_reference_1675_mid_smooth_predictive_descent_authority",
+  "profiles": [
+    {
+      "name": "headwind_capture_only_nav_reference_1675_mid_smooth_predictive_descent_authority",
+      "base_config": "config/pid_profiles/g011_headwind_nav_reference_1675_base.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The rejected late-guard trace was already high by 2.0 km and then held the smooth final command at its -2.2 deg floor while actual sink reduced below the requested target. This candidate changes only the final pitch-relax start distance from 1.5 km to 2.25 km and its lower bound from -2.2 deg to -3.0 deg. It retains the same 0.5 deg/s slew, nav-reference timing, PID gains, ILS authority, speed, lateral guidance, flare, rollout, faults, and safety limits.",
+      "overrides": {
+        "geometric_profile_final_bias_start_distance_m": 2250.0,
+        "geometric_profile_final_bias_full_distance_m": 1200.0,
+        "final_pitch_relax_distance_m": 2250.0,
+        "final_pitch_relax_abs_error_m": 20.0,
+        "final_pitch_relax_min_cmd_deg": -3.0,
+        "final_pitch_relax_max_cmd_deg": 2.2,
+        "final_pitch_relax_max_rate_deg_s": 0.5
+      }
+    }
+  ]
+}

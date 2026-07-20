@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "purpose": "Follow-up after neural_pid_v1_live_wind_engine_centerline_crossing_latch_20260709_n01. Crossing latch reduced post-centerline overpull but did not solve the wind plus engine/stabilizer parallel-offset failure. These candidates add a bounded final_axis_hold layer: when heading is nearly runway-aligned and XTE is still large or closing too slowly, it overrides drift/localizer blending with a small mandatory intercept toward the runway axis.",
+  "base_profile": "pid_engine_stab_final_axis_hold_main_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_final_axis_hold_main_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_centerline_crossing_latch_20260709_n01/profile_configs/pid_engine_stab_final_axis_crossing_latch_main_20260709.json",
+      "notes": "Main candidate: keep previous crossing-latch behavior, add axis hold for slow-closing 25-85 m parallel offsets.",
+      "overrides": {
+        "final_axis_hold_enabled": true,
+        "final_axis_hold_distance_m": 7600.0,
+        "final_axis_hold_min_lateral_m": 24.0,
+        "final_axis_hold_max_lateral_m": 88.0,
+        "final_axis_hold_max_heading_error_deg": 4.5,
+        "final_axis_hold_min_closure_rate_mps": 0.55,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.052,
+        "final_axis_hold_crosswind_gain_deg_per_mps": 0.045,
+        "final_axis_hold_heading_damping_gain": 0.18,
+        "final_axis_hold_max_correction_deg": 6.2,
+        "final_axis_hold_min_correction_deg": 3.6,
+        "final_axis_hold_blend_weight": 0.92,
+        "final_axis_hold_preserve_stronger_existing": true,
+        "final_axis_convergence_suppress_drift_enabled": true,
+        "final_axis_convergence_suppress_drift_max_lateral_m": 90.0,
+        "final_axis_convergence_suppress_drift_max_heading_error_deg": 12.0
+      }
+    },
+    {
+      "name": "pid_engine_stab_final_axis_hold_soft_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_centerline_crossing_latch_20260709_n01/profile_configs/pid_engine_stab_final_axis_crossing_latch_soft_20260709.json",
+      "notes": "Softer candidate: lower axis-hold authority for less roll oscillation risk.",
+      "overrides": {
+        "final_axis_hold_enabled": true,
+        "final_axis_hold_distance_m": 7200.0,
+        "final_axis_hold_min_lateral_m": 26.0,
+        "final_axis_hold_max_lateral_m": 84.0,
+        "final_axis_hold_max_heading_error_deg": 4.2,
+        "final_axis_hold_min_closure_rate_mps": 0.45,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.045,
+        "final_axis_hold_crosswind_gain_deg_per_mps": 0.035,
+        "final_axis_hold_heading_damping_gain": 0.16,
+        "final_axis_hold_max_correction_deg": 5.4,
+        "final_axis_hold_min_correction_deg": 3.1,
+        "final_axis_hold_blend_weight": 0.86,
+        "final_axis_hold_preserve_stronger_existing": true,
+        "final_axis_convergence_suppress_drift_enabled": true,
+        "final_axis_convergence_suppress_drift_max_lateral_m": 86.0,
+        "final_axis_convergence_suppress_drift_max_heading_error_deg": 11.0
+      }
+    },
+    {
+      "name": "pid_engine_stab_final_axis_hold_firm_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_centerline_crossing_latch_20260709_n01/profile_configs/pid_engine_stab_final_axis_crossing_latch_hold_20260709.json",
+      "notes": "Firm candidate: earlier and stronger axis-hold for persistent offsets that previously reached 55-62 m before rejection.",
+      "overrides": {
+        "final_axis_hold_enabled": true,
+        "final_axis_hold_distance_m": 8200.0,
+        "final_axis_hold_min_lateral_m": 20.0,
+        "final_axis_hold_max_lateral_m": 92.0,
+        "final_axis_hold_max_heading_error_deg": 5.2,
+        "final_axis_hold_min_closure_rate_mps": 0.75,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.064,
+        "final_axis_hold_crosswind_gain_deg_per_mps": 0.055,
+        "final_axis_hold_heading_damping_gain": 0.2,
+        "final_axis_hold_max_correction_deg": 7.0,
+        "final_axis_hold_min_correction_deg": 4.1,
+        "final_axis_hold_blend_weight": 0.95,
+        "final_axis_hold_preserve_stronger_existing": true,
+        "final_axis_convergence_suppress_drift_enabled": true,
+        "final_axis_convergence_suppress_drift_max_lateral_m": 94.0,
+        "final_axis_convergence_suppress_drift_max_heading_error_deg": 12.5
+      }
+    }
+  ]
+}

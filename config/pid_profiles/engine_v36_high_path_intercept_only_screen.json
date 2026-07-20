@@ -1,0 +1,15 @@
+{
+  "description": "Diagnostic screen that retains V30 high-path recovery while intercepting but prevents it from fighting the normal glideslope loop after APPROACH is entered. It is not a training-label source.",
+  "profiles": [
+    {
+      "name": "engine_v36_high_path_intercept_only",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_sink_guard_above_line_margin_m": 12.0,
+        "intercept_capture_high_path_recovery_apply_in_approach": false
+      },
+      "diagnostic_only": true,
+      "notes": "V35 showed repeated sign reversals in pitch while high-path recovery remained active during APPROACH. Keep recovery for intercept, then hand sole vertical authority to the normal glideslope loop."
+    }
+  ]
+}

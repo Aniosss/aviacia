@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "purpose": "Phase-shaped repair bank after seed37 showed that simple early energy protection makes the final threshold crossing too high. These candidates keep early APPROACH low-IAS protection, then allow stronger late descent only when the aircraft is above the geometric glidepath.",
+  "base_profile": "pid_phase_v2_reference",
+  "profiles": [
+    {
+      "name": "pid_phase_v2_reference",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen accepted reference for seed37 comparison.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_phase_soft_speed_late_capture",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Mild early speed protection in APPROACH, with late above-profile descent capture.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 79.5,
+        "speed_base_throttle": 0.15,
+        "approach_low_ias_guard_min_distance_m": 9000.0,
+        "low_ias_guard_mps": 66.0,
+        "low_ias_guard_min_throttle": 0.40,
+        "low_ias_guard_min_pitch_deg": 2.4,
+        "final_above_profile_guard_distance_m": 7000.0,
+        "final_above_profile_guard_error_m": 36.0,
+        "final_above_profile_target_vs_mps": -6.0,
+        "max_glideslope_descent_mps": 6.4,
+        "glideslope_vs_gain": 2.05,
+        "geometric_profile_vs_correction_limit_mps": 6.2
+      }
+    },
+    {
+      "name": "pid_phase_balanced_capture",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Moderate early guard and more decisive late high-profile correction.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 80.0,
+        "speed_base_throttle": 0.155,
+        "approach_low_ias_guard_min_distance_m": 9500.0,
+        "low_ias_guard_mps": 68.0,
+        "low_ias_guard_min_throttle": 0.44,
+        "low_ias_guard_min_pitch_deg": 2.6,
+        "final_above_profile_guard_distance_m": 8500.0,
+        "final_above_profile_guard_error_m": 30.0,
+        "final_above_profile_target_vs_mps": -6.4,
+        "max_glideslope_descent_mps": 6.8,
+        "glideslope_vs_gain": 2.15,
+        "geometric_profile_vs_gain": 0.049,
+        "geometric_profile_vs_correction_limit_mps": 6.6,
+        "pid.glideslope.kp": -0.88,
+        "pid.glideslope.kd": -0.11
+      }
+    },
+    {
+      "name": "pid_phase_late_capture_strong",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Strongest late descent repair, intended to counter the high-threshold failure from the first cleanup bank.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 80.0,
+        "speed_base_throttle": 0.15,
+        "approach_low_ias_guard_min_distance_m": 10000.0,
+        "low_ias_guard_mps": 68.0,
+        "low_ias_guard_min_throttle": 0.42,
+        "low_ias_guard_min_pitch_deg": 2.4,
+        "final_above_profile_guard_distance_m": 9500.0,
+        "final_above_profile_guard_error_m": 24.0,
+        "final_above_profile_target_vs_mps": -7.0,
+        "max_glideslope_descent_mps": 7.4,
+        "glideslope_vs_gain": 2.2,
+        "geometric_profile_vs_gain": 0.052,
+        "geometric_profile_vs_correction_limit_mps": 7.0,
+        "max_pitch_command_rate_deg_s": 2.35
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only controlled gear-fault screen on the strict geometry-led nominal candidate. It isolates bounded lateral final-axis authority from wind-triangle/feed-forward assistance; vertical, speed, energy, flare, PID gains, and actuator limits are unchanged.",
+  "base_profile": "axis_only",
+  "profiles": [
+    {
+      "name": "axis_only",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Earlier bounded final-axis capture only. No wind feed-forward and no vertical changes.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 7500.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.12,
+        "final_axis_convergence_near_max_correction_deg": 2.8,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.82,
+        "final_axis_convergence_closure_boost_near_deg": 0.65
+      }
+    },
+    {
+      "name": "wind_only",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Bounded wind-triangle and final-axis feed-forward only. No final-axis authority or vertical changes.",
+      "overrides": {
+        "drift_compensation_enabled": true,
+        "drift_compensation_intercept_enabled": true,
+        "drift_compensation_distance_m": 22000.0,
+        "drift_compensation_min_abs_lateral_m": 0.0,
+        "drift_compensation_max_abs_lateral_m": 120.0,
+        "drift_compensation_max_abs_heading_error_deg": 12.0,
+        "drift_compensation_min_abs_crosswind_mps": 1.0,
+        "drift_compensation_lateral_gain_deg_per_m": 0.0,
+        "drift_compensation_wind_triangle_enabled": true,
+        "drift_compensation_wind_triangle_scale": 1.0,
+        "drift_compensation_max_correction_deg": 2.0,
+        "drift_compensation_blend_weight": 0.35,
+        "drift_compensation_preserve_stronger_intercept": true,
+        "drift_compensation_preserve_geometric_intercept": true,
+        "drift_compensation_preserve_geometric_min_abs_lateral_m": 30.0,
+        "drift_compensation_preserve_geometric_max_intercept_deg": 5.0,
+        "drift_compensation_final_axis_feedforward_enabled": true,
+        "drift_compensation_final_axis_feedforward_weight": 0.35
+      }
+    },
+    {
+      "name": "axis_wind",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "The bounded axis-only and wind-only mechanisms together. No vertical, energy, flare, PID, or actuator change.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 7500.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.12,
+        "final_axis_convergence_near_max_correction_deg": 2.8,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.82,
+        "final_axis_convergence_closure_boost_near_deg": 0.65,
+        "drift_compensation_enabled": true,
+        "drift_compensation_intercept_enabled": true,
+        "drift_compensation_distance_m": 22000.0,
+        "drift_compensation_min_abs_lateral_m": 0.0,
+        "drift_compensation_max_abs_lateral_m": 120.0,
+        "drift_compensation_max_abs_heading_error_deg": 12.0,
+        "drift_compensation_min_abs_crosswind_mps": 1.0,
+        "drift_compensation_lateral_gain_deg_per_m": 0.0,
+        "drift_compensation_wind_triangle_enabled": true,
+        "drift_compensation_wind_triangle_scale": 1.0,
+        "drift_compensation_max_correction_deg": 2.0,
+        "drift_compensation_blend_weight": 0.35,
+        "drift_compensation_preserve_stronger_intercept": true,
+        "drift_compensation_preserve_geometric_intercept": true,
+        "drift_compensation_preserve_geometric_min_abs_lateral_m": 30.0,
+        "drift_compensation_preserve_geometric_max_intercept_deg": 5.0,
+        "drift_compensation_final_axis_feedforward_enabled": true,
+        "drift_compensation_final_axis_feedforward_weight": 0.35
+      }
+    }
+  ]
+}

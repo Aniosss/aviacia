@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-10T07:27:43.332215",
+  "model": "models\\neural_pid_tuner_v1_core\\model.json",
+  "dataset": "datasets\\step3_pid_corrections_v0\\best_pid_corrections_dataset.jsonl",
+  "row_count": 80,
+  "feature_count": 85,
+  "target_count": 12,
+  "split_counts": {
+    "train": 64,
+    "test": 16
+  },
+  "fault_categories": {
+    "none": 44,
+    "gs_bias+loc_bias+wind_gust": 1,
+    "sensor_bias+sensor_noise+wind_gust": 2,
+    "wind_gust": 4,
+    "stabilizer_bias": 3,
+    "engine_asymmetry": 7,
+    "engine_asymmetry+stabilizer_bias": 3,
+    "control_degradation+wind_gust": 1,
+    "loc_invalid+wind_gust": 1,
+    "sensor_bias_noise": 6,
+    "control_degradation+gs_bias": 1,
+    "control_degradation": 2,
+    "flap_misconfig": 1,
+    "flap_gear_config": 1,
+    "gear_misconfig": 1,
+    "control_degradation+flap_misconfig+gear_misconfig": 1,
+    "gear_misconfig+loc_bias": 1
+  },
+  "fault_category_lookup_baseline": {
+    "strategy": "train_split_weighted_mean_by_fault_category",
+    "fallback": "train_split_global_weighted_mean",
+    "fallback_count": 2,
+    "categories": {
+      "control_degradation": {
+        "train_row_count": 1
+      },
+      "control_degradation+flap_misconfig+gear_misconfig": {
+        "train_row_count": 1
+      },
+      "control_degradation+gs_bias": {
+        "train_row_count": 1
+      },
+      "engine_asymmetry": {
+        "train_row_count": 6
+      },
+      "engine_asymmetry+stabilizer_bias": {
+        "train_row_count": 3
+      },
+      "flap_gear_config": {
+        "train_row_count": 1
+      },
+      "flap_misconfig": {
+        "train_row_count": 1
+      },
+      "gear_misconfig+loc_bias": {
+        "train_row_count": 1
+      },
+      "gs_bias+loc_bias+wind_gust": {
+        "train_row_count": 1
+      },
+      "loc_invalid+wind_gust": {
+        "train_row_count": 1
+      },
+      "none": {
+        "train_row_count": 36
+      },
+      "sensor_bias+sensor_noise+wind_gust": {
+        "train_row_count": 1
+      },
+      "sensor_bias_noise": {
+        "train_row_count": 5
+      },
+      "stabilizer_bias": {
+        "train_row_count": 2
+      },
+      "wind_gust": {
+        "train_row_count": 3
+      }
+    }
+  },
+  "train": {
+    "row_count": 64,
+    "quality_weight_sum": 43.5,
+    "model": {
+      "weighted_mae": 0.9282174443352752,
+      "weighted_rmse": 2.2717048253114838,
+      "weighted_normalized_mae": 0.4785359362262278,
+      "weighted_normalized_rmse": 0.6362827686502845,
+      "unweighted_mae": 0.9560574459852577,
+      "unweighted_rmse": 2.368074970835815,
+      "per_target": {
+        "geometric_profile_altitude_bias_m": {
+          "weighted_mae": 3.7244752364025806,
+          "unweighted_mae": 3.839445028516803,
+          "target_std": 12.662339584373814
+        },
+        "geometric_profile_vs_gain": {
+          "weighted_mae": 0.002748159026219163,
+          "unweighted_mae": 0.0027217801122247005,
+          "target_std": 0.00457190810821915
+        },
+        "geometric_profile_vs_correction_limit_mps": {
+          "weighted_mae": 0.47533912730742106,
+          "unweighted_mae": 0.4784764900000731,
+          "target_std": 0.7846115181253714
+        },
+        "max_glideslope_descent_mps": {
+          "weighted_mae": 0.3370258100408725,
+          "unweighted_mae": 0.3465223954891142,
+          "target_std": 0.6075327722320315
+        },
+        "glideslope_vs_gain": {
+          "weighted_mae": 0.09314145886717605,
+          "unweighted_mae": 0.10136417305160883,
+          "target_std": 0.1680185972547012
+        },
+        "final_below_profile_guard_error_m": {
+          "weighted_mae": 4.009767289607341,
+          "unweighted_mae": 4.190729156167834,
+          "target_std": 6.418034131209883
+        },
+        "localizer_intercept_deg_per_dot": {
+          "weighted_mae": 0.29260497778695566,
+          "unweighted_mae": 0.3016373111210665,
+          "target_std": 0.7249579055667646
+        },
+        "roll_heading_gain": {
+          "weighted_mae": 0.03432851726554777,
+          "unweighted_mae": 0.03423718613182097,
+          "target_std": 0.07624423646250254
+        },
+        "max_roll_command_rate_deg_s": {
+          "weighted_mae": 0.17988885014916112,
+          "unweighted_mae": 0.17860302554912022,
+          "target_std": 0.3784440479924838
+        },
+        "max_roll_command_deg": {
+          "weighted_mae": 0.722057294796022,
+          "unweighted_mae": 0.745444550105353,
+          "target_std": 1.6477227419608556
+        },
+        "speedbrake_trigger_mps": {
+          "weighted_mae": 0.2426369302307991,
+          "unweighted_mae": 0.24343583900734045,
+          "target_std": 0.7181791211111612
+        },
+        "speedbrake_full_mps": {
+          "weighted_mae": 1.0245956805432066,
+          "unweighted_mae": 1.0100724165707318,
+          "target_std": 2.547210484039354
+        }
+      }
+    },
+    "zero_correction_baseline": {
+      "weighted_mae": 1.477008620689655,
+      "weighted_rmse": 4.414742601397055,
+      "weighted_normalized_mae": 0.795270471177387,
+      "weighted_normalized_rmse": 1.2145229518097689,
+      "unweighted_mae": 1.5033828125,
+      "unweighted_rmse": 4.481833937140483,
+      "per_target": {
+        "geometric_profile_altitude_bias_m": {
+          "weighted_mae": 7.025287356321839,
+          "unweighted_mae": 7.08125,
+          "target_std": 12.662339584373814
+        },
+        "geometric_profile_vs_gain": {
+          "weighted_mae": 0.00571264367816092,
+          "unweighted_mae": 0.00575,
+          "target_std": 0.00457190810821915
+        },
+        "geometric_profile_vs_correction_limit_mps": {
+          "weighted_mae": 0.8160919540229885,
+          "unweighted_mae": 0.8218750000000001,
+          "target_std": 0.7846115181253714
+        },
+        "max_glideslope_descent_mps": {
+          "weighted_mae": 0.6545977011494252,
+          "unweighted_mae": 0.6789062499999998,
+          "target_std": 0.6075327722320315
+        },
+        "glideslope_vs_gain": {
+          "weighted_mae": 0.1534482758620689,
+          "unweighted_mae": 0.16328124999999993,
+          "target_std": 0.1680185972547012
+        },
+        "final_below_profile_guard_error_m": {
+          "weighted_mae": 5.183908045977011,
+          "unweighted_mae": 5.234375,
+          "target_std": 6.418034131209883
+        },
+        "localizer_intercept_deg_per_dot": {
+          "weighted_mae": 0.25862068965517243,
+          "unweighted_mae": 0.2578125,
+          "target_std": 0.7249579055667646
+        },
+        "roll_heading_gain": {
+          "weighted_mae": 0.06356321839080462,
+          "unweighted_mae": 0.06656250000000001,
+          "target_std": 0.07624423646250254
+        },
+        "max_roll_command_rate_deg_s": {
+          "weighted_mae": 0.2893103448275861,
+          "unweighted_mae": 0.29640624999999987,
+          "target_std": 0.3784440479924838
+        },
+        "max_roll_command_deg": {
+          "weighted_mae": 0.9413793103448277,
+          "unweighted_mae": 0.946875,
+          "target_std": 1.6477227419608556
+        },
+        "speedbrake_trigger_mps": {
+          "weighted_mae": 0.4586206896551725,
+          "unweighted_mae": 0.4875,
+          "target_std": 0.7181791211111612
+        },
+        "speedbrake_full_mps": {
+          "weighted_mae": 1.8735632183908046,
+          "unweighted_mae": 2.0,
+          "target_std": 2.547210484039354
+        }
+      }
+    },
+    "fault_category_lookup_baseline": {
+      "weighted_mae": 1.0221628009058028,
+      "weighted_rmse": 2.2872079618312178,
+      "weighted_normalized_mae": 0.5606651193929898,
+      "weighted_normalized_rmse": 0.7795593442169556,
+      "unweighted_mae": 1.0636934056956118,
+      "unweighted_rmse": 2.337115474141673,
+      "per_target": {
+        "geometric_profile_altitude_bias_m": {
+          "weighted_mae": 3.8322676196915553,
+          "unweighted_mae": 3.9445815826330533,
+          "target_std": 12.662339584373814
+        },
+        "geometric_profile_vs_gain": {
+          "weighted_mae": 0.0027042467561737343,
+          "unweighted_mae": 0.002733333333333334,
+          "target_std": 0.00457190810821915
+        },
+        "geometric_profile_vs_correction_limit_mps": {
+          "weighted_mae": 0.4853002350365434,
+          "unweighted_mae": 0.48459558823529414,
+          "target_std": 0.7846115181253714
+        },
+        "max_glideslope_descent_mps": {
+          "weighted_mae": 0.3206349206349206,
+          "unweighted_mae": 0.32414653361344536,
+          "target_std": 0.6075327722320315
+        },
+        "glideslope_vs_gain": {
+          "weighted_mae": 0.090610515470556,
+          "unweighted_mae": 0.09759856442577028,
+          "target_std": 0.1680185972547012
+        },
+        "final_below_profile_guard_error_m": {
+          "weighted_mae": 3.976232332013265,
+          "unweighted_mae": 4.19359681372549,
+          "target_std": 6.418034131209883
+        },
+        "localizer_intercept_deg_per_dot": {
+          "weighted_mae": 0.27395279951060886,
+          "unweighted_mae": 0.2716517857142857,
+          "target_std": 0.7249579055667646
+        },
+        "roll_heading_gain": {
+          "weighted_mae": 0.05426124472777618,
+          "unweighted_mae": 0.05534751400560225,
+          "target_std": 0.07624423646250254
+        },
+        "max_roll_command_rate_deg_s": {
+          "weighted_mae": 0.2545539135194307,
+          "unweighted_mae": 0.26258928571428564,
+          "target_std": 0.3784440479924838
+        },
+        "max_roll_command_deg": {
+          "weighted_mae": 0.8473994655333399,
+          "unweighted_mae": 0.8642979691876751,
+          "target_std": 1.6477227419608556
+        },
+        "speedbrake_trigger_mps": {
+          "weighted_mae": 0.41687369200553787,
+          "unweighted_mae": 0.4480339635854341,
+          "target_std": 0.7181791211111612
+        },
+        "speedbrake_full_mps": {
+          "weighted_mae": 1.7111626259699286,
+          "unweighted_mae": 1.8151479341736696,
+          "target_std": 2.547210484039354
+        }
+      }
+    },
+    "normalized_mae_improvement_vs_zero": 0.3982727215839387,
+    "normalized_rmse_improvement_vs_zero": 0.4761047803154685,
+    "normalized_mae_improvement_vs_fault_category_lookup": 0.14648527316213295,
+    "normalized_rmse_improvement_vs_fault_category_lookup": 0.18379174931266865,
+    "nearest_train_profile_match_rate": 0.15625
+  },
+  "test": {
+    "row_count": 16,
+    "quality_weight_sum": 11.0,
+    "model": {
+      "weighted_mae": 1.1870621567178674,
+      "weighted_rmse": 2.8818456894588618,
+      "weighted_normalized_mae": 0.5906209589144789,
+      "weighted_normalized_rmse": 0.7721477125805469,
+      "unweighted_mae": 1.2951970302830833,
+      "unweighted_rmse": 3.216180966947883,
+      "per_target": {
+        "geometric_profile_altitude_bias_m": {
+          "weighted_mae": 5.1639715904982815,
+          "unweighted_mae": 6.063102439749884,
+          "target_std": 13.710739403839606
+        },
+        "geometric_profile_vs_gain": {
+          "weighted_mae": 0.003248512638143957,
+          "unweighted_mae": 0.0031746771128824125,
+          "target_std": 0.0052970363176025135
+        },
+        "geometric_profile_vs_correction_limit_mps": {
+          "weighted_mae": 0.4568883032990096,
+          "unweighted_mae": 0.42558285058724765,
+          "target_std": 0.6422312180982797
+        },
+        "max_glideslope_descent_mps": {
+          "weighted_mae": 0.39250423131107404,
+          "unweighted_mae": 0.4024415172572665,
+          "target_std": 0.5231739075106862
+        },
+        "glideslope_vs_gain": {
+          "weighted_mae": 0.09050772259886011,
+          "unweighted_mae": 0.09088119604685946,
+          "target_std": 0.1589762167747113
+        },
+        "final_below_profile_guard_error_m": {
+          "weighted_mae": 4.473967122509515,
+          "unweighted_mae": 4.59405791109622,
+          "target_std": 5.372092236736075
+        },
+        "localizer_intercept_deg_per_dot": {
+          "weighted_mae": 0.44067620504826654,
+          "unweighted_mae": 0.48981758783599894,
+          "target_std": 0.790470587688119
+        },
+        "roll_heading_gain": {
+          "weighted_mae": 0.04427927144348012,
+          "unweighted_mae": 0.0475643743808685,
+          "target_std": 0.08745534574855904
+        },
+        "max_roll_command_rate_deg_s": {
+          "weighted_mae": 0.25767846524931215,
+          "unweighted_mae": 0.2645086261924167,
+          "target_std": 0.41551925346486646
+        },
+        "max_roll_command_deg": {
+          "weighted_mae": 1.0115973655863766,
+          "unweighted_mae": 1.0846256538631398,
+          "target_std": 1.7830802001031814
+        },
+        "speedbrake_trigger_mps": {
+          "weighted_mae": 0.37180449619524575,
+          "unweighted_mae": 0.4349584354942949,
+          "target_std": 0.8267972847076845
+        },
+        "speedbrake_full_mps": {
+          "weighted_mae": 1.5376225942368429,
+          "unweighted_mae": 1.64164909377992,
+          "target_std": 2.885849095153799
+        }
+      }
+    },
+    "zero_correction_baseline": {
+      "weighted_mae": 1.329,
+      "weighted_rmse": 4.337056486800347,
+      "weighted_normalized_mae": 0.7624064610668397,
+      "weighted_normalized_rmse": 1.2125208518676864,
+      "unweighted_mae": 1.5742552083333334,
+      "unweighted_rmse": 4.916516083675682,
+      "per_target": {
+        "geometric_profile_altitude_bias_m": {
+          "weighted_mae": 7.0,
+          "unweighted_mae": 8.875,
+          "target_std": 13.710739403839606
+        },
+        "geometric_profile_vs_gain": {
+          "weighted_mae": 0.005272727272727273,
+          "unweighted_mae": 0.0060625,
+          "target_std": 0.0052970363176025135
+        },
+        "geometric_profile_vs_correction_limit_mps": {
+          "weighted_mae": 0.7318181818181817,
+          "unweighted_mae": 0.8437499999999999,
+          "target_std": 0.6422312180982797
+        },
+        "max_glideslope_descent_mps": {
+          "weighted_mae": 0.709090909090909,
+          "unweighted_mae": 0.8437499999999999,
+          "target_std": 0.5231739075106862
+        },
+        "glideslope_vs_gain": {
+          "weighted_mae": 0.13954545454545453,
+          "unweighted_mae": 0.16374999999999995,
+          "target_std": 0.1589762167747113
+        },
+        "final_below_profile_guard_error_m": {
+          "weighted_mae": 3.5454545454545454,
+          "unweighted_mae": 3.625,
+          "target_std": 5.372092236736075
+        },
+        "localizer_intercept_deg_per_dot": {
+          "weighted_mae": 0.43636363636363645,
+          "unweighted_mae": 0.5125,
+          "target_std": 0.790470587688119
+        },
+        "roll_heading_gain": {
+          "weighted_mae": 0.06000000000000001,
+          "unweighted_mae": 0.07125000000000001,
+          "target_std": 0.08745534574855904
+        },
+        "max_roll_command_rate_deg_s": {
+          "weighted_mae": 0.3204545454545453,
+          "unweighted_mae": 0.3624999999999999,
+          "target_std": 0.41551925346486646
+        },
+        "max_roll_command_deg": {
+          "weighted_mae": 1.0090909090909093,
+          "unweighted_mae": 1.225,
+          "target_std": 1.7830802001031814
+        },
+        "speedbrake_trigger_mps": {
+          "weighted_mae": 0.4,
+          "unweighted_mae": 0.4875,
+          "target_std": 0.8267972847076845
+        },
+        "speedbrake_full_mps": {
+          "weighted_mae": 1.5909090909090908,
+          "unweighted_mae": 1.875,
+          "target_std": 2.885849095153799
+        }
+      }
+    },
+    "fault_category_lookup_baseline": {
+      "weighted_mae": 1.3397678826075885,
+      "weighted_rmse": 3.3156373344806163,
+      "weighted_normalized_mae": 0.6822793453103043,
+      "weighted_normalized_rmse": 0.9185796444157711,
+      "unweighted_mae": 1.5043877421802054,
+      "unweighted_rmse": 3.7257165644263495,
+      "per_target": {
+        "geometric_profile_altitude_bias_m": {
+          "weighted_mae": 6.261370002546474,
+          "unweighted_mae": 7.520413165266106,
+          "target_std": 13.710739403839606
+        },
+        "geometric_profile_vs_gain": {
+          "weighted_mae": 0.003478998621392131,
+          "unweighted_mae": 0.0036439172220612383,
+          "target_std": 0.0052970363176025135
+        },
+        "geometric_profile_vs_correction_limit_mps": {
+          "weighted_mae": 0.4404073039874257,
+          "unweighted_mae": 0.45029043513957306,
+          "target_std": 0.6422312180982797
+        },
+        "max_glideslope_descent_mps": {
+          "weighted_mae": 0.35621141873677364,
+          "unweighted_mae": 0.3944475635081618,
+          "target_std": 0.5231739075106862
+        },
+        "glideslope_vs_gain": {
+          "weighted_mae": 0.10002369098109462,
+          "unweighted_mae": 0.11433404568724043,
+          "target_std": 0.1589762167747113
+        },
+        "final_below_profile_guard_error_m": {
+          "weighted_mae": 3.947131266299623,
+          "unweighted_mae": 3.9916437264560996,
+          "target_std": 5.372092236736075
+        },
+        "localizer_intercept_deg_per_dot": {
+          "weighted_mae": 0.32915075120957477,
+          "unweighted_mae": 0.39057247899159664,
+          "target_std": 0.790470587688119
+        },
+        "roll_heading_gain": {
+          "weighted_mae": 0.07038579067990834,
+          "unweighted_mae": 0.07766281512605044,
+          "target_std": 0.08745534574855904
+        },
+        "max_roll_command_rate_deg_s": {
+          "weighted_mae": 0.37031161367368254,
+          "unweighted_mae": 0.4023034688013135,
+          "target_std": 0.41551925346486646
+        },
+        "max_roll_command_deg": {
+          "weighted_mae": 1.2971919865124735,
+          "unweighted_mae": 1.5081487853762194,
+          "target_std": 1.7830802001031814
+        },
+        "speedbrake_trigger_mps": {
+          "weighted_mae": 0.5770762097942626,
+          "unweighted_mae": 0.6519356708200521,
+          "target_std": 0.8267972847076845
+        },
+        "speedbrake_full_mps": {
+          "weighted_mae": 2.324475558248378,
+          "unweighted_mae": 2.5472568337679897,
+          "target_std": 2.885849095153799
+        }
+      }
+    },
+    "normalized_mae_improvement_vs_zero": 0.22532010275985914,
+    "normalized_rmse_improvement_vs_zero": 0.36318809578311007,
+    "normalized_mae_improvement_vs_fault_category_lookup": 0.13434143511136004,
+    "normalized_rmse_improvement_vs_fault_category_lookup": 0.15941125271544293,
+    "nearest_train_profile_match_rate": 0.0
+  },
+  "all": {
+    "row_count": 80,
+    "quality_weight_sum": 54.5,
+    "model": {
+      "weighted_mae": 0.9804613312381837,
+      "weighted_rmse": 2.407341000444,
+      "weighted_normalized_mae": 0.49868940630167624,
+      "weighted_normalized_rmse": 0.6643325580950304,
+      "unweighted_mae": 1.0238853628448228,
+      "unweighted_rmse": 2.5602709341846617,
+      "per_target": {
+        "geometric_profile_altitude_bias_m": {
+          "weighted_mae": 4.015015784935658,
+          "unweighted_mae": 4.284176510763419,
+          "target_std": 12.930536531791711
+        },
+        "geometric_profile_vs_gain": {
+          "weighted_mae": 0.0028491478286260027,
+          "unweighted_mae": 0.0028123595123562425,
+          "target_std": 0.004730073334526644
+        },
+        "geometric_profile_vs_correction_limit_mps": {
+          "weighted_mae": 0.4716151077827876,
+          "unweighted_mae": 0.467897762117508,
+          "target_std": 0.7623555190985372
+        },
+        "max_glideslope_descent_mps": {
+          "weighted_mae": 0.3482232895632985,
+          "unweighted_mae": 0.35770621984274464,
+          "target_std": 0.599452549727666
+        },
+        "glideslope_vs_gain": {
+          "weighted_mae": 0.09260987906990127,
+          "unweighted_mae": 0.09926757765065894,
+          "target_std": 0.16665978631631562
+        },
+        "final_below_profile_guard_error_m": {
+          "weighted_mae": 4.1034589990004395,
+          "unweighted_mae": 4.271394907153512,
+          "target_std": 6.230456945521733
+        },
+        "localizer_intercept_deg_per_dot": {
+          "weighted_mae": 0.32249091356446785,
+          "unweighted_mae": 0.33927336646405304,
+          "target_std": 0.7455189048575497
+        },
+        "roll_heading_gain": {
+          "weighted_mae": 0.0363369263656809,
+          "unweighted_mae": 0.03690262378163048,
+          "target_std": 0.07863682343533468
+        },
+        "max_roll_command_rate_deg_s": {
+          "weighted_mae": 0.19558950640790718,
+          "unweighted_mae": 0.19578414567777952,
+          "target_std": 0.38704794195939074
+        },
+        "max_roll_command_deg": {
+          "weighted_mae": 0.7804965751390293,
+          "unweighted_mae": 0.8132807708569103,
+          "target_std": 1.6793581363128
+        },
+        "speedbrake_trigger_mps": {
+          "weighted_mae": 0.2687074481318801,
+          "unweighted_mae": 0.2817403583047314,
+          "target_std": 0.7422558521156972
+        },
+        "speedbrake_full_mps": {
+          "weighted_mae": 1.1281423970685278,
+          "unweighted_mae": 1.1363877520125698,
+          "target_std": 2.6185635375144134
+        }
+      }
+    },
+    "zero_correction_baseline": {
+      "weighted_mae": 1.4471353211009175,
+      "weighted_rmse": 4.399173339688943,
+      "weighted_normalized_mae": 0.7829561729423443,
+      "weighted_normalized_rmse": 1.2041419226186794,
+      "unweighted_mae": 1.5175572916666666,
+      "unweighted_rmse": 4.572077693160044,
+      "per_target": {
+        "geometric_profile_altitude_bias_m": {
+          "weighted_mae": 7.020183486238532,
+          "unweighted_mae": 7.44,
+          "target_std": 12.930536531791711
+        },
+        "geometric_profile_vs_gain": {
+          "weighted_mae": 0.005623853211009175,
+          "unweighted_mae": 0.005812500000000001,
+          "target_std": 0.004730073334526644
+        },
+        "geometric_profile_vs_correction_limit_mps": {
+          "weighted_mae": 0.7990825688073394,
+          "unweighted_mae": 0.8262499999999999,
+          "target_std": 0.7623555190985372
+        },
+        "max_glideslope_descent_mps": {
+          "weighted_mae": 0.6655963302752292,
+          "unweighted_mae": 0.7118749999999998,
+          "target_std": 0.599452549727666
+        },
+        "glideslope_vs_gain": {
+          "weighted_mae": 0.15064220183486235,
+          "unweighted_mae": 0.16337499999999996,
+          "target_std": 0.16665978631631562
+        },
+        "final_below_profile_guard_error_m": {
+          "weighted_mae": 4.853211009174312,
+          "unweighted_mae": 4.9125,
+          "target_std": 6.230456945521733
+        },
+        "localizer_intercept_deg_per_dot": {
+          "weighted_mae": 0.2944954128440367,
+          "unweighted_mae": 0.30875,
+          "target_std": 0.7455189048575497
+        },
+        "roll_heading_gain": {
+          "weighted_mae": 0.06284403669724772,
+          "unweighted_mae": 0.0675,
+          "target_std": 0.07863682343533468
+        },
+        "max_roll_command_rate_deg_s": {
+          "weighted_mae": 0.2955963302752293,
+          "unweighted_mae": 0.3096249999999999,
+          "target_std": 0.38704794195939074
+        },
+        "max_roll_command_deg": {
+          "weighted_mae": 0.9550458715596329,
+          "unweighted_mae": 1.0025000000000002,
+          "target_std": 1.6793581363128
+        },
+        "speedbrake_trigger_mps": {
+          "weighted_mae": 0.4467889908256881,
+          "unweighted_mae": 0.4875,
+          "target_std": 0.7422558521156972
+        },
+        "speedbrake_full_mps": {
+          "weighted_mae": 1.81651376146789,
+          "unweighted_mae": 1.975,
+          "target_std": 2.6185635375144134
+        }
+      }
+    },
+    "fault_category_lookup_baseline": {
+      "weighted_mae": 1.0862665788639614,
+      "weighted_rmse": 2.528699094815965,
+      "weighted_normalized_mae": 0.58328423784205,
+      "weighted_normalized_rmse": 0.8093397766041726,
+      "unweighted_mae": 1.1518322729925303,
+      "unweighted_rmse": 2.6731778420573034,
+      "per_target": {
+        "geometric_profile_altitude_bias_m": {
+          "weighted_mae": 4.322545164854933,
+          "unweighted_mae": 4.659747899159664,
+          "target_std": 12.930536531791711
+        },
+        "geometric_profile_vs_gain": {
+          "weighted_mae": 0.0028606186922728602,
+          "unweighted_mae": 0.0029154501110789143,
+          "target_std": 0.004730073334526644
+        },
+        "geometric_profile_vs_correction_limit_mps": {
+          "weighted_mae": 0.47623927647617104,
+          "unweighted_mae": 0.4777345576161499,
+          "target_std": 0.7623555190985372
+        },
+        "max_glideslope_descent_mps": {
+          "weighted_mae": 0.32781549823345973,
+          "unweighted_mae": 0.33820673959238867,
+          "target_std": 0.599452549727666
+        },
+        "glideslope_vs_gain": {
+          "weighted_mae": 0.09251042245433444,
+          "unweighted_mae": 0.10094566067806429,
+          "target_std": 0.16665978631631562
+        },
+        "final_below_profile_guard_error_m": {
+          "weighted_mae": 3.970358722419686,
+          "unweighted_mae": 4.153206196271611,
+          "target_std": 6.230456945521733
+        },
+        "localizer_intercept_deg_per_dot": {
+          "weighted_mae": 0.2850936704957212,
+          "unweighted_mae": 0.2954359243697479,
+          "target_std": 0.7455189048575497
+        },
+        "roll_heading_gain": {
+          "weighted_mae": 0.05751574024105056,
+          "unweighted_mae": 0.059810574229691896,
+          "target_std": 0.07863682343533468
+        },
+        "max_roll_command_rate_deg_s": {
+          "weighted_mae": 0.27791785300010535,
+          "unweighted_mae": 0.2905321223316912,
+          "target_std": 0.38704794195939074
+        },
+        "max_roll_command_deg": {
+          "weighted_mae": 0.9381832771071099,
+          "unweighted_mae": 0.9930681324253839,
+          "target_std": 1.6793581363128
+        },
+        "speedbrake_trigger_mps": {
+          "weighted_mae": 0.449208145137207,
+          "unweighted_mae": 0.4888143050323578,
+          "target_std": 0.7422558521156972
+        },
+        "speedbrake_full_mps": {
+          "weighted_mae": 1.834950557255487,
+          "unweighted_mae": 1.961569714092534,
+          "target_std": 2.6185635375144134
+        }
+      }
+    },
+    "normalized_mae_improvement_vs_zero": 0.3630685553859233,
+    "normalized_rmse_improvement_vs_zero": 0.44829380522663903,
+    "normalized_mae_improvement_vs_fault_category_lookup": 0.14503191763478018,
+    "normalized_rmse_improvement_vs_fault_category_lookup": 0.17916729499884873,
+    "nearest_train_profile_match_rate": 0.125
+  }
+}

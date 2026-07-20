@@ -1,0 +1,32 @@
+{
+  "description": "Diagnostic-only screen for an earlier handoff from the temporary capture line to the corrected normal APPROACH vertical law. It changes only the capture-release distance and retains the V40 no-recovery-in-APPROACH handoff.",
+  "profiles": [
+    {
+      "name": "engine_v42_capture_release_8500m",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_capture_release_distance_m": 8500.0
+      },
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_v42_capture_release_9000m",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_capture_release_distance_m": 9000.0
+      },
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_v42_capture_release_9500m",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_capture_release_distance_m": 9500.0
+      },
+      "diagnostic_only": true
+    }
+  ]
+}

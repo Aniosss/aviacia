@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "kind": "tz_five_group_rebased_shared_pid_candidates",
+  "purpose": "Rebase historical engine/stabilizer K vectors onto the current frozen baseline. These files are diagnostic candidates only, not active profile routing.",
+  "candidate_library": "config/pid_profiles/tz_five_group_pilot40_v1/candidate_library.json",
+  "candidate_library_sha256": "cdef3c7bce051f5561d105921ce915bc06c2ad8fc2131abf150975f79dcfd1e2",
+  "baseline_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+  "baseline_sha256": "9b7e7b379d5eafb1d58c4462bd0b2e9293bce3012e327422956e192cb921995f",
+  "allow_list": [
+    "localizer_intercept_gain",
+    "geometric_lateral_gain",
+    "roll_heading_gain",
+    "glideslope_error_gain",
+    "geometric_profile_gain",
+    "vertical_speed_tracking_gain",
+    "speed_pid_kp",
+    "speed_pid_ki",
+    "speedbrake_authority"
+  ],
+  "selection_contract": {
+    "shared_by_fault_group": true,
+    "per_scenario_pid_forbidden": true,
+    "diagnostic_only": true,
+    "training_label_allowed": false,
+    "routing_promotion_allowed": false,
+    "require_strict_tz": true,
+    "require_three_replicas": true,
+    "require_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "profile_id": "engine_mild",
+      "controller_route_id": "engine_mild",
+      "fault_group": "engine_asymmetry",
+      "source_historical_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "source_historical_config_sha256": "89d8fee5f8e080215b77113d1e150583a119f6594221d3eeac27dd12f3ff5944",
+      "config": "config/pid_profiles/tz_five_group_pilot40_v1/rebased_shared_profiles_v1/engine_mild/configs/frozen_center.json",
+      "config_sha256": "b01fde15a9909533fe55b620f07013cc3ce9681def39aa6f30f0ae3975efe148",
+      "gain_vector": {
+        "localizer_intercept_gain": 1.1866117383293633,
+        "geometric_lateral_gain": 0.958277081621346,
+        "roll_heading_gain": 0.9831578454071908,
+        "glideslope_error_gain": 0.7727506872570418,
+        "geometric_profile_gain": 1.0374780593085393,
+        "vertical_speed_tracking_gain": 1.0005069733799583,
+        "speed_pid_kp": 0.7634621268959656,
+        "speed_pid_ki": 0.7537046737678188,
+        "speedbrake_authority": 1.0947066831673853
+      },
+      "diagnostic_only": true,
+      "training_label_allowed": false,
+      "routing_promotion_allowed": false,
+      "required_evidence": "three real-time strict replicas plus reference agreement"
+    },
+    {
+      "profile_id": "engine_severe",
+      "controller_route_id": "engine_severe",
+      "fault_group": "engine_asymmetry",
+      "source_historical_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_severe_k04_smooth_guard.json",
+      "source_historical_config_sha256": "268c39e1e71784a0dcd9ba6ee0d9b5065946b9aa118cc97f38bb84fbf1d342ce",
+      "config": "config/pid_profiles/tz_five_group_pilot40_v1/rebased_shared_profiles_v1/engine_severe/configs/frozen_center.json",
+      "config_sha256": "d64efec9f14173e11cb47ac93f97b62f7a302c4ee7c96704718acf2231053748",
+      "gain_vector": {
+        "localizer_intercept_gain": 0.7720870239621515,
+        "geometric_lateral_gain": 1.1261223965402116,
+        "roll_heading_gain": 1.048815887182807,
+        "glideslope_error_gain": 0.9453522541891766,
+        "geometric_profile_gain": 0.8627548217500216,
+        "vertical_speed_tracking_gain": 1.1818624699671276,
+        "speed_pid_kp": 0.9399709774528759,
+        "speed_pid_ki": 1.0646980547071905,
+        "speedbrake_authority": 1.0537267203034641
+      },
+      "diagnostic_only": true,
+      "training_label_allowed": false,
+      "routing_promotion_allowed": false,
+      "required_evidence": "three real-time strict replicas plus reference agreement"
+    },
+    {
+      "profile_id": "stabilizer_all",
+      "controller_route_id": "stabilizer_all",
+      "fault_group": "stabilizer_bias",
+      "source_historical_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "source_historical_config_sha256": "50dfeea9af0b976d390ef529ca9974a271b1d51356ed66e3ece60175833b169c",
+      "config": "config/pid_profiles/tz_five_group_pilot40_v1/rebased_shared_profiles_v1/stabilizer_all/configs/frozen_center.json",
+      "config_sha256": "d64efec9f14173e11cb47ac93f97b62f7a302c4ee7c96704718acf2231053748",
+      "gain_vector": {
+        "localizer_intercept_gain": 0.7720870239621515,
+        "geometric_lateral_gain": 1.1261223965402116,
+        "roll_heading_gain": 1.048815887182807,
+        "glideslope_error_gain": 0.9453522541891766,
+        "geometric_profile_gain": 0.8627548217500216,
+        "vertical_speed_tracking_gain": 1.1818624699671276,
+        "speed_pid_kp": 0.9399709774528759,
+        "speed_pid_ki": 1.0646980547071905,
+        "speedbrake_authority": 1.0537267203034641
+      },
+      "diagnostic_only": true,
+      "training_label_allowed": false,
+      "routing_promotion_allowed": false,
+      "required_evidence": "three real-time strict replicas plus reference agreement"
+    }
+  ]
+}

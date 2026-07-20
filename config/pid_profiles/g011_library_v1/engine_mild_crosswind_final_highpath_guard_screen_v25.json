@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only right-direction terminal high-path screen. V23 already fixes lateral capture; telemetry shows the remaining strict GS miss is a repeatable 8-10 m geometric high-path residual below 1 km. The candidate enables only the existing bounded final-above-profile target-VS guard with a smooth 8 m error ramp.",
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_crosswind_v23_early_axis_control",
+      "config": "runs/g011_engine_mild_crosswind_lateral_v23_train_3x_20260716/sweep/profile_configs/engine_mild_crosswind_v23_early_axis.json",
+      "diagnostic_only": true,
+      "notes": "Exact materialized v23 candidate, retained as the terminal high-path control.",
+      "overrides": {}
+    },
+    {
+      "name": "engine_mild_crosswind_v25_final_highpath_guard",
+      "base_config": "runs/g011_engine_mild_crosswind_lateral_v23_train_3x_20260716/sweep/profile_configs/engine_mild_crosswind_v23_early_axis.json",
+      "diagnostic_only": true,
+      "notes": "The pre-existing guard activates only within 1.2 km and only when geometric error is at least 6 m high-path. Its requested -5.5 m/s descent is smoothly blended over the next 8 m of excess. No PID gain, speed, throttle, lateral, flare, rollout, fault, or acceptance setting changes.",
+      "overrides": {
+        "final_above_profile_guard_distance_m": 1200.0,
+        "final_above_profile_guard_error_m": 6.0,
+        "final_above_profile_target_vs_mps": -5.5,
+        "final_above_profile_guard_blend_width_m": 8.0
+      }
+    }
+  ]
+}

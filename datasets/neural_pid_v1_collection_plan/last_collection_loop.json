@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-10T07:29:01.212237",
+  "started_at": "2026-07-10T07:13:25.484268",
+  "mode": "live_loop",
+  "stop_reason": "max_batches_reached",
+  "max_batches": 1,
+  "launched_batches": 1,
+  "batch_limit": 1,
+  "dataset": "datasets\\step3_pid_corrections_v0\\best_pid_corrections_dataset.jsonl",
+  "next_batch": "datasets\\neural_pid_v1_collection_plan\\readiness_next_batch_scenarios.json",
+  "out_root": "runs\\sweeps",
+  "final_label_count": 80,
+  "final_needed_for_min": 40,
+  "final_recommendation": "run_next_live_batch",
+  "events": [
+    {
+      "event": "status_checked",
+      "iteration": 0,
+      "created_at": "2026-07-10T07:13:34.470488",
+      "label_count": 80,
+      "needed_for_min": 40,
+      "recommendation": "run_next_live_batch",
+      "next_start": 0
+    },
+    {
+      "event": "batch_completed",
+      "iteration": 0,
+      "start": 0,
+      "limit": 1,
+      "batch_id": "runs\\sweeps\\neural_pid_v1_loop_20260710_071334_i00_s000",
+      "status": "completed",
+      "selected_range": {
+        "start": 0,
+        "end_exclusive": 1,
+        "count": 1
+      },
+      "probe_packet_count": 100,
+      "telemetry_wait_attempt_count": 1,
+      "applied_neural_pid_to_controller": false
+    },
+    {
+      "event": "refresh_completed",
+      "iteration": 0,
+      "row_count": 80,
+      "dataset_changed": true
+    }
+  ],
+  "notes": [
+    "Neural PID remains shadow/advisory only; the loop never applies neural suggestions to the controller.",
+    "Completed live batches are refreshed before the next index is launched.",
+    "Telemetry-unavailable or failed batches stop the loop so the run can be inspected before retry."
+  ]
+}

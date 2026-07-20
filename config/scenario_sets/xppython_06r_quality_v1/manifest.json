@@ -1,0 +1,62 @@
+{
+  "name": "xppython_06r_quality_v1",
+  "created_utc": "2026-07-01T02:42:38.946429+00:00",
+  "seed": 2026063001,
+  "airport": "UUEE",
+  "runway": "06R",
+  "target_accepted_runs": 270,
+  "splits": {
+    "clean_baseline": {
+      "file": "clean_baseline.json",
+      "count": 15
+    },
+    "weather_mass_speed_offset": {
+      "file": "weather_mass_speed_offset.json",
+      "count": 30
+    },
+    "single_approach_faults": {
+      "file": "single_approach_faults.json",
+      "count": 45
+    },
+    "combined_approach_faults": {
+      "file": "combined_approach_faults.json",
+      "count": 15
+    },
+    "holdout_unseen": {
+      "file": "holdout_unseen.json",
+      "count": 15
+    },
+    "weather_mass_speed_offset_refined": {
+      "file": "weather_mass_speed_offset_refined.json",
+      "count": 90
+    },
+    "weather_mass_speed_offset_stable_refill": {
+      "file": "weather_mass_speed_offset_stable_refill.json",
+      "count": 60
+    }
+  },
+  "all": {
+    "file": "all.json",
+    "count": 270
+  },
+  "approach": {
+    "airport": "UUEE",
+    "runway": "06R",
+    "ils_ident": "INL",
+    "nav1_freq_hz_10khz": 10910,
+    "runway_heading_deg": 75.079,
+    "threshold_lat_deg": 55.96715,
+    "threshold_lon_deg": 37.3865417,
+    "runway_elevation_ft_msl": 600.0,
+    "runway_length_m": 3700.0,
+    "runway_width_m": 60.0,
+    "glideslope_deg": 3.0,
+    "threshold_crossing_height_ft": 50.0
+  },
+  "notes": [
+    "Generated for XPPython UDP collection with quality gates.",
+    "v1 keeps nominal scenarios in landing configuration; flap/gear misconfiguration is sampled only as a fault.",
+    "Collect in small batches and reject failed quality reports from the accepted dataset.",
+    "Reverse/brake/runway-friction faults are intentionally excluded from this glideslope-focused pool."
+  ]
+}

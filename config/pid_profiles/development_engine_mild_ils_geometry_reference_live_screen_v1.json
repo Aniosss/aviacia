@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "One development-only reference-agreement screen from the G068 ILS-centred fit. It changes only the geometric glidepath used for the geometry-to-ILS handoff; it does not change any PID, energy, flare, lateral, fault, or safety parameter.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": true,
+    "allowed_change_family": "geometric_reference_only",
+    "reference_agreement_required": true
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_ils_geometry_reference",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "notes": "The G068 ILS-centred fit used 518 APPROACH ticks at 6.5-8.7 km with raw ILS within +/-0.1 dot. Its 3.109 degree slope and -3.728 m intercept correction are reference-only diagnostic values. The frozen raw-ILS control law and every PID/safety term remain unchanged.",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "overrides": {
+        "geometric_profile_glideslope_deg": 3.109,
+        "geometric_profile_altitude_bias_m": -3.728
+      }
+    }
+  ]
+}

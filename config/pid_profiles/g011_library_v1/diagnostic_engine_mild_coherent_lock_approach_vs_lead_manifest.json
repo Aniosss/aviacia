@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run strict diagnostic for the bounded APPROACH vertical-speed lead predictor after the coherent spawn-lock replay. It cannot promote a profile or create a training label.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "approach_vs_lead_enabled": true,
+        "approach_vs_lead_time_s": 0.25,
+        "approach_vs_lead_max_correction_mps": 0.35
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_headwind_approach_vs_lead_only",
+      "notes": "The lead predictor is one-sided and applies only while measured descent is accelerating in APPROACH. It predicts no more than 0.35 m/s of additional sink over a 0.25 s horizon before the existing bounded VS feedback. It changes no lateral, energy, speed, fault, flare, rollout, reference, or safety-gate behavior."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only follow-up to tz_v1_gear_geometry_wind_capture_v1. The exact gust case showed that its lateral route corrected XTE but entered APPROACH 26 m higher above the geometric line than the geometry-led base. This candidate retains the bounded lateral route, restores the base intercept descent cap, and changes only the bounded glideslope vertical-speed feedback schedule.",
+  "profiles": [
+    {
+      "name": "gear_geometry_wind_gs_recovery_v2",
+      "base_config": "runs/tz_v1_gear_geometry_wind_capture_v1_live_20260712/profile_configs/gear_geometry_wind_capture_v1.json",
+      "diagnostic_only": true,
+      "notes": "Restore the 4.6 m/s intercept capture cap. Raise GS feedback only from 1.25/0.85 to 1.40/0.95 m/s per dot so an established negative geometric error commands a bounded additional descent. No PID lateral gains, wind parameters, energy policy, actuator envelope, or safety guard changes.",
+      "overrides": {
+        "intercept_capture_max_descent_mps": 4.6,
+        "glideslope_vs_error_gain_mps_per_dot": 1.4,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.95
+      }
+    }
+  ]
+}

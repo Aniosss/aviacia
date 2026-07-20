@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "Second independent development-only fixed-trajectory check for the causal ILS glideslope-deviation input filter. It is a rejection gate only and cannot authorize live use, a Pilot40 result, a PID label, profile promotion, or a baseline change.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": false,
+    "allowed_change_family": "glideslope_error_input_filter_only"
+  },
+  "profiles": [
+    {
+      "name": "recorded_gentle_control",
+      "base_config": "runs/vertical_error_gain_gentle_full_live_20260719/runs/wide_offset_crosswind_vertical_error_schedule_gentle/0001_dev_wide_left_crosswind_capture/0000_dev_wide_left_crosswind_capture/controller_runtime_config.json",
+      "overrides": {}
+    },
+    {
+      "name": "ils_error_filter_tau_025",
+      "base_config": "runs/vertical_error_gain_gentle_full_live_20260719/runs/wide_offset_crosswind_vertical_error_schedule_gentle/0001_dev_wide_left_crosswind_capture/0000_dev_wide_left_crosswind_capture/controller_runtime_config.json",
+      "overrides": {
+        "glideslope_error_filter_enabled": true,
+        "glideslope_error_filter_tau_s": 0.25
+      }
+    },
+    {
+      "name": "ils_error_filter_tau_050",
+      "base_config": "runs/vertical_error_gain_gentle_full_live_20260719/runs/wide_offset_crosswind_vertical_error_schedule_gentle/0001_dev_wide_left_crosswind_capture/0000_dev_wide_left_crosswind_capture/controller_runtime_config.json",
+      "overrides": {
+        "glideslope_error_filter_enabled": true,
+        "glideslope_error_filter_tau_s": 0.5
+      }
+    }
+  ]
+}

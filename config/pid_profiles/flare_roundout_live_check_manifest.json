@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "purpose": "One-profile live verification of the active baseline flare round-out change.",
+  "base_profile": "active_flare_roundout",
+  "profiles": [
+    {
+      "name": "active_flare_roundout",
+      "config": "config/ismpu_bridge_config.json",
+      "notes": "Active baseline with a 15 m flare trigger, a positive flare floor, and bounded nose-up recovery rate."
+    }
+  ]
+}

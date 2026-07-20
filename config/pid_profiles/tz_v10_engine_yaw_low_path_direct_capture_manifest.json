@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused diagnostic only: retain the bounded engine-asymmetry yaw assist while removing the automatic temporary intercept-line offset for a below-glidepath spawn. Live V8/V9 logs show positive geometric error (reference minus actual), so the aircraft begins below the physical path; a negative auto offset preserves that low path until the 6 km handoff. This route follows the physical geometric line directly during INTERCEPT. Nominal and non-engine routes are unchanged.",
+  "routes": [
+    {
+      "id": "engine_yaw_low_path_direct_capture_v10",
+      "match": {
+        "tz_case": "engine_asymmetry"
+      },
+      "base_config": "baselines/xppython_udp_uuee06r_auto_intercept_capture_nominal_20260711/config/pid_ils_auto_intercept_capture.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.26,
+        "rudder_yaw_rate_damping_gain": 0.10,
+        "max_rudder_command_deg": 3.5,
+        "max_rudder_command_rate_deg_s": 2.5,
+        "intercept_capture_auto_offset_enabled": false,
+        "intercept_capture_offset_m": 0.0
+      }
+    }
+  ]
+}

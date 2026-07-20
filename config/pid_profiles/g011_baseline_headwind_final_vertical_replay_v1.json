@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only ranking surface for the final vertical response remaining after the nominal headwind smooth-handoff screen. The recorded trajectory is fixed, so this file cannot authorize a live profile, route, label, or baseline change.",
+  "base_profile": "baseline_headwind_handoff_reference",
+  "selection_contract": {
+    "offline_only": true,
+    "diagnostic_only": true,
+    "pid_label_forbidden": true,
+    "requires_fresh_train_screen_before_live_use": true
+  },
+  "profiles": [
+    {
+      "name": "final_vertical_control",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "intercept_approach_vertical_blend_distance_m": 3000.0
+      }
+    },
+    {
+      "name": "final_vertical_vs095",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "glideslope_vs_gain": 0.95
+      }
+    },
+    {
+      "name": "final_vertical_vs090_q032",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "glideslope_vs_gain": 0.9,
+        "pitch_rate_damping_gain": 0.32
+      }
+    }
+  ]
+}

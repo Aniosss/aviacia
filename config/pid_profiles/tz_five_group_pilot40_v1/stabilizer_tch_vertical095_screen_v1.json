@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "purpose": "One-replica live screen of a bounded lower outer vertical gain for mild stabilizer bias. Chosen after fixed-trajectory replay on the identity stabilizer trace reduced command p95 without reversals; live acceptance remains authoritative.",
+  "base_profile": "stabilizer_tch_vertical095",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "requires_strict_tz": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "stabilizer_bias"
+  },
+  "profiles": [
+    {
+      "name": "stabilizer_tch_vertical095",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Preserves the current source-backed TCH, geometry-to-ILS blend, soft flare, shield, and all non-vertical PID coordinates. The sole adaptive coordinate is glideslope_vs_gain: 1.15 -> 0.95.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "glideslope_vs_gain": 0.95
+      }
+    }
+  ]
+}

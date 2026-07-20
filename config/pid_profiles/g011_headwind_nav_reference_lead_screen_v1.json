@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only lead-time screen for the measured +4.75 m X-Plane nav-reference correction. It uses the immutable materialized configuration from the immediately preceding validated screen and changes only the start/full distances of that existing C1 reference transition. It cannot update routing or create a Pilot40 label.",
+  "base_profile": "headwind_capture_only_nav_reference_1675_lead",
+  "profiles": [
+    {
+      "name": "headwind_capture_only_nav_reference_1675_lead",
+      "base_config": "config/pid_profiles/g011_headwind_nav_reference_1675_base.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "No PID, speed, lateral, flare, rollout, fault, or safety parameter changes. The derived +4.75 m reference correction begins at 3.0 km and becomes fully active by 1.5 km, giving the established vertical law time to settle before RA 100 m.",
+      "overrides": {
+        "geometric_profile_final_bias_start_distance_m": 3000.0,
+        "geometric_profile_final_bias_full_distance_m": 1500.0
+      }
+    }
+  ]
+}

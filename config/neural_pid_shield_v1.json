@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "name": "neural_pid_shield_v1_shadow_safe",
+  "description": "Deterministic guardrails for neural-PID correction suggestions. These limits protect the classical PID baseline from unsafe tuner outputs; they do not authorize neural control.",
+  "penalty_non_finite": 5.0,
+  "penalty_hard_bound": 1.0,
+  "penalty_rate_limit": 0.5,
+  "penalty_dwell_limit": 0.5,
+  "penalty_sign_consistency": 2.0,
+  "penalty_ood": 3.0,
+  "penalty_runtime_safety": 3.0,
+  "hard_bounds": {
+    "geometric_profile_altitude_bias_m": {
+      "min": -80.0,
+      "max": 80.0
+    },
+    "geometric_profile_vs_gain": {
+      "min": -0.03,
+      "max": 0.03
+    },
+    "geometric_profile_vs_correction_limit_mps": {
+      "min": -3.0,
+      "max": 3.0
+    },
+    "max_glideslope_descent_mps": {
+      "min": -3.0,
+      "max": 2.0
+    },
+    "glideslope_vs_gain": {
+      "min": -0.7,
+      "max": 0.7
+    },
+    "final_below_profile_guard_error_m": {
+      "min": -20.0,
+      "max": 25.0
+    },
+    "localizer_intercept_deg_per_dot": {
+      "min": -3.0,
+      "max": 3.0
+    },
+    "roll_heading_gain": {
+      "min": -0.25,
+      "max": 0.25
+    },
+    "max_roll_command_rate_deg_s": {
+      "min": -1.5,
+      "max": 2.0
+    },
+    "max_roll_command_deg": {
+      "min": -6.0,
+      "max": 6.0
+    },
+    "speedbrake_trigger_mps": {
+      "min": -2.5,
+      "max": 2.5
+    },
+    "speedbrake_full_mps": {
+      "min": -7.0,
+      "max": 7.0
+    }
+  },
+  "rate_limits": {
+    "geometric_profile_altitude_bias_m": 20.0,
+    "geometric_profile_vs_gain": 0.01,
+    "geometric_profile_vs_correction_limit_mps": 0.8,
+    "max_glideslope_descent_mps": 0.8,
+    "glideslope_vs_gain": 0.18,
+    "final_below_profile_guard_error_m": 8.0,
+    "localizer_intercept_deg_per_dot": 0.8,
+    "roll_heading_gain": 0.05,
+    "max_roll_command_rate_deg_s": 0.5,
+    "max_roll_command_deg": 1.5,
+    "speedbrake_trigger_mps": 0.7,
+    "speedbrake_full_mps": 2.0
+  },
+  "minimum_dwell_steps": 5,
+  "sign_consistency": {},
+  "absolute_sign_consistency": {
+    "geometric_profile_vs_gain": {"frozen_baseline": 0.047, "required_sign": "non_negative"},
+    "geometric_profile_vs_correction_limit_mps": {"frozen_baseline": 6.0, "required_sign": "non_negative"},
+    "max_glideslope_descent_mps": {"frozen_baseline": 5.7, "required_sign": "non_negative"},
+    "glideslope_vs_gain": {"frozen_baseline": 2.0, "required_sign": "non_negative"},
+    "localizer_intercept_deg_per_dot": {"frozen_baseline": 6.0, "required_sign": "non_negative"},
+    "roll_heading_gain": {"frozen_baseline": 0.48, "required_sign": "non_negative"},
+    "max_roll_command_rate_deg_s": {"frozen_baseline": 2.2, "required_sign": "non_negative"},
+    "max_roll_command_deg": {"frozen_baseline": 12.0, "required_sign": "non_negative"},
+    "speedbrake_trigger_mps": {"frozen_baseline": 5.0, "required_sign": "non_negative"},
+    "speedbrake_full_mps": {"frozen_baseline": 18.0, "required_sign": "non_negative"}
+  },
+  "sign_exemptions": {
+    "geometric_profile_altitude_bias_m": "Intentional signed offset around the frozen geometric profile.",
+    "final_below_profile_guard_error_m": "Intentional signed threshold correction; hard bounds limit its range."
+  },
+  "ood": {
+    "enabled": true,
+    "max_normalized_l2": 2.8
+  },
+  "feature_ood": {
+    "enabled": true,
+    "description": "Feature-space OOD guard. Uses model.feature_ood train-distribution statistics unless max_normalized_l2 is set here.",
+    "max_normalized_l2": null,
+    "fallback_to_baseline_on_ood": true
+  },
+  "runtime_safety": {
+    "enabled": true,
+    "require_for_live_application": true,
+    "min_observer_confidence": 0.6,
+    "max_abs_tracking_error_m": 25.0,
+    "max_abs_vs_tracking_error_mps": 2.0,
+    "max_command_age_ms": 250.0
+  },
+  "notes": [
+    "Bounds apply to correction deltas against the frozen v2 baseline, not to absolute PID coefficients.",
+    "Rate limits apply when a previous correction vector is supplied; scenario-start shadow advisories usually have no previous vector.",
+    "The dwell limit keeps a previously applied correction vector unchanged for five controller decisions after a change; it is inactive for scenario-start shadow advisories with no prior vector.",
+    "OOD activation requires fallback to the frozen baseline PID in any future live integration.",
+    "Feature-OOD activation means the scenario/telemetry features are outside the supervised PIDNN training distribution and must also fallback.",
+    "Runtime safety is evaluated only when a live adapter supplies observer confidence, tracking residuals, and command age; missing runtime observations prohibit future live application but do not falsify an offline shadow advisory.",
+    "The shield penalty is intended for supervised diagnostics and future PPO reward shaping: more activations mean less trust in the actor output."
+  ]
+}

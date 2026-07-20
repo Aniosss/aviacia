@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "purpose": "Promoted real-time engine-asymmetry PID-K seed after three strict 1x replicas passed both TZ acceptance and ILS/reference agreement using the corrected airborne-only correlation gate.",
+  "scope": {
+    "fault_group": "engine_asymmetry",
+    "scenario_family": "tz_three_group_pilot40_v3_engine_calibrated",
+    "engine_asymmetry_side": "left",
+    "engine_asymmetry_ratio": 0.08,
+    "simulation_speed": 1
+  },
+  "base_profile": "bounded_k_01",
+  "profiles": [
+    {
+      "name": "bounded_k_01_geometry_led_ils08_promoted",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "notes": "Promoted only for matching mild left-engine asymmetry pilot scenarios. The nine PID-K multipliers remain K01; the reference blend preserves an 8 percent valid ILS contribution while the independently calculated 3-degree path remains dominant.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08
+      }
+    }
+  ],
+  "selection_contract": {
+    "require_strict_tz": true,
+    "requires_real_time_simulation": true,
+    "requires_nav_ils_post_spawn_admission": true,
+    "requires_strict_tz_acceptance": true,
+    "requires_reference_agreement": true,
+    "requires_three_replicas_for_label": true,
+    "historical_diagnostic_runs_are_evidence_only": true,
+    "live_neural_switching_allowed": false
+  },
+  "candidates": [
+    {
+      "candidate_id": "bounded_k_01_geometry_led_ils08_promoted",
+      "gain_vector": {
+        "localizer_intercept_gain": 1.1866117383293633,
+        "geometric_lateral_gain": 0.958277081621346,
+        "roll_heading_gain": 0.9831578454071908,
+        "glideslope_error_gain": 0.7727506872570418,
+        "geometric_profile_gain": 1.0374780593085393,
+        "vertical_speed_tracking_gain": 1.0005069733799583,
+        "speed_pid_kp": 0.7634621268959656,
+        "speed_pid_ki": 0.7537046737678188,
+        "speedbrake_authority": 1.0947066831673853
+      },
+      "config_sha256": "d6a35008f07a4bfb8c2c679aefc414a4097c9c930914ccd038884fc66cdc5f3b",
+      "requires_reference_agreement": true,
+      "live_switching_allowed": false
+    }
+  ],
+  "promotion_evidence": {
+    "run_dir": "runs/g011_engine_ils08_three_fresh_replicas_live_20260713",
+    "strict_tz_accepted_replicas": 3,
+    "reference_agreement_diagnoses": [
+      "reference_agreement_ok",
+      "reference_agreement_ok",
+      "reference_agreement_ok"
+    ],
+    "normalized_raw_ils_vs_real_correlations": [
+      0.5915114425746548,
+      0.588349080009616,
+      0.5957926201611015
+    ],
+    "touchdown_control_release_verified": true,
+    "xplane_rebooted": false
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "purpose": "Follow-up after neural_pid_v1_live_wind_engine_closure_boost_20260709_n01. The closure boost improved lateral capture late, but it could still add intercept while lateral deviation was diverging. These candidates keep the same repair family but block boost when closure rate is clearly negative.",
+  "base_profile": "pid_engine_stab_final_axis_closure_guard_main_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_final_axis_closure_guard_main_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_final_axis_min_intercept_20260709_n01/profile_configs/pid_engine_stab_final_axis_min_intercept_early_20260709.json",
+      "notes": "Main guarded candidate: preserve the best previous vertical/speed behavior, use closure boost only when XTE is stalled or slowly converging, not when it is diverging.",
+      "overrides": {
+        "final_axis_convergence_max_correction_deg": 8.2,
+        "final_axis_convergence_near_max_correction_deg": 7.2,
+        "final_axis_convergence_min_correction_lateral_m": 30.0,
+        "final_axis_convergence_min_correction_deg": 5.2,
+        "final_axis_convergence_near_min_correction_deg": 4.8,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 34.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 4.2,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.45,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.05,
+        "final_axis_convergence_closure_boost_deg": 2.0,
+        "final_axis_convergence_closure_boost_near_deg": 1.4,
+        "final_axis_convergence_blend_weight": 0.9,
+        "final_axis_convergence_near_blend_weight": 0.88,
+        "final_axis_convergence_suppress_drift_max_lateral_m": 86.0,
+        "final_axis_convergence_suppress_drift_max_heading_error_deg": 11.0
+      }
+    },
+    {
+      "name": "pid_engine_stab_final_axis_closure_guard_soft_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_final_axis_min_intercept_20260709_n01/profile_configs/pid_engine_stab_final_axis_min_intercept_no_float_20260709.json",
+      "notes": "Softer guarded candidate for reduced oscillation risk under wind/asymmetric thrust.",
+      "overrides": {
+        "final_axis_convergence_max_correction_deg": 7.4,
+        "final_axis_convergence_near_max_correction_deg": 6.4,
+        "final_axis_convergence_min_correction_lateral_m": 30.0,
+        "final_axis_convergence_min_correction_deg": 5.0,
+        "final_axis_convergence_near_min_correction_deg": 4.5,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 36.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 3.8,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.35,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.03,
+        "final_axis_convergence_closure_boost_deg": 1.4,
+        "final_axis_convergence_closure_boost_near_deg": 1.0,
+        "final_axis_convergence_blend_weight": 0.88,
+        "final_axis_convergence_near_blend_weight": 0.86,
+        "final_axis_convergence_suppress_drift_max_lateral_m": 82.0,
+        "final_axis_convergence_suppress_drift_max_heading_error_deg": 10.5
+      }
+    },
+    {
+      "name": "pid_engine_stab_final_axis_closure_guard_strong_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_final_axis_min_intercept_20260709_n01/profile_configs/pid_engine_stab_final_axis_min_intercept_early_20260709.json",
+      "notes": "Strong guarded candidate: keeps the stronger intercept ceiling but suppresses boost during measurable XTE divergence.",
+      "overrides": {
+        "final_axis_convergence_max_correction_deg": 9.0,
+        "final_axis_convergence_near_max_correction_deg": 7.6,
+        "final_axis_convergence_min_correction_lateral_m": 28.0,
+        "final_axis_convergence_min_correction_deg": 5.6,
+        "final_axis_convergence_near_min_correction_deg": 5.0,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 32.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 4.8,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.6,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.05,
+        "final_axis_convergence_closure_boost_deg": 2.4,
+        "final_axis_convergence_closure_boost_near_deg": 1.7,
+        "final_axis_convergence_blend_weight": 0.92,
+        "final_axis_convergence_near_blend_weight": 0.88,
+        "final_axis_convergence_suppress_drift_max_lateral_m": 90.0,
+        "final_axis_convergence_suppress_drift_max_heading_error_deg": 11.5
+      }
+    }
+  ]
+}

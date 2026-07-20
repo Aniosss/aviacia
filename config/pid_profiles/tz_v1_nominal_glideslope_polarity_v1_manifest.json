@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only polarity repair for the 2026-07-12 nominal TZ screen. Live telemetry showed an inverse -0.9966 correlation between raw HSI glideslope dots and geometric altitude error while the frozen configuration used a positive sign.",
+  "base_profile": "tz_v1_frozen_nominal_glideslope_polarity_baseline",
+  "profiles": [
+    {
+      "name": "tz_v1_nominal_glideslope_polarity_v1",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Only the raw X-Plane HSI glideslope polarity is inverted. All PID gains, path geometry, energy logic, lateral authority, actuator limits, and safety limits remain byte-equivalent to the frozen baseline.",
+      "overrides": {
+        "glideslope_vertical_sign": -1.0
+      }
+    }
+  ]
+}

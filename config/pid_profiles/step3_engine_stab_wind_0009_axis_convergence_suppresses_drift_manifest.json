@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "purpose": "Single-candidate live check for xppython_06r_quality_v1_combined_approach_faults_0009 after A/B showed final_axis_hold suppression was too late. This profile enables bounded final_axis_convergence suppression of drift_compensation.",
+  "base_profile": "pid_engine_stab_0009_late_xte_energy_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_0009_late_xte_energy_axis_convergence_suppresses_drift_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_0009_late_xte_repair_20260709_n01/profile_configs/pid_engine_stab_0009_late_xte_energy_20260709.json",
+      "notes": "Earlier final-axis arbitration: final_axis_convergence owns the final-axis pull before final_axis_hold is ready, bounded by lateral and heading gates.",
+      "overrides": {
+        "final_axis_convergence_suppress_drift_enabled": true,
+        "final_axis_convergence_suppress_drift_max_lateral_m": 65.0,
+        "final_axis_convergence_suppress_drift_max_heading_error_deg": 6.0,
+        "final_axis_hold_suppress_drift_enabled": true
+      }
+    }
+  ]
+}

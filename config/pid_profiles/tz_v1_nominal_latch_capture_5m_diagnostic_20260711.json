@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "purpose": "Single-scenario strict nominal diagnostic. It keeps the frozen PID unchanged except that the final-axis centerline latch cannot engage until XTE is inside 5 m.",
+  "routes": [
+    {
+      "id": "nominal_latch_capture_5m",
+      "match": {
+        "name": "tz_v1_nominal_startup_normalized_20260711"
+      },
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 5.0
+      }
+    }
+  ]
+}

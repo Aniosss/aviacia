@@ -1,0 +1,23 @@
+{
+  "name": "xppython_udp_uuee06r_clean_baseline_20260706",
+  "created_at_local": "2026-07-06T23:28:00+03:00",
+  "purpose": "Clean no-fault UUEE 06R baseline for XPPython UDP PID dataset collection.",
+  "controller_profile": "config/pid_profiles/pid_v2_clean_ils_reference_smooth.json",
+  "scenario_set": "config/scenario_sets/xppython_06r_clean_no_bias_scenario.json",
+  "primary_run": "runs/manual/clean_baseline_06r_lower_flare_20260706_2318",
+  "comparison_run": "runs/manual/clean_baseline_06r_navfix_highrecovery_20260706_2312",
+  "xppython_spawn_version": "vudp-20260706-ils-navref",
+  "primary_metrics": {
+    "threshold_radio_altitude_m": 17.0,
+    "threshold_ias_kt": 147.73184,
+    "threshold_vertical_speed_mps": -4.7,
+    "threshold_geometric_error_m": -10.0,
+    "threshold_localizer_dots": -0.018,
+    "threshold_heading_error_deg": -0.1,
+    "first_wow_ias_kt": 147.343072,
+    "first_wow_vertical_speed_mps": -3.2,
+    "rollout_lateral_deviation_m": 4.6,
+    "rollout_heading_error_deg": 1.2
+  },
+  "status": "current_clean_baseline"
+}

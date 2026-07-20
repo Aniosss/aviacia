@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only two-sided engine-asymmetry allocation screen. The shared engine-mild PID profile is unchanged; only its existing throttle compensation is switched from a hard-coded left engine to bridge-reported directional health telemetry. This verifies the same shared profile for left and right engine faults before any Pilot40 measurement or promotion.",
+  "scope": {
+    "fault_groups": ["engine"],
+    "engine_sides": ["left", "right"],
+    "engine_asymmetry_ratio": 0.096,
+    "pid_k_changes_allowed": false,
+    "pilot40_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "diagnostic_only": true,
+    "live_switching_allowed": false,
+    "allowed_change_family": "existing_engine_throttle_allocation_auto_side_status_only",
+    "tunable_pid_parameter_count": 0
+  },
+  "base_profile": "engine_mild_auto_throttle_observer",
+  "profiles": [
+    {
+      "name": "engine_mild_auto_throttle_observer",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "auto",
+        "engine_asymmetry_weak_engine_command_scale": 0.904
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The bridge marks the weakened engine as degraded and the profile applies the known mild-fault scale of 0.904. Command-normalized N1 observation remains diagnostic fallback only. PID K, rudder, lateral guidance, vertical/energy policy, flare, safety bounds, reference policy and fault injection are inherited unchanged."
+    }
+  ]
+}

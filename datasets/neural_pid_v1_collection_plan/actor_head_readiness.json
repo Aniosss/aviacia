@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-10T07:28:59.980088",
+  "heads_config": "config\\neural_pid_actor_heads_v1.json",
+  "target_keys_config": "config\\neural_pid_target_v1.json",
+  "model_evaluation": "models\\neural_pid_tuner_v1_core\\evaluation_metrics.json",
+  "predictions": "models\\neural_pid_tuner_v1_core\\evaluation_predictions.jsonl",
+  "contract_ready": true,
+  "ready_for_supervised_pidnn_actor": false,
+  "head_metrics_available": true,
+  "checks": {
+    "partition_ok": true,
+    "output_contract_ok": true,
+    "no_missing_target_keys": true,
+    "no_extra_head_keys": true,
+    "no_duplicate_head_keys": true,
+    "no_forbidden_outputs": true,
+    "model_test_rows_nontrivial": false
+  },
+  "contract_blockers": [],
+  "blockers": [
+    "model_test_rows_nontrivial"
+  ],
+  "observed": {
+    "target_count": 12,
+    "head_count": 3,
+    "assigned_key_count": 12,
+    "prediction_rows": 80,
+    "model_test_rows": 16
+  },
+  "head_partition": [
+    {
+      "name": "vertical_profile",
+      "role": "Glideslope geometry, sink-rate envelope, and below-profile protection.",
+      "target_count": 6,
+      "keys": [
+        "geometric_profile_altitude_bias_m",
+        "geometric_profile_vs_gain",
+        "geometric_profile_vs_correction_limit_mps",
+        "max_glideslope_descent_mps",
+        "glideslope_vs_gain",
+        "final_below_profile_guard_error_m"
+      ]
+    },
+    {
+      "name": "lateral_localizer",
+      "role": "Localizer capture, runway centerline convergence, and roll authority.",
+      "target_count": 4,
+      "keys": [
+        "localizer_intercept_deg_per_dot",
+        "roll_heading_gain",
+        "max_roll_command_rate_deg_s",
+        "max_roll_command_deg"
+      ]
+    },
+    {
+      "name": "energy_drag",
+      "role": "Speed/drag behavior through speedbrake trigger and full-extension thresholds.",
+      "target_count": 2,
+      "keys": [
+        "speedbrake_trigger_mps",
+        "speedbrake_full_mps"
+      ]
+    }
+  ],
+  "validation": {
+    "missing_keys": [],
+    "extra_keys": [],
+    "duplicate_keys": [],
+    "forbidden_outputs_present": []
+  },
+  "head_metrics": {
+    "train": {
+      "row_count": 64,
+      "heads": {
+        "vertical_profile": {
+          "target_count": 6,
+          "error_count": 384,
+          "weighted_mae": 1.4404161802086017,
+          "unweighted_mae": 1.493209837222943,
+          "lookup_weighted_mae": 1.4512916449338356,
+          "mae_improvement_vs_lookup": 0.0074936452388448815
+        },
+        "lateral_localizer": {
+          "target_count": 4,
+          "error_count": 256,
+          "weighted_mae": 0.3072199099994216,
+          "unweighted_mae": 0.3149805182268402,
+          "lookup_weighted_mae": 0.35754185582278886,
+          "mae_improvement_vs_lookup": 0.14074420939490984
+        },
+        "energy_drag": {
+          "target_count": 2,
+          "error_count": 128,
+          "weighted_mae": 0.633616305387003,
+          "unweighted_mae": 0.6267541277890362,
+          "lookup_weighted_mae": 1.0640181589877329,
+          "mae_improvement_vs_lookup": 0.40450611670969805
+        }
+      }
+    },
+    "test": {
+      "row_count": 16,
+      "heads": {
+        "vertical_profile": {
+          "target_count": 6,
+          "error_count": 96,
+          "weighted_mae": 1.763514580475814,
+          "unweighted_mae": 1.9298734319750601,
+          "lookup_weighted_mae": 1.851437113528797,
+          "mae_improvement_vs_lookup": 0.04748880337901651
+        },
+        "lateral_localizer": {
+          "target_count": 4,
+          "error_count": 64,
+          "weighted_mae": 0.4385578268318588,
+          "unweighted_mae": 0.471629060568106,
+          "lookup_weighted_mae": 0.5167600355189098,
+          "mae_improvement_vs_lookup": 0.15133176583309793
+        },
+        "energy_drag": {
+          "target_count": 2,
+          "error_count": 32,
+          "weighted_mae": 0.9547135452160443,
+          "unweighted_mae": 1.0383037646371076,
+          "lookup_weighted_mae": 1.45077588402132,
+          "mae_improvement_vs_lookup": 0.3419289941808722
+        }
+      }
+    },
+    "all": {
+      "row_count": 80,
+      "heads": {
+        "vertical_profile": {
+          "target_count": 6,
+          "error_count": 480,
+          "weighted_mae": 1.505628701363452,
+          "unweighted_mae": 1.5805425561733664,
+          "lookup_weighted_mae": 1.5320549505218095,
+          "mae_improvement_vs_lookup": 0.017248891202862437
+        },
+        "lateral_localizer": {
+          "target_count": 4,
+          "error_count": 320,
+          "weighted_mae": 0.33372848036927133,
+          "unweighted_mae": 0.34631022669509337,
+          "lookup_weighted_mae": 0.3896776352109968,
+          "mae_improvement_vs_lookup": 0.14357804961383258
+        },
+        "energy_drag": {
+          "target_count": 2,
+          "error_count": 160,
+          "weighted_mae": 0.698424922600204,
+          "unweighted_mae": 0.7090640551586505,
+          "lookup_weighted_mae": 1.142079351196347,
+          "mae_improvement_vs_lookup": 0.3884619997125486
+        }
+      }
+    }
+  },
+  "notes": [
+    "This is an actor-head contract/readiness report, not PPO training.",
+    "The heads partition the advisory PID correction targets into vertical, lateral, and energy/drag groups.",
+    "ready_for_supervised_pidnn_actor additionally expects at least 20 held-out test rows; the head contract can be valid before the dataset gate is complete."
+  ]
+}

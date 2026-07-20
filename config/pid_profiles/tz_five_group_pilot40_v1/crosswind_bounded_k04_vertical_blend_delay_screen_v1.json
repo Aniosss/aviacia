@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only ILS handoff screen for the measured bounded_k_04 midpoint trace in the fixed 10-kt left-crosswind scenario.",
+  "base_profile": "bounded_k_04_vertical_blend_delay",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": true,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "bounded_k_04_vertical_blend_delay",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/crosswind_adaptive_k_screen_v1/configs/bounded_k_04_vertical_ils_midpoint.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Relative to the recorded 1.40 midpoint configuration, this changes only geometric_profile_ils_final_blend_full_distance_m from 1500 m to 400 m. It preserves the 1.40 ILS-error gain, all lateral, speed, energy, flare, touchdown, fault, and acceptance settings.",
+      "overrides": {
+        "geometric_profile_ils_final_blend_full_distance_m": 400.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only command-surface ranking for a terminal reference schedule. This manifest must not be used for routing, label creation, or a live sweep without a separately reviewed diagnostic manifest.",
+  "base_profile": "frozen_baseline",
+  "profiles": [
+    {
+      "name": "frozen_baseline",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Exact immutable baseline control surface.",
+      "overrides": {}
+    },
+    {
+      "name": "geometry50_then_ils100",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Use 50 percent geometric VS target upstream, then smoothstep back to 100 percent cockpit ILS from 4.0 km to 1.5 km before the RA-100 ILS gate. PID gains, actuator limits, and flare are unchanged.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0
+      }
+    },
+    {
+      "name": "geometry50_gain040_then_ils100",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Same bounded reference handoff, with geometric profile VS gain increased from 0.025 to 0.040 per meter only for offline ranking. This is not a live-authorized gain change.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "geometric_profile_vs_gain": 0.04
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only severe stabilizer crosswind screen. It keeps the accepted vertical guard and continuous wind feed-forward, but removes the competing broad final-axis convergence controller. The remaining final-axis hold is allowed to add a bounded correction only when an already captured centerline begins diverging.",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true
+  },
+  "profiles": [
+    {
+      "name": "k02_single_axis_owner_near_centerline_antidrift",
+      "base_config": "config/pid_profiles/g011_stabilizer_high_sink_crosswind_single_owner_antidrift_screen_v1_base.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_stabilizer_crosswind_single_axis_owner_only",
+      "notes": "This is one isolated lateral-arbitration screen, not a PID-library candidate. The profile preserves the existing wind triangle and vertical guard, disables the competing final-axis-convergence owner and forced cross-track minimum, then enables only the existing divergence-gated anti-drift branch.",
+      "overrides": {
+        "final_axis_convergence_enabled": false,
+        "final_axis_hold_cross_track_convergence_enabled": false,
+        "final_axis_hold_near_centerline_enabled": true,
+        "final_axis_hold_near_centerline_max_lateral_m": 12.0,
+        "final_axis_hold_near_centerline_min_divergence_rate_mps": 0.15,
+        "final_axis_hold_near_centerline_max_correction_deg": 0.8,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.25,
+        "final_axis_hold_near_centerline_blend_weight": 0.25
+      }
+    }
+  ]
+}

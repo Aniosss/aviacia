@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "supersedes": "approach_closed_loop_pitch_energy_hold_local_vs_matched_probe_v7.json",
+  "purpose": "Diagnostic-only matched closed-loop APPROACH pitch-target v8. G155 proved that v7 retained strict stationarity through prehold, but its 2.0-second prehold exceeded the naturally stationary interval in a reproducibility run: dwell finished at 8.134 km and q crossed its fixed 0.15 deg/s limit at 8.050 km before release. v8 changes only prehold from 2.0 s to 1.0 s. It retains the same dwell, active-pulse duration, post-hold, pulse amplitudes, local-VS stationarity limits, source-level prehold guard, baseline PID, ILS, geometry, and safety gates. It cannot change the baseline, create Pilot40 labels, retune PID gains, or authorize neural control.",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false,
+    "requires_three_replicas_per_arm": true,
+    "requires_matched_negative_zero_positive_traces": true,
+    "requires_full_window_energy_hold_delivery_check": true,
+    "requires_stationary_trace_analysis": true,
+    "requires_offline_reduced_order_model_review": true,
+    "requires_independent_normal_approach_oscillation_screen": true,
+    "live_runs_allowed_only_after_dry_run_contract_check": true
+  },
+  "profiles": [
+    {
+      "name": "approach_closed_loop_pitch_energy_hold_local_vs_matched_negative_v8",
+      "base_config": "runs/g152_approach_local_vs_matched_v6_full_live_20260720/sweep/profile_configs/approach_closed_loop_pitch_energy_hold_local_vs_matched_negative_v6.json",
+      "diagnostic_only": true,
+      "notes": "Negative arm; only the diagnostic prehold is shortened to 1.0 s while the v7 source-level stationarity guard remains mandatory.",
+      "overrides": {
+        "system_id_pitch_pulse_hold_pre_s": 1.0
+      }
+    },
+    {
+      "name": "approach_closed_loop_pitch_energy_hold_local_vs_matched_positive_v8",
+      "base_config": "runs/g152_approach_local_vs_matched_v6_full_live_20260720/sweep/profile_configs/approach_closed_loop_pitch_energy_hold_local_vs_matched_positive_v6.json",
+      "diagnostic_only": true,
+      "notes": "Positive arm; only the diagnostic prehold is shortened to 1.0 s while the v7 source-level stationarity guard remains mandatory.",
+      "overrides": {
+        "system_id_pitch_pulse_hold_pre_s": 1.0
+      }
+    },
+    {
+      "name": "approach_closed_loop_pitch_energy_hold_local_vs_matched_zero_v8",
+      "base_config": "runs/g152_approach_local_vs_matched_v6_full_live_20260720/sweep/profile_configs/approach_closed_loop_pitch_energy_hold_local_vs_matched_zero_v6.json",
+      "diagnostic_only": true,
+      "notes": "Explicit zero-input control; only the diagnostic prehold is shortened to 1.0 s. It runs after the signed pair to preserve their time-local comparison.",
+      "overrides": {
+        "system_id_pitch_pulse_hold_pre_s": 1.0
+      }
+    }
+  ]
+}

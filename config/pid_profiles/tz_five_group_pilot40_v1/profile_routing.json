@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "kind": "tz_five_group_pilot40_compact_pid_routing",
+  "routing_policy": {
+    "classical_pid_is_live_controller": true,
+    "per_scenario_pid_forbidden": true,
+    "ils_guidance_only": true,
+    "ils_invalidity_excluded": true,
+    "gear_misconfig": "baseline_pid_plus_fail_closed_shield",
+    "nose_gear": "baseline_pid_plus_rollout_safety_only",
+    "reverse": "baseline_pid_plus_rollout_safety_only"
+  },
+  "routes": [
+    {
+      "id": "baseline",
+      "match": {
+        "fault_category": "nominal",
+        "profile_severity_band": "baseline"
+      },
+      "controller_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "profile_status": "frozen"
+    },
+    {
+      "id": "engine_mild",
+      "match": {
+        "fault_category": "engine",
+        "profile_severity_band": "mild"
+      },
+      "controller_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "profile_status": "frozen_pending_coverage_validation"
+    },
+    {
+      "id": "engine_severe",
+      "match": {
+        "fault_category": "engine",
+        "profile_severity_band": "severe"
+      },
+      "controller_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_severe_k04_smooth_guard.json",
+      "profile_status": "frozen_pending_coverage_validation"
+    },
+    {
+      "id": "stabilizer_all",
+      "match": {
+        "fault_category": "stabilizer",
+        "profile_severity_band": "all"
+      },
+      "controller_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "profile_status": "frozen_pending_coverage_validation"
+    },
+    {
+      "id": "gear_shield",
+      "match": {
+        "fault_category": "gear",
+        "profile_severity_band": "shield"
+      },
+      "controller_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "profile_status": "frozen"
+    },
+    {
+      "id": "nose_gear_rollout_safety",
+      "match": {
+        "fault_category": "nose_gear",
+        "profile_severity_band": "rollout_safety"
+      },
+      "controller_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "profile_status": "frozen"
+    },
+    {
+      "id": "reverse_rollout_safety",
+      "match": {
+        "fault_category": "reverse",
+        "profile_severity_band": "rollout_safety"
+      },
+      "controller_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "profile_status": "frozen"
+    }
+  ]
+}

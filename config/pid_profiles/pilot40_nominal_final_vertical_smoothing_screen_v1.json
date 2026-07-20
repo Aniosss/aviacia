@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only nominal wind-screen after a measured final-approach vertical oscillation. It is excluded from baseline promotion and supervised labels.",
+  "base_profile": "nominal_final_vertical_smoothing_screen",
+  "profiles": [
+    {
+      "name": "nominal_final_vertical_smoothing_screen",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Only final vertical feedback is softened: lower GS-to-VS gain, more pitch-rate damping, and bounded/slew-limited commands when within 7 km and within 20 m of the geometric path. Lateral, energy, spawn, and fault behavior remain frozen.",
+      "overrides": {
+        "glideslope_vs_gain": 0.75,
+        "pitch_rate_damping_gain": 0.32,
+        "glideslope_vs_gain_high_rate_start_mps": 4.0,
+        "glideslope_vs_gain_high_rate_full_mps": 7.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.55,
+        "final_pitch_relax_distance_m": 7000.0,
+        "final_pitch_relax_abs_error_m": 20.0,
+        "final_pitch_relax_min_cmd_deg": -1.4,
+        "final_pitch_relax_max_cmd_deg": 1.6,
+        "final_pitch_relax_max_rate_deg_s": 0.45
+      }
+    }
+  ]
+}

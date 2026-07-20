@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "purpose": "Live wind plus engine/stabilizer fault check without the known-bad frozen baseline profiles.",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_axis_soft",
+      "config": "runs/sweeps/neural_pid_v1_live_wind_engine_20260708_n02/profile_configs/pid_engine_stab_axis_soft.json"
+    },
+    {
+      "name": "pid_engine_stab_axis_moderate",
+      "config": "runs/sweeps/neural_pid_v1_live_wind_engine_20260708_n02/profile_configs/pid_engine_stab_axis_moderate.json"
+    },
+    {
+      "name": "pid_engine_stab_threshold_lift_soft_axis",
+      "config": "runs/sweeps/neural_pid_v1_live_wind_engine_20260708_n02/profile_configs/pid_engine_stab_threshold_lift_soft_axis.json"
+    }
+  ]
+}

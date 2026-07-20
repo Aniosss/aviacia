@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only ranking of bounded vertical-acceleration damping on the measured right-crosswind trajectory. No entry is eligible for live routing, labels, or promotion.",
+  "profiles": [
+    {
+      "name": "v15_reference",
+      "base_config": "config/pid_profiles/g011_library_v1/baseline_crosswind_crab_axis_probe_v3.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.92,
+        "geometric_profile_vs_gain": 0.01875,
+        "pitch_attitude_damping_gain": 0.22,
+        "pitch_rate_damping_gain": 0.42
+      }
+    },
+    {
+      "name": "v17_accel_damping_012",
+      "base_config": "config/pid_profiles/g011_library_v1/baseline_crosswind_crab_axis_probe_v3.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.92,
+        "geometric_profile_vs_gain": 0.01875,
+        "pitch_attitude_damping_gain": 0.22,
+        "pitch_rate_damping_gain": 0.42,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.12,
+        "vertical_accel_damping_max_abs_deg": 0.35
+      }
+    },
+    {
+      "name": "v17_accel_damping_024",
+      "base_config": "config/pid_profiles/g011_library_v1/baseline_crosswind_crab_axis_probe_v3.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.92,
+        "geometric_profile_vs_gain": 0.01875,
+        "pitch_attitude_damping_gain": 0.22,
+        "pitch_rate_damping_gain": 0.42,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.24,
+        "vertical_accel_damping_max_abs_deg": 0.5
+      }
+    },
+    {
+      "name": "v17_accel_damping_036",
+      "base_config": "config/pid_profiles/g011_library_v1/baseline_crosswind_crab_axis_probe_v3.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.92,
+        "geometric_profile_vs_gain": 0.01875,
+        "pitch_attitude_damping_gain": 0.22,
+        "pitch_rate_damping_gain": 0.42,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.36,
+        "vertical_accel_damping_max_abs_deg": 0.65
+      }
+    }
+  ]
+}

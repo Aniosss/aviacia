@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "purpose": "Train-only live screen of the single offline-ranked mean-descent/stiffness repair for nominal headwind final tracking. This is diagnostic evidence only and cannot promote a baseline, alter routing, or create a PID-K label.",
+  "base_profile": "baseline_headwind_final_vertical_damped",
+  "selection_contract": {
+    "diagnostic_only": true,
+    "training_only": true,
+    "coverage_only": false,
+    "pid_label_forbidden": true,
+    "requires_reference_agreement": true,
+    "requires_independent_coverage_validation": true,
+    "requires_three_replicas_before_promotion": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_headwind_final_bias_damped",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The ILS/geometry blend and smooth handoff remain unchanged. The only final vertical-law change from the frozen controller is a -0.95 deg mean pitch bias, 0.75 VS feedback gain, and 0.40 pitch-rate damping. All speed/energy, lateral guidance, faults, flare, rollout, and safety limits remain frozen.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "approach_pitch_base_deg": -0.95,
+        "glideslope_vs_gain": 0.75,
+        "pitch_rate_damping_gain": 0.4
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "purpose": "Narrow late cross-track convergence sweep for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029. The previous best candidate crossed the threshold with good RA, speed, and heading but still 18 m left of centerline, so these candidates preserve vertical settings and only tune final-course lateral convergence.",
+  "base_profile": "pid_weather0029_late_xte_convergence",
+  "profiles": [
+    {
+      "name": "pid_weather0029_late_xte_mild",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_110136_s009_n01/profile_configs_large_offset/pid_weather0029_coupled_earlylead_lift.json",
+      "notes": "Small late-axis gain increase: keep vertical/energy behavior, slightly stronger XTE and localizer pull, preserve smooth roll limits.",
+      "overrides": {
+        "final_course_hold_distance_m": 15500.0,
+        "final_course_hold_lateral_m": 560.0,
+        "final_course_hold_hdef_dots": 1.85,
+        "final_course_hold_heading_error_deg": 13.5,
+        "final_course_hold_lateral_gain_deg_per_m": 0.094,
+        "final_course_hold_heading_error_gain": 0.030,
+        "final_course_hold_localizer_gain_deg_per_dot": 1.58,
+        "final_course_hold_max_correction_deg": 8.4,
+        "final_course_hold_blend_weight": 0.88,
+        "final_course_hold_preserve_converging_geometry": true,
+        "large_offset_lateral_release_m": 24.0,
+        "large_offset_lateral_release_localizer_dots": 0.07,
+        "large_offset_lateral_roll_scale": 0.76,
+        "large_offset_lateral_overshoot_scale": 0.18,
+        "plugin.smooth_lateral_large_offset_release_lateral_m": 24.0,
+        "plugin.smooth_lateral_large_offset_release_localizer_dots": 0.07,
+        "plugin.smooth_lateral_large_offset_bank_scale": 0.76,
+        "plugin.smooth_lateral_large_offset_overshoot_scale": 0.18
+      }
+    },
+    {
+      "name": "pid_weather0029_late_xte_firm",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_110136_s009_n01/profile_configs_large_offset/pid_weather0029_coupled_earlylead_lift.json",
+      "notes": "Firmer final-course convergence for the observed -18 m threshold miss, with the same vertical guard and roll-rate envelope.",
+      "overrides": {
+        "final_course_hold_distance_m": 16500.0,
+        "final_course_hold_lateral_m": 620.0,
+        "final_course_hold_hdef_dots": 2.0,
+        "final_course_hold_heading_error_deg": 14.0,
+        "final_course_hold_lateral_gain_deg_per_m": 0.108,
+        "final_course_hold_heading_error_gain": 0.028,
+        "final_course_hold_localizer_gain_deg_per_dot": 1.80,
+        "final_course_hold_max_correction_deg": 9.2,
+        "final_course_hold_blend_weight": 0.92,
+        "final_course_hold_preserve_converging_geometry": true,
+        "large_offset_lateral_release_m": 22.0,
+        "large_offset_lateral_release_localizer_dots": 0.06,
+        "large_offset_lateral_roll_scale": 0.78,
+        "large_offset_lateral_overshoot_scale": 0.16,
+        "plugin.smooth_lateral_large_offset_release_lateral_m": 22.0,
+        "plugin.smooth_lateral_large_offset_release_localizer_dots": 0.06,
+        "plugin.smooth_lateral_large_offset_bank_scale": 0.78,
+        "plugin.smooth_lateral_large_offset_overshoot_scale": 0.16
+      }
+    },
+    {
+      "name": "pid_weather0029_late_xte_firm_hdgsoft",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_110136_s009_n01/profile_configs_large_offset/pid_weather0029_coupled_earlylead_lift.json",
+      "notes": "Same stronger centerline pull as firm, but less heading-error cancellation so small crab/track error does not cancel XTE correction near threshold.",
+      "overrides": {
+        "final_course_hold_distance_m": 16500.0,
+        "final_course_hold_lateral_m": 620.0,
+        "final_course_hold_hdef_dots": 2.0,
+        "final_course_hold_heading_error_deg": 14.0,
+        "final_course_hold_lateral_gain_deg_per_m": 0.112,
+        "final_course_hold_heading_error_gain": 0.020,
+        "final_course_hold_localizer_gain_deg_per_dot": 1.86,
+        "final_course_hold_max_correction_deg": 9.4,
+        "final_course_hold_blend_weight": 0.92,
+        "final_course_hold_preserve_converging_geometry": true,
+        "roll_heading_gain": 0.68,
+        "max_roll_command_rate_deg_s": 2.6,
+        "large_offset_lateral_release_m": 22.0,
+        "large_offset_lateral_release_localizer_dots": 0.06,
+        "large_offset_lateral_roll_scale": 0.76,
+        "large_offset_lateral_overshoot_scale": 0.16,
+        "plugin.smooth_lateral_large_offset_release_lateral_m": 22.0,
+        "plugin.smooth_lateral_large_offset_release_localizer_dots": 0.06,
+        "plugin.smooth_lateral_large_offset_bank_scale": 0.76,
+        "plugin.smooth_lateral_large_offset_overshoot_scale": 0.16
+      }
+    }
+  ]
+}

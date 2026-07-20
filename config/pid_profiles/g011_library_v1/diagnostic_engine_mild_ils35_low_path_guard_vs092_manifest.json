@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run live diagnostic of the lowest-command-surface candidate from the offline mild engine-asymmetry headwind replay. This does not alter the frozen PID library or create a training label.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.92
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_headwind_vertical_feedback_only",
+      "notes": "Offline replay of the observed headwind trajectory ranked glideslope_vs_gain=0.92 without vertical-acceleration damping as the smallest command surface: peak-to-peak 2.83 deg, four reversals, and 154 slew-limited ticks versus the prior 3.48 deg, five reversals, and 230 ticks. This live screen changes only the existing ILS/geometry arbitration and the bounded vertical-speed feedback gain. PID routing, lateral authority, speed/energy logic, flare, fault severity, rollout, and acceptance limits remain unchanged."
+    }
+  ]
+}

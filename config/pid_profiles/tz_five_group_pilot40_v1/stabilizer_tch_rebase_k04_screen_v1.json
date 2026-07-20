@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only rebase of the historical shared stabilizer K04 vector onto the current source-backed TCH/soft-flare baseline. It preserves current geometry, reference policy, flare, shield, and plugin runtime, then changes only the nine allow-listed adaptive PID/energy coordinates.",
+  "base_profile": "stabilizer_tch_rebase_k04",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "requires_strict_tz": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "stabilizer_bias"
+  },
+  "profiles": [
+    {
+      "name": "stabilizer_tch_rebase_k04",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "TCH/soft-flare calibration is held exactly as the accepted clean reference. The K04 vector is copied from the historical shared stabilizer candidate and rebased as absolute values against this frozen baseline; no direct actuator, limit, flare, rollout, fault, or per-scenario coordinate is changed.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "localizer_intercept_deg_per_dot": 4.632522143772909,
+        "geometric_lateral_max_correction_deg": 5.630611982701058,
+        "roll_heading_gain": 0.5034316258477474,
+        "glideslope_vs_error_gain_mps_per_dot": 1.1816903177364706,
+        "geometric_profile_vs_gain": 0.02156887054375054,
+        "glideslope_vs_gain": 1.3591418404621967,
+        "pid.speed.kp": 0.0234992744363219,
+        "pid.speed.ki": 0.0008517584437657524,
+        "max_airbrake_cmd_mm": 40.041615371531634
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only exact-frozen APPROACH VS-lead screen. It tests the existing one-sided predictor for accelerating sink, which can reduce a delayed nose-down response without reacting to deceleration or changing any frozen PID gain.",
+  "base_profile": "exact_frozen_vs_lead_025",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "exact_frozen_vs_lead_025",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The exact active frozen baseline plus the existing one-sided VS lead predictor. It predicts continuing sink for 0.25 s, is capped at 0.35 m/s, and produces no correction during vertical-speed recovery. No PID gain, reference, energy, lateral, shield, fault, or routing coordinate changes.",
+      "overrides": {
+        "approach_vs_lead_enabled": true,
+        "approach_vs_lead_time_s": 0.25,
+        "approach_vs_lead_max_correction_mps": 0.35
+      }
+    }
+  ]
+}

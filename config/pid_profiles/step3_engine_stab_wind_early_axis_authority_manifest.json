@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused early-axis authority repair for xppython_06r_quality_v1_combined_approach_faults_0002 after the lateral-restore diagnostic. The latest candidates reached the 5.6-6.5 km midcourse gate almost runway-aligned but still 55-76 m off-axis. Keep the best final-window vertical behavior and move the lateral repair earlier with bounded roll authority.",
+  "base_profile": "pid_engine_stab_wind_finalwin_headingtrim_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_wind_early_axis_authority_firm_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_final_window_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_finalwin_headingtrim_20260709.json",
+      "notes": "Firm candidate: increase final-axis intercept before the midcourse gate and allow a little more roll/yoke authority while keeping rate limits conservative.",
+      "overrides": {
+        "roll_heading_gain": 0.82,
+        "max_roll_command_deg": 17.0,
+        "max_roll_command_rate_deg_s": 3.2,
+        "final_axis_hold_cross_track_max_distance_m": 9000.0,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.0,
+        "final_axis_hold_cross_track_min_intercept_deg": 8.0,
+        "final_axis_hold_cross_track_max_intercept_deg": 12.5,
+        "final_axis_hold_cross_track_blend_weight": 0.95,
+        "final_axis_hold_cross_track_heading_damping_scale": 1.0,
+        "final_axis_hold_parallel_crab_max_distance_m": 10400.0,
+        "final_axis_hold_parallel_crab_min_closure_rate_mps": 1.2,
+        "final_axis_hold_parallel_crab_min_intercept_deg": 9.5,
+        "final_axis_hold_parallel_crab_max_intercept_deg": 14.5,
+        "final_axis_hold_parallel_crab_lateral_gain_deg_per_m": 0.095,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.45,
+        "final_axis_convergence_closure_boost_deg": 4.2,
+        "final_axis_convergence_closure_boost_near_deg": 4.6,
+        "plugin.max_yoke_roll_ratio": 0.68
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_early_axis_authority_rollsafe_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_final_window_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_finalwin_headingtrim_20260709.json",
+      "notes": "Roll-safe candidate: same earlier centerline acquisition, but lower roll authority and lower intercept floor to reduce oscillation risk.",
+      "overrides": {
+        "roll_heading_gain": 0.78,
+        "max_roll_command_deg": 16.3,
+        "max_roll_command_rate_deg_s": 3.0,
+        "final_axis_hold_cross_track_max_distance_m": 8800.0,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.0,
+        "final_axis_hold_cross_track_min_intercept_deg": 7.0,
+        "final_axis_hold_cross_track_max_intercept_deg": 11.2,
+        "final_axis_hold_cross_track_blend_weight": 0.92,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.9,
+        "final_axis_hold_parallel_crab_max_distance_m": 10000.0,
+        "final_axis_hold_parallel_crab_min_closure_rate_mps": 1.4,
+        "final_axis_hold_parallel_crab_min_intercept_deg": 8.7,
+        "final_axis_hold_parallel_crab_max_intercept_deg": 13.2,
+        "final_axis_hold_parallel_crab_lateral_gain_deg_per_m": 0.085,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.3,
+        "final_axis_convergence_closure_boost_deg": 3.8,
+        "final_axis_convergence_closure_boost_near_deg": 4.2,
+        "plugin.max_yoke_roll_ratio": 0.66
+      }
+    }
+  ]
+}

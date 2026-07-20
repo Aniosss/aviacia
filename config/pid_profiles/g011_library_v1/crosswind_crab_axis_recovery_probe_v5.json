@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only v5 continuation of the measured v4 crosswind axis profile. It preserves all PID and lateral-guidance settings and allows the existing unstable-approach shield to tolerate a transient heading excursion only while cross-track error is demonstrably closing before the final 4 km.",
+  "base_profile": "baseline_crosswind_crab_axis_recovery_probe_v5",
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "baseline_crosswind_crab_axis_recovery_probe_v5",
+      "base_config": "config/pid_profiles/g011_library_v1/baseline_crosswind_crab_axis_probe_v3.json",
+      "diagnostic_only": true,
+      "notes": "Only the v4 capture handoff and the existing converging-lateral-recovery shield gate are enabled. No PID K, lateral gains, speed, flare, actuator, brake, or rollout settings change.",
+      "overrides": {
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "unstable_approach_allow_converging_lateral_recovery": true,
+        "unstable_approach_recovery_min_distance_m": 4000.0,
+        "unstable_approach_recovery_max_lateral_m": 35.0,
+        "unstable_approach_recovery_min_closure_rate_mps": 0.8
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "One development-only continuation of the safe G063 near-final GS authority screen. It adds only the existing bounded final VS residual integral so a persistent shallow-sink residual can be corrected without increasing the inner pitch/VS proportional gain.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": true,
+    "allowed_change_family": "final_ils_gs_to_vs_gain_plus_bounded_vs_integral_only",
+    "reference_agreement_required": true
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_near_gs_integral",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "notes": "G063 was safe but retained a shallow-sink raw GS residual. The integral is active only from 3 km to 100 m, clamps accumulated VS error to 10 m*s, and can add at most 0.12 degrees of pitch command. All frozen command, pitch, sink, speed, geometry, and safety limits remain unchanged.",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "overrides": {
+        "glideslope_vs_error_gain_near_mps_per_dot": 1.7,
+        "approach_vs_integral_enabled": true,
+        "approach_vs_integral_start_distance_m": 3000.0,
+        "approach_vs_integral_stop_distance_m": 100.0,
+        "approach_vs_integral_gain_deg_per_m": 0.015,
+        "approach_vs_integral_limit_m": 10.0,
+        "approach_vs_integral_max_abs_pitch_deg": 0.12,
+        "approach_vs_integral_deadband_mps": 0.1
+      }
+    }
+  ]
+}

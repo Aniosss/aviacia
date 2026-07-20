@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "purpose": "Follow-up to step3_gearloc_early_vs_repair: previous sweep reduced early sink but crossed UUEE 06R threshold too high. This grid lowers final geometric path while preserving the lateral baseline.",
+  "base_profile": "pid_gearloc_final_lower_mild",
+  "profiles": [
+    {
+      "name": "pid_gearloc_final_lower_mild",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Moderate final-path lowering relative to balanced repair; allows limited descent through final guard.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -55.0,
+        "geometric_profile_vs_gain": 0.054,
+        "geometric_profile_vs_correction_limit_mps": 7.2,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": -0.15,
+        "max_glideslope_descent_mps": 7.0,
+        "max_glideslope_climb_mps": 0.8,
+        "glideslope_vs_gain": 2.25,
+        "max_pitch_command_rate_deg_s": 2.0,
+        "pitch_attitude_damping_gain": 0.064,
+        "pitch_rate_damping_gain": 0.094
+      }
+    },
+    {
+      "name": "pid_gearloc_final_lower_balanced",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Stronger final-path lowering for the observed +50 m high threshold crossing, while retaining conservative VS limits.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -62.0,
+        "geometric_profile_vs_gain": 0.056,
+        "geometric_profile_vs_correction_limit_mps": 7.4,
+        "final_below_profile_guard_error_m": 20.0,
+        "final_below_profile_min_vs_mps": -0.25,
+        "max_glideslope_descent_mps": 7.2,
+        "max_glideslope_climb_mps": 0.75,
+        "glideslope_vs_gain": 2.3,
+        "max_pitch_command_rate_deg_s": 2.05,
+        "pitch_attitude_damping_gain": 0.064,
+        "pitch_rate_damping_gain": 0.094
+      }
+    },
+    {
+      "name": "pid_gearloc_final_lower_strong",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Aggressive threshold-height correction. Included to bracket the solution; expected to risk early VS warnings.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -70.0,
+        "geometric_profile_vs_gain": 0.058,
+        "geometric_profile_vs_correction_limit_mps": 7.8,
+        "final_below_profile_guard_error_m": 22.0,
+        "final_below_profile_min_vs_mps": -0.35,
+        "max_glideslope_descent_mps": 7.5,
+        "max_glideslope_climb_mps": 0.7,
+        "glideslope_vs_gain": 2.35,
+        "max_pitch_command_rate_deg_s": 2.1,
+        "pitch_attitude_damping_gain": 0.064,
+        "pitch_rate_damping_gain": 0.094
+      }
+    }
+  ]
+}

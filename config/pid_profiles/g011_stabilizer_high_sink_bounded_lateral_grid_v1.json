@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "purpose": "Small staged screen of pre-existing bounded K01/K02 lateral settings on the reproducible severe stabilizer-bias crosswind training condition. Both candidates carry the already tested high-sink vertical schedule; no scenario-specific profile may be promoted from this screen.",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true
+  },
+  "profiles": [
+    {
+      "name": "k01_high_sink_strong_axis",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_stabilizer_bounded_lateral_grid_only",
+      "notes": "Tests the existing K01 localizer interception surface with the same bounded high-sink vertical schedule and strong final-axis cap used in the prior severe-crosswind screen.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "max_pitch_command_rate_deg_s": 0.55,
+        "final_axis_convergence_distance_m": 15000.0,
+        "final_axis_convergence_max_lateral_m": 250.0,
+        "final_axis_convergence_heading_error_deg": 8.0,
+        "final_axis_convergence_gain_deg_per_m": 0.05,
+        "final_axis_convergence_max_correction_deg": 7.0,
+        "final_axis_convergence_blend_weight": 0.72,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 12.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 8.0,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.7,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.3,
+        "final_axis_convergence_closure_boost_deg": 0.35,
+        "final_axis_convergence_closure_boost_near_deg": 0.5
+      }
+    },
+    {
+      "name": "k02_high_sink_strong_axis",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_02.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_stabilizer_bounded_lateral_grid_only",
+      "notes": "Tests the existing K02 localizer and geometric-lateral interception surface under the same bounded vertical and final-axis schedule as K01.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "max_pitch_command_rate_deg_s": 0.55,
+        "final_axis_convergence_distance_m": 15000.0,
+        "final_axis_convergence_max_lateral_m": 250.0,
+        "final_axis_convergence_heading_error_deg": 8.0,
+        "final_axis_convergence_gain_deg_per_m": 0.05,
+        "final_axis_convergence_max_correction_deg": 7.0,
+        "final_axis_convergence_blend_weight": 0.72,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 12.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 8.0,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.7,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.3,
+        "final_axis_convergence_closure_boost_deg": 0.35,
+        "final_axis_convergence_closure_boost_near_deg": 0.5
+      }
+    }
+  ]
+}

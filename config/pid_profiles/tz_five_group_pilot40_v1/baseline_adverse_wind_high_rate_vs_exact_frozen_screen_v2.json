@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only aligned-headwind screen. Its parent is the exact active frozen baseline; only the bounded outer-VS high-rate schedule is changed.",
+  "base_profile": "exact_frozen_high_rate_vs_065",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "exact_frozen_high_rate_vs_065",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The exact active frozen baseline plus a smooth schedule on APPROACH outer VS feedback only. At |VS| <= 3.6 m/s it is byte-for-byte parent behavior; it scales only this feedback to 65% by 5.0 m/s and restores full parent feedback when the geometric path reports at least 10 m below path.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 3.6,
+        "glideslope_vs_gain_high_rate_full_mps": 5.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.65,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0
+      }
+    }
+  ]
+}

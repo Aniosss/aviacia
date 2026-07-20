@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "purpose": "Mixed Step 3 candidate bank for large-lateral-offset holdout scenarios with combined faults. It combines the engine-asymmetry lateral winner with stabilizer-bias coupled profiles so holdout sweeps test generalization without using a nominal-only bank.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen v2 baseline reference."
+    },
+    {
+      "name": "pid_v3_balanced_vertical",
+      "config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "General v3 vertical reference candidate."
+    },
+    {
+      "name": "pid_engine_v2_lateral_v3_vertical",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Engine-asymmetry large-lateral winner from scenario 0014; included as the main lateral-capture candidate.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -32.0,
+        "geometric_profile_vs_gain": 0.055,
+        "geometric_profile_vs_correction_limit_mps": 7.5,
+        "final_below_profile_guard_error_m": 20.0,
+        "final_below_profile_min_vs_mps": 0.0,
+        "max_glideslope_descent_mps": 6.9,
+        "max_glideslope_climb_mps": 0.8,
+        "glideslope_vs_gain": 2.25,
+        "max_pitch_command_rate_deg_s": 2.2,
+        "localizer_intercept_deg_per_dot": 7.5,
+        "max_intercept_angle_deg": 20.0,
+        "roll_heading_gain": 0.56,
+        "max_roll_command_deg": 13.5,
+        "max_roll_command_rate_deg_s": 2.7,
+        "plugin.max_yoke_roll_ratio": 0.52,
+        "pid.localizer.kp": 5.0,
+        "pid.localizer.kd": 0.45,
+        "pid.localizer.output_min": -11.5,
+        "pid.localizer.output_max": 11.5
+      }
+    },
+    {
+      "name": "pid_engine_v3_lower_moderate_loc",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Moderate coupled engine-asymmetry lateral/vertical repair; useful diagnostic if v2-lateral vertical behavior is too aggressive.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -34.0,
+        "geometric_profile_vs_gain": 0.057,
+        "geometric_profile_vs_correction_limit_mps": 8.0,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": -0.1,
+        "max_glideslope_descent_mps": 7.1,
+        "max_glideslope_climb_mps": 0.7,
+        "glideslope_vs_gain": 2.3,
+        "localizer_intercept_deg_per_dot": 7.5,
+        "max_intercept_angle_deg": 20.0,
+        "roll_heading_gain": 0.56,
+        "max_roll_command_deg": 13.5,
+        "max_roll_command_rate_deg_s": 2.7,
+        "plugin.max_yoke_roll_ratio": 0.52,
+        "pid.localizer.kp": 5.0,
+        "pid.localizer.kd": 0.45,
+        "pid.localizer.output_min": -11.5,
+        "pid.localizer.output_max": 11.5
+      }
+    },
+    {
+      "name": "pid_stab_coupled_energy_guard",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Stabilizer-bias coupled candidate with stronger energy protection.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_base_throttle": 0.18,
+        "altitude_priority_min_throttle": 0.3,
+        "low_ias_guard_mps": 64.0,
+        "low_ias_guard_min_throttle": 0.45,
+        "low_ias_guard_min_pitch_deg": 1.0,
+        "throttle_max": 0.9,
+        "max_pitch_command_rate_deg_s": 2.1,
+        "pitch_attitude_damping_gain": 0.095,
+        "pitch_rate_damping_gain": 0.145,
+        "max_glideslope_descent_mps": 6.8,
+        "max_glideslope_climb_mps": 1.1,
+        "glideslope_vs_gain": 2.3,
+        "geometric_profile_vs_gain": 0.056,
+        "geometric_profile_vs_correction_limit_mps": 7.2,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": 0.1,
+        "localizer_intercept_deg_per_dot": 7.2,
+        "max_intercept_angle_deg": 19.5,
+        "roll_heading_gain": 0.55,
+        "max_roll_command_deg": 13.0,
+        "max_roll_command_rate_deg_s": 2.6,
+        "plugin.max_yoke_roll_ratio": 0.5,
+        "pid.localizer.kp": 4.8,
+        "pid.localizer.kd": 0.44,
+        "pid.localizer.output_min": -11.0,
+        "pid.localizer.output_max": 11.0
+      }
+    },
+    {
+      "name": "pid_stab_coupled_vs_safe_loc",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Safer vertical-speed stabilizer-bias candidate with moderate localizer authority.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "max_pitch_command_rate_deg_s": 1.95,
+        "pitch_attitude_damping_gain": 0.095,
+        "pitch_rate_damping_gain": 0.15,
+        "max_glideslope_descent_mps": 6.5,
+        "max_glideslope_climb_mps": 1.0,
+        "glideslope_vs_gain": 2.2,
+        "geometric_profile_vs_gain": 0.054,
+        "geometric_profile_vs_correction_limit_mps": 6.8,
+        "final_below_profile_guard_error_m": 20.0,
+        "final_below_profile_min_vs_mps": 0.15,
+        "localizer_intercept_deg_per_dot": 7.5,
+        "max_intercept_angle_deg": 20.0,
+        "roll_heading_gain": 0.56,
+        "max_roll_command_deg": 13.5,
+        "max_roll_command_rate_deg_s": 2.65,
+        "plugin.max_yoke_roll_ratio": 0.52,
+        "pid.localizer.kp": 5.0,
+        "pid.localizer.kd": 0.45,
+        "pid.localizer.output_min": -11.5,
+        "pid.localizer.output_max": 11.5
+      }
+    }
+  ]
+}

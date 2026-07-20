@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "purpose": "Follow-up to the nofloat low-threshold live run. late_sink gave the best centerline clue after touchdown, while lowpath_soft gave the best score and calmer touchdown speed. These candidates keep late_sink final-axis behavior as the base and soften vertical/flare plus near-threshold heading response.",
+  "base_profile": "pid_engine_stab_nofloat_late_sink_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_axis_softvertical_headingdamp_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_nofloat_low_threshold_20260709_n01/profile_configs/pid_engine_stab_nofloat_late_sink_20260709.json",
+      "notes": "Primary repair: keep late_sink axis convergence, back off aggressive vertical sink, and damp near-threshold heading overshoot.",
+      "overrides": {
+        "threshold_crossing_height_m": 14.8,
+        "geometric_profile_altitude_bias_m": -24.0,
+        "max_glideslope_descent_mps": 6.15,
+        "max_glideslope_climb_mps": 0.55,
+        "glideslope_vs_gain": 1.88,
+        "max_pitch_command_rate_deg_s": 1.42,
+
+        "final_above_profile_guard_distance_m": 5600.0,
+        "final_above_profile_guard_error_m": 16.0,
+        "final_above_profile_target_vs_mps": -4.85,
+        "final_below_profile_guard_distance_m": 1200.0,
+        "final_below_profile_guard_error_m": 8.5,
+        "final_below_profile_min_vs_mps": -2.05,
+
+        "final_pitch_relax_distance_m": 640.0,
+        "final_pitch_relax_abs_error_m": 10.0,
+        "final_pitch_relax_min_cmd_deg": -2.80,
+        "final_pitch_relax_max_cmd_deg": 2.70,
+        "final_pitch_relax_max_rate_deg_s": 0.82,
+
+        "flare_radio_altitude_m": 23.0,
+        "flare_touchdown_radio_altitude_m": 2.8,
+        "flare_initial_vs_mps": -2.35,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 0.72,
+        "flare_pitch_base_deg": 0.70,
+        "flare_max_pitch_command_deg": 3.20,
+        "flare_max_distance_to_threshold_m": 280.0,
+
+        "final_course_hold_heading_error_gain": 0.18,
+        "final_course_hold_near_heading_error_gain": 0.20,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 0.48,
+        "final_course_hold_near_max_correction_deg": 1.90,
+        "final_course_hold_near_blend_weight": 0.42,
+        "final_axis_convergence_min_lateral_m": 6.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.045,
+        "final_axis_convergence_near_max_correction_deg": 2.40,
+        "final_axis_convergence_near_blend_weight": 0.42,
+        "final_axis_convergence_heading_gate_override_distance_m": 3600.0,
+
+        "speedbrake_trigger_mps": 4.4,
+        "speedbrake_full_mps": 14.4,
+        "max_airbrake_cmd_mm": 47.0
+      }
+    },
+    {
+      "name": "pid_engine_stab_axis_no_bias_ils_probe_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_nofloat_low_threshold_20260709_n01/profile_configs/pid_engine_stab_nofloat_late_sink_20260709.json",
+      "notes": "Diagnostic profile: remove intentional geometric altitude bias to check cockpit ILS/geometry agreement under the same wind and faults. Not expected to be best touchdown behavior.",
+      "overrides": {
+        "threshold_crossing_height_m": 15.2,
+        "geometric_profile_altitude_bias_m": 0.0,
+        "max_glideslope_descent_mps": 5.55,
+        "max_glideslope_climb_mps": 0.45,
+        "glideslope_vs_gain": 1.65,
+        "max_pitch_command_rate_deg_s": 1.25,
+
+        "final_above_profile_guard_distance_m": 4200.0,
+        "final_above_profile_guard_error_m": 24.0,
+        "final_above_profile_target_vs_mps": -4.25,
+        "final_below_profile_guard_distance_m": 1600.0,
+        "final_below_profile_guard_error_m": 10.0,
+        "final_below_profile_min_vs_mps": -1.70,
+
+        "final_pitch_relax_distance_m": 780.0,
+        "final_pitch_relax_abs_error_m": 14.0,
+        "final_pitch_relax_min_cmd_deg": -2.20,
+        "final_pitch_relax_max_cmd_deg": 2.90,
+        "final_pitch_relax_max_rate_deg_s": 0.70,
+
+        "flare_radio_altitude_m": 24.0,
+        "flare_touchdown_radio_altitude_m": 2.9,
+        "flare_initial_vs_mps": -2.10,
+        "flare_touchdown_vs_mps": -0.50,
+        "flare_vs_gain": 0.65,
+        "flare_pitch_base_deg": 0.85,
+        "flare_max_pitch_command_deg": 3.35,
+        "flare_max_distance_to_threshold_m": 320.0,
+
+        "final_course_hold_heading_error_gain": 0.16,
+        "final_course_hold_near_heading_error_gain": 0.18,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 0.44,
+        "final_course_hold_near_max_correction_deg": 1.80,
+        "final_course_hold_near_blend_weight": 0.40,
+        "final_axis_convergence_min_lateral_m": 6.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.042,
+        "final_axis_convergence_near_max_correction_deg": 2.20,
+        "final_axis_convergence_near_blend_weight": 0.40,
+        "final_axis_convergence_heading_gate_override_distance_m": 3400.0,
+
+        "speedbrake_trigger_mps": 4.8,
+        "speedbrake_full_mps": 15.0,
+        "max_airbrake_cmd_mm": 46.0
+      }
+    },
+    {
+      "name": "pid_engine_stab_axis_centerline_priority_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_nofloat_low_threshold_20260709_n01/profile_configs/pid_engine_stab_nofloat_late_sink_20260709.json",
+      "notes": "Centerline-priority variant: keep a small altitude bias, allow final-axis convergence closer to centerline, and reduce heading/lateral overshoot near threshold.",
+      "overrides": {
+        "threshold_crossing_height_m": 14.6,
+        "geometric_profile_altitude_bias_m": -18.0,
+        "max_glideslope_descent_mps": 6.05,
+        "max_glideslope_climb_mps": 0.50,
+        "glideslope_vs_gain": 1.82,
+        "max_pitch_command_rate_deg_s": 1.36,
+
+        "final_above_profile_guard_distance_m": 5200.0,
+        "final_above_profile_guard_error_m": 18.0,
+        "final_above_profile_target_vs_mps": -4.70,
+        "final_below_profile_guard_distance_m": 1300.0,
+        "final_below_profile_guard_error_m": 9.0,
+        "final_below_profile_min_vs_mps": -1.95,
+
+        "final_pitch_relax_distance_m": 700.0,
+        "final_pitch_relax_abs_error_m": 11.0,
+        "final_pitch_relax_min_cmd_deg": -2.60,
+        "final_pitch_relax_max_cmd_deg": 2.80,
+        "final_pitch_relax_max_rate_deg_s": 0.78,
+
+        "flare_radio_altitude_m": 22.0,
+        "flare_touchdown_radio_altitude_m": 2.8,
+        "flare_initial_vs_mps": -2.25,
+        "flare_touchdown_vs_mps": -0.52,
+        "flare_vs_gain": 0.68,
+        "flare_pitch_base_deg": 0.78,
+        "flare_max_pitch_command_deg": 3.25,
+        "flare_max_distance_to_threshold_m": 300.0,
+
+        "final_course_hold_heading_error_gain": 0.17,
+        "final_course_hold_near_heading_error_gain": 0.19,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 0.46,
+        "final_course_hold_near_max_correction_deg": 1.85,
+        "final_course_hold_near_blend_weight": 0.41,
+        "final_axis_convergence_min_lateral_m": 4.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.050,
+        "final_axis_convergence_near_max_correction_deg": 2.55,
+        "final_axis_convergence_near_blend_weight": 0.45,
+        "final_axis_convergence_heading_gate_override_distance_m": 3800.0,
+
+        "speedbrake_trigger_mps": 4.5,
+        "speedbrake_full_mps": 14.6,
+        "max_airbrake_cmd_mm": 47.0
+      }
+    }
+  ]
+}

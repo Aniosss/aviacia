@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "g011_frozen_heldout_non_admission",
+  "scenario_name": "tz_three_group_pilot40_v12_exhausted_holdout_replacements_test_replacement_0000",
+  "scenario_set": "config/scenario_sets/tz_three_group_pilot40_v12_exhausted_holdout_replacements",
+  "dataset_split": "test",
+  "fault_group": "stabilizer",
+  "faults": {
+    "enabled": ["stabilizer_bias"],
+    "stabilizer_bias_deg": -0.8375,
+    "pitch_effectiveness": 0.865
+  },
+  "profile": "stabilizer_bias_all_bounded_k_04",
+  "evaluation_contract": {
+    "frozen_heldout": true,
+    "replicates_requested": 3,
+    "screening_replicates": 0,
+    "strict_tz_required": true,
+    "post_spawn_max_lateral_offset_error_m": 100,
+    "optimization_or_training_allowed": false
+  },
+  "result": {
+    "verdict": "one_replica_lateral_capture_screen_rejection",
+    "replicas": [
+      {
+        "replica_index": 1,
+        "duration_s": 265.3707,
+        "collect_stage": "unsafe_abort",
+        "unsafe_reason": "controller_abort:unstable_lateral_deviation+heading_error",
+        "distance_to_threshold_m": 5616.8,
+        "lateral_deviation_m": 109.6,
+        "heading_error_deg": -3.5,
+        "glideslope_dots": -0.502,
+        "ias_kt": 148.51,
+        "vertical_speed_mps": -4.3
+      }
+    ],
+    "violations": ["late_lateral_capture", "parallel_final_offset"],
+    "second_or_third_replica_launched": false,
+    "reason": "The first frozen holdout replica reached the controller lateral/heading abort gate. The strict runner stopped because three accepted replicas were no longer reachable; further replicas could not create an admissible PID label."
+  },
+  "evidence": {
+    "strict_contract": "runs/g011_v12_test_stabilizer_low_full3_live_20260719/strict_sweep_contract.json",
+    "profile_results": "runs/g011_v12_test_stabilizer_low_full3_live_20260719/sweep/profile_results.json",
+    "profile_results_sha256": "131ba86233528e11f02da8f55f57cd290073ff26087fbe0517b19565bc6ccd75"
+  },
+  "runtime_integrity": {
+    "runtime_profile_applied": true,
+    "runtime_profile_restored": true,
+    "reload_after_restore_returncode": 0,
+    "xplane_restarted": false
+  },
+  "provenance": {
+    "excluded_from_pid_k_regression": true,
+    "excluded_from_profile_selection": true,
+    "excluded_from_pilot_measured_outcome_count": true,
+    "replacement_required": true
+  }
+}

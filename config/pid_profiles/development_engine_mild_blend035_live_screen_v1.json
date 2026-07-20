@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "purpose": "One development-only early-final vertical-reference screen after G074 showed a persistent high-path residual before the ILS-only terminal window. It changes only the upstream ILS/geometry blend from 0.50 to 0.35; PID, energy, flare, lateral, fault, and safety terms remain frozen.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": true,
+    "allowed_change_family": "upstream_vertical_reference_blend_only",
+    "reference_agreement_required": true
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_upstream_ils_blend_035",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "notes": "G074 telemetry showed the 6.5 km geometry target at -4.51 m/s and the ILS target at -4.07 m/s. The frozen 0.50 blend commanded -4.29 m/s, leaving a 9-11 m high-path residual by RA100. This bounded 0.35 blend adds earlier geometry authority while preserving the frozen ILS-only final blend, PID gains, speed/energy law, and all safety gates.",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35
+      }
+    }
+  ]
+}

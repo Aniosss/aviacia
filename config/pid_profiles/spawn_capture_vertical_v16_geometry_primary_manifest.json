@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "Repair the V14/V15 vertical-reference conflict. The frozen strict profile used a pure ILS vertical-speed target even when the independently computed 3-degree threshold geometry diverged by tens of metres. This candidate keeps the V15 damping and V14 lateral capture but uses geometric path tracking as the primary vertical reference with a bounded 15 percent ILS contribution.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "tunable_bounds": {
+    "geometric_profile_ils_blend": [0.10, 0.20]
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_vertical_v16_geometry_primary",
+      "base_config": "runs/sweeps/tz_v15_vertical_damped_dryrun_20260710/profile_configs/spawn_capture_vertical_v15_damped.json",
+      "notes": "At 16 km V15 logged gerr=-30 to -36 m while the ILS-shaped vertical correction was zero. With no geometric term in the target, the controller had no deterministic way to remove that physical-path error before the unchanged unstable-approach gate. This candidate limits cockpit ILS contribution to 15 percent and retains the existing geometric 3-degree path, damping, energy limits, and all abort thresholds.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.15
+      }
+    }
+  ]
+}

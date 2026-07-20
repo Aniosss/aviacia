@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only extended early-window screen for the bounded vertical-speed integral correction in the fixed reduced 8-kt left-crosswind scenario.",
+  "base_profile": "reduced_crosswind_vs_integral_early_window_v5",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "reduced_crosswind_vs_integral_early_window_v5",
+      "base_config": "runs/reduced_crosswind_revalidation_live_20260717/sweep/profile_configs/calibrated_headwind_120_reduced_crosswind.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "v4 moved the same bounded correction from 3.0 to 4.5 km and safely improved RA100 raw GS +0.667 to +0.562 dot and RA30 +2.024 to +1.417 dot, but missed the 0.5-dot pre-flare gate. Retain all v4 limits, gain, deadband, stop distance, and non-vertical controls; move only the start boundary by another 1.5 km to 6.0 km. This remains a single-variable diagnostic and cannot yield a label without strict three-replica acceptance and reference agreement.",
+      "overrides": {
+        "approach_vs_integral_enabled": true,
+        "approach_vs_integral_start_distance_m": 6000.0,
+        "approach_vs_integral_stop_distance_m": 100.0,
+        "approach_vs_integral_gain_deg_per_m": 0.025,
+        "approach_vs_integral_limit_m": 18.0,
+        "approach_vs_integral_max_abs_pitch_deg": 0.45,
+        "approach_vs_integral_deadband_mps": 0.08
+      }
+    }
+  ]
+}

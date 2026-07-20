@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only live screen for the common adverse-wind vertical hunting signature. It cannot promote routing, replace the frozen baseline, or emit a Pilot40 PID label.",
+  "base_profile": "baseline_adverse_wind_high_rate_vs_065",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_adverse_wind_high_rate_vs_065",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The exact frozen baseline plus a smooth high-rate schedule on the APPROACH outer VS feedback. No lateral, speed/energy, actuator, fault, ILS/reference, flare, rollout, shield, or command-rate settings are changed. Full frozen gain returns when the aircraft is at least 10 m below the geometric path.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 3.6,
+        "glideslope_vs_gain_high_rate_full_mps": 5.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.65,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0
+      }
+    }
+  ]
+}

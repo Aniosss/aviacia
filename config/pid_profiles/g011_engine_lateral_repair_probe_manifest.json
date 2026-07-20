@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only bounded final-axis convergence screen for engine-asymmetry. Not a PID label or frozen library profile.",
+  "base_profile": "bounded_k_02",
+  "profiles": [
+    {
+      "name": "bounded_k_02",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_02.json",
+      "notes": "Control candidate from the rejected engine train_0021 sweep."
+    },
+    {
+      "name": "engine_lateral_latch5",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_02.json",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 5.0,
+        "final_axis_convergence_latch_release_lateral_m": 16.0
+      },
+      "notes": "Hold normal convergence until the strict 5 m lateral gate is reached.",
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_lateral_latch5_near",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_02.json",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 5.0,
+        "final_axis_convergence_latch_release_lateral_m": 16.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.08,
+        "final_axis_convergence_near_max_correction_deg": 3.3,
+        "final_axis_convergence_near_blend_weight": 0.78
+      },
+      "notes": "Bounded stronger final convergence; must demonstrate no oscillation before any promotion.",
+      "diagnostic_only": true
+    }
+  ]
+}

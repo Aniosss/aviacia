@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused Step 3 PID candidate sweep for control-degradation approach scenarios on UUEE 06R. The bank explores bounded pitch/roll authority and gain increases for reduced control effectiveness while keeping the frozen v2 baseline unchanged.",
+  "base_profile": "pid_ctrl_v2_gated",
+  "profiles": [
+    {
+      "name": "pid_ctrl_v2_gated",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen v2 accepted baseline with flare/rollout distance gates.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_ctrl_v3_balanced_gated",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "General v3 vertical reference with live safety gates.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_ctrl_authority_soft",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Small pitch/roll authority increase for mild effectiveness loss.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "max_pitch_command_deg": 12.0,
+        "max_roll_command_deg": 13.5,
+        "max_pitch_command_rate_deg_s": 2.5,
+        "max_roll_command_rate_deg_s": 2.6,
+        "plugin.max_yoke_pitch_ratio": 0.88,
+        "plugin.max_yoke_roll_ratio": 0.52,
+        "pitch_attitude_damping_gain": 0.085,
+        "pitch_rate_damping_gain": 0.125,
+        "localizer_intercept_deg_per_dot": 7.0,
+        "max_intercept_angle_deg": 20.0,
+        "roll_heading_gain": 0.54,
+        "pid.localizer.kp": 4.7,
+        "pid.localizer.kd": 0.42,
+        "pid.localizer.output_min": -11.0,
+        "pid.localizer.output_max": 11.0
+      }
+    },
+    {
+      "name": "pid_ctrl_authority_firm",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Moderate authority increase for coupled pitch/roll degradation; still below aggressive roll limits.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "max_pitch_command_deg": 12.8,
+        "max_roll_command_deg": 14.5,
+        "max_pitch_command_rate_deg_s": 2.75,
+        "max_roll_command_rate_deg_s": 2.9,
+        "plugin.max_yoke_pitch_ratio": 0.95,
+        "plugin.max_yoke_roll_ratio": 0.58,
+        "pitch_attitude_damping_gain": 0.095,
+        "pitch_rate_damping_gain": 0.14,
+        "localizer_intercept_deg_per_dot": 7.8,
+        "max_intercept_angle_deg": 21.0,
+        "roll_heading_gain": 0.6,
+        "pid.localizer.kp": 5.4,
+        "pid.localizer.kd": 0.5,
+        "pid.localizer.output_min": -12.2,
+        "pid.localizer.output_max": 12.2
+      }
+    },
+    {
+      "name": "pid_ctrl_vertical_authority",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "V3 vertical reference with extra pitch authority for pitch-effectiveness loss.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "max_pitch_command_deg": 12.8,
+        "max_pitch_command_rate_deg_s": 2.65,
+        "plugin.max_yoke_pitch_ratio": 0.95,
+        "pitch_attitude_damping_gain": 0.095,
+        "pitch_rate_damping_gain": 0.145,
+        "max_glideslope_descent_mps": 6.8,
+        "max_glideslope_climb_mps": 1.2,
+        "glideslope_vs_gain": 2.25,
+        "geometric_profile_vs_gain": 0.055,
+        "geometric_profile_vs_correction_limit_mps": 7.2,
+        "final_below_profile_guard_error_m": 20.0,
+        "final_below_profile_min_vs_mps": 0.15
+      }
+    },
+    {
+      "name": "pid_ctrl_coupled_v3_firm",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Coupled V3 vertical plus firm lateral authority for pitch and roll effectiveness loss.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "max_pitch_command_deg": 12.8,
+        "max_roll_command_deg": 14.5,
+        "max_pitch_command_rate_deg_s": 2.65,
+        "max_roll_command_rate_deg_s": 2.85,
+        "plugin.max_yoke_pitch_ratio": 0.95,
+        "plugin.max_yoke_roll_ratio": 0.58,
+        "pitch_attitude_damping_gain": 0.095,
+        "pitch_rate_damping_gain": 0.145,
+        "max_glideslope_descent_mps": 6.8,
+        "max_glideslope_climb_mps": 1.15,
+        "glideslope_vs_gain": 2.25,
+        "geometric_profile_vs_gain": 0.055,
+        "geometric_profile_vs_correction_limit_mps": 7.2,
+        "final_below_profile_guard_error_m": 20.0,
+        "final_below_profile_min_vs_mps": 0.15,
+        "localizer_intercept_deg_per_dot": 7.8,
+        "max_intercept_angle_deg": 21.0,
+        "roll_heading_gain": 0.6,
+        "pid.localizer.kp": 5.4,
+        "pid.localizer.kd": 0.5,
+        "pid.localizer.output_min": -12.2,
+        "pid.localizer.output_max": 12.2
+      }
+    },
+    {
+      "name": "pid_ctrl_smooth_authority",
+      "base_config": "config/pid_profiles/pid_v2_energy_smooth.json",
+      "notes": "Smooth-energy profile with moderate authority increase to reduce oscillation under degraded controls.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "max_pitch_command_deg": 12.0,
+        "max_roll_command_deg": 13.5,
+        "max_pitch_command_rate_deg_s": 2.2,
+        "max_roll_command_rate_deg_s": 2.45,
+        "plugin.max_yoke_pitch_ratio": 0.88,
+        "plugin.max_yoke_roll_ratio": 0.52,
+        "pitch_attitude_damping_gain": 0.09,
+        "pitch_rate_damping_gain": 0.135,
+        "localizer_intercept_deg_per_dot": 7.0,
+        "max_intercept_angle_deg": 20.0,
+        "roll_heading_gain": 0.54,
+        "pid.localizer.kp": 4.7,
+        "pid.localizer.kd": 0.42,
+        "pid.localizer.output_min": -11.0,
+        "pid.localizer.output_max": 11.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only local pitch-response measurement for the paired 12 kt steady-headwind scenario. It measures a bounded nose-down response before terminal capture and cannot modify PID gains, selection, baseline state, routing, or labels.",
+  "base_profile": "calibrated_headwind_stationary_pitch_system_id_v1",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "calibrated_headwind_stationary_pitch_system_id_v1",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Relative to calibrated_headwind_vertical_damping, this changes only the system-identification pulse. It preserves source-derived TCH, reference handoff, gentle flare, gain 0.90, pitch-rate damping, and bounded vertical-acceleration damping. The sole excitation is a one-shot -0.3 deg pitch pulse inside the 7-9 km, quasi-stationary, safe-speed envelope while the normal base demand is held.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "glideslope_vs_gain": 0.9,
+        "pitch_rate_damping_gain": 0.32,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.2,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.5,
+        "system_id_pitch_pulse_enabled": true,
+        "system_id_pitch_pulse_amplitude_deg": -0.3,
+        "system_id_pitch_pulse_duration_s": 1.0,
+        "system_id_pitch_pulse_required_stable_s": 3.0,
+        "system_id_pitch_pulse_max_abs_vs_mps": 5.0,
+        "system_id_pitch_pulse_min_ias_mps": 67.0,
+        "system_id_pitch_pulse_max_ias_mps": 88.0,
+        "system_id_pitch_pulse_min_distance_m": 7000.0,
+        "system_id_pitch_pulse_max_distance_m": 9000.0,
+        "system_id_pitch_pulse_allow_approach": true,
+        "system_id_pitch_pulse_hold_base_demand_enabled": true,
+        "system_id_pitch_pulse_hold_pre_s": 0.5,
+        "system_id_pitch_pulse_hold_post_s": 0.75,
+        "system_id_pitch_pulse_max_abs_geometric_error_m": 20.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_rate_mps": 0.2,
+        "system_id_pitch_pulse_max_abs_base_command_tracking_error_deg": 0.1,
+        "system_id_pitch_pulse_require_quasi_stationary": true,
+        "system_id_pitch_pulse_max_abs_target_vs_error_mps": 0.35,
+        "system_id_pitch_pulse_max_abs_vs_accel_mps2": 0.2,
+        "system_id_pitch_pulse_max_abs_pitch_rate_deg_s": 0.15
+      }
+    }
+  ]
+}

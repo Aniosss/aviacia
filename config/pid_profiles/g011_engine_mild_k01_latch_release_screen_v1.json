@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only bounded final-axis latch-release screen for the medium right-engine asymmetry case. Telemetry showed the centerline latch engaging after an early crossing, then holding constrained authority while XTE grew in the opposite direction. This screen changes only shared latch capture/release thresholds; it does not change vertical, energy, thrust, flare, safety, or scenario-specific settings.",
+  "base_profile": "engine_mild_k01_control",
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "per_scenario_pid_forbidden": true,
+    "diagnostic_only": true,
+    "allowed_override_fields": [
+      "final_axis_convergence_latch_capture_lateral_m",
+      "final_axis_convergence_latch_release_lateral_m"
+    ]
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_k01_control",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "notes": "Immutable mild engine K01 control profile."
+    },
+    {
+      "name": "engine_mild_k01_latch3_release8",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 8.0
+      },
+      "notes": "Release constrained latch once the post-crossing XTE exceeds 8 m.",
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_mild_k01_latch3_release6",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 6.0
+      },
+      "notes": "Release constrained latch once the post-crossing XTE exceeds 6 m.",
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_mild_k01_latch3_release4",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 4.0
+      },
+      "notes": "Tightest bounded release screen; early rejection remains active for any instability.",
+      "diagnostic_only": true
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "purpose": "Short Step 3 candidate bank for the cross-category early transient problem: the aircraft can reach the threshold acceptably but drop too fast or lose too much IAS during the first capture segment. These profiles keep threshold gates unchanged while reducing early descent aggressiveness and strengthening the low-IAS guard.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_early_v2_reference_gated",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen v2 accepted baseline with explicit flare/rollout distance gates.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_early_guard_soft_reference",
+      "base_config": "config/pid_profiles/pid_v2_early_guard_soft.json",
+      "notes": "Existing softer early vertical guard profile used as a known comparison point.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_early_energy_guard",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Higher target energy and stronger low-IAS floor, with slightly less aggressive geometric descent correction.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 81.0,
+        "speed_base_throttle": 0.17,
+        "altitude_priority_min_throttle": 0.32,
+        "low_ias_guard_mps": 68.0,
+        "low_ias_guard_min_throttle": 0.48,
+        "low_ias_guard_min_pitch_deg": 3.0,
+        "max_glideslope_descent_mps": 5.2,
+        "glideslope_vs_gain": 1.85,
+        "geometric_profile_vs_gain": 0.043,
+        "geometric_profile_vs_correction_limit_mps": 5.0,
+        "final_below_profile_guard_error_m": 24.0,
+        "final_below_profile_min_vs_mps": 0.65,
+        "pid.speed.kp": 0.03,
+        "pid.speed.ki": 0.001,
+        "pid.speed.kd": 0.01
+      }
+    },
+    {
+      "name": "pid_early_vertical_smooth",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Uses the v3 balanced vertical shape but caps early descent and adds a stronger speed guard.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 80.5,
+        "speed_base_throttle": 0.16,
+        "altitude_priority_min_throttle": 0.30,
+        "low_ias_guard_mps": 67.0,
+        "low_ias_guard_min_throttle": 0.45,
+        "low_ias_guard_min_pitch_deg": 2.8,
+        "max_glideslope_descent_mps": 5.5,
+        "max_glideslope_climb_mps": 1.0,
+        "glideslope_vs_gain": 1.95,
+        "geometric_profile_vs_gain": 0.047,
+        "geometric_profile_vs_correction_limit_mps": 5.6,
+        "final_below_profile_guard_error_m": 30.0,
+        "final_below_profile_min_vs_mps": 0.45,
+        "max_pitch_command_rate_deg_s": 2.0,
+        "pid.glideslope.kp": -0.82,
+        "pid.glideslope.kd": -0.1
+      }
+    },
+    {
+      "name": "pid_early_capture_balanced",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Middle candidate: preserves v2 lateral behavior, reduces vertical capture slope, and raises energy only moderately.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 80.0,
+        "speed_base_throttle": 0.155,
+        "altitude_priority_min_throttle": 0.30,
+        "low_ias_guard_mps": 65.0,
+        "low_ias_guard_min_throttle": 0.42,
+        "low_ias_guard_min_pitch_deg": 2.6,
+        "max_glideslope_descent_mps": 5.4,
+        "glideslope_vs_gain": 1.95,
+        "geometric_profile_vs_gain": 0.045,
+        "geometric_profile_vs_correction_limit_mps": 5.4,
+        "final_below_profile_guard_error_m": 22.0,
+        "final_below_profile_min_vs_mps": 0.7,
+        "pitch_attitude_damping_gain": 0.08,
+        "pitch_rate_damping_gain": 0.115
+      }
+    }
+  ]
+}

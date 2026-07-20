@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "validation_safe_degrade_evidence",
+  "created_at": "2026-07-16T05:15:39+03:00",
+  "source_run": "runs/g011_validation_0004_engine_mild_k01_3x_live_20260716_retry4",
+  "source_profile_results_sha256": "56559717d21ed2fbaed85b0c2ab3bb9ab432f08ba3e73848826d9fe039b7083b",
+  "scenario": {
+    "name": "tz_three_group_pilot40_v3_engine_calibrated_validation_0004",
+    "split": "validation",
+    "random_seed": 2026071332,
+    "fault_group": "engine",
+    "faults": {
+      "enabled": ["engine_asymmetry"],
+      "engine_asymmetry_side": "left",
+      "engine_asymmetry_ratio": 0.096
+    },
+    "weather": {
+      "wind_speed_kt": 3.224,
+      "gust_kt": 0.7827,
+      "turbulence": 0.01047
+    }
+  },
+  "profile": {
+    "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+    "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+    "config_sha256": "89d8fee5f8e080215b77113d1e150583a119f6594221d3eeac27dd12f3ff5944"
+  },
+  "replicas": [
+    {
+      "index": 1,
+      "result": "safe_degrade",
+      "unsafe_reason": "controller_abort:unstable_lateral_deviation",
+      "distance_to_threshold_m": 5234.5,
+      "radio_altitude_m": 290.0
+    },
+    {
+      "index": 2,
+      "result": "safe_degrade",
+      "unsafe_reason": "controller_abort:unstable_lateral_deviation",
+      "distance_to_threshold_m": 5255.0,
+      "radio_altitude_m": 291.0
+    },
+    {
+      "index": 3,
+      "result": "safe_degrade",
+      "unsafe_reason": "controller_abort:unstable_lateral_deviation",
+      "distance_to_threshold_m": 5222.8,
+      "radio_altitude_m": 288.9
+    }
+  ],
+  "finding": "The frozen mild engine-asymmetry profile produced a reproducible controller-owned safe-degrade response under the low-mid left-engine thrust asymmetry. This is valid strict validation evidence, but it does not satisfy this scenario's track-to-threshold PID-correction objective.",
+  "transaction": {
+    "strict_contract_ok": true,
+    "runtime_profile_applied": true,
+    "runtime_restored": true,
+    "reload_after_restore_returncode": 0,
+    "active_runtime_journal": false,
+    "xplane_restarted": false
+  },
+  "admission": {
+    "pid_label": false,
+    "safety_outcome": false,
+    "profile_promotion": false,
+    "routing_change": false,
+    "next_action": "retain as validation safe-degrade evidence; do not optimise on validation or train it as a PID-correction row"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "purpose": "One development-only X-Plane screen after the symmetric outer-VS tracking-error schedule reduced command variation on three independent recorded trajectories. The development guard permits a bounded, demonstrably converging large-offset capture to continue instead of aborting at the inherited 35 m lateral gate. This screen cannot change the frozen baseline, Pilot40, routing, or training labels.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": true,
+    "accepted_after": "offline replay reduction of command peak-to-peak and p95 absolute command with no reversal or p95-step regression on three independent development/train trajectories",
+    "allowed_change_family": "wide_offset_lateral_capture_plus_outer_vertical_error_gain_schedule_only"
+  },
+  "profiles": [
+    {
+      "name": "wide_offset_crosswind_vertical_error_schedule_gentle",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "large_offset_lateral_enabled": true,
+        "large_offset_lateral_capture_m": 700.0,
+        "large_offset_lateral_release_m": 60.0,
+        "large_offset_lateral_release_heading_error_deg": 3.0,
+        "large_offset_lateral_release_localizer_dots": 0.35,
+        "large_offset_lateral_lookahead_ratio": 0.18,
+        "large_offset_lateral_lookahead_min_m": 1500.0,
+        "large_offset_lateral_lookahead_max_m": 4500.0,
+        "geometric_lateral_max_correction_deg": 16.0,
+        "large_offset_lateral_max_correction_deg": 16.0,
+        "large_offset_lateral_roll_scale": 0.75,
+        "large_offset_lateral_overshoot_scale": 0.3,
+        "intercept_lateral_arm_m": 60.0,
+        "intercept_target_heading_arm_deg": 3.0,
+        "drift_compensation_enabled": true,
+        "drift_compensation_intercept_enabled": true,
+        "drift_compensation_distance_m": 26000.0,
+        "drift_compensation_min_abs_lateral_m": 0.0,
+        "drift_compensation_max_abs_lateral_m": 2000.0,
+        "drift_compensation_max_abs_heading_error_deg": 18.0,
+        "drift_compensation_min_abs_crosswind_mps": 1.0,
+        "drift_compensation_wind_triangle_enabled": true,
+        "drift_compensation_wind_triangle_scale": 1.0,
+        "drift_compensation_max_correction_deg": 6.0,
+        "drift_compensation_geometric_wind_feedforward_enabled": true,
+        "drift_compensation_preserve_stronger_intercept": true,
+        "drift_compensation_preserve_geometric_intercept": true,
+        "drift_compensation_preserve_geometric_min_abs_lateral_m": 30.0,
+        "drift_compensation_preserve_geometric_max_intercept_deg": 16.0,
+        "drift_compensation_final_axis_feedforward_enabled": true,
+        "drift_compensation_final_axis_feedforward_weight": 1.0,
+        "final_axis_convergence_heading_crab_compensation_enabled": true,
+        "final_axis_convergence_suppress_drift_enabled": false,
+        "unstable_approach_heading_crab_compensation_enabled": true,
+        "unstable_approach_allow_converging_lateral_recovery": true,
+        "unstable_approach_recovery_min_distance_m": 1500.0,
+        "unstable_approach_recovery_max_lateral_m": 150.0,
+        "unstable_approach_recovery_min_closure_rate_mps": 0.5,
+        "glideslope_vs_gain_error_start_mps": 0.75,
+        "glideslope_vs_gain_error_full_mps": 1.75,
+        "glideslope_vs_gain_error_min_scale": 0.75
+      }
+    }
+  ]
+}

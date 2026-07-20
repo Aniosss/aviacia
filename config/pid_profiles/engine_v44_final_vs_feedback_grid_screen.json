@@ -1,0 +1,27 @@
+{
+  "description": "Diagnostic-only final vertical-speed feedback screen. It retains V43's measured 8.5 km handoff and 8 m lateral latch release while changing only the APPROACH glideslope VS feedback gain.",
+  "profiles": [
+    {
+      "name": "engine_v44_release8500_axis8_gs085",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_capture_release_distance_m": 8500.0,
+        "final_axis_convergence_latch_release_lateral_m": 8.0,
+        "glideslope_vs_gain": 0.85
+      },
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_v44_release8500_axis8_gs095",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_capture_release_distance_m": 8500.0,
+        "final_axis_convergence_latch_release_lateral_m": 8.0,
+        "glideslope_vs_gain": 0.95
+      },
+      "diagnostic_only": true
+    }
+  ]
+}

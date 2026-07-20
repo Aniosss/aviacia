@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "engine_asymmetry_pid_k_seed_selection",
+  "selected_profile": "bounded_k_02",
+  "profile_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_02.json",
+  "profile_config_sha256": "3261295bc8ffe785745c662dfb2779222b230d082ceef96f530cf91af75becdc",
+  "selection_scope": {
+    "fault_group": "engine",
+    "fault": "engine_asymmetry",
+    "side": "left",
+    "thrust_degradation_ratio": 0.08,
+    "scenario": "g011_calibration_engine_asymmetry_left_mild",
+    "weather": "nominal",
+    "runway": "UUEE 06R"
+  },
+  "replica_policy": {
+    "requested": 3,
+    "strict_tz_accepted": 3,
+    "required": 3,
+    "passed": true
+  },
+  "strict_tz_samples_at_30m": [
+    {
+      "replica": 1,
+      "glideslope_dots": -0.048,
+      "lateral_m": 1.3,
+      "heading_deg": -0.1,
+      "touchdown_after_threshold_m": 485.57992584675407
+    },
+    {
+      "replica": 2,
+      "glideslope_dots": -0.12,
+      "lateral_m": 1.5,
+      "heading_deg": -0.1,
+      "touchdown_after_threshold_m": 499.6827147463149
+    },
+    {
+      "replica": 3,
+      "glideslope_dots": -0.201,
+      "lateral_m": 1.6,
+      "heading_deg": -0.1,
+      "touchdown_after_threshold_m": 512.5814729514419
+    }
+  ],
+  "evidence": {
+    "run_dir": "runs/g011_engine_k02_replica_validation_live_20260713",
+    "strict_contract": "runs/g011_engine_k02_replica_validation_live_20260713/strict_sweep_contract.json",
+    "runtime_profile_restored": true,
+    "xplane_rebooted": false
+  },
+  "use_contract": {
+    "allowed": "optimizer seed for matching engine-asymmetry pilot scenarios",
+    "forbidden": [
+      "global frozen-baseline replacement",
+      "live neural switching",
+      "training-label promotion of the calibration run",
+      "application to gear or stabilizer faults without separate evidence"
+    ]
+  }
+}

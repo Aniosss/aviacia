@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "One-profile strict-TZ validation of the immutable G006 frozen baseline before further live candidate sweeps.",
+  "base_profile": "frozen_identity",
+  "profiles": [
+    {
+      "name": "frozen_identity",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "notes": "Frozen identity K. This manifest is for comparable baseline replicas only; it must not tune or switch live PID gains.",
+      "adaptive_gain_vector": {
+        "localizer_intercept_gain": 1.0,
+        "geometric_lateral_gain": 1.0,
+        "roll_heading_gain": 1.0,
+        "glideslope_error_gain": 1.0,
+        "geometric_profile_gain": 1.0,
+        "vertical_speed_tracking_gain": 1.0,
+        "speed_pid_kp": 1.0,
+        "speed_pid_ki": 1.0,
+        "speedbrake_authority": 1.0
+      }
+    }
+  ]
+}

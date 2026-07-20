@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "measured_coverage_outcome_count": 1,
+  "rejected_count": 0,
+  "rejected": [],
+  "outcomes": "datasets\\g011_three_group_pilot40_v3_engine_calibrated\\coverage_outcomes.jsonl",
+  "coverage_profiles": "config\\pid_profiles\\g011_library_v1\\coverage_profile_manifest.current.json",
+  "scenario_catalog": "config\\scenario_sets\\tz_three_group_pilot40_v5_non_admission_replacements\\all.json",
+  "sweep_dirs": [
+    "runs\\g011_v5_validation_engine_replacement_live_3x_20260716\\sweep"
+  ],
+  "contract": {
+    "strict_three_replicas": true,
+    "reference_agreement_required": true,
+    "excluded_from_pid_k_regression": true,
+    "excluded_from_profile_selection": true
+  }
+}

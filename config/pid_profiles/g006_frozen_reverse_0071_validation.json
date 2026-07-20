@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Frozen-PID strict-TZ screening for G006 rollout reverse-fault scenario train_0071.",
+  "base_profile": "frozen_identity",
+  "profiles": [
+    {
+      "name": "frozen_identity",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "notes": "Frozen strict baseline identity K. The requested reverse fault is verified from runtime rollout telemetry and no live K switching is allowed.",
+      "adaptive_gain_vector": {
+        "localizer_intercept_gain": 1.0,
+        "geometric_lateral_gain": 1.0,
+        "roll_heading_gain": 1.0,
+        "glideslope_error_gain": 1.0,
+        "geometric_profile_gain": 1.0,
+        "vertical_speed_tracking_gain": 1.0,
+        "speed_pid_kp": 1.0,
+        "speed_pid_ki": 1.0,
+        "speedbrake_authority": 1.0
+      }
+    }
+  ]
+}

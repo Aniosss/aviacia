@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only adverse-wind inner-pitch-loop screen. It tests the measured command-to-yoke response without changing the outer glideslope/energy law. It cannot promote a library profile, alter routing, or emit a PID-K label.",
+  "base_profile": "baseline_inner_pitch_hold_015",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_inner_pitch_hold_015",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Changes only bridge pitch_hold_kp from 0.18 to 0.15. Trim assist, yoke limits, outer PID/reference/energy law, lateral control, fault behavior, rollout, shields and acceptance gates remain unchanged.",
+      "overrides": {
+        "plugin.pitch_hold_kp": 0.15
+      }
+    }
+  ]
+}

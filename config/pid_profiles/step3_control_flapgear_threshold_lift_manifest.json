@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused Step 3 repair bank for the control_degradation + flap_misconfig + gear_misconfig large-offset scenario 0008. The prior large-offset sweep already had good lateral alignment, heading, and speed, but crossed the threshold essentially on the ground. These candidates keep the accepted lateral geometry from pid_ctrl_geo_dragstrong_raise20_softdrag and only raise the final vertical profile / soften touchdown.",
+  "base_profile": "pid_ctrl_flapgear_threshold_lift16",
+  "profiles": [
+    {
+      "name": "pid_ctrl_flapgear_threshold_lift16",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260706_100739_s000_n01/profile_configs_large_offset/pid_ctrl_geo_dragstrong_raise20_softdrag.json",
+      "notes": "Moderate threshold-lift repair: raises the geometric reference by 16 m relative to the previous best and adds a stronger below-profile climb guard.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": 6.0,
+        "geometric_profile_vs_gain": 0.052,
+        "geometric_profile_vs_correction_limit_mps": 5.8,
+        "final_below_profile_guard_error_m": 22.0,
+        "final_below_profile_min_vs_mps": 0.65,
+        "max_glideslope_descent_mps": 5.8,
+        "max_glideslope_climb_mps": 0.9,
+        "flare_radio_altitude_m": 45.0,
+        "flare_touchdown_radio_altitude_m": 5.0,
+        "flare_touchdown_vs_mps": -0.25
+      }
+    },
+    {
+      "name": "pid_ctrl_flapgear_threshold_lift24",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260706_100739_s000_n01/profile_configs_large_offset/pid_ctrl_geo_dragstrong_raise20_softdrag.json",
+      "notes": "Main repair candidate: raises the final profile enough to target a 10-25 m threshold crossing without changing lateral capture.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": 14.0,
+        "geometric_profile_vs_gain": 0.052,
+        "geometric_profile_vs_correction_limit_mps": 5.4,
+        "final_below_profile_guard_error_m": 26.0,
+        "final_below_profile_min_vs_mps": 0.85,
+        "max_glideslope_descent_mps": 5.4,
+        "max_glideslope_climb_mps": 1.1,
+        "flare_radio_altitude_m": 45.0,
+        "flare_touchdown_radio_altitude_m": 6.0,
+        "flare_touchdown_vs_mps": -0.2
+      }
+    },
+    {
+      "name": "pid_ctrl_flapgear_threshold_lift32",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260706_100739_s000_n01/profile_configs_large_offset/pid_ctrl_geo_dragstrong_raise20_softdrag.json",
+      "notes": "Upper-bound repair candidate: deliberately high final profile for cases where gear/flap/control degradation still pulls the aircraft below the desired threshold path.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": 22.0,
+        "geometric_profile_vs_gain": 0.052,
+        "geometric_profile_vs_correction_limit_mps": 5.0,
+        "final_below_profile_guard_error_m": 30.0,
+        "final_below_profile_min_vs_mps": 1.0,
+        "max_glideslope_descent_mps": 5.0,
+        "max_glideslope_climb_mps": 1.3,
+        "flare_radio_altitude_m": 45.0,
+        "flare_touchdown_radio_altitude_m": 7.0,
+        "flare_touchdown_vs_mps": -0.15
+      }
+    }
+  ]
+}

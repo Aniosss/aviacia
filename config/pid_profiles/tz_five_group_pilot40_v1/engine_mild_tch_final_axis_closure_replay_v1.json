@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only engine-asymmetry lateral replay. It tests the existing bounded final-axis closure-boost subcontroller against the identity trace that showed late lateral underclosure; no vertical, speed, flare, fault, or per-scenario setting changes.",
+  "base_profile": "engine_mild_tch_identity_control",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "requires_strict_tz": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "engine_asymmetry",
+    "offline_replay_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_tch_identity_control",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75
+      }
+    },
+    {
+      "name": "engine_mild_tch_final_axis_closure",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 4.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 3.0,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.6,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.4,
+        "final_axis_convergence_closure_boost_deg": 0.3,
+        "final_axis_convergence_closure_boost_near_deg": 0.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "purpose": "Micro6 lateral-only repair for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029. Micro5 soft_descent fixed the threshold sink profile (RA 18.1 m, VS -1.0 m/s, heading 0.4 deg) but crossed about 19.5 m left of centerline. These candidates keep the micro5 vertical/flare behavior unchanged and only strengthen late centerline convergence.",
+  "base_profile": "pid_weather0029_micro5_soft_descent",
+  "profiles": [
+    {
+      "name": "pid_weather0029_micro6_axis_plus_small",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1623_s009_antiballoon_micro5/profile_configs_large_offset/pid_weather0029_micro5_soft_descent.json",
+      "notes": "Small late-axis pull increase. Intended to remove roughly half of the -19.5 m threshold offset without changing vertical behavior.",
+      "overrides": {
+        "final_axis_convergence_near_gain_deg_per_m": 0.285,
+        "final_axis_convergence_near_max_correction_deg": 13.2,
+        "final_axis_convergence_near_blend_weight": 1.0,
+        "final_axis_convergence_max_correction_deg": 8.2,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.165,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 2.85,
+        "final_course_hold_near_max_correction_deg": 10.8
+      }
+    },
+    {
+      "name": "pid_weather0029_micro6_axis_plus_medium",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1623_s009_antiballoon_micro5/profile_configs_large_offset/pid_weather0029_micro5_soft_descent.json",
+      "notes": "Medium late-axis pull increase for the same left-of-center threshold miss. This is the main candidate if the small variant remains outside the 10 m gate.",
+      "overrides": {
+        "final_axis_convergence_near_gain_deg_per_m": 0.305,
+        "final_axis_convergence_near_max_correction_deg": 14.0,
+        "final_axis_convergence_near_blend_weight": 1.0,
+        "final_axis_convergence_max_correction_deg": 8.6,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.175,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 3.05,
+        "final_course_hold_near_max_correction_deg": 11.4
+      }
+    },
+    {
+      "name": "pid_weather0029_micro6_earlier_release",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1623_s009_antiballoon_micro5/profile_configs_large_offset/pid_weather0029_micro5_soft_descent.json",
+      "notes": "Let the final-axis logic take over a little earlier, then apply a moderate near-axis pull. Target: reduce the residual parallel offset without creating a late S-turn.",
+      "overrides": {
+        "large_offset_lateral_release_m": 78.0,
+        "large_offset_lateral_release_localizer_dots": 0.34,
+        "final_axis_convergence_near_gain_deg_per_m": 0.29,
+        "final_axis_convergence_near_max_correction_deg": 13.6,
+        "final_axis_convergence_near_blend_weight": 1.0,
+        "final_axis_convergence_max_correction_deg": 8.4,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.17,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 2.95,
+        "final_course_hold_near_max_correction_deg": 11.0
+      }
+    }
+  ]
+}

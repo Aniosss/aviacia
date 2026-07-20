@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused heading repair for weather_mass_speed_offset_0023 after lift03 fixed threshold height but crossed the threshold with +4.1 deg heading error. Keep lift03 vertical behavior and only strengthen/advance final heading correction.",
+  "base_profile": "pid_weather0023_lift03_hdg_gain062",
+  "profiles": [
+    {
+      "name": "pid_weather0023_lift03_hdg_gain062",
+      "base_config": "runs/sweeps/readiness_weather0023_vertical_scalar_20260707/profile_configs/pid_weather0023_scalar_lift03.json",
+      "notes": "Small heading-gain bump: target the +4.1 deg threshold heading error while preserving lift03 RA and lateral deviation.",
+      "overrides": {
+        "roll_heading_gain": 0.62,
+        "max_roll_command_rate_deg_s": 2.45
+      }
+    },
+    {
+      "name": "pid_weather0023_lift03_hdg_gain066",
+      "base_config": "runs/sweeps/readiness_weather0023_vertical_scalar_20260707/profile_configs/pid_weather0023_scalar_lift03.json",
+      "notes": "Moderate heading-gain bump with slightly faster roll-command rate; should cross earlier toward runway heading.",
+      "overrides": {
+        "roll_heading_gain": 0.66,
+        "max_roll_command_rate_deg_s": 2.65
+      }
+    },
+    {
+      "name": "pid_weather0023_lift03_hdg_gain066_trimlight",
+      "base_config": "runs/sweeps/readiness_weather0023_vertical_scalar_20260707/profile_configs/pid_weather0023_scalar_lift03.json",
+      "notes": "Same heading bump but lighter localizer trim so the controller prioritizes nose alignment over small final lateral correction.",
+      "overrides": {
+        "roll_heading_gain": 0.66,
+        "max_roll_command_rate_deg_s": 2.65,
+        "geometric_lateral_localizer_trim_deg_per_dot": 0.22,
+        "geometric_lateral_localizer_trim_max_deg": 0.8
+      }
+    },
+    {
+      "name": "pid_weather0023_lift03_hdg_gain070_trimlight",
+      "base_config": "runs/sweeps/readiness_weather0023_vertical_scalar_20260707/profile_configs/pid_weather0023_scalar_lift03.json",
+      "notes": "Upper heading repair bound; useful if the smaller gain bumps still cross above the 3 deg heading gate.",
+      "overrides": {
+        "roll_heading_gain": 0.7,
+        "max_roll_command_rate_deg_s": 2.85,
+        "geometric_lateral_localizer_trim_deg_per_dot": 0.18,
+        "geometric_lateral_localizer_trim_max_deg": 0.7
+      }
+    }
+  ]
+}

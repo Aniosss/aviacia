@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only one-sided continuing-sink prediction screen for the bounded_k_04 midpoint in the fixed 10-kt left-crosswind scenario.",
+  "base_profile": "bounded_k_04_vertical_vs_lead",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": true,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "bounded_k_04_vertical_vs_lead",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/crosswind_adaptive_k_screen_v1/configs/bounded_k_04_vertical_ils_midpoint.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Relative to the recorded 1.40 midpoint configuration, this enables only the existing one-sided continuing-sink predictor with a 0.25 s horizon and 0.35 m/s cap. It preserves ILS target, geometry blend, PID coefficients, lateral, speed, energy, flare, touchdown, fault, and acceptance settings.",
+      "overrides": {
+        "approach_vs_lead_enabled": true,
+        "approach_vs_lead_time_s": 0.25,
+        "approach_vs_lead_max_correction_mps": 0.35
+      }
+    }
+  ]
+}

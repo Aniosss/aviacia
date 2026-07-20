@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "purpose": "Repair the nofloat near-miss from coupled-axis run. Nofloat nearly solved threshold lateral/heading under wind + engine/stab faults, but crossed the threshold too high with saturated GS. These candidates inherit the generated nofloat config and only lower late vertical/flare behavior while preserving final-axis convergence.",
+  "base_profile": "pid_engine_stab_coupled_axis_nofloat_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_nofloat_lowpath_soft_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_coupled_axis_vertical_20260709_n01/profile_configs/pid_engine_stab_coupled_axis_nofloat_20260709.json",
+      "notes": "Soft lower-path repair: earlier above-profile guard and lower/shorter flare while preserving the lateral law that reached near-centerline.",
+      "overrides": {
+        "threshold_crossing_height_m": 14.8,
+        "geometric_profile_altitude_bias_m": -24.0,
+        "max_glideslope_descent_mps": 6.25,
+        "glideslope_vs_gain": 2.06,
+        "max_pitch_command_rate_deg_s": 1.70,
+
+        "final_above_profile_guard_distance_m": 6400.0,
+        "final_above_profile_guard_error_m": 14.0,
+        "final_above_profile_target_vs_mps": -5.35,
+        "final_below_profile_guard_distance_m": 1200.0,
+        "final_below_profile_guard_error_m": 8.0,
+        "final_below_profile_min_vs_mps": -2.25,
+
+        "final_pitch_relax_distance_m": 620.0,
+        "final_pitch_relax_abs_error_m": 10.0,
+        "final_pitch_relax_min_cmd_deg": -3.30,
+        "final_pitch_relax_max_cmd_deg": 2.60,
+        "final_pitch_relax_max_rate_deg_s": 0.95,
+
+        "flare_radio_altitude_m": 24.0,
+        "flare_touchdown_radio_altitude_m": 2.8,
+        "flare_initial_vs_mps": -2.65,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 0.88,
+        "flare_pitch_base_deg": 0.85,
+        "flare_max_pitch_command_deg": 3.70,
+        "flare_max_distance_to_threshold_m": 360.0,
+
+        "speedbrake_trigger_mps": 4.5,
+        "speedbrake_full_mps": 14.8,
+        "max_airbrake_cmd_mm": 46.0
+      }
+    },
+    {
+      "name": "pid_engine_stab_nofloat_late_sink_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_coupled_axis_vertical_20260709_n01/profile_configs/pid_engine_stab_coupled_axis_nofloat_20260709.json",
+      "notes": "More decisive late descent: reduce the high-threshold miss by keeping descent authority later, accepting a little more sink risk.",
+      "overrides": {
+        "threshold_crossing_height_m": 14.2,
+        "geometric_profile_altitude_bias_m": -30.0,
+        "max_glideslope_descent_mps": 6.55,
+        "glideslope_vs_gain": 2.15,
+        "max_pitch_command_rate_deg_s": 1.82,
+
+        "final_above_profile_guard_distance_m": 7000.0,
+        "final_above_profile_guard_error_m": 12.0,
+        "final_above_profile_target_vs_mps": -5.95,
+        "final_below_profile_guard_distance_m": 900.0,
+        "final_below_profile_guard_error_m": 7.5,
+        "final_below_profile_min_vs_mps": -2.60,
+
+        "final_pitch_relax_distance_m": 420.0,
+        "final_pitch_relax_abs_error_m": 8.0,
+        "final_pitch_relax_min_cmd_deg": -4.00,
+        "final_pitch_relax_max_cmd_deg": 2.20,
+        "final_pitch_relax_max_rate_deg_s": 1.05,
+
+        "flare_radio_altitude_m": 20.0,
+        "flare_touchdown_radio_altitude_m": 2.6,
+        "flare_initial_vs_mps": -2.85,
+        "flare_touchdown_vs_mps": -0.62,
+        "flare_vs_gain": 0.78,
+        "flare_pitch_base_deg": 0.55,
+        "flare_max_pitch_command_deg": 3.25,
+        "flare_max_distance_to_threshold_m": 260.0,
+
+        "speedbrake_trigger_mps": 4.2,
+        "speedbrake_full_mps": 14.0,
+        "max_airbrake_cmd_mm": 48.0
+      }
+    },
+    {
+      "name": "pid_engine_stab_nofloat_lowpath_balanced_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_coupled_axis_vertical_20260709_n01/profile_configs/pid_engine_stab_coupled_axis_nofloat_20260709.json",
+      "notes": "Balanced repair: lower the path less aggressively than late_sink and keep slightly more flare margin than soft.",
+      "overrides": {
+        "threshold_crossing_height_m": 15.0,
+        "geometric_profile_altitude_bias_m": -27.0,
+        "max_glideslope_descent_mps": 6.35,
+        "glideslope_vs_gain": 2.10,
+        "max_pitch_command_rate_deg_s": 1.74,
+
+        "final_above_profile_guard_distance_m": 6600.0,
+        "final_above_profile_guard_error_m": 13.0,
+        "final_above_profile_target_vs_mps": -5.65,
+        "final_below_profile_guard_distance_m": 1050.0,
+        "final_below_profile_guard_error_m": 8.0,
+        "final_below_profile_min_vs_mps": -2.35,
+
+        "final_pitch_relax_distance_m": 520.0,
+        "final_pitch_relax_abs_error_m": 9.0,
+        "final_pitch_relax_min_cmd_deg": -3.60,
+        "final_pitch_relax_max_cmd_deg": 2.40,
+        "final_pitch_relax_max_rate_deg_s": 1.00,
+
+        "flare_radio_altitude_m": 22.0,
+        "flare_touchdown_radio_altitude_m": 2.8,
+        "flare_initial_vs_mps": -2.75,
+        "flare_touchdown_vs_mps": -0.58,
+        "flare_vs_gain": 0.82,
+        "flare_pitch_base_deg": 0.70,
+        "flare_max_pitch_command_deg": 3.45,
+        "flare_max_distance_to_threshold_m": 310.0,
+
+        "speedbrake_trigger_mps": 4.4,
+        "speedbrake_full_mps": 14.4,
+        "max_airbrake_cmd_mm": 47.0
+      }
+    }
+  ]
+}

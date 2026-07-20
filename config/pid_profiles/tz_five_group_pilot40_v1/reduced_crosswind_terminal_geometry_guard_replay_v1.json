@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only rejection/ranking replay for the reduced 8-kt crosswind trace. It tests one deliberately late, geometry-derived high-path guard after the fixed profile reached the axis but remained 11-12 m above the real path at RA100/RA30.",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "live_approval_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "reduced_crosswind_control",
+      "config": "runs/reduced_crosswind_revalidation_live_20260717/sweep/profile_configs/calibrated_headwind_120_reduced_crosswind.json",
+      "notes": "Recorded live configuration; retained only as the offline replay control."
+    },
+    {
+      "name": "reduced_crosswind_terminal_geometry_guard",
+      "base_config": "runs/reduced_crosswind_revalidation_live_20260717/sweep/profile_configs/calibrated_headwind_120_reduced_crosswind.json",
+      "notes": "One bounded geometry guard only: inside 1.2 km, smoothly request at most -5.2 m/s when the aircraft is more than 10 m above the geometric path. It does not alter the PID gains, ILS blend, lateral law, speed, flare, or actuator limits.",
+      "overrides": {
+        "final_above_profile_guard_distance_m": 1200.0,
+        "final_above_profile_guard_error_m": 10.0,
+        "final_above_profile_target_vs_mps": -5.2,
+        "final_above_profile_guard_blend_width_m": 20.0
+      }
+    }
+  ]
+}

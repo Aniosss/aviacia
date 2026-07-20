@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "purpose": "Strict live PID-K candidate manifest for the three in-scope A330 approach/landing failure groups: gear misconfiguration, stabilizer failure, and single-engine thrust degradation/failure.",
+  "source_baseline_manifest": "config/pid_profiles/g006_bounded_k_v1/manifest.json",
+  "base_profile": "frozen_identity",
+  "baseline_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+  "baseline_sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d",
+  "target_vector": [
+    "localizer_intercept_gain",
+    "geometric_lateral_gain",
+    "roll_heading_gain",
+    "glideslope_error_gain",
+    "geometric_profile_gain",
+    "vertical_speed_tracking_gain",
+    "speed_pid_kp",
+    "speed_pid_ki",
+    "speedbrake_authority"
+  ],
+  "profiles": [
+    {
+      "name": "frozen_identity",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "notes": "Frozen baseline identity K."
+    },
+    {
+      "name": "bounded_k_01",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "notes": "Bounded PID-K candidate; selection requires strict live evidence."
+    },
+    {
+      "name": "bounded_k_02",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_02.json",
+      "notes": "Bounded PID-K candidate; selection requires strict live evidence."
+    },
+    {
+      "name": "bounded_k_03",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_03.json",
+      "notes": "Bounded PID-K candidate; selection requires strict live evidence."
+    },
+    {
+      "name": "bounded_k_04",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "notes": "Bounded PID-K candidate; selection requires strict live evidence."
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "frozen_identity",
+      "gain_vector": {
+        "localizer_intercept_gain": 1.0,
+        "geometric_lateral_gain": 1.0,
+        "roll_heading_gain": 1.0,
+        "glideslope_error_gain": 1.0,
+        "geometric_profile_gain": 1.0,
+        "vertical_speed_tracking_gain": 1.0,
+        "speed_pid_kp": 1.0,
+        "speed_pid_ki": 1.0,
+        "speedbrake_authority": 1.0
+      },
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "config_sha256": "1d4c96d0388e3d92b9d4e09f730afef1fe592a857683bf77721e5b5ffe430b47",
+      "live_switching_allowed": false
+    },
+    {
+      "candidate_id": "bounded_k_01",
+      "gain_vector": {
+        "localizer_intercept_gain": 1.1866117383293633,
+        "geometric_lateral_gain": 0.958277081621346,
+        "roll_heading_gain": 0.9831578454071908,
+        "glideslope_error_gain": 0.7727506872570418,
+        "geometric_profile_gain": 1.0374780593085393,
+        "vertical_speed_tracking_gain": 1.0005069733799583,
+        "speed_pid_kp": 0.7634621268959656,
+        "speed_pid_ki": 0.7537046737678188,
+        "speedbrake_authority": 1.0947066831673853
+      },
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "config_sha256": "0865519121ef437f28f9072e013234fb99ba593a1d79d86bc9681c837aa8c7fb",
+      "live_switching_allowed": false
+    },
+    {
+      "candidate_id": "bounded_k_02",
+      "gain_vector": {
+        "localizer_intercept_gain": 1.0400215330450346,
+        "geometric_lateral_gain": 1.2336941586823733,
+        "roll_heading_gain": 1.0469872761934615,
+        "glideslope_error_gain": 1.0377116320455548,
+        "geometric_profile_gain": 0.8641149461350884,
+        "vertical_speed_tracking_gain": 1.1196048720610374,
+        "speed_pid_kp": 1.2394258630945154,
+        "speed_pid_ki": 0.9538701984137155,
+        "speedbrake_authority": 0.8985080475547416
+      },
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_02.json",
+      "config_sha256": "3261295bc8ffe785745c662dfb2779222b230d082ceef96f530cf91af75becdc",
+      "live_switching_allowed": false
+    },
+    {
+      "candidate_id": "bounded_k_03",
+      "gain_vector": {
+        "localizer_intercept_gain": 0.8058354815524624,
+        "geometric_lateral_gain": 1.1068538472009115,
+        "roll_heading_gain": 1.0304243410207936,
+        "glideslope_error_gain": 1.0098020697106136,
+        "geometric_profile_gain": 0.8717705865986279,
+        "vertical_speed_tracking_gain": 1.1918055459779604,
+        "speed_pid_kp": 1.057832406901259,
+        "speed_pid_ki": 0.8696727086494537,
+        "speedbrake_authority": 0.8598537618598325
+      },
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_03.json",
+      "config_sha256": "fd9d9d01273fd9d77a33a77986026e5afab0e339c976cd1104498ce6bd1dc8e2",
+      "live_switching_allowed": false
+    },
+    {
+      "candidate_id": "bounded_k_04",
+      "gain_vector": {
+        "localizer_intercept_gain": 0.7720870239621515,
+        "geometric_lateral_gain": 1.1261223965402116,
+        "roll_heading_gain": 1.048815887182807,
+        "glideslope_error_gain": 0.9453522541891766,
+        "geometric_profile_gain": 0.8627548217500216,
+        "vertical_speed_tracking_gain": 1.1818624699671276,
+        "speed_pid_kp": 0.9399709774528759,
+        "speed_pid_ki": 1.0646980547071905,
+        "speedbrake_authority": 1.0537267203034641
+      },
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "config_sha256": "50dfeea9af0b976d390ef529ca9974a271b1d51356ed66e3ece60175833b169c",
+      "live_switching_allowed": false
+    }
+  ],
+  "selection_contract": {
+    "require_strict_tz": true,
+    "measured_telemetry_required": true,
+    "best_gain_vector_required": true,
+    "three_in_scope_fault_groups_only": true,
+    "live_switching_allowed": false
+  }
+}

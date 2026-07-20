@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "Single-candidate rollsafe follow-up for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029. The prior axis_lead_early pass crossed the threshold close to acceptance, but was rejected only by an early large-offset roll-command saturation around 24-25 km from threshold. This keeps the final-course behavior and trims early large-offset authority below the strict 12.5 deg quality flag.",
+  "base_profile": "pid_weather0029_axis_lead_early_rollsafe",
+  "profiles": [
+    {
+      "name": "pid_weather0029_axis_lead_early_rollsafe",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_100229_s009_n01/profile_configs_large_offset/pid_weather0024_axis_lead_early.json",
+      "notes": "Rollsafe variant of the closest 0029 result: lower early large-offset bank scale and roll gain just enough to avoid the max-roll-command quality flag while preserving final-course-hold convergence.",
+      "overrides": {
+        "large_offset_lateral_roll_scale": 0.74,
+        "large_offset_lateral_overshoot_scale": 0.2,
+        "roll_heading_gain": 0.70,
+        "max_roll_command_deg": 16.0,
+        "max_roll_command_rate_deg_s": 2.8,
+        "plugin.max_yoke_roll_ratio": 0.64,
+        "plugin.smooth_lateral_large_offset_bank_scale": 0.74,
+        "plugin.smooth_lateral_large_offset_overshoot_scale": 0.2
+      }
+    }
+  ]
+}

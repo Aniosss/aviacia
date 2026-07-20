@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "purpose": "Micro-repair after combined_axis_strict: it missed acceptance only by threshold lateral deviation (14 m vs 10 m). Keep the good glideslope/speed behavior and repair final centerline drift by engaging cross-track convergence earlier with more heading damping.",
+  "base_profile": "pid_engine_stab_combined_axis_strict_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_final_drift_damped_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_combined_axis_energy_20260709_n01/profile_configs/pid_engine_stab_combined_axis_strict_20260709.json",
+      "notes": "Primary candidate: same strict profile, but cross-track convergence can act from 5.2 km instead of 2.8 km and uses moderate heading damping to prevent late sideways drift.",
+      "overrides": {
+        "final_axis_hold_min_lateral_m": 6.0,
+        "final_axis_hold_max_heading_error_deg": 8.5,
+        "final_axis_hold_heading_damping_gain": 0.11,
+        "final_axis_hold_near_centerline_max_lateral_m": 26.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.7,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.1,
+        "final_axis_hold_near_centerline_blend_weight": 0.92,
+        "final_axis_hold_cross_track_max_distance_m": 5200.0,
+        "final_axis_hold_cross_track_min_lateral_m": 8.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 8.5,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.18,
+        "final_axis_hold_cross_track_min_intercept_deg": 2.5,
+        "final_axis_hold_cross_track_max_intercept_deg": 4.4,
+        "final_axis_hold_cross_track_blend_weight": 0.94,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.45,
+        "final_course_hold_distance_m": 6400.0,
+        "final_course_hold_near_heading_error_gain": 0.28,
+        "final_course_hold_near_max_correction_deg": 8.2,
+        "plugin.max_yoke_roll_ratio": 0.56
+      }
+    },
+    {
+      "name": "pid_engine_stab_final_course_damped_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_combined_axis_energy_20260709_n01/profile_configs/pid_engine_stab_combined_axis_strict_20260709.json",
+      "notes": "Course-damped variant: earlier but softer cross-track convergence, more heading damping, lower max intercept. Intended to reduce the late crab/sideways arrival.",
+      "overrides": {
+        "final_axis_hold_min_lateral_m": 5.5,
+        "final_axis_hold_max_heading_error_deg": 8.5,
+        "final_axis_hold_heading_damping_gain": 0.13,
+        "final_axis_hold_near_centerline_max_lateral_m": 24.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.55,
+        "final_axis_hold_near_centerline_max_correction_deg": 1.8,
+        "final_axis_hold_near_centerline_blend_weight": 0.88,
+        "final_axis_hold_cross_track_max_distance_m": 6200.0,
+        "final_axis_hold_cross_track_min_lateral_m": 6.5,
+        "final_axis_hold_cross_track_max_heading_error_deg": 8.5,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.12,
+        "final_axis_hold_cross_track_min_intercept_deg": 1.8,
+        "final_axis_hold_cross_track_max_intercept_deg": 3.5,
+        "final_axis_hold_cross_track_blend_weight": 0.86,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.70,
+        "final_course_hold_distance_m": 7000.0,
+        "final_course_hold_near_heading_error_gain": 0.32,
+        "final_course_hold_near_max_correction_deg": 7.8,
+        "plugin.max_yoke_roll_ratio": 0.54
+      }
+    },
+    {
+      "name": "pid_engine_stab_final_centerline_latch_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_combined_axis_energy_20260709_n01/profile_configs/pid_engine_stab_combined_axis_strict_20260709.json",
+      "notes": "Latch-biased variant: once near the centerline, suppress drift longer and keep a small correction active until the aircraft is truly within the 10 m acceptance band.",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 35.0,
+        "final_axis_convergence_latch_capture_heading_error_deg": 7.5,
+        "final_axis_convergence_latch_release_lateral_m": 75.0,
+        "final_axis_convergence_latch_release_heading_error_deg": 12.0,
+        "final_axis_convergence_latched_max_correction_deg": 5.0,
+        "final_axis_convergence_latched_min_correction_deg": 1.4,
+        "final_axis_convergence_latched_blend_weight": 0.82,
+        "final_axis_convergence_suppress_drift_max_lateral_m": 80.0,
+        "final_axis_hold_min_lateral_m": 5.0,
+        "final_axis_hold_max_heading_error_deg": 9.0,
+        "final_axis_hold_heading_damping_gain": 0.10,
+        "final_axis_hold_near_centerline_max_lateral_m": 22.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.65,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.0,
+        "final_axis_hold_near_centerline_blend_weight": 0.94,
+        "final_axis_hold_cross_track_max_distance_m": 4800.0,
+        "final_axis_hold_cross_track_min_lateral_m": 7.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 9.0,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.10,
+        "final_axis_hold_cross_track_min_intercept_deg": 2.2,
+        "final_axis_hold_cross_track_max_intercept_deg": 4.0,
+        "final_axis_hold_cross_track_blend_weight": 0.90,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.50,
+        "plugin.max_yoke_roll_ratio": 0.55
+      }
+    }
+  ]
+}

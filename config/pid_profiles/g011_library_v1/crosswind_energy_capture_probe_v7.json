@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only v7 continuation of the measured v6 crosswind profile. It preserves the repaired lateral ownership and adds an early bounded high-path capture so the vertical law removes the measured 52 m initial high-path error before final APPROACH handoff.",
+  "base_profile": "baseline_crosswind_energy_capture_probe_v7",
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "baseline_crosswind_energy_capture_probe_v7",
+      "base_config": "config/pid_profiles/g011_library_v1/baseline_crosswind_crab_axis_probe_v3.json",
+      "diagnostic_only": true,
+      "notes": "Only the measured v6 handoff/lateral ownership and a bounded early high-path capture are changed. PID K, lateral gains, speed target, flare, actuator, brake, and rollout settings remain unchanged.",
+      "overrides": {
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "unstable_approach_allow_converging_lateral_recovery": true,
+        "unstable_approach_recovery_min_distance_m": 4000.0,
+        "unstable_approach_recovery_max_lateral_m": 35.0,
+        "unstable_approach_recovery_min_closure_rate_mps": 0.8,
+        "final_axis_convergence_latch_suppress_drift": false,
+        "above_profile_capture_distance_m": 14000.0,
+        "above_profile_capture_error_m": 15.0,
+        "above_profile_capture_target_vs_mps": -5.4,
+        "above_profile_capture_max_descent_mps": 6.0,
+        "above_profile_capture_max_throttle": 0.08,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -2.5
+      }
+    }
+  ]
+}

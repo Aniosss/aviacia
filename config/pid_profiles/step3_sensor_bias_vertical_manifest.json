@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused vertical/geometric repair grid for UUEE 06R sensor-bias/noise cases after broad Step 3 bank crossed too high.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen v2 reference candidate."
+    },
+    {
+      "name": "pid_v3_balanced_vertical",
+      "config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Best vertical baseline family from previous Step 3 probes."
+    },
+    {
+      "name": "pid_sensor_v3_lower_soft",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Lower v3 vertical profile without extra lateral authority; targets high real threshold crossing from sensor-bias case 0016.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -36.0,
+        "geometric_profile_vs_gain": 0.056,
+        "geometric_profile_vs_correction_limit_mps": 7.5,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": -0.1,
+        "max_glideslope_descent_mps": 7.0,
+        "max_glideslope_climb_mps": 0.7,
+        "glideslope_vs_gain": 2.3
+      }
+    },
+    {
+      "name": "pid_sensor_v3_lower_moderate",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Moderate extra lowering and descent authority for negative vdef/altitude bias; keeps lateral loop unchanged.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -42.0,
+        "geometric_profile_vs_gain": 0.058,
+        "geometric_profile_vs_correction_limit_mps": 8.2,
+        "final_below_profile_guard_error_m": 14.0,
+        "final_below_profile_min_vs_mps": -0.25,
+        "max_glideslope_descent_mps": 7.4,
+        "max_glideslope_climb_mps": 0.6,
+        "glideslope_vs_gain": 2.4
+      }
+    },
+    {
+      "name": "pid_sensor_v3_altitude_bias_comp",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Aggressive real-profile lowering to compensate negative altitude sensor bias; bounded by final guard.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -48.0,
+        "geometric_profile_vs_gain": 0.06,
+        "geometric_profile_vs_correction_limit_mps": 8.5,
+        "final_below_profile_guard_error_m": 12.0,
+        "final_below_profile_min_vs_mps": -0.35,
+        "max_glideslope_descent_mps": 7.8,
+        "max_glideslope_climb_mps": 0.55,
+        "glideslope_vs_gain": 2.5
+      }
+    },
+    {
+      "name": "pid_sensor_v3_vs_safe_lower",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Lower profile with more conservative command rate and VS limits to reduce early vertical-speed warning.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -40.0,
+        "geometric_profile_vs_gain": 0.054,
+        "geometric_profile_vs_correction_limit_mps": 6.8,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": 0.0,
+        "max_glideslope_descent_mps": 6.8,
+        "max_glideslope_climb_mps": 0.8,
+        "glideslope_vs_gain": 2.2,
+        "max_pitch_command_rate_deg_s": 1.9,
+        "pitch_attitude_damping_gain": 0.065,
+        "pitch_rate_damping_gain": 0.095
+      }
+    },
+    {
+      "name": "pid_sensor_v3_hybrid_lower",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Previous best v3-hybrid lateral shape, but with sensor-specific vertical lowering.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -40.0,
+        "geometric_profile_vs_gain": 0.057,
+        "geometric_profile_vs_correction_limit_mps": 8.0,
+        "final_below_profile_guard_error_m": 16.0,
+        "final_below_profile_min_vs_mps": -0.2,
+        "max_glideslope_descent_mps": 7.2,
+        "max_glideslope_climb_mps": 0.65,
+        "glideslope_vs_gain": 2.35,
+        "localizer_intercept_deg_per_dot": 7.0,
+        "max_intercept_angle_deg": 19.0,
+        "roll_heading_gain": 0.54,
+        "max_roll_command_deg": 13.0,
+        "max_roll_command_rate_deg_s": 2.6,
+        "plugin.max_yoke_roll_ratio": 0.5,
+        "pid.localizer.kp": 4.7,
+        "pid.localizer.kd": 0.42,
+        "pid.localizer.output_min": -11.0,
+        "pid.localizer.output_max": 11.0
+      }
+    }
+  ]
+}

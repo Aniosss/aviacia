@@ -1,0 +1,7 @@
+{
+  "name": "xppython_06r_glideslope_v0",
+  "created_for": "XPPython smooth 06R baseline data collection",
+  "count": 6,
+  "faults": "none; fault UDP not live at generation time",
+  "source_baseline": "config/scenario_sets/xppython_06r_baseline_check/baseline_06r.json"
+}

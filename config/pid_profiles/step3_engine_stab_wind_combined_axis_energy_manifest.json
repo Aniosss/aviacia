@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "purpose": "Combined repair after near-threshold live run: keep the mild lateral timing that nearly met the lateral gate, add the energy/vertical behavior that crossed close to the profile, and avoid the too-late 1.8 km gate that recreated a parallel offset.",
+  "base_profile": "pid_engine_stab_cross_track_firm_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_combined_mild_energy_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_cross_track_20260709_n01/profile_configs/pid_engine_stab_cross_track_firm_20260709.json",
+      "notes": "Primary combined candidate: axis_mild lateral gate plus energy_late speed/vertical guard.",
+      "overrides": {
+        "final_axis_hold_cross_track_convergence_enabled": true,
+        "final_axis_hold_cross_track_max_distance_m": 2600.0,
+        "final_axis_hold_cross_track_min_lateral_m": 12.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 7.0,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.35,
+        "final_axis_hold_cross_track_min_intercept_deg": 2.4,
+        "final_axis_hold_cross_track_max_intercept_deg": 4.2,
+        "final_axis_hold_cross_track_blend_weight": 0.95,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.18,
+        "final_axis_hold_min_lateral_m": 10.0,
+        "final_axis_hold_near_centerline_max_lateral_m": 30.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.8,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.6,
+        "speed_target_mps": 76.8,
+        "speedbrake_trigger_mps": 3.6,
+        "speedbrake_full_mps": 12.0,
+        "final_below_profile_guard_distance_m": 1500.0,
+        "final_below_profile_guard_error_m": 6.5,
+        "final_below_profile_min_vs_mps": -1.6,
+        "flare_radio_altitude_m": 30.0,
+        "plugin.max_yoke_roll_ratio": 0.58
+      }
+    },
+    {
+      "name": "pid_engine_stab_combined_course_safe_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_cross_track_20260709_n01/profile_configs/pid_engine_stab_cross_track_firm_20260709.json",
+      "notes": "Course-safe variant: starts a little earlier but limits intercept and adds more heading damping so cross-track correction does not leave a large heading error at threshold.",
+      "overrides": {
+        "final_axis_hold_cross_track_convergence_enabled": true,
+        "final_axis_hold_cross_track_max_distance_m": 3200.0,
+        "final_axis_hold_cross_track_min_lateral_m": 14.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 7.5,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.30,
+        "final_axis_hold_cross_track_min_intercept_deg": 2.0,
+        "final_axis_hold_cross_track_max_intercept_deg": 3.6,
+        "final_axis_hold_cross_track_blend_weight": 0.88,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.35,
+        "final_axis_hold_min_lateral_m": 10.0,
+        "final_axis_hold_near_centerline_max_lateral_m": 28.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.7,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.2,
+        "speed_target_mps": 76.6,
+        "speedbrake_trigger_mps": 3.4,
+        "speedbrake_full_mps": 11.5,
+        "final_below_profile_guard_distance_m": 1600.0,
+        "final_below_profile_guard_error_m": 6.0,
+        "final_below_profile_min_vs_mps": -1.5,
+        "flare_radio_altitude_m": 30.0,
+        "plugin.max_yoke_roll_ratio": 0.56
+      }
+    },
+    {
+      "name": "pid_engine_stab_combined_axis_strict_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_cross_track_20260709_n01/profile_configs/pid_engine_stab_cross_track_firm_20260709.json",
+      "notes": "Axis-strict variant: slightly stronger late cross-track pull for cases that still miss the 10 m lateral gate, while retaining the energy guard.",
+      "overrides": {
+        "final_axis_hold_cross_track_convergence_enabled": true,
+        "final_axis_hold_cross_track_max_distance_m": 2800.0,
+        "final_axis_hold_cross_track_min_lateral_m": 10.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 8.0,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.25,
+        "final_axis_hold_cross_track_min_intercept_deg": 2.8,
+        "final_axis_hold_cross_track_max_intercept_deg": 4.8,
+        "final_axis_hold_cross_track_blend_weight": 0.98,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.20,
+        "final_axis_hold_min_lateral_m": 9.0,
+        "final_axis_hold_near_centerline_max_lateral_m": 32.0,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.9,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.8,
+        "speed_target_mps": 76.8,
+        "speedbrake_trigger_mps": 3.6,
+        "speedbrake_full_mps": 12.0,
+        "final_below_profile_guard_distance_m": 1500.0,
+        "final_below_profile_guard_error_m": 6.5,
+        "final_below_profile_min_vs_mps": -1.6,
+        "flare_radio_altitude_m": 30.0,
+        "plugin.max_yoke_roll_ratio": 0.58
+      }
+    }
+  ]
+}

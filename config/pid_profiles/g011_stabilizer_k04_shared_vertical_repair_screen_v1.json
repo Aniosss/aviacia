@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only shared vertical/energy screen for the admitted bounded K04 stabilizer profile after its heavy-headwind frozen-coverage rejection. It must not emit labels, promote a profile, or create a wind-specific controller.",
+  "base_profile": "k04_current_reference",
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "stabilizer_bias",
+    "tunable_pid_parameter_count": 0
+  },
+  "profiles": [
+    {
+      "name": "k04_current_reference",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Unchanged K04 reference for this isolated headwind comparison.",
+      "overrides": {}
+    },
+    {
+      "name": "k04_intercept_vs_governor",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Bounds only the pre-capture geometric descent request and delays handoff until vertical speed is near the governed target. The K04 PID multipliers, lateral loop, speed loop, faults, and touchdown contract stay unchanged.",
+      "overrides": {
+        "intercept_geometric_oversink_guard_enabled": false,
+        "intercept_geometric_vs_governor_enabled": true,
+        "intercept_geometric_vs_governor_max_descent_mps": 5.0,
+        "intercept_geometric_vs_governor_descent_rate_mps2": 0.5,
+        "intercept_geometric_vs_governor_oversink_error_scale_mps": 1.0,
+        "intercept_geometric_vs_governor_hold_approach_until_vs_stable": true,
+        "intercept_geometric_vs_governor_approach_vs_margin_mps": 0.75
+      }
+    },
+    {
+      "name": "k04_governor_vertical_damped",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "The same bounded intercept governor plus a return of the outer VS feedback to the frozen-baseline magnitude and bounded acceleration/pitch-rate damping. It is a shared stabilizer-envelope experiment, not a wind-specific tune.",
+      "overrides": {
+        "intercept_geometric_oversink_guard_enabled": false,
+        "intercept_geometric_vs_governor_enabled": true,
+        "intercept_geometric_vs_governor_max_descent_mps": 5.0,
+        "intercept_geometric_vs_governor_descent_rate_mps2": 0.5,
+        "intercept_geometric_vs_governor_oversink_error_scale_mps": 1.0,
+        "intercept_geometric_vs_governor_hold_approach_until_vs_stable": true,
+        "intercept_geometric_vs_governor_approach_vs_margin_mps": 0.75,
+        "glideslope_vs_gain": 1.15,
+        "pitch_rate_damping_gain": 0.32,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.2,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.5
+      }
+    }
+  ]
+}

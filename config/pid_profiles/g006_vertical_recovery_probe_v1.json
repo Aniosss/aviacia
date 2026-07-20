@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only vertical recovery probe for G006. This does not replace the frozen baseline or produce a training label. It evaluates the existing bounded dynamic intercept sink guard against the measured early oversink signature.",
+  "base_profile": "gear_v96_dynamic_sink_guard_diagnostic",
+  "profiles": [
+    {
+      "name": "gear_v96_dynamic_sink_guard_diagnostic",
+      "config": "config/pid_profiles/gear_v96_dynamic_sink_guard_diagnostic.json",
+      "diagnostic_only": true,
+      "notes": "Existing bounded profile: temporary capture line, 5.0/4.4 m/s sink hysteresis, and a dynamic pitch-recovery floor capped at 0.8 deg. No direct actuator or neural command is introduced."
+    }
+  ]
+}

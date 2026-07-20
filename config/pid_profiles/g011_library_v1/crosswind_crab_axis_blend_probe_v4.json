@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only v4 continuation of the measured v3 crosswind axis profile. It keeps the lateral axis and wind crab fixed, then gates and blends the INTERCEPT to APPROACH vertical handoff.",
+  "base_profile": "baseline_crosswind_crab_axis_blend_probe_v4",
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "baseline_crosswind_crab_axis_blend_probe_v4",
+      "base_config": "config/pid_profiles/g011_library_v1/baseline_crosswind_crab_axis_probe_v3.json",
+      "diagnostic_only": true,
+      "notes": "Only the capture gate and pre-handoff blend are changed from the v3 materialized profile. PID K, lateral gains, speed, flare, actuator, brake, and rollout settings are unchanged.",
+      "overrides": {
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0
+      }
+    }
+  ]
+}

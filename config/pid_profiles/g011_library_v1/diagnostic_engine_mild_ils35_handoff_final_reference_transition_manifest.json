@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run strict diagnostic of a bounded final-only geometry-reference transition for the mild engine-asymmetry headwind case. It cannot promote a profile or create a training label.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "geometric_profile_final_altitude_bias_m": 11.5,
+        "geometric_profile_final_bias_start_distance_m": 1500.0,
+        "geometric_profile_final_bias_full_distance_m": 900.0
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_headwind_final_reference_transition_only",
+      "notes": "The prior global +11.5 m geometry calibration was rejected because it changed the path from intercept. This diagnostic retains the measured smooth handoff and introduces the same correction only from 1500 m to 900 m with a C1 smoothstep. It changes no PID gain, sign, safety limit, lateral authority, speed/energy logic, flare, rollout, or fault severity. Strict raw-ILS and geometry gates are unchanged."
+    }
+  ]
+}

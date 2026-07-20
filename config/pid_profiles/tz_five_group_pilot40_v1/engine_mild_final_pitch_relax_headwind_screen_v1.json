@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "purpose": "One-coordinate engine-mild headwind vertical-stability screen after the frozen baseline tripped the final vertical-oscillation gate. Lateral, speed, ILS/geometric arbitration, and flare remain frozen.",
+  "base_profile": "baseline",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "engine_asymmetry"
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_final_pitch_relax_headwind_v1",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Frozen baseline already uses the nominal pitch-rate damping value. This candidate changes only the final pitch command envelope inside 7 km while the aircraft is within 20 m of the geometric path. It preserves the baseline glideslope feedback gain, lateral contour, engine-fault handling, speed/energy logic, and all safety gates.",
+      "overrides": {
+        "final_pitch_relax_distance_m": 7000.0,
+        "final_pitch_relax_abs_error_m": 20.0,
+        "final_pitch_relax_min_cmd_deg": -1.4,
+        "final_pitch_relax_max_cmd_deg": 1.6,
+        "final_pitch_relax_max_rate_deg_s": 0.45
+      }
+    }
+  ]
+}

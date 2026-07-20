@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "purpose": "Live-screen only: preserve the frozen outer-VS authority in normal descent, but smoothly reduce it when the measured vertical-speed magnitude enters the high-rate envelope. The schedule is disabled whenever the aircraft is materially below the geometric profile.",
+  "base_profile": "baseline_left_crosswind_vs_schedule_070",
+  "profiles": [
+    {
+      "name": "baseline_left_crosswind_vs_schedule_070",
+      "base_config": "config/pid_profiles/g011_baseline_left_crosswind_combined_base_v3.json",
+      "diagnostic_only": true,
+      "notes": "The effective outer VS gain transitions from 1.15 at 4.0 m/s or less to 0.805 at 6.5 m/s or more. Below-path recovery keeps the full baseline gain. Lateral, energy, flare, actuator, reverse, brake, and rollout logic are inherited unchanged.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 4.0,
+        "glideslope_vs_gain_high_rate_full_mps": 6.5,
+        "glideslope_vs_gain_high_rate_min_scale": 0.7,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "pitch_rate_damping_gain": 0.28,
+        "max_pitch_command_rate_deg_s": 0.75
+      }
+    },
+    {
+      "name": "baseline_left_crosswind_vs_schedule_080",
+      "base_config": "config/pid_profiles/g011_baseline_left_crosswind_combined_base_v3.json",
+      "diagnostic_only": true,
+      "notes": "The effective outer VS gain transitions from 1.15 at 4.0 m/s or less to 0.92 at 6.5 m/s or more. Below-path recovery keeps the full baseline gain. This is the higher-authority bracket of the same schedule.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 4.0,
+        "glideslope_vs_gain_high_rate_full_mps": 6.5,
+        "glideslope_vs_gain_high_rate_min_scale": 0.8,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "pitch_rate_damping_gain": 0.28,
+        "max_pitch_command_rate_deg_s": 0.75
+      }
+    }
+  ],
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "next_step_if_screen_passes": "Repeat the exact configuration for three strict 1x replicas before any profile-library consideration."
+  }
+}

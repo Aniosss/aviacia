@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only reference-arbitration screen after a strict stabilizer trace remained more than 100 m below the geometric glidepath while its raw ILS correction still requested additional sink.",
+  "base_profile": "frozen_identity",
+  "profiles": [
+    {
+      "name": "frozen_identity",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Reference command surface. This entry cannot emit a PID label or authorize live switching.",
+      "overrides": {}
+    },
+    {
+      "name": "frozen_identity_compare",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Materialized identity comparison for the runner. It explicitly repeats the frozen ILS blend and changes no PID K, actuator bound, fault, or command-rate limit.",
+      "overrides": {
+        "geometric_profile_ils_blend": 1.0
+      }
+    },
+    {
+      "name": "low_path_geometry_fusion_008",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Retains a valid ILS receiver but smoothly lowers its blend from 1.0 to 0.08 when geometric altitude error rises from +10 m to +30 m below path. It does not modify any PID K, actuator bound, fault, or command-rate limit.",
+      "overrides": {
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 30.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08
+      }
+    }
+  ]
+}

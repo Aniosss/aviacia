@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "purpose": "Shared final-lateral repair screen for the high engine-asymmetry case. It changes only the bounded centerline latch and/or the existing closure boost after K04 replicas consistently latched at approximately 6.5 m XTE. It does not alter pitch, glideslope, speed, thrust, flare, safety aborts, or any scenario-local setting.",
+  "base_profile": "k04_base",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "measured_telemetry_required": true,
+    "per_scenario_pid_forbidden": true,
+    "live_switching_allowed": false,
+    "allowed_parameter_family": "final_axis_convergence"
+  },
+  "profiles": [
+    {
+      "name": "k04_base",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "notes": "Unmodified K04 control for the same high engine-asymmetry scenario."
+    },
+    {
+      "name": "k04_tight_latch",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "notes": "Keeps final-axis authority engaged until the aircraft is within 5 m of centerline, using the previously bounded mild-engine latch envelope.",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 5.0,
+        "final_axis_convergence_latch_release_lateral_m": 14.0,
+        "final_axis_convergence_latched_max_correction_deg": 1.5,
+        "final_axis_convergence_latched_blend_weight": 0.55
+      }
+    },
+    {
+      "name": "k04_closure_boost",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "notes": "Adds a bounded correction only when lateral closure has stalled while XTE remains material; the baseline latch envelope is retained.",
+      "overrides": {
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 4.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 3.0,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.6,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.4,
+        "final_axis_convergence_closure_boost_deg": 0.3,
+        "final_axis_convergence_closure_boost_near_deg": 0.5
+      }
+    },
+    {
+      "name": "k04_tight_latch_closure_boost",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "notes": "Combines the tighter bounded latch with the bounded stalled-closure boost. This is a shared high-engine final-axis policy, not a seed-specific adjustment.",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 5.0,
+        "final_axis_convergence_latch_release_lateral_m": 14.0,
+        "final_axis_convergence_latched_max_correction_deg": 1.5,
+        "final_axis_convergence_latched_blend_weight": 0.55,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 4.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 3.0,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.6,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.4,
+        "final_axis_convergence_closure_boost_deg": 0.3,
+        "final_axis_convergence_closure_boost_near_deg": 0.5
+      }
+    }
+  ]
+}

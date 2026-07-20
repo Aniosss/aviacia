@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "purpose": "Follow-up after micro_parallel_crab still rejected with 55-60 m lateral deviation while nearly runway-parallel. The telemetry showed final_axis_hold_parallel_crab frequently gated by closing_fast_gate before XTE was actually small, so these candidates keep crab/intercept pressure until the lateral error is truly reduced.",
+  "base_profile": "pid_engine_stab_parallel_crab_micro_earlycrab_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_parallel_crab_persistent_soft_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_parallel_crab_micro_20260709_n01/profile_configs/pid_engine_stab_parallel_crab_micro_earlycrab_20260709.json",
+      "notes": "Soft persistent crab: disables practical closing-fast gating but uses lower intercept authority to avoid crossing the centerline aggressively.",
+      "overrides": {
+        "final_axis_hold_parallel_crab_max_distance_m": 7600.0,
+        "final_axis_hold_parallel_crab_min_lateral_m": 34.0,
+        "final_axis_hold_parallel_crab_max_heading_error_deg": 6.0,
+        "final_axis_hold_parallel_crab_min_closure_rate_mps": 99.0,
+        "final_axis_hold_parallel_crab_min_intercept_deg": 4.8,
+        "final_axis_hold_parallel_crab_max_intercept_deg": 7.2,
+        "final_axis_hold_parallel_crab_lateral_gain_deg_per_m": 0.032,
+        "final_axis_hold_parallel_crab_blend_weight": 0.92,
+        "final_axis_hold_near_centerline_max_lateral_m": 24.0,
+        "final_axis_hold_near_centerline_max_correction_deg": 1.9,
+        "plugin.max_yoke_roll_ratio": 0.58,
+        "max_roll_command_deg": 12.8,
+        "max_roll_command_rate_deg_s": 2.30
+      }
+    },
+    {
+      "name": "pid_engine_stab_parallel_crab_persistent_balanced_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_parallel_crab_micro_20260709_n01/profile_configs/pid_engine_stab_parallel_crab_micro_earlycrab_20260709.json",
+      "notes": "Primary candidate: keep the earlycrab profile, but keep crab active through the 55-65 m plateau until centerline error is below the small-lateral gate.",
+      "overrides": {
+        "final_axis_hold_parallel_crab_max_distance_m": 8000.0,
+        "final_axis_hold_parallel_crab_min_lateral_m": 32.0,
+        "final_axis_hold_parallel_crab_max_heading_error_deg": 6.5,
+        "final_axis_hold_parallel_crab_min_closure_rate_mps": 99.0,
+        "final_axis_hold_parallel_crab_min_intercept_deg": 5.6,
+        "final_axis_hold_parallel_crab_max_intercept_deg": 8.2,
+        "final_axis_hold_parallel_crab_lateral_gain_deg_per_m": 0.036,
+        "final_axis_hold_parallel_crab_blend_weight": 0.98,
+        "final_axis_hold_min_lateral_m": 12.0,
+        "final_axis_hold_min_correction_deg": 3.2,
+        "final_axis_hold_near_centerline_max_lateral_m": 26.0,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.05,
+        "plugin.max_yoke_roll_ratio": 0.595,
+        "max_roll_command_deg": 13.1,
+        "max_roll_command_rate_deg_s": 2.35
+      }
+    },
+    {
+      "name": "pid_engine_stab_parallel_crab_persistent_firm_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_parallel_crab_micro_20260709_n01/profile_configs/pid_engine_stab_parallel_crab_micro_earlycrab_20260709.json",
+      "notes": "Firm persistent crab: stronger bounded intercept for the repeated 55 m parallel-offset reject; intended as a diagnostic if balanced remains under-tuned.",
+      "overrides": {
+        "final_axis_hold_parallel_crab_max_distance_m": 8200.0,
+        "final_axis_hold_parallel_crab_min_lateral_m": 30.0,
+        "final_axis_hold_parallel_crab_max_heading_error_deg": 7.0,
+        "final_axis_hold_parallel_crab_min_closure_rate_mps": 99.0,
+        "final_axis_hold_parallel_crab_min_intercept_deg": 6.4,
+        "final_axis_hold_parallel_crab_max_intercept_deg": 9.0,
+        "final_axis_hold_parallel_crab_lateral_gain_deg_per_m": 0.040,
+        "final_axis_hold_parallel_crab_blend_weight": 1.0,
+        "final_axis_hold_min_lateral_m": 10.0,
+        "final_axis_hold_min_correction_deg": 3.6,
+        "final_axis_hold_near_centerline_max_lateral_m": 24.0,
+        "final_axis_hold_near_centerline_max_correction_deg": 2.0,
+        "plugin.max_yoke_roll_ratio": 0.61,
+        "max_roll_command_deg": 13.4,
+        "max_roll_command_rate_deg_s": 2.42
+      }
+    }
+  ]
+}

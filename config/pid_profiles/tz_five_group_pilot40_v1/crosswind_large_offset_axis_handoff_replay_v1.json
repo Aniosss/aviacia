@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline and one-live-screen evaluation of a lateral-only wide-offset capture handoff. Large-offset geometry supplies bounded early closure, then yields to the existing final-axis director once the physical cross-track and heading gates are met. The saturated LOC indication is deliberately not a release prerequisite because it is not a reliable residual measurement during a wide intercept. PID K, vertical guidance, speed/energy, flare, faults, actuator envelopes, and acceptance criteria are unchanged.",
+  "selection_contract": {
+    "diagnostic_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "tunable_pid_parameter_count": 0
+  },
+  "profiles": [
+    {
+      "name": "frozen_baseline",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {}
+    },
+    {
+      "name": "crosswind_large_offset_axis_handoff",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "large_offset_lateral_enabled": true,
+        "geometric_lateral_max_correction_deg": 12.0,
+        "large_offset_lateral_release_m": 160.0,
+        "large_offset_lateral_release_heading_error_deg": 4.0,
+        "large_offset_lateral_release_localizer_dots": 2.5,
+        "final_axis_convergence_distance_m": 22000.0,
+        "final_axis_convergence_max_lateral_m": 800.0,
+        "final_axis_convergence_heading_error_deg": 12.0,
+        "final_axis_convergence_max_correction_deg": 3.0,
+        "final_axis_convergence_blend_weight": 0.8
+      }
+    },
+    {
+      "name": "crosswind_large_offset_axis_handoff_converged_gate",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "large_offset_lateral_enabled": true,
+        "geometric_lateral_max_correction_deg": 12.0,
+        "large_offset_lateral_release_m": 160.0,
+        "large_offset_lateral_release_heading_error_deg": 4.0,
+        "large_offset_lateral_release_localizer_dots": 2.5,
+        "final_axis_convergence_distance_m": 22000.0,
+        "final_axis_convergence_max_lateral_m": 800.0,
+        "final_axis_convergence_heading_error_deg": 12.0,
+        "final_axis_convergence_max_correction_deg": 3.0,
+        "final_axis_convergence_blend_weight": 0.8,
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_target_heading_arm_deg": 1.5
+      }
+    },
+    {
+      "name": "crosswind_large_offset_axis_handoff_late_release",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "large_offset_lateral_enabled": true,
+        "geometric_lateral_max_correction_deg": 12.0,
+        "large_offset_lateral_release_m": 35.0,
+        "large_offset_lateral_release_heading_error_deg": 4.0,
+        "large_offset_lateral_release_localizer_dots": 2.5,
+        "final_axis_convergence_distance_m": 22000.0,
+        "final_axis_convergence_max_lateral_m": 800.0,
+        "final_axis_convergence_heading_error_deg": 12.0,
+        "final_axis_convergence_max_correction_deg": 3.0,
+        "final_axis_convergence_blend_weight": 0.8,
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_target_heading_arm_deg": 1.5
+      }
+    },
+    {
+      "name": "crosswind_large_offset_late_closure_1200m",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "large_offset_lateral_enabled": true,
+        "geometric_lateral_max_correction_deg": 12.0,
+        "large_offset_lateral_release_m": 35.0,
+        "large_offset_lateral_release_heading_error_deg": 4.0,
+        "large_offset_lateral_release_localizer_dots": 2.5,
+        "large_offset_lateral_lookahead_min_m": 1200.0,
+        "final_axis_convergence_distance_m": 22000.0,
+        "final_axis_convergence_max_lateral_m": 800.0,
+        "final_axis_convergence_heading_error_deg": 12.0,
+        "final_axis_convergence_max_correction_deg": 3.0,
+        "final_axis_convergence_blend_weight": 0.8,
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_target_heading_arm_deg": 1.5
+      }
+    },
+    {
+      "name": "crosswind_large_offset_late_closure_800m",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "large_offset_lateral_enabled": true,
+        "geometric_lateral_max_correction_deg": 12.0,
+        "large_offset_lateral_release_m": 35.0,
+        "large_offset_lateral_release_heading_error_deg": 4.0,
+        "large_offset_lateral_release_localizer_dots": 2.5,
+        "large_offset_lateral_lookahead_min_m": 800.0,
+        "final_axis_convergence_distance_m": 22000.0,
+        "final_axis_convergence_max_lateral_m": 800.0,
+        "final_axis_convergence_heading_error_deg": 12.0,
+        "final_axis_convergence_max_correction_deg": 3.0,
+        "final_axis_convergence_blend_weight": 0.8,
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_target_heading_arm_deg": 1.5
+      }
+    },
+    {
+      "name": "crosswind_large_offset_late_closure_500m",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "large_offset_lateral_enabled": true,
+        "geometric_lateral_max_correction_deg": 12.0,
+        "large_offset_lateral_release_m": 35.0,
+        "large_offset_lateral_release_heading_error_deg": 4.0,
+        "large_offset_lateral_release_localizer_dots": 2.5,
+        "large_offset_lateral_lookahead_min_m": 500.0,
+        "final_axis_convergence_distance_m": 22000.0,
+        "final_axis_convergence_max_lateral_m": 800.0,
+        "final_axis_convergence_heading_error_deg": 12.0,
+        "final_axis_convergence_max_correction_deg": 3.0,
+        "final_axis_convergence_blend_weight": 0.8,
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_target_heading_arm_deg": 1.5
+      }
+    },
+    {
+      "name": "crosswind_large_offset_final_axis_handoff_1200m",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "large_offset_lateral_enabled": true,
+        "geometric_lateral_max_correction_deg": 12.0,
+        "large_offset_lateral_release_m": 35.0,
+        "large_offset_lateral_release_heading_error_deg": 4.0,
+        "large_offset_lateral_release_localizer_dots": 2.5,
+        "large_offset_lateral_lookahead_min_m": 1200.0,
+        "large_offset_lateral_final_axis_handoff_enabled": true,
+        "final_axis_convergence_enabled": true,
+        "final_axis_convergence_distance_m": 6500.0,
+        "final_axis_convergence_min_lateral_m": 35.0,
+        "final_axis_convergence_max_lateral_m": 110.0,
+        "final_axis_convergence_heading_error_deg": 8.0,
+        "final_axis_convergence_gain_deg_per_m": 0.055,
+        "final_axis_convergence_max_correction_deg": 3.0,
+        "final_axis_convergence_min_correction_lateral_m": 15.0,
+        "final_axis_convergence_min_correction_deg": 0.2,
+        "final_axis_convergence_blend_weight": 0.72,
+        "final_axis_convergence_shape_start_distance_m": 6500.0,
+        "final_axis_convergence_shape_full_distance_m": 750.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.08,
+        "final_axis_convergence_near_max_correction_deg": 3.2,
+        "final_axis_convergence_near_min_correction_deg": 0.3,
+        "final_axis_convergence_near_blend_weight": 0.76,
+        "final_axis_convergence_latch_enabled": true,
+        "final_axis_convergence_latch_capture_lateral_m": 12.0,
+        "final_axis_convergence_latch_capture_heading_error_deg": 2.0,
+        "final_axis_convergence_latch_release_lateral_m": 28.0,
+        "final_axis_convergence_latch_release_heading_error_deg": 3.5,
+        "final_axis_convergence_latched_max_correction_deg": 1.2,
+        "final_axis_convergence_latched_blend_weight": 0.35,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 15.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 8.0,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.4,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.25,
+        "final_axis_convergence_closure_boost_deg": 0.2,
+        "final_axis_convergence_closure_boost_near_deg": 0.3,
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_target_heading_arm_deg": 1.5
+      }
+    }
+  ]
+}

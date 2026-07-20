@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run real-time screening of the already bounded K01 seed on the calm mild nose-up stabilizer scenario. This separates profile-specific vertical tracking from the confirmed NAV/ILS transport contract.",
+  "scope": {
+    "fault_group": "stabilizer_bias",
+    "scenario": "g011_profile_coverage_stabilizer_nose_up_frozen_identity_calm_nominal",
+    "simulation_speed": 1
+  },
+  "base_profile": "bounded_k_01_geometry_led_ils08",
+  "profiles": [
+    {
+      "name": "bounded_k_01_geometry_led_ils08",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "diagnostic_only": true,
+      "notes": "Uses the existing bounded K01 vector and changes only the vertical-reference blend to the already validated 8-percent ILS/92-percent geometric mix. It does not add a new gain vector, change fault injection, flare, reverse, brakes, spoilers, or rollout scoring.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08
+      }
+    }
+  ],
+  "selection_contract": {
+    "diagnostic_only": true,
+    "require_strict_tz": true,
+    "requires_real_time_simulation": true,
+    "requires_nav_ils_post_spawn_admission": true,
+    "requires_reference_agreement": true,
+    "requires_three_replicas_for_promotion": true,
+    "may_not_create_a_dataset_label": true,
+    "ground_steering_scored": false
+  }
+}

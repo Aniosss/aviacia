@@ -1,0 +1,61 @@
+{
+  "name": "xppython_06r_ils_strict_v2",
+  "created_utc": "2026-07-10T15:59:56.221865+00:00",
+  "seed": 2026071002,
+  "target_accepted_runs": 150,
+  "approach": {
+    "airport": "UUEE",
+    "runway": "06R",
+    "ils_ident": "INL",
+    "nav1_freq_hz_10khz": 10910,
+    "runway_heading_deg": 75.079,
+    "threshold_lat_deg": 55.96715,
+    "threshold_lon_deg": 37.3865417,
+    "runway_elevation_ft_msl": 600.0,
+    "runway_length_m": 3700.0,
+    "runway_width_m": 60.0,
+    "glideslope_deg": 3.0,
+    "threshold_crossing_height_ft": 50.0
+  },
+  "baseline": {
+    "snapshot": "baselines\\xppython_udp_uuee06r_ils_strict_20260710",
+    "manifest": "baselines\\xppython_udp_uuee06r_ils_strict_20260710\\manifest.json",
+    "scenario": "baselines\\xppython_udp_uuee06r_ils_strict_20260710\\scenario\\live_nominal_direct_glidepath_probe.json",
+    "controller_config": "baselines\\xppython_udp_uuee06r_ils_strict_20260710\\config\\pid_ils_strict.json",
+    "sha256": {
+      "baseline_manifest": "256f9b6b6749f15673312076e89fbd156a3d7ddef0e17be2c0a35d30b61dffa6",
+      "scenario": "264380771050e264de9ff6e5743fc0721d7f325fa5f251a58c1df59ff076af9b",
+      "controller_config": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+    }
+  },
+  "splits": {
+    "train": {
+      "file": "train.json",
+      "count": 100
+    },
+    "validation": {
+      "file": "validation.json",
+      "count": 25
+    },
+    "holdout": {
+      "file": "holdout.json",
+      "count": 25
+    }
+  },
+  "all": {
+    "file": "all.json",
+    "count": 150
+  },
+  "training_contract": {
+    "classical_pid_is_live_controller": true,
+    "neural_output": "bounded_pid_correction_only",
+    "holdout_is_excluded_from_optimizer_and_training": true,
+    "safe_degrade_rows_are_not_positive_tuning_labels": true
+  },
+  "notes": [
+    "The 06R 109.10 ILS approach definition is copied from the accepted strict baseline.",
+    "Train and validation contain only tunable approach conditions and seen fault families.",
+    "Holdout contains unseen severe faults and combinations; expected safe degradation is a valid outcome.",
+    "Runway friction, braking and reverse remain rollout-only and are excluded from this pre-threshold package."
+  ]
+}

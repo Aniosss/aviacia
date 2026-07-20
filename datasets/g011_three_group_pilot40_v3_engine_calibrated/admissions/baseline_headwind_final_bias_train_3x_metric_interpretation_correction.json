@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "g011_metric_interpretation_correction",
+  "created_at": "2026-07-16T02:33:56+03:00",
+  "supersedes_interpretation_of": "datasets/g011_three_group_pilot40_v3_engine_calibrated/admissions/baseline_headwind_final_bias_train_3x_rejection.json",
+  "scope": {
+    "scenario": "g011_baseline_headwind_handoff_train_nominal",
+    "profile": "baseline_headwind_final_bias_damped",
+    "replicas": 3
+  },
+  "finding": {
+    "strict_ra30_glideslope_passed_all_replicas": true,
+    "strict_ra30_glideslope_dots": [-1.205, -1.095, -0.782],
+    "strict_ra30_heading_deg": [0.3, -0.8, 0.8],
+    "strict_ra30_failure_reason_by_replica": [null, "tz_heading_at_30m_out_of_limit", "tz_heading_at_30m_out_of_limit"],
+    "near_threshold_quality_glideslope_dots": [-0.394, 1.439, 0.973],
+    "near_threshold_quality_failure_reason_by_replica": [null, "threshold_glideslope_out_of_window", "threshold_glideslope_out_of_window"],
+    "reference_agreement": "reference_agreement_ok for all three replicas"
+  },
+  "conclusion": "The rejection and no-promotion decision remain unchanged: only one replica satisfied every selection requirement. The corrected cause is mixed terminal reproducibility: two runs failed the strict RA30 heading gate and their separate near-threshold quality samples failed the GS window. This is not a three-replica failure of the strict RA30 GS measurement or an ILS/geometry source disagreement.",
+  "controls": {
+    "pid_gain_changed": false,
+    "acceptance_limit_changed": false,
+    "profile_promoted": false,
+    "training_label_created": false,
+    "xplane_restarted": false
+  },
+  "evidence": {
+    "profile_results": "runs/g011_baseline_headwind_final_bias_train_3x_live_20260716/sweep/profile_results.json",
+    "quality_reports": [
+      "runs/g011_baseline_headwind_final_bias_train_3x_live_20260716/sweep/runs/baseline_headwind_final_bias_damped/0000_g011_baseline_headwind_handoff_train_nominal/replica_01/quality_report.json",
+      "runs/g011_baseline_headwind_final_bias_train_3x_live_20260716/sweep/runs/baseline_headwind_final_bias_damped/0000_g011_baseline_headwind_handoff_train_nominal/replica_02/quality_report.json",
+      "runs/g011_baseline_headwind_final_bias_train_3x_live_20260716/sweep/runs/baseline_headwind_final_bias_damped/0000_g011_baseline_headwind_handoff_train_nominal/replica_03/quality_report.json"
+    ]
+  }
+}

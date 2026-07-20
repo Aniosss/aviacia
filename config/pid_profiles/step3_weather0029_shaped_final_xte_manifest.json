@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "purpose": "Distance-shaped final-course sweep for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029. The best unshaped late-XTE candidate improved threshold lateral error to -14.1 m without breaking vertical behavior, but stronger global final-course gains worsened a parallel-offset failure. These candidates keep the mild global settings and add near-threshold shaping only inside the final few kilometers.",
+  "base_profile": "pid_weather0029_shaped_final_xte",
+  "profiles": [
+    {
+      "name": "pid_weather0029_shaped_xte_near_pull",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_112440_s009_n01/profile_configs_large_offset/pid_weather0029_late_xte_mild.json",
+      "notes": "Mild profile plus smooth final-3.6km XTE/localizer pull. Intended to reduce -14 m threshold lateral error without changing the midcourse behavior.",
+      "overrides": {
+        "final_course_hold_shape_start_distance_m": 3600.0,
+        "final_course_hold_shape_full_distance_m": 650.0,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.135,
+        "final_course_hold_near_heading_error_gain": 0.024,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 2.35,
+        "final_course_hold_near_max_correction_deg": 9.6,
+        "final_course_hold_near_blend_weight": 0.96,
+        "final_course_hold_preserve_converging_geometry": true
+      }
+    },
+    {
+      "name": "pid_weather0029_shaped_xte_short_final",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_112440_s009_n01/profile_configs_large_offset/pid_weather0029_late_xte_mild.json",
+      "notes": "Later shaping window to avoid the parallel-offset regression seen when authority changes too early.",
+      "overrides": {
+        "final_course_hold_shape_start_distance_m": 2600.0,
+        "final_course_hold_shape_full_distance_m": 450.0,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.16,
+        "final_course_hold_near_heading_error_gain": 0.022,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 2.65,
+        "final_course_hold_near_max_correction_deg": 10.2,
+        "final_course_hold_near_blend_weight": 0.98,
+        "final_course_hold_preserve_converging_geometry": true
+      }
+    },
+    {
+      "name": "pid_weather0029_shaped_xte_localizer_trim",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_112440_s009_n01/profile_configs_large_offset/pid_weather0029_late_xte_mild.json",
+      "notes": "Mostly localizer-driven near-threshold trim for the case where heading is acceptable but localizer dots remain nonzero at the gate.",
+      "overrides": {
+        "final_course_hold_shape_start_distance_m": 3200.0,
+        "final_course_hold_shape_full_distance_m": 550.0,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.118,
+        "final_course_hold_near_heading_error_gain": 0.020,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 3.10,
+        "final_course_hold_near_max_correction_deg": 9.0,
+        "final_course_hold_near_blend_weight": 0.96,
+        "final_course_hold_preserve_converging_geometry": true
+      }
+    }
+  ]
+}

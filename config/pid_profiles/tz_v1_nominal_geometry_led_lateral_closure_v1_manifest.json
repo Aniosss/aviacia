@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only combined nominal screen. It retains the geometry-led vertical reference that completed the 2026-07-12 nominal approach, then adds the previously isolated bounded final-axis closure boost to address only the remaining late lateral underclosure.",
+  "base_profile": "tz_v1_frozen_strict_nominal",
+  "profiles": [
+    {
+      "name": "tz_v1_nominal_geometry_led_lateral_closure_v1",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Vertical reference authority is 8% raw ILS plus 92% geometric profile. The only lateral change is a bounded closure boost when the aircraft has stopped converging while still more than 5 m from centerline. PID gains, speed, energy, flare, actuator and safety settings remain frozen.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 5.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 1.5,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.25,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.25,
+        "final_axis_convergence_closure_boost_deg": 0.2,
+        "final_axis_convergence_closure_boost_near_deg": 0.3
+      }
+    }
+  ]
+}

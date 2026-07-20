@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "kind": "tz_five_group_pilot40_status",
+  "manifest_name": "tz_five_group_pilot40_v1",
+  "target_measured_outcomes": 40,
+  "measured_outcome_count": 9,
+  "remaining_outcomes": 31,
+  "splits": {
+    "train": {
+      "file": "train.json",
+      "count": 27
+    },
+    "validation": {
+      "file": "validation.json",
+      "count": 6
+    },
+    "test": {
+      "file": "test.json",
+      "count": 7
+    }
+  },
+  "scope": {
+    "fault_groups": [
+      "gear",
+      "stabilizer",
+      "engine",
+      "nose_gear",
+      "reverse"
+    ],
+    "excluded": [
+      "ILS validity failures",
+      "LOC/GS bias or invalidity",
+      "sensor fault labels"
+    ],
+    "ils_role": "guidance_only"
+  },
+  "weather_envelope": {
+    "steady_wind_kt": [
+      0,
+      15
+    ],
+    "crosswind_kt_max": 12,
+    "gust_kt_max": 5,
+    "allowed_directions": [
+      "headwind",
+      "left_crosswind",
+      "right_crosswind"
+    ],
+    "tailwind": "excluded"
+  },
+  "catalog_by_fault_group": {
+    "gear": 6,
+    "stabilizer": 10,
+    "engine": 10,
+    "nose_gear": 4,
+    "reverse": 4
+  },
+  "outcomes_by_fault_group": {
+    "gear": 6,
+    "stabilizer": 0,
+    "engine": 0,
+    "nose_gear": 1,
+    "reverse": 1
+  },
+  "nominal_outcome_count": 1,
+  "catalog_by_weather_mode": {
+    "calm": 8,
+    "crosswind_left": 9,
+    "crosswind_right": 9,
+    "headwind": 8,
+    "headwind_gust": 6
+  },
+  "profile_contract": {
+    "routing_manifest": "config/pid_profiles/tz_five_group_pilot40_v1/profile_routing.json",
+    "candidate_library": "config/pid_profiles/tz_five_group_pilot40_v1/candidate_library.json",
+    "unique_pid_profile_count": 4,
+    "nominal": "baseline_frozen_identity",
+    "engine": "one bounded engine profile or mild/severe pair after staged selection",
+    "stabilizer": "one bounded stabilizer profile after staged selection",
+    "gear": "shield_only_before_touchdown",
+    "nose_gear": "rollout_safety_only",
+    "reverse": "rollout_safety_only"
+  },
+  "admission_contract": {
+    "classical_pid_is_live_controller": true,
+    "positive_pid_labels_only_for": [
+      "nominal",
+      "engine",
+      "stabilizer"
+    ],
+    "final_profile_promotion": "three independent strict 1x replicas",
+    "test_is_frozen_from_optimizer_and_training": true,
+    "planned_is_not_measured": true
+  },
+  "invariants": [
+    "ILS remains guidance; ILS/LOC/GS invalidity is excluded.",
+    "Only engine and stabilizer can select bounded airborne PID profiles.",
+    "Gear is shield-only; nose-gear and reverse are rollout-safety outcomes.",
+    "A measured outcome is not a promoted profile without three strict 1x replicas."
+  ]
+}

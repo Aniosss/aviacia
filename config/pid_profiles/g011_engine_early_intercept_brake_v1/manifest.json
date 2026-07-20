@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "name": "g011_engine_early_intercept_brake_v1",
+  "purpose": "Diagnostic-only repair of the measured early geometric cross-axis overshoot for the left-engine asymmetry scenario. The existing large-offset lateral director remains active while the aircraft is materially off axis, increasing its lookahead only after the ordinary 5 degree capture cap is no longer active. PID-K, vertical guidance, ILS/reference policy, and safety thresholds are unchanged.",
+  "scope": {
+    "fault_group": "engine",
+    "side": "left",
+    "engine_asymmetry_ratio": 0.096,
+    "pid_k_changes_allowed": false,
+    "pilot40_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "diagnostic_only": true,
+    "replicates": 1,
+    "live_switching_allowed": false,
+    "candidate_order": [
+      "engine_left_rudder_022_control",
+      "engine_left_early_intercept_brake_4000m",
+      "engine_left_early_intercept_brake_5200m"
+    ]
+  },
+  "base_profile": "engine_left_rudder_022_control",
+  "profiles": [
+    {
+      "name": "engine_left_rudder_022_control",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.22,
+        "rudder_yaw_rate_damping_gain": 0.09,
+        "max_rudder_command_deg": 3.2,
+        "max_rudder_command_rate_deg_s": 2.2,
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "left",
+        "engine_asymmetry_weak_engine_command_scale": 0.904
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Contemporaneous actuator-allocation control from the bounded rudder-authority screen."
+    },
+    {
+      "name": "engine_left_early_intercept_brake_4000m",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.22,
+        "rudder_yaw_rate_damping_gain": 0.09,
+        "max_rudder_command_deg": 3.2,
+        "max_rudder_command_rate_deg_s": 2.2,
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "left",
+        "engine_asymmetry_weak_engine_command_scale": 0.904,
+        "large_offset_lateral_enabled": true,
+        "large_offset_lateral_capture_m": 500.0,
+        "large_offset_lateral_release_m": 40.0,
+        "large_offset_lateral_release_heading_error_deg": 4.0,
+        "large_offset_lateral_release_localizer_dots": 0.5,
+        "large_offset_lateral_final_axis_handoff_enabled": false,
+        "large_offset_lateral_lookahead_ratio": 0.3,
+        "large_offset_lateral_lookahead_min_m": 4000.0,
+        "large_offset_lateral_lookahead_max_m": 5200.0,
+        "large_offset_lateral_max_correction_deg": 5.0,
+        "large_offset_lateral_roll_scale": 0.8,
+        "large_offset_lateral_overshoot_scale": 0.3
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Bounded 4.0 km early-capture lookahead. It retains the existing 5 degree cap and uses the existing post-crossing damping director."
+    },
+    {
+      "name": "engine_left_early_intercept_brake_5200m",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.22,
+        "rudder_yaw_rate_damping_gain": 0.09,
+        "max_rudder_command_deg": 3.2,
+        "max_rudder_command_rate_deg_s": 2.2,
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "left",
+        "engine_asymmetry_weak_engine_command_scale": 0.904,
+        "large_offset_lateral_enabled": true,
+        "large_offset_lateral_capture_m": 500.0,
+        "large_offset_lateral_release_m": 40.0,
+        "large_offset_lateral_release_heading_error_deg": 4.0,
+        "large_offset_lateral_release_localizer_dots": 0.5,
+        "large_offset_lateral_final_axis_handoff_enabled": false,
+        "large_offset_lateral_lookahead_ratio": 0.3,
+        "large_offset_lateral_lookahead_min_m": 5200.0,
+        "large_offset_lateral_lookahead_max_m": 5200.0,
+        "large_offset_lateral_max_correction_deg": 5.0,
+        "large_offset_lateral_roll_scale": 0.8,
+        "large_offset_lateral_overshoot_scale": 0.3
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Firm 5.2 km early-capture lookahead. It provides the lower-bound bracket for the measured 10 km premature-axis crossing."
+    }
+  ]
+}

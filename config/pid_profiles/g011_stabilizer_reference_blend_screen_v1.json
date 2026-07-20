@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only calm stabilizer screen after live NAV tracing confirmed a stable valid HSI source while the frozen 100-percent ILS vertical command stayed above the independently logged 3-degree geometry.",
+  "scope": {
+    "fault_group": "stabilizer_bias",
+    "scenario": "g011_profile_coverage_stabilizer_nose_up_frozen_identity_calm_nominal",
+    "simulation_speed": 1
+  },
+  "base_profile": "frozen_identity_geometry_led_ils08",
+  "profiles": [
+    {
+      "name": "frozen_identity_geometry_led_ils08",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Changes only vertical-reference arbitration: retain a valid ILS contribution at 8 percent and let the independently calculated 3-degree geometry contribute 92 percent. PID K, command envelopes, fault injection, flare, reverse, brakes, and rollout scoring are unchanged.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08
+      }
+    }
+  ],
+  "selection_contract": {
+    "diagnostic_only": true,
+    "require_strict_tz": true,
+    "requires_real_time_simulation": true,
+    "requires_nav_ils_post_spawn_admission": true,
+    "requires_reference_agreement": true,
+    "requires_three_replicas_for_promotion": true,
+    "may_not_create_a_dataset_label": true,
+    "ground_steering_scored": false
+  }
+}

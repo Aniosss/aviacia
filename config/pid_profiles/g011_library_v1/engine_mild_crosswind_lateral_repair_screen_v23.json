@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only right-direction mild engine/crosswind screen after v22 showed that a global vertical adjustment worsened energy and delayed lateral capture. The candidate changes only the already evidenced final-axis activation envelope; no PID, vertical, speed, throttle, flare, rollout, fault, or acceptance setting changes.",
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_crosswind_recovery_v19_control",
+      "config": "runs/g011_engine_mild_crosswind_final_ils_schedule_v21_screen_1x_20260716/sweep/profile_configs/engine_mild_crosswind_recovery_v19_control.json",
+      "diagnostic_only": true,
+      "notes": "Frozen v19 reference used by the v21 and v22 screens.",
+      "overrides": {}
+    },
+    {
+      "name": "engine_mild_crosswind_v23_early_axis",
+      "base_config": "runs/g011_engine_mild_crosswind_final_ils_schedule_v21_screen_1x_20260716/sweep/profile_configs/engine_mild_crosswind_recovery_v19_control.json",
+      "diagnostic_only": true,
+      "notes": "Reuse only the bounded early final-axis envelope previously evidenced for mild engine asymmetry. It starts guidance earlier and keeps it eligible for the current 65 m capture offset without changing any PID gains or vertical/energy terms.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 10500.0,
+        "final_axis_convergence_max_lateral_m": 260.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_blend_weight": 0.7
+      }
+    }
+  ]
+}

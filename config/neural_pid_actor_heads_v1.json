@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "name": "neural_pid_actor_heads_v1_core",
+  "description": "Multi-head PIDNN actor contract for advisory Neural-PID v1. The network may only suggest bounded PID correction deltas/multipliers, never direct aircraft commands.",
+  "target_keys_config": "config/neural_pid_target_v1.json",
+  "actor_output_kind": "pid_correction_deltas",
+  "may_output_direct_controls": false,
+  "forbidden_outputs": [
+    "pitch_cmd_deg",
+    "roll_cmd_deg",
+    "throttle_norm",
+    "speedbrake_norm",
+    "brake_norm",
+    "rudder_cmd_deg",
+    "elevator_cmd_deg",
+    "aileron_cmd_deg"
+  ],
+  "heads": [
+    {
+      "name": "vertical_profile",
+      "role": "Glideslope geometry, sink-rate envelope, and below-profile protection.",
+      "keys": [
+        "geometric_profile_altitude_bias_m",
+        "geometric_profile_vs_gain",
+        "geometric_profile_vs_correction_limit_mps",
+        "max_glideslope_descent_mps",
+        "glideslope_vs_gain",
+        "final_below_profile_guard_error_m"
+      ]
+    },
+    {
+      "name": "lateral_localizer",
+      "role": "Localizer capture, runway centerline convergence, and roll authority.",
+      "keys": [
+        "localizer_intercept_deg_per_dot",
+        "roll_heading_gain",
+        "max_roll_command_rate_deg_s",
+        "max_roll_command_deg"
+      ]
+    },
+    {
+      "name": "energy_drag",
+      "role": "Speed/drag behavior through speedbrake trigger and full-extension thresholds.",
+      "keys": [
+        "speedbrake_trigger_mps",
+        "speedbrake_full_mps"
+      ]
+    }
+  ],
+  "notes": [
+    "Classical PID remains the executable controller in v1.",
+    "PIDNN heads are advisory and pass through shield hard bounds, rate limits, sign checks, and OOD fallback before any live use.",
+    "PPO fine-tuning can reuse these heads later, but only after supervised, shadow, live A/B, and observer readiness gates pass."
+  ]
+}

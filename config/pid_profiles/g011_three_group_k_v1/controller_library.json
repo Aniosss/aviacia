@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "purpose": "Admissible classical PID-K seed library for the three in-scope G011 approach and first-touchdown fault groups. This is an offline optimizer/collection routing artifact, not a live neural switching policy.",
+  "scope": {
+    "included_fault_groups": [
+      "gear_misconfig",
+      "stabilizer_bias",
+      "engine_asymmetry"
+    ],
+    "excluded_from_labels_and_acceptance": [
+      "nose_gear_steering",
+      "rollout_reverse_failure",
+      "rollout_taxi_control",
+      "ils_loc_gs_failure"
+    ],
+    "evaluation_scope": "approach_and_first_touchdown_only"
+  },
+  "control_boundary": {
+    "actuator_controller": "classical_cascaded_pid",
+    "neural_role": "future_bounded_advisory_pid_k_correction_only",
+    "live_neural_switching_allowed": false
+  },
+  "entries": [
+    {
+      "entry_id": "stabilizer_nose_up_mild",
+      "status": "validated_seed",
+      "fault_match": {
+        "fault_group": "stabilizer_bias",
+        "direction": "nose_up",
+        "bias_ratio": 0.2,
+        "weather": "nominal",
+        "runway": "UUEE 06R"
+      },
+      "profile": "frozen_identity",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "selection_evidence": "config/pid_profiles/g011_three_group_k_v1/stabilizer_nose_up_seed_selection_20260713.json",
+      "replica_contract": {
+        "required": 3,
+        "strict_tz_accepted": 3
+      }
+    },
+    {
+      "entry_id": "stabilizer_nose_down_mild",
+      "status": "validated_seed",
+      "fault_match": {
+        "fault_group": "stabilizer_bias",
+        "direction": "nose_down",
+        "bias_ratio": 0.2,
+        "weather": "nominal",
+        "runway": "UUEE 06R"
+      },
+      "profile": "bounded_k_01",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "selection_evidence": "config/pid_profiles/g011_three_group_k_v1/stabilizer_nose_down_seed_selection_20260713.json",
+      "replica_contract": {
+        "required": 3,
+        "strict_tz_accepted": 3
+      }
+    },
+    {
+      "entry_id": "engine_asymmetry_left_mild",
+      "status": "validated_seed",
+      "fault_match": {
+        "fault_group": "engine_asymmetry",
+        "side": "left",
+        "thrust_degradation_ratio": 0.08,
+        "weather": "nominal",
+        "runway": "UUEE 06R"
+      },
+      "profile": "bounded_k_02",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_02.json",
+      "selection_evidence": "config/pid_profiles/g011_three_group_k_v1/engine_asymmetry_seed_selection_20260713.json",
+      "replica_contract": {
+        "required": 3,
+        "strict_tz_accepted": 3
+      }
+    },
+    {
+      "entry_id": "engine_asymmetry_ils08_geometry_reference",
+      "status": "validated_seed",
+      "fault_match": {
+        "fault_group": "engine_asymmetry",
+        "side": "left",
+        "thrust_degradation_ratio": 0.08,
+        "scenario": "tz_three_group_pilot40_v3_engine_calibrated_train_0018"
+      },
+      "profile": "bounded_k_01_geometry_led_ils08",
+      "config_manifest": "config/pid_profiles/g011_engine_vertical_reference_promoted.json",
+      "latest_live_evidence": {
+        "run_dir": "runs/g011_engine_ils08_three_fresh_replicas_live_20260713",
+        "simulation_speed": 1,
+        "strict_tz_accepted_replicas": 3,
+        "required_replicas": 3,
+        "touchdown_control_release_verified": true,
+        "bounce_detected": false,
+        "fault_runtime_verified": true,
+        "reference_agreement": "passed: reference_agreement_ok in all three replicas"
+      },
+      "label_policy": "Prospective pilot runs only; historical diagnostic replicas remain evidence and are not relabeled.",
+      "may_create_training_label": true
+    },
+    {
+      "entry_id": "engine_asymmetry_right_final_lateral_seed",
+      "status": "validated_seed",
+      "fault_match": {
+        "fault_group": "engine_asymmetry",
+        "side": "right",
+        "thrust_degradation_ratio": 0.08,
+        "scenario": "tz_three_group_pilot40_v3_engine_calibrated_train_0019"
+      },
+      "profile": "bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost",
+      "config_manifest": "config/pid_profiles/g011_engine_right_final_lateral_promoted.json",
+      "latest_live_evidence": {
+        "run_dir": "runs/g011_engine_right_final_lateral_three_replicas_live_20260714",
+        "simulation_speed": 1,
+        "strict_tz_accepted_replicas": 3,
+        "required_replicas": 3,
+        "touchdown_control_release_verified": true,
+        "bounce_detected": false,
+        "fault_runtime_verified": true,
+        "reference_agreement": "passed: reference_agreement_ok in all three replicas"
+      },
+      "label_policy": "Prospective matching pilot runs only; rollout steering and stopping distance remain outside scoring.",
+      "may_create_training_label": true
+    },
+    {
+      "entry_id": "gear_block_down",
+      "status": "safety_only",
+      "fault_match": {
+        "fault_group": "gear_misconfig",
+        "mode": "block_down"
+      },
+      "required_response": "abort_or_safe_degrade",
+      "may_create_pid_k_label": false
+    }
+  ]
+}

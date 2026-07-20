@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "Strict-TZ screening of an allow-listed, vertically damped K candidate after measured frozen-baseline oscillation.",
+  "base_profile": "vertical_damped_k_01",
+  "profiles": [
+    {
+      "name": "vertical_damped_k_01",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "notes": "Offline candidate only. It changes two allow-listed vertical K entries; no actuator command, limit, or safety field is writable.",
+      "overrides": {
+        "glideslope_vs_error_gain_mps_per_dot": 0.9375,
+        "glideslope_vs_gain": 0.92,
+        "adaptive_gain_candidate": {
+          "candidate_id": "vertical_damped_k_01",
+          "multipliers": {
+            "localizer_intercept_gain": 1.0,
+            "geometric_lateral_gain": 1.0,
+            "roll_heading_gain": 1.0,
+            "glideslope_error_gain": 0.75,
+            "geometric_profile_gain": 1.0,
+            "vertical_speed_tracking_gain": 0.8,
+            "speed_pid_kp": 1.0,
+            "speed_pid_ki": 1.0,
+            "speedbrake_authority": 1.0
+          },
+          "baseline_sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d",
+          "live_switching_allowed": false
+        }
+      }
+    }
+  ]
+}

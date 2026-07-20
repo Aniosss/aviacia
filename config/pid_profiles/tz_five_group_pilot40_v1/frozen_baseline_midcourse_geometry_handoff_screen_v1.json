@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only calm screen for the frozen Pilot40 baseline. It tests a bounded upstream geometric correction followed by a smooth return to the cockpit ILS reference before the terminal gate.",
+  "base_profile": "frozen_baseline_midcourse_geometry_handoff_screen",
+  "profiles": [
+    {
+      "name": "frozen_baseline_midcourse_geometry_handoff_screen",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The frozen baseline stayed 9-14 m above geometry between 3 and 1 km while full ILS authority requested too little early sink. This screen uses 50% geometric VS target upstream with geometric profile VS gain 0.040 per meter, then C1-transitions to 100% ILS from 4.0 km to 1.5 km. The RA-100 cockpit ILS gate therefore remains entirely ILS-led. All PID gains, pitch/roll rate limits, VS/IAS guards, energy law, lateral law, flare, rollout, faults, routing, and label rules are unchanged.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0
+      }
+    }
+  ]
+}

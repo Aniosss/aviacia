@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only bounded vertical anti-hunt screen after frozen identity rejected the declared G011 headwind profile for sustained pitch oscillation. It cannot emit a PID-K label or promote the baseline.",
+  "base_profile": "headwind_vertical_smoothing_090",
+  "profiles": [
+    {
+      "name": "headwind_vertical_smoothing_090",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Reduces only the outer vertical-speed feedback and adds bounded pitch-rate and filtered vertical-acceleration damping. Lateral, speed, fault, actuator, touchdown, and rollout contracts remain frozen.",
+      "overrides": {
+        "glideslope_vs_gain": 0.9,
+        "pitch_rate_damping_gain": 0.32,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.2,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-10T07:28:59.957044",
+  "dataset": "datasets\\step3_pid_corrections_v0\\best_pid_corrections_dataset.jsonl",
+  "out_jsonl": "datasets\\neural_pid_v1_collection_plan\\ppo_rollout_buffer.jsonl",
+  "input_row_count": 80,
+  "selected_row_count": 80,
+  "episode_count": 80,
+  "step_count": 45793,
+  "missing_telemetry_count": 0,
+  "missing_telemetry": [],
+  "limit_episodes": null,
+  "max_steps_per_episode": null,
+  "ppo_training_allowed": false,
+  "direct_neural_control_allowed": false,
+  "by_fault_category": {
+    "control_degradation": 1166,
+    "control_degradation+flap_misconfig+gear_misconfig": 521,
+    "control_degradation+gs_bias": 525,
+    "control_degradation+wind_gust": 581,
+    "engine_asymmetry": 3496,
+    "engine_asymmetry+stabilizer_bias": 1693,
+    "flap_gear_config": 534,
+    "flap_misconfig": 609,
+    "gear_misconfig": 651,
+    "gear_misconfig+loc_bias": 487,
+    "gs_bias+loc_bias+wind_gust": 651,
+    "loc_invalid+wind_gust": 627,
+    "none": 25814,
+    "sensor_bias+sensor_noise+wind_gust": 1194,
+    "sensor_bias_noise": 3259,
+    "stabilizer_bias": 1588,
+    "wind_gust": 2397
+  },
+  "metrics": {
+    "step_reward_min": -91.8234306310985,
+    "step_reward_mean": -8.983398986097598,
+    "step_reward_max": -0.23561140719132076
+  },
+  "notes": [
+    "This is an offline rollout-buffer-shaped dataset for critic/reward development, not an enabled PPO trainer.",
+    "Each row is one telemetry tick with observation, classical PID command, constant PID-correction label, reward components, and safety contract.",
+    "The future PPO actor is still limited to PID correction deltas/multipliers; direct aircraft controls remain forbidden."
+  ]
+}

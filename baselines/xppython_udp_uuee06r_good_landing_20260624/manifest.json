@@ -1,0 +1,62 @@
+{
+  "id": "xppython_udp_uuee06r_good_landing_20260624",
+  "created_at": "2026-06-24",
+  "description": "Accepted XPPython UDP A330 UUEE 06R approach baseline after centered runway tracking and stronger flare tuning. Fault hooks are included but disabled by default.",
+  "runway": "UUEE 06R",
+  "ils": {
+    "frequency_mhz": 109.1,
+    "ident": "INL",
+    "course_true_deg": 75.079
+  },
+  "spawn": {
+    "distance_nm": 12.0,
+    "lateral_offset_nm": 1.5,
+    "intercept_angle_deg": 20.0,
+    "speed_kt": 160.0,
+    "plugin_marker": "v160e-20260624"
+  },
+  "accepted_observed_behavior": [
+    "false airborne weight_on_wheels is gated by radio altitude",
+    "localizer and heading are near-centered at threshold",
+    "threshold crossing is close to 50 ft",
+    "flare is stronger than the previous hard-touchdown run"
+  ],
+  "files": [
+    {
+      "path": "config/ismpu_bridge_config.json",
+      "sha256": "E86BED0F30DDE84A47DA40E9534B67AED2202A4E8A7CE19055277CF688BCAA3C"
+    },
+    {
+      "path": "plugin/PI_UUEE06C_A330_Spawn.py",
+      "sha256": "7CFD652AEE930EB6AD63015D2BD2340F3F081E8EC2E4A431F1A115BEEF67D167"
+    },
+    {
+      "path": "plugin/PI_UUEE06C_A330_Spawn.json",
+      "sha256": "504350F47B446AD8072045847CEEBB319AE4D0A4CB4A25E6FCAA974A30BFCC7A"
+    },
+    {
+      "path": "plugin/PI_ISMPU_UDP_Bridge.py",
+      "sha256": "BD0B76630016F93FADD0CAA170028DABEEF0D5E301999C48A809EE9AE932F95A"
+    },
+    {
+      "path": "plugin/PI_ISMPU_UDP_Bridge.json",
+      "sha256": "B897B647C86172364EFBA0D5AF007629BB7E36A529D54DC22AE7DEA81833A7CE"
+    },
+    {
+      "path": "xp_pid_bridge/glideslope_controller.py",
+      "sha256": "9F84A28EAFCF0341EF2BAEE07E167C9E5C35A56FF696B20E27C2C9BFFA4F3AF6"
+    },
+    {
+      "path": "xp_pid_bridge/packets.py",
+      "sha256": "46DF80881CE74ACB816CA0758E3E855527D35DFA9B8892034824E16D81C6FE00"
+    },
+    {
+      "path": "xp_pid_bridge/pid.py",
+      "sha256": "0949D3B41242B1DB71DDCB57DE02D974F4B857385309AAE30B404EB8BE70C743"
+    },
+    {
+      "path": "scripts/run_pid_controller.py",
+      "sha256": "7E7E398E6708DDBED2982CC2F0D90C78C4BF045CC2EE8A0B3ACB6584E466B945"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "purpose": "Independent development-only fixed-trajectory confirmation for a lower outer vertical-speed tracking gain. This is a rejection gate only and cannot authorize a live run, Pilot40 outcome, PID label, profile promotion, or baseline change.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": false,
+    "allowed_change_family": "outer_glideslope_vs_gain_only"
+  },
+  "profiles": [
+    {
+      "name": "recorded_gentle_control",
+      "base_config": "runs/vertical_error_gain_gentle_full_live_20260719/runs/wide_offset_crosswind_vertical_error_schedule_gentle/0001_dev_wide_left_crosswind_capture/0000_dev_wide_left_crosswind_capture/controller_runtime_config.json",
+      "overrides": {}
+    },
+    {
+      "name": "outer_vs_gain_105",
+      "base_config": "runs/vertical_error_gain_gentle_full_live_20260719/runs/wide_offset_crosswind_vertical_error_schedule_gentle/0001_dev_wide_left_crosswind_capture/0000_dev_wide_left_crosswind_capture/controller_runtime_config.json",
+      "overrides": {
+        "glideslope_vs_gain": 1.05
+      }
+    },
+    {
+      "name": "outer_vs_gain_095",
+      "base_config": "runs/vertical_error_gain_gentle_full_live_20260719/runs/wide_offset_crosswind_vertical_error_schedule_gentle/0001_dev_wide_left_crosswind_capture/0000_dev_wide_left_crosswind_capture/controller_runtime_config.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.95
+      }
+    },
+    {
+      "name": "outer_vs_gain_085",
+      "base_config": "runs/vertical_error_gain_gentle_full_live_20260719/runs/wide_offset_crosswind_vertical_error_schedule_gentle/0001_dev_wide_left_crosswind_capture/0000_dev_wide_left_crosswind_capture/controller_runtime_config.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.85
+      }
+    }
+  ]
+}

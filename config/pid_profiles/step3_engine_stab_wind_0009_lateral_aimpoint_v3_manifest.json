@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused lateral aimpoint-bias repair for xppython_06r_quality_v1_combined_approach_faults_0009. Previous v2 best was vertically acceptable at threshold (GS +0.328 dots, RA 16.9 m, VS -0.4 m/s) but missed the lateral acceptance gate by about 2.1 m (latdev -12.1 m). These candidates keep the accepted vertical/speed profile and only shift the final lateral aimpoint used by final course/axis/hold logic.",
+  "base_profile": "pid_engine_stab_0009_threshold_ils075_axis_early_soft_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_0009_lateral_bias_p2m_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_0009_threshold_trim_v2_live_20260709_n01/profile_configs/pid_engine_stab_0009_threshold_ils075_axis_early_soft_20260709.json",
+      "notes": "Smallest correction. Expected to pull the threshold lateral error from about -12 m toward the -10 m acceptance edge without changing vertical tuning.",
+      "overrides": {
+        "final_lateral_aimpoint_bias_m": 2.0
+      }
+    },
+    {
+      "name": "pid_engine_stab_0009_lateral_bias_p3m_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_0009_threshold_trim_v2_live_20260709_n01/profile_configs/pid_engine_stab_0009_threshold_ils075_axis_early_soft_20260709.json",
+      "notes": "Middle correction for the measured -12.1 m threshold miss under wind plus engine/stabilizer faults.",
+      "overrides": {
+        "final_lateral_aimpoint_bias_m": 3.0
+      }
+    },
+    {
+      "name": "pid_engine_stab_0009_lateral_bias_p4m_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_0009_threshold_trim_v2_live_20260709_n01/profile_configs/pid_engine_stab_0009_threshold_ils075_axis_early_soft_20260709.json",
+      "notes": "Upper small correction. Kept below the 10 m acceptance half-window to avoid intentionally aiming outside the runway centerline band.",
+      "overrides": {
+        "final_lateral_aimpoint_bias_m": 4.0
+      }
+    }
+  ]
+}

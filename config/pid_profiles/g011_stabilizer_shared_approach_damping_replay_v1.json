@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only pruning of shared stabilizer-bias APPROACH damping candidates after the v2 live screen tripped the vertical-oscillation shield. This manifest is not a route, label, promotion, or live-approval artifact.",
+  "base_profile": "k04_current_reference",
+  "live_approval": false,
+  "profiles": [
+    {
+      "name": "k04_current_reference",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "overrides": {}
+    },
+    {
+      "name": "k04_soft_damped_observed",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "overrides": {
+        "pitch_attitude_damping_gain": 0.22,
+        "pitch_rate_damping_gain": 0.42,
+        "altitude_hold_kp": 0.01,
+        "altitude_hold_vs_gain": 0.1,
+        "intercept_vertical_damping_enabled": true
+      }
+    },
+    {
+      "name": "k04_approach_damped_conservative",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "overrides": {
+        "glideslope_vs_gain": 1.2,
+        "glideslope_vs_error_gain_mps_per_dot": 1.05,
+        "pitch_attitude_damping_gain": 0.24,
+        "pitch_rate_damping_gain": 0.46,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.08,
+        "vertical_accel_damping_filter_tau_s": 0.25,
+        "vertical_accel_damping_max_abs_deg": 0.35
+      }
+    },
+    {
+      "name": "k04_approach_damped_lowgain",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "overrides": {
+        "glideslope_vs_gain": 1.15,
+        "glideslope_vs_error_gain_mps_per_dot": 1.0,
+        "pitch_attitude_damping_gain": 0.26,
+        "pitch_rate_damping_gain": 0.5,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.1,
+        "vertical_accel_damping_filter_tau_s": 0.3,
+        "vertical_accel_damping_max_abs_deg": 0.4
+      }
+    }
+  ]
+}

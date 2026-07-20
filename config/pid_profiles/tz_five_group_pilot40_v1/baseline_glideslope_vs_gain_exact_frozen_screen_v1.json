@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only exact-frozen outer vertical-loop proportional-gain screen. It changes only the glideslope vertical-speed feedback gain after the exact-frozen schedule, acceleration-damping, and lead screens established that those added dynamics do not rank safely offline.",
+  "base_profile": "exact_frozen_glideslope_vs_090",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "exact_frozen_glideslope_vs_090",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The exact active frozen baseline with only the shared APPROACH outer VS proportional feedback reduced from 1.15 to 0.90. It changes no schedule, damping, reference, energy, lateral, shield, fault, or routing coordinate.",
+      "overrides": {
+        "glideslope_vs_gain": 0.9
+      }
+    }
+  ]
+}

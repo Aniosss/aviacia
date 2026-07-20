@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only ranking of bounded vertical feedback candidates against the recorded mild engine-asymmetry headwind trajectory. It never authorizes a live profile or a training label.",
+  "base_profile": "engine_ils35_low_path_guard_current",
+  "profiles": [
+    {
+      "name": "engine_ils35_low_path_guard_current",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08
+      }
+    },
+    {
+      "name": "engine_ils35_low_path_guard_vs092",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.92
+      }
+    },
+    {
+      "name": "engine_ils35_low_path_guard_vs082",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82
+      }
+    },
+    {
+      "name": "engine_ils35_low_path_guard_damp030",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "vertical_accel_damping_filter_tau_s": 0.2,
+        "vertical_accel_damping_max_abs_deg": 0.75
+      }
+    },
+    {
+      "name": "engine_ils35_low_path_guard_vs092_damp030",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.92,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "vertical_accel_damping_filter_tau_s": 0.2,
+        "vertical_accel_damping_max_abs_deg": 0.75
+      }
+    },
+    {
+      "name": "engine_ils35_low_path_guard_vs082_damp045",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.45,
+        "vertical_accel_damping_filter_tau_s": 0.2,
+        "vertical_accel_damping_max_abs_deg": 0.75
+      }
+    }
+  ]
+}

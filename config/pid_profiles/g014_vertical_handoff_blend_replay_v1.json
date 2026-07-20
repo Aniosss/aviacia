@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only continuation of G013. The selected conservative capture line stays unchanged; this screen enables the controller's existing smoothstep handoff from INTERCEPT to APPROACH before the 6 km release point. No PID gain, reference, lateral, energy, flare, rollout, fault, or shield setting changes.",
+  "base_profile": "bounded_k_04",
+  "selection_contract": {
+    "offline_replay_only": true,
+    "live_screen_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_change": "intercept_approach_vertical_blend_distance_m",
+    "promotion_rule": "A candidate must not worsen any replay trace in pitch-command abs_p95, peak_to_peak, or sign reversals; it must activate the handoff on the G013 live trace. A replay pass still requires a fresh live safety screen."
+  },
+  "profiles": [
+    {
+      "name": "vertical_capture_guard08_handoff_control",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "Frozen K04 control; G013 capture settings and handoff remain disabled.",
+      "overrides": {}
+    },
+    {
+      "name": "vertical_capture_guard08_handoff_1500m",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "G013 capture line plus 1.5 km smoothstep vertical handoff before the 6 km release point.",
+      "overrides": {
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8,
+        "intercept_approach_vertical_blend_distance_m": 1500.0
+      }
+    },
+    {
+      "name": "vertical_capture_guard08_handoff_2200m",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "G013 capture line plus 2.2 km smoothstep vertical handoff before the 6 km release point.",
+      "overrides": {
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8,
+        "intercept_approach_vertical_blend_distance_m": 2200.0
+      }
+    },
+    {
+      "name": "vertical_capture_guard08_handoff_3000m",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "G013 capture line plus 3.0 km smoothstep vertical handoff before the 6 km release point.",
+      "overrides": {
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8,
+        "intercept_approach_vertical_blend_distance_m": 3000.0
+      }
+    }
+  ]
+}

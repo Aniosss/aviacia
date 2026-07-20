@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only controlled gear-fault screen. Latch timing alone left the strict 30 m XTE at about -10 m, while vertical and touchdown evidence remained acceptable. This varies only the bounded final-axis near-field gain schedule and activation distance; vertical, energy, speed, flare, PID gains, actuator limits, wind logic, and safety aborts remain unchanged.",
+  "base_profile": "axis_near_v89",
+  "profiles": [
+    {
+      "name": "axis_near_v89",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "Existing axis-only route with the previously measured bounded V89 near-field values and a 3 m latch.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 7500.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.14,
+        "final_axis_convergence_near_max_correction_deg": 2.8,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.84,
+        "final_axis_convergence_closure_boost_near_deg": 0.7,
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 9.0
+      }
+    },
+    {
+      "name": "axis_early_near_v89",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "The same measured near-field authority, beginning its smooth ramp at 10 km rather than 7.5 km.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 10000.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.14,
+        "final_axis_convergence_near_max_correction_deg": 2.8,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.84,
+        "final_axis_convergence_closure_boost_near_deg": 0.7,
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 9.0
+      }
+    },
+    {
+      "name": "axis_early_near_plus",
+      "base_config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "A final bounded early-capture comparison: 12 km ramp start and a 0.16 deg/m near-field gain, still limited to 3.0 deg of final-axis correction.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 12000.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.16,
+        "final_axis_convergence_near_max_correction_deg": 3.0,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.86,
+        "final_axis_convergence_closure_boost_near_deg": 0.75,
+        "final_axis_convergence_latch_capture_lateral_m": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 9.0
+      }
+    }
+  ]
+}

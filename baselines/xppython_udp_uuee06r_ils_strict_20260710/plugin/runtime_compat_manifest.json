@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "xppython_06r_ils_strict_runtime_compat",
+  "purpose": "Temporary bridge runtime profile required to reproduce the frozen 2026-07-10 strict PID baseline.",
+  "controller_config": "../config/pid_ils_strict.json",
+  "bridge_profile": "PI_ISMPU_UDP_Bridge.runtime_compat.json",
+  "provenance": {
+    "baseline_commit": "b1ed78a",
+    "required_field": "max_yoke_pitch_ratio",
+    "required_value": 0.8,
+    "current_bridge_safety_fields": "Preserved from the active bridge profile; this is a compatibility profile, not a byte-for-byte historical plugin snapshot."
+  },
+  "apply_policy": "Use scripts/manage_tz_baseline_runtime.py apply, then reload XPPython scripts. Restore the generated backup after the acceptance run."
+}

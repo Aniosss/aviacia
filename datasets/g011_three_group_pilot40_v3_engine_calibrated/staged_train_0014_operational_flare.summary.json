@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "measured_label_count": 1,
+  "rejected_count": 0,
+  "rejected": [],
+  "candidate_manifest": "config\\pid_profiles\\g011_operational_flare_envelope_v1\\candidate_manifest.json",
+  "scenario_catalog": "config\\scenario_sets\\tz_three_group_pilot40_v3_engine_calibrated\\all.json",
+  "sweep_dirs": [
+    "runs\\g011_pilot40_v3_train_0014_stabilizer_k04_operational_flare_20260714\\sweep"
+  ],
+  "labels": "datasets\\g011_three_group_pilot40_v3_engine_calibrated\\staged_train_0014_operational_flare.jsonl",
+  "label_namespace": "g011",
+  "positive_label_contract": {
+    "strict_tz_accepted": true,
+    "measured_telemetry_required": true,
+    "complete_gain_vector_required": true,
+    "config_checksum_required": true,
+    "non_nominal_fault_runtime_evidence_required": true,
+    "observer_uses_true_fault_labels": false
+  }
+}

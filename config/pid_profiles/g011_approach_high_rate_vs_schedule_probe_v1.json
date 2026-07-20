@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only command-surface replay of an APPROACH high-rate vertical-speed feedback schedule after acceleration damping did not clear the stabilizer hunting gate.",
+  "base_profile": "frozen_identity",
+  "profiles": [
+    {
+      "name": "frozen_identity",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Reference command surface; this manifest cannot authorize a PID label or live switching.",
+      "overrides": {}
+    },
+    {
+      "name": "approach_high_rate_vs_schedule_065",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Only reduces outer VS-feedback once observed sink/climb magnitude exceeds 4 m/s. It does not change a PID K label, actuator limit, fault, reference, or command-rate bound.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 4.0,
+        "glideslope_vs_gain_high_rate_full_mps": 7.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.65
+      }
+    },
+    {
+      "name": "approach_high_rate_vs_schedule_065_below_path_recovery",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Adds one one-way recovery gate to the rate schedule: restore frozen VS-feedback when the measured geometric error is at least 10 m below path. It remains an offline screen until replay and strict live evidence exist.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 4.0,
+        "glideslope_vs_gain_high_rate_full_mps": 7.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.65,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0
+      }
+    }
+  ]
+}

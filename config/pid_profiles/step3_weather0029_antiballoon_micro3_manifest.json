@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "purpose": "Micro repair for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029. Base pid_weather0029_micro2_roll_center_antiballoon was almost centered at threshold (lateral -1 m, heading 1.6 deg, RA 14.6 m) but ballooned with +2.3 m/s vertical speed. These candidates preserve lateral gains and only soften/delay flare to remove upward threshold VS.",
+  "base_profile": "pid_weather0029_micro2_roll_center_antiballoon",
+  "profiles": [
+    {
+      "name": "pid_weather0029_micro3_late_weak_flare",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1456_s009_micro2/profile_configs_large_offset/pid_weather0029_micro2_roll_center_antiballoon.json",
+      "notes": "Delay flare and reduce pull authority. Target: keep centered threshold while changing VS from upward to mild descent.",
+      "overrides": {
+        "flare_radio_altitude_m": 31.0,
+        "flare_touchdown_radio_altitude_m": 3.0,
+        "flare_initial_vs_mps": -3.05,
+        "flare_touchdown_vs_mps": -1.05,
+        "flare_vs_gain": 0.72,
+        "flare_pitch_base_deg": 0.65,
+        "flare_max_pitch_command_deg": 3.4,
+        "flare_max_distance_to_threshold_m": 520.0
+      }
+    },
+    {
+      "name": "pid_weather0029_micro3_short_flare_sink",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1456_s009_micro2/profile_configs_large_offset/pid_weather0029_micro2_roll_center_antiballoon.json",
+      "notes": "Very short, low-authority flare. This is the anti-balloon candidate if the first one still climbs at threshold.",
+      "overrides": {
+        "flare_radio_altitude_m": 24.0,
+        "flare_touchdown_radio_altitude_m": 2.5,
+        "flare_initial_vs_mps": -3.15,
+        "flare_touchdown_vs_mps": -1.25,
+        "flare_vs_gain": 0.58,
+        "flare_pitch_base_deg": 0.35,
+        "flare_max_pitch_command_deg": 2.6,
+        "flare_max_distance_to_threshold_m": 360.0
+      }
+    },
+    {
+      "name": "pid_weather0029_micro3_guarded_weak_flare",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_1456_s009_micro2/profile_configs_large_offset/pid_weather0029_micro2_roll_center_antiballoon.json",
+      "notes": "Weak flare plus earlier above-profile guard, to prevent the final segment from unloading into a climb before threshold.",
+      "overrides": {
+        "final_above_profile_guard_distance_m": 9500.0,
+        "final_above_profile_guard_error_m": 12.0,
+        "final_above_profile_target_vs_mps": -5.1,
+        "above_profile_energy_guard_airbrake_cmd_mm": 24.0,
+        "flare_radio_altitude_m": 30.0,
+        "flare_touchdown_radio_altitude_m": 3.0,
+        "flare_initial_vs_mps": -3.1,
+        "flare_touchdown_vs_mps": -1.1,
+        "flare_vs_gain": 0.7,
+        "flare_pitch_base_deg": 0.6,
+        "flare_max_pitch_command_deg": 3.2,
+        "flare_max_distance_to_threshold_m": 500.0
+      }
+    }
+  ]
+}

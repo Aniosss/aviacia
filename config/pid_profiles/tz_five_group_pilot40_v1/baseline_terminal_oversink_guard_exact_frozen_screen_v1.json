@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only structural terminal-capture screen. The frozen PID remains unchanged; an opt-in arrest-only shield raises pitch only when the aircraft is high relative to the verified geometric path and already descending faster than the active VS reference.",
+  "base_profile": "exact_frozen_terminal_oversink_guard",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "exact_frozen_terminal_oversink_guard",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "No PID, ILS, geometry, energy, lateral, speed, flare, fault, or actuator setting changes. Inside 7.5 km, only while more than 8 m above the physical glidepath and sinking beyond target VS by 0.35 m/s, a bounded 0 to 1.0 deg upward pitch floor arrests excess sink. The ordinary PID otherwise owns the approach.",
+      "overrides": {
+        "approach_geometric_oversink_guard_enabled": true,
+        "approach_geometric_oversink_guard_distance_m": 7500.0,
+        "approach_geometric_oversink_guard_high_path_error_m": 8.0,
+        "approach_geometric_oversink_guard_margin_mps": 0.35,
+        "approach_geometric_oversink_guard_gain_deg_per_mps": 0.65,
+        "approach_geometric_oversink_guard_max_pitch_deg": 1.0,
+        "approach_geometric_oversink_guard_pitch_rate_damping_gain": 0.14,
+        "approach_geometric_oversink_guard_pitch_rate_deg_s": 3.0
+      }
+    }
+  ]
+}

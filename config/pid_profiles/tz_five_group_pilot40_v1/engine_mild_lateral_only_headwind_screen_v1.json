@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run diagnostic for the mild-engine headwind gap. It keeps the frozen baseline vertical, energy, flare, and safety behavior and tests only bounded lateral coordinates needed to counter asymmetric thrust.",
+  "base_profile": "baseline",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "engine_asymmetry"
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_lateral_only_headwind_v1",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The previous engine profile changed lateral, vertical, speed, flare, and reference arbitration together. Its calm run passed while headwind failed high on glideslope. This candidate carries only its bounded lateral intercept and final-axis settings; vertical and energy coordinates remain identical to the frozen baseline.",
+      "overrides": {
+        "localizer_intercept_deg_per_dot": 7.11967042997618,
+        "geometric_lateral_max_correction_deg": 4.79138540810673,
+        "roll_heading_gain": 0.4719157657954515,
+        "final_axis_convergence_near_gain_deg_per_m": 0.12,
+        "final_axis_convergence_near_max_correction_deg": 3.8,
+        "final_axis_convergence_near_min_correction_deg": 0.45,
+        "final_axis_convergence_near_blend_weight": 0.86,
+        "final_axis_convergence_latch_capture_lateral_m": 5.0,
+        "final_axis_convergence_latch_release_lateral_m": 14.0,
+        "final_axis_convergence_latched_max_correction_deg": 1.5,
+        "final_axis_convergence_latched_blend_weight": 0.55
+      }
+    }
+  ]
+}

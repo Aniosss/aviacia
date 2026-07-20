@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "V64 is a diagnostic replica of V63, not a new controller candidate. It preserves V63 control values so the expanded p/q/r and acceleration telemetry can identify whether the capture oscillation is caused by aircraft pitch-rate dynamics, normal-acceleration excursions, or the static command surface.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "profiles": [
+    {
+      "name": "gear_v64_vertical_observability_replica",
+      "base_config": "config/pid_profiles/gear_v59_final_axis_heading_damp.json",
+      "notes": "Same active vertical configuration as V63. This run is excluded from training and is used only to collect the newly logged pitch-rate and acceleration dynamics.",
+      "overrides": {
+        "intercept_vertical_damping_enabled": true,
+        "above_profile_capture_distance_m": 10000.0,
+        "above_profile_capture_error_m": 12.0,
+        "above_profile_capture_min_vs_mps": -6.8,
+        "above_profile_capture_target_vs_mps": -5.2,
+        "above_profile_capture_max_descent_mps": 6.0,
+        "above_profile_capture_max_throttle": 0.10,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -2.5
+      }
+    }
+  ]
+}

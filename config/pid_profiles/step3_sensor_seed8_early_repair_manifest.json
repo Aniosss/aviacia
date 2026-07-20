@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused sensor-bias/noise seed-8 early-transient repair. The existing v2 label reaches the threshold acceptably, but has early vertical-speed and low-IAS warnings. Keep the v2 threshold behavior and only test bounded early-energy / early-vertical smoothing.",
+  "base_profile": "pid_v2_sensor8_reference_gated",
+  "profiles": [
+    {
+      "name": "pid_v2_sensor8_reference_gated",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen v2 accepted baseline with explicit flare/rollout distance gates for a fair rerun under the current collector.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_sensor8_energy_floor",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Raises early energy and low-IAS guard while slightly reducing descent authority.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 81.5,
+        "speed_base_throttle": 0.18,
+        "altitude_priority_min_throttle": 0.34,
+        "low_ias_guard_mps": 68.0,
+        "low_ias_guard_min_throttle": 0.50,
+        "low_ias_guard_min_pitch_deg": 3.0,
+        "max_glideslope_descent_mps": 5.0,
+        "glideslope_vs_gain": 1.75,
+        "geometric_profile_vs_gain": 0.041,
+        "geometric_profile_vs_correction_limit_mps": 4.8,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": 0.85,
+        "pid.speed.kp": 0.032,
+        "pid.speed.ki": 0.001,
+        "pid.speed.kd": 0.01
+      }
+    },
+    {
+      "name": "pid_sensor8_vertical_smooth",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Smooths pitch command and vertical capture without changing lateral gains.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 80.5,
+        "speed_base_throttle": 0.16,
+        "altitude_priority_min_throttle": 0.30,
+        "low_ias_guard_mps": 66.5,
+        "low_ias_guard_min_throttle": 0.44,
+        "low_ias_guard_min_pitch_deg": 2.7,
+        "max_glideslope_descent_mps": 5.1,
+        "glideslope_vs_gain": 1.85,
+        "geometric_profile_vs_gain": 0.043,
+        "geometric_profile_vs_correction_limit_mps": 5.1,
+        "final_below_profile_guard_error_m": 20.0,
+        "final_below_profile_min_vs_mps": 0.75,
+        "max_pitch_command_rate_deg_s": 1.85,
+        "pitch_attitude_damping_gain": 0.09,
+        "pitch_rate_damping_gain": 0.13
+      }
+    },
+    {
+      "name": "pid_sensor8_delayed_profile_capture",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Delays strong geometric correction so the aircraft does not chase the profile immediately after spawn.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 80.5,
+        "speed_base_throttle": 0.165,
+        "altitude_priority_min_throttle": 0.31,
+        "low_ias_guard_mps": 66.5,
+        "low_ias_guard_min_throttle": 0.46,
+        "low_ias_guard_min_pitch_deg": 2.8,
+        "geometric_profile_start_distance_m": 18000.0,
+        "geometric_profile_vs_gain": 0.05,
+        "geometric_profile_vs_correction_limit_mps": 5.6,
+        "max_glideslope_descent_mps": 5.4,
+        "glideslope_vs_gain": 1.9,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": 0.7
+      }
+    },
+    {
+      "name": "pid_sensor8_balanced_energy_smooth",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Middle candidate: mild energy increase, milder geometry correction, and extra damping.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 80.8,
+        "speed_base_throttle": 0.17,
+        "altitude_priority_min_throttle": 0.32,
+        "low_ias_guard_mps": 67.0,
+        "low_ias_guard_min_throttle": 0.46,
+        "low_ias_guard_min_pitch_deg": 2.8,
+        "max_glideslope_descent_mps": 5.2,
+        "glideslope_vs_gain": 1.85,
+        "geometric_profile_vs_gain": 0.044,
+        "geometric_profile_vs_correction_limit_mps": 5.2,
+        "final_below_profile_guard_error_m": 19.0,
+        "final_below_profile_min_vs_mps": 0.75,
+        "max_pitch_command_rate_deg_s": 2.0,
+        "pitch_attitude_damping_gain": 0.085,
+        "pitch_rate_damping_gain": 0.12
+      }
+    }
+  ]
+}

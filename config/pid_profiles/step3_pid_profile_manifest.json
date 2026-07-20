@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "purpose": "Step 3 PID candidate sweep for neural-PID correction dataset.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen accepted 2026-07-01 UUEE 06R baseline."
+    },
+    {
+      "name": "pid_v2_early_guard_soft",
+      "config": "config/pid_profiles/pid_v2_early_guard_soft.json",
+      "notes": "Reduces early sink and raises below-profile guard without changing the lateral loop."
+    },
+    {
+      "name": "pid_v2_energy_smooth",
+      "config": "config/pid_profiles/pid_v2_energy_smooth.json",
+      "notes": "Smoother pitch and vertical-speed response for oscillation-sensitive weather/mass cases."
+    },
+    {
+      "name": "pid_v2_capture_guard",
+      "config": "config/pid_profiles/pid_v2_capture_guard.json",
+      "notes": "Stronger geometric capture and below-profile recovery for low/offset entries."
+    },
+    {
+      "name": "pid_v3_balanced_vertical",
+      "config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Data-tuned v3 candidate from 2026-07-01 clean probe: improves threshold capture on 2/3 clean runs but keeps early sink warnings."
+    },
+    {
+      "name": "pid_engine_loc_authority_v2",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Fault-focused v2 override: more localizer/heading authority for engine-asymmetry lateral miss cases.",
+      "overrides": {
+        "localizer_intercept_deg_per_dot": 8.0,
+        "max_intercept_angle_deg": 20.0,
+        "roll_heading_gain": 0.58,
+        "max_roll_command_deg": 14.0,
+        "max_roll_command_rate_deg_s": 2.8,
+        "plugin.max_yoke_roll_ratio": 0.55,
+        "pid.localizer.kp": 5.0,
+        "pid.localizer.kd": 0.45,
+        "pid.localizer.output_min": -12.0,
+        "pid.localizer.output_max": 12.0
+      }
+    },
+    {
+      "name": "pid_engine_loc_aggressive_v2",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Fault-focused v2 override: stronger LOC correction for rejected engine-asymmetry runs, bounded by roll/rate limits.",
+      "overrides": {
+        "lateral_heading_gain": -0.42,
+        "localizer_intercept_deg_per_dot": 9.0,
+        "max_intercept_angle_deg": 22.0,
+        "roll_heading_gain": 0.64,
+        "max_roll_command_deg": 15.0,
+        "max_roll_command_rate_deg_s": 3.0,
+        "plugin.max_yoke_roll_ratio": 0.58,
+        "pid.localizer.kp": 5.8,
+        "pid.localizer.kd": 0.55,
+        "pid.localizer.output_min": -13.0,
+        "pid.localizer.output_max": 13.0
+      }
+    },
+    {
+      "name": "pid_engine_loc_v3_hybrid",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Best rejected engine-asymmetry direction from v3 plus additional lateral authority to reduce threshold LOC error.",
+      "overrides": {
+        "localizer_intercept_deg_per_dot": 8.0,
+        "max_intercept_angle_deg": 20.0,
+        "roll_heading_gain": 0.6,
+        "max_roll_command_deg": 14.0,
+        "max_roll_command_rate_deg_s": 2.8,
+        "plugin.max_yoke_roll_ratio": 0.55,
+        "pid.localizer.kp": 5.2,
+        "pid.localizer.kd": 0.5,
+        "pid.localizer.output_min": -12.0,
+        "pid.localizer.output_max": 12.0
+      }
+    }
+  ]
+}

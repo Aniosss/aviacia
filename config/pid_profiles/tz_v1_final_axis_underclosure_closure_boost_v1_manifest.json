@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only bounded repair for the 2026-07-12 nominal final-axis underclosure. It must pass a fresh strict nominal screen before any replica or baseline decision.",
+  "base_profile": "tz_v1_frozen_final_axis_underclosure_baseline",
+  "profiles": [
+    {
+      "name": "tz_v1_final_axis_underclosure_closure_boost_v1",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Only final-axis closure boost is enabled. Vertical, energy, speed, flare, actuator and safety settings remain byte-equivalent to the frozen baseline.",
+      "overrides": {
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 5.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 1.5,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.25,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.25,
+        "final_axis_convergence_closure_boost_deg": 0.2,
+        "final_axis_convergence_closure_boost_near_deg": 0.3
+      }
+    }
+  ]
+}

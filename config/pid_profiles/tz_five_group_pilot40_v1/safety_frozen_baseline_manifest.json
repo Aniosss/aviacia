@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "purpose": "Immutable canonical-baseline manifest for five-group shield-only evidence. It deliberately creates no PID-K correction labels.",
+  "base_profile": "baseline_frozen_identity",
+  "selection_contract": {
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "requires_reference_agreement": false
+  },
+  "profiles": [
+    {
+      "name": "baseline_frozen_identity",
+      "config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "notes": "The exact canonical Pilot40 baseline used only to verify fail-closed safety behavior."
+    }
+  ]
+}

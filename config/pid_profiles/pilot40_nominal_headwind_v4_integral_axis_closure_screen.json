@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only nominal-headwind screen. It combines V3's bounded vertical residual correction with existing final-axis closure protection, active only when lateral error is not closing.",
+  "base_profile": "nominal_headwind_integral_axis_closure_screen",
+  "selection_contract": {
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "nominal_headwind_integral_axis_closure_screen",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "V3 repaired terminal GS but carried a residual left XTE through final. Retain its vertical damping/integral limits and use the existing closure boost only for XTE >=5 m that is not shrinking. No change is made to the frozen baseline.",
+      "overrides": {
+        "glideslope_vs_gain": 0.75,
+        "pitch_rate_damping_gain": 0.32,
+        "glideslope_vs_gain_high_rate_start_mps": 4.0,
+        "glideslope_vs_gain_high_rate_full_mps": 7.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.55,
+        "final_pitch_relax_distance_m": 7000.0,
+        "final_pitch_relax_abs_error_m": 20.0,
+        "final_pitch_relax_min_cmd_deg": -1.4,
+        "final_pitch_relax_max_cmd_deg": 1.6,
+        "final_pitch_relax_max_rate_deg_s": 0.45,
+        "approach_vs_integral_enabled": true,
+        "approach_vs_integral_start_distance_m": 4500.0,
+        "approach_vs_integral_stop_distance_m": 100.0,
+        "approach_vs_integral_gain_deg_per_m": 0.02,
+        "approach_vs_integral_limit_m": 12.0,
+        "approach_vs_integral_max_abs_pitch_deg": 0.25,
+        "approach_vs_integral_deadband_mps": 0.08,
+        "final_axis_convergence_gain_deg_per_m": 0.055,
+        "final_axis_convergence_max_correction_deg": 3.0,
+        "final_axis_convergence_blend_weight": 0.72,
+        "final_axis_convergence_shape_start_distance_m": 6500.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.08,
+        "final_axis_convergence_near_max_correction_deg": 3.5,
+        "final_axis_convergence_near_blend_weight": 0.78,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 5.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 4.5,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.4,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.25,
+        "final_axis_convergence_closure_boost_deg": 0.25,
+        "final_axis_convergence_closure_boost_near_deg": 0.35
+      }
+    }
+  ]
+}

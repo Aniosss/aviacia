@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "name": "neural_pid_target_v1_core",
+  "description": "Core PID correction targets for the first advisory neural-PID tuner. This intentionally avoids predicting the full 41-key vector while dataset v0/v1 is still small.",
+  "target_field": "best_pid_corrections_from_v2_baseline",
+  "target_keys": [
+    "geometric_profile_altitude_bias_m",
+    "geometric_profile_vs_gain",
+    "geometric_profile_vs_correction_limit_mps",
+    "max_glideslope_descent_mps",
+    "glideslope_vs_gain",
+    "final_below_profile_guard_error_m",
+    "localizer_intercept_deg_per_dot",
+    "roll_heading_gain",
+    "max_roll_command_rate_deg_s",
+    "max_roll_command_deg",
+    "speedbrake_trigger_mps",
+    "speedbrake_full_mps"
+  ],
+  "notes": [
+    "Keep the classical PID as the live controller; this model only suggests bounded corrections.",
+    "The target set only contains parameters that participate in the live cascaded controller: glideslope vertical profile, localizer capture, roll authority, and energy/drag behavior.",
+    "Legacy pid.glideslope.* and pid.localizer.* fields are intentionally excluded because the live controller does not execute those PID objects.",
+    "Revisit this list after dataset v1 reaches at least 100-150 accepted scenario labels."
+  ]
+}

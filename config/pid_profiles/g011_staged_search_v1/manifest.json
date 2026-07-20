@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only bounded PID-K search manifest for shared engine and stabilizer controller-library candidates. It is deliberately separate from Pilot40 and never switches a live controller during an episode.",
+  "source_manifest": "config/pid_profiles/g011_three_group_k_v1/manifest.json",
+  "base_profile": "frozen_identity",
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "screening_replicas": 1,
+    "validation_replicas": 3,
+    "min_accepted_replicas": 3,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "live_switching_allowed": false,
+    "pilot40_test_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "frozen_identity",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Frozen identity K control in a shared development state pack."
+    },
+    {
+      "name": "bounded_k_01",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Bounded K candidate. A result is diagnostic evidence only until the multi-state admission gate passes."
+    },
+    {
+      "name": "bounded_k_02",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_02.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Bounded K candidate. A result is diagnostic evidence only until the multi-state admission gate passes."
+    },
+    {
+      "name": "bounded_k_03",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_03.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Bounded K candidate. A result is diagnostic evidence only until the multi-state admission gate passes."
+    },
+    {
+      "name": "bounded_k_04",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Bounded K candidate. A result is diagnostic evidence only until the multi-state admission gate passes."
+    }
+  ]
+}

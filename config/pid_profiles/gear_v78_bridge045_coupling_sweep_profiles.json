@@ -1,0 +1,92 @@
+{
+  "profiles": [
+    {
+      "name": "vertical_recovery_only",
+      "config": "config/pid_profiles/gear_v75_bridge045_recovery_base.json",
+      "notes": "V75 control reference: bounded vertical high-path recovery, base final-axis timing."
+    },
+    {
+      "name": "late_axis_wind_crab",
+      "base_config": "config/pid_profiles/gear_v75_bridge045_recovery_base.json",
+      "notes": "Physical wind crab begins in INTERCEPT but leaves the proven late final-axis onset unchanged.",
+      "overrides": {
+        "drift_compensation_enabled": true,
+        "drift_compensation_intercept_enabled": true,
+        "drift_compensation_distance_m": 22000.0,
+        "drift_compensation_min_abs_lateral_m": 0.0,
+        "drift_compensation_max_abs_lateral_m": 120.0,
+        "drift_compensation_max_abs_heading_error_deg": 12.0,
+        "drift_compensation_min_abs_crosswind_mps": 1.0,
+        "drift_compensation_lateral_gain_deg_per_m": 0.0,
+        "drift_compensation_wind_triangle_enabled": true,
+        "drift_compensation_wind_triangle_scale": 1.0,
+        "drift_compensation_max_correction_deg": 2.0,
+        "drift_compensation_blend_weight": 0.35,
+        "drift_compensation_preserve_stronger_intercept": true,
+        "drift_compensation_preserve_geometric_intercept": true,
+        "drift_compensation_preserve_geometric_min_abs_lateral_m": 30.0,
+        "drift_compensation_preserve_geometric_max_intercept_deg": 5.0,
+        "drift_compensation_final_axis_feedforward_enabled": true,
+        "drift_compensation_final_axis_feedforward_weight": 0.35
+      }
+    },
+    {
+      "name": "mid_axis_only",
+      "base_config": "config/pid_profiles/gear_v75_bridge045_recovery_base.json",
+      "notes": "Earlier but softer cross-track authority; no wind feed-forward.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_min_lateral_m": 3.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 7500.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.06,
+        "final_axis_convergence_near_max_correction_deg": 2.8,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.64
+      }
+    },
+    {
+      "name": "mid_axis_wind_crab",
+      "base_config": "config/pid_profiles/gear_v75_bridge045_recovery_base.json",
+      "notes": "The same softened mid-axis authority with bounded physical crab as a feed-forward only.",
+      "overrides": {
+        "final_axis_convergence_distance_m": 16000.0,
+        "final_axis_convergence_min_lateral_m": 3.0,
+        "final_axis_convergence_max_lateral_m": 100.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.045,
+        "final_axis_convergence_max_correction_deg": 2.4,
+        "final_axis_convergence_blend_weight": 0.56,
+        "final_axis_convergence_shape_start_distance_m": 7500.0,
+        "final_axis_convergence_shape_full_distance_m": 1000.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.06,
+        "final_axis_convergence_near_max_correction_deg": 2.8,
+        "final_axis_convergence_near_min_correction_deg": 0.25,
+        "final_axis_convergence_near_blend_weight": 0.64,
+        "drift_compensation_enabled": true,
+        "drift_compensation_intercept_enabled": true,
+        "drift_compensation_distance_m": 22000.0,
+        "drift_compensation_min_abs_lateral_m": 0.0,
+        "drift_compensation_max_abs_lateral_m": 120.0,
+        "drift_compensation_max_abs_heading_error_deg": 12.0,
+        "drift_compensation_min_abs_crosswind_mps": 1.0,
+        "drift_compensation_lateral_gain_deg_per_m": 0.0,
+        "drift_compensation_wind_triangle_enabled": true,
+        "drift_compensation_wind_triangle_scale": 1.0,
+        "drift_compensation_max_correction_deg": 2.0,
+        "drift_compensation_blend_weight": 0.35,
+        "drift_compensation_preserve_stronger_intercept": true,
+        "drift_compensation_preserve_geometric_intercept": true,
+        "drift_compensation_preserve_geometric_min_abs_lateral_m": 30.0,
+        "drift_compensation_preserve_geometric_max_intercept_deg": 5.0,
+        "drift_compensation_final_axis_feedforward_enabled": true,
+        "drift_compensation_final_axis_feedforward_weight": 0.35
+      }
+    }
+  ]
+}

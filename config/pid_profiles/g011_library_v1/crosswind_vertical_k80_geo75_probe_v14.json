@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only v14 staged PID screen. It retains v13's minimum vertical-speed tracking gain and adds the contract-minimum geometric-profile gain, reducing response to short-lived geometric height-error reversals.",
+  "base_profile": "baseline_crosswind_vertical_k80_geo75_probe_v14",
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "baseline_crosswind_vertical_k80_geo75_probe_v14",
+      "base_config": "config/pid_profiles/g011_library_v1/baseline_crosswind_crab_axis_probe_v3.json",
+      "diagnostic_only": true,
+      "notes": "The only PID K changes from v12 are vertical_speed_tracking_gain=0.80 and geometric_profile_gain=0.75, both contract lower bounds. Lateral/crab, high-path, speed, flare, actuator, brake, rollout, and safety settings are unchanged.",
+      "overrides": {
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_capture_release_distance_m": 5000.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "final_axis_convergence_latch_suppress_drift": false,
+        "above_profile_capture_distance_m": 14000.0,
+        "above_profile_capture_error_m": 15.0,
+        "above_profile_capture_max_throttle": 0.08,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -2.5,
+        "intercept_capture_above_profile_capture_enabled": false,
+        "intercept_capture_high_path_recovery_enabled": true,
+        "intercept_capture_high_path_recovery_apply_in_approach": true,
+        "intercept_capture_high_path_recovery_release_error_m": 10.0,
+        "intercept_capture_high_path_recovery_demand_start_error_m": 15.0,
+        "intercept_capture_high_path_recovery_target_vs_gain_per_m": 0.025,
+        "intercept_capture_high_path_recovery_max_extra_descent_mps": 0.9,
+        "intercept_capture_high_path_recovery_pitch_gain_deg_per_m": 0.03,
+        "intercept_capture_high_path_recovery_max_pitch_assist_deg": 0.75,
+        "intercept_capture_high_path_recovery_oversink_limit_mps": 5.0,
+        "intercept_capture_high_path_recovery_approach_blend_distance_m": 1200.0,
+        "unstable_approach_heading_crab_compensation_enabled": true,
+        "drift_compensation_crosswind_filter_tau_s": 3.0,
+        "glideslope_vs_gain": 0.92,
+        "geometric_profile_vs_gain": 0.01875,
+        "adaptive_gain_candidate": {
+          "candidate_id": "crosswind_vertical_tracking_k80_geometric_k75",
+          "multipliers": {
+            "localizer_intercept_gain": 1.0,
+            "geometric_lateral_gain": 1.0,
+            "roll_heading_gain": 1.0,
+            "glideslope_error_gain": 1.0,
+            "geometric_profile_gain": 0.75,
+            "vertical_speed_tracking_gain": 0.8,
+            "speed_pid_kp": 1.0,
+            "speed_pid_ki": 1.0,
+            "speedbrake_authority": 1.0
+          },
+          "baseline_sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d",
+          "live_switching_allowed": false
+        }
+      }
+    }
+  ]
+}

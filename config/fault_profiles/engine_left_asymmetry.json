@@ -1,0 +1,10 @@
+{
+  "faults_enabled": true,
+  "fault_profile": {
+    "enabled": ["engine_asymmetry"],
+    "engine_asymmetry_side": "left",
+    "engine_asymmetry_ratio": 0.35,
+    "engine_left_scale": 1.0,
+    "engine_right_scale": 1.0
+  }
+}

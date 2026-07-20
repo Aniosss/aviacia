@@ -1,0 +1,37 @@
+{
+  "purpose": "G016 diagnostic replay on the recorded stabilizer-bias run. This varies only the output-side APPROACH vertical handoff and cannot authorize a PID label.",
+  "profiles": [
+    {
+      "name": "control",
+      "base_config": "runs/g011_v10_test_stabilizer_low_1x_live_20260719_final/sweep/runs/stabilizer_bias_all_bounded_k_04/0035_tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000/0000_tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000/controller_runtime_config.json",
+      "overrides": {
+        "approach_vertical_handoff_enabled": false,
+        "approach_vertical_handoff_duration_s": 0.0
+      }
+    },
+    {
+      "name": "handoff_4s",
+      "base_config": "runs/g011_v10_test_stabilizer_low_1x_live_20260719_final/sweep/runs/stabilizer_bias_all_bounded_k_04/0035_tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000/0000_tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000/controller_runtime_config.json",
+      "overrides": {
+        "approach_vertical_handoff_enabled": true,
+        "approach_vertical_handoff_duration_s": 4.0
+      }
+    },
+    {
+      "name": "handoff_6s",
+      "base_config": "runs/g011_v10_test_stabilizer_low_1x_live_20260719_final/sweep/runs/stabilizer_bias_all_bounded_k_04/0035_tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000/0000_tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000/controller_runtime_config.json",
+      "overrides": {
+        "approach_vertical_handoff_enabled": true,
+        "approach_vertical_handoff_duration_s": 6.0
+      }
+    },
+    {
+      "name": "handoff_8s",
+      "base_config": "runs/g011_v10_test_stabilizer_low_1x_live_20260719_final/sweep/runs/stabilizer_bias_all_bounded_k_04/0035_tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000/0000_tz_three_group_pilot40_v10_stabilizer_holdout_replacement_test_replacement_0000/controller_runtime_config.json",
+      "overrides": {
+        "approach_vertical_handoff_enabled": true,
+        "approach_vertical_handoff_duration_s": 8.0
+      }
+    }
+  ]
+}

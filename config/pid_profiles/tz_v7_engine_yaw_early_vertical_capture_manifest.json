@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused diagnostic only: retain V6's bounded engine-asymmetry yaw authority and vertical capture envelope, then opt the existing above-profile capture into the temporary INTERCEPT capture line. V6 proved yaw authority is effective but vertical recovery begins after the temporary line releases near 6 km; this route applies the same bounded -5.6 m/s target earlier while the aircraft is above the geometric path. Nominal and non-engine routes are unchanged.",
+  "routes": [
+    {
+      "id": "engine_yaw_early_vertical_capture_v7",
+      "match": {
+        "tz_case": "engine_asymmetry"
+      },
+      "base_config": "baselines/xppython_udp_uuee06r_auto_intercept_capture_nominal_20260711/config/pid_ils_auto_intercept_capture.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.26,
+        "rudder_yaw_rate_damping_gain": 0.10,
+        "max_rudder_command_deg": 3.5,
+        "max_rudder_command_rate_deg_s": 2.5,
+        "above_profile_capture_distance_m": 9000.0,
+        "above_profile_capture_error_m": 20.0,
+        "above_profile_capture_min_vs_mps": -6.0,
+        "above_profile_capture_min_ias_mps": 68.0,
+        "above_profile_capture_target_vs_mps": -5.6,
+        "above_profile_capture_max_descent_mps": 6.0,
+        "above_profile_capture_max_throttle": 0.1,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -3.0,
+        "intercept_capture_above_profile_capture_enabled": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "name": "uuee06c_a330_fault_crosswind_gust",
+  "random_seed": 1101,
+  "aircraft_path": null,
+  "target_endpoint": "threshold",
+  "spawn_distance_nm": 12.0,
+  "lateral_offset_nm": 0.25,
+  "intercept_angle_deg": 8.0,
+  "altitude_error_m": 0.0,
+  "initial_speed_kt": 155.0,
+  "gross_weight_kg": 180000.0,
+  "fuel_total_kg": 35000.0,
+  "cg_offset_m": 0.0,
+  "gear_down": true,
+  "flaps_ratio": 0.25,
+  "speedbrake_ratio": 0.0,
+  "settle_after_load_s": 12.0,
+  "settle_throttle_norm": 0.3,
+  "weather": {
+    "wind_dir_deg": 0.0,
+    "wind_speed_kt": 0.0,
+    "gust_kt": 0.0,
+    "turbulence": 0.0
+  },
+  "faults": {
+    "enabled": [
+      "wind_gust"
+    ],
+    "engine_asymmetry_ratio": 0.0,
+    "stabilizer_bias_deg": 0.0,
+    "control_effectiveness": 1.0,
+    "sensor_noise_std": 0.0,
+    "sensor_delay_s": 0.0,
+    "loc_invalid_after_s": null,
+    "gs_invalid_after_s": null,
+    "gust_kt": 14.0,
+    "gust_dir_delta_deg": 25.0
+  },
+  "approach": {
+    "airport": "UUEE",
+    "runway": "06C",
+    "ils_ident": "IMR",
+    "nav1_freq_hz_10khz": 10810,
+    "runway_heading_deg": 75.074,
+    "threshold_lat_deg": 55.9698083,
+    "threshold_lon_deg": 37.3869056,
+    "runway_elevation_ft_msl": 630.0,
+    "runway_length_m": 3700.0,
+    "runway_width_m": 60.0,
+    "glideslope_deg": 3.0,
+    "threshold_crossing_height_ft": 50.0
+  },
+  "vapp": {
+    "table_kg_to_vls_kt": [
+      [
+        130000.0,
+        126.0
+      ],
+      [
+        150000.0,
+        132.0
+      ],
+      [
+        170000.0,
+        138.0
+      ],
+      [
+        190000.0,
+        144.0
+      ],
+      [
+        210000.0,
+        150.0
+      ],
+      [
+        230000.0,
+        156.0
+      ]
+    ],
+    "approach_correction_kt": 5.0,
+    "fallback_vapp_kt": 140.0,
+    "min_vapp_kt": 125.0,
+    "max_vapp_kt": 165.0
+  }
+}

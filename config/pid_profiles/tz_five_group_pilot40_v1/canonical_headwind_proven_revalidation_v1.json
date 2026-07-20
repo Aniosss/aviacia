@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "purpose": "Strict revalidation of the byte-identical canonical profile that previously passed three 1x steady-headwind receipts. This manifest changes no PID or runtime coordinate and cannot create a PID-K label.",
+  "base_profile": "canonical_headwind_proven_identity",
+  "selection_contract": {
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "canonical_headwind_proven_identity",
+      "config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Exact canonical configuration SHA-256 9b7e7b379d5eafb1d58c4462bd0b2e9293bce3012e327422956e192cb921995f, retained as a control-only revalidation profile."
+    }
+  ]
+}

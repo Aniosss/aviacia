@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only v11 continuation of the measured v9 crosswind profile. It replaces the legacy on/off high-path capture with the existing bounded hysteretic recovery director so the vertical demand does not drop and reacquire while the aircraft converges on the geometric path.",
+  "base_profile": "baseline_crosswind_hysteretic_vertical_recovery_probe_v11",
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "baseline_crosswind_hysteretic_vertical_recovery_probe_v11",
+      "base_config": "config/pid_profiles/g011_library_v1/baseline_crosswind_crab_axis_probe_v3.json",
+      "diagnostic_only": true,
+      "notes": "Keeps v9 lateral/crab ownership and its three-second shared wind filter. The sole control-policy change is an opt-in high-path recovery director: it latches at the existing 15 m error, releases only inside 10 m, and adds at most 0.9 m/s of descent. PID K, lateral gains, speed target, throttle limits, flare, actuator, brake, and rollout settings are unchanged.",
+      "overrides": {
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "final_axis_convergence_latch_suppress_drift": false,
+        "above_profile_capture_distance_m": 14000.0,
+        "above_profile_capture_error_m": 15.0,
+        "above_profile_capture_max_throttle": 0.08,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -2.5,
+        "intercept_capture_above_profile_capture_enabled": false,
+        "intercept_capture_high_path_recovery_enabled": true,
+        "intercept_capture_high_path_recovery_apply_in_approach": true,
+        "intercept_capture_high_path_recovery_release_error_m": 10.0,
+        "intercept_capture_high_path_recovery_demand_start_error_m": 15.0,
+        "intercept_capture_high_path_recovery_target_vs_gain_per_m": 0.025,
+        "intercept_capture_high_path_recovery_max_extra_descent_mps": 0.9,
+        "intercept_capture_high_path_recovery_pitch_gain_deg_per_m": 0.03,
+        "intercept_capture_high_path_recovery_max_pitch_assist_deg": 0.75,
+        "intercept_capture_high_path_recovery_oversink_limit_mps": 5.0,
+        "intercept_capture_high_path_recovery_approach_blend_distance_m": 1200.0,
+        "unstable_approach_heading_crab_compensation_enabled": true,
+        "drift_compensation_crosswind_filter_tau_s": 3.0
+      }
+    }
+  ]
+}

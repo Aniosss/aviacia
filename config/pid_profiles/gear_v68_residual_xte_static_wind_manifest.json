@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "purpose": "V68 is a bounded residual-XTE follow-up to V67. It retains the same static-wind gear-fault scenario and all vertical/energy controls, then keeps a smaller final-axis cross-track convergence request active until closer to the runway axis.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "profiles": [
+    {
+      "name": "gear_v68_residual_xte_static_wind",
+      "diagnostic_only": true,
+      "base_config": "config/pid_profiles/gear_v59_final_axis_heading_damp.json",
+      "notes": "V67 closed most but not all of the parallel XTE. This preserves its tested cross-track layer but lowers the residual-XTE gate from 10 m to 5 m, raises the closure-release rate from 0.5 to 0.8 m/s, and reduces the forced intercept to 2.5 deg. It is never eligible for a training label.",
+      "overrides": {
+        "intercept_vertical_damping_enabled": true,
+        "above_profile_capture_distance_m": 10000.0,
+        "above_profile_capture_error_m": 12.0,
+        "above_profile_capture_min_vs_mps": -6.8,
+        "above_profile_capture_target_vs_mps": -5.2,
+        "above_profile_capture_max_descent_mps": 6.0,
+        "above_profile_capture_max_throttle": 0.10,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -2.5,
+        "final_axis_hold_cross_track_convergence_enabled": true,
+        "final_axis_hold_cross_track_max_distance_m": 6500.0,
+        "final_axis_hold_cross_track_min_lateral_m": 5.0,
+        "final_axis_hold_cross_track_max_heading_error_deg": 8.0,
+        "final_axis_hold_cross_track_min_closure_rate_mps": 0.8,
+        "final_axis_hold_cross_track_min_intercept_deg": 2.5,
+        "final_axis_hold_cross_track_max_intercept_deg": 3.5,
+        "final_axis_hold_cross_track_blend_weight": 0.70,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.50
+      }
+    }
+  ]
+}

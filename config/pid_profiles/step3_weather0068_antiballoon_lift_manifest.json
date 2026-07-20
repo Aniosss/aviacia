@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "purpose": "Anti-balloon threshold-lift follow-up for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0068. The prior micro_lift_mid candidate was close to an accepted label (lat -9.1 m, heading +1.4 deg, real gerr +4.8 m), but crossed too low at RA 6.4 m and ballooned with +1.7 m/s vertical speed at threshold. These candidates keep the lateral law and tune only small vertical lift plus weaker/later flare.",
+  "base_profile": "pid_weather0068_micro_lift_mid",
+  "profiles": [
+    {
+      "name": "pid_weather0068_lift_bias_antiballoon",
+      "base_config": "runs/sweeps/live_weather0068_micro_lift_20260708_0424/profile_configs/pid_weather0068_micro_lift_mid.json",
+      "notes": "Small reference lift with a softer flare, targeting RA just above 12 m and non-positive threshold vertical speed.",
+      "overrides": {
+        "threshold_crossing_height_m": 19.2,
+        "geometric_profile_altitude_bias_m": -30.2,
+        "flare_radio_altitude_m": 41.0,
+        "flare_touchdown_radio_altitude_m": 3.4,
+        "flare_initial_vs_mps": -2.65,
+        "flare_touchdown_vs_mps": -0.85,
+        "flare_vs_gain": 0.95,
+        "flare_pitch_base_deg": 1.15,
+        "flare_max_pitch_command_deg": 4.6,
+        "flare_max_distance_to_threshold_m": 640.0
+      }
+    },
+    {
+      "name": "pid_weather0068_lift_short_flare",
+      "base_config": "runs/sweeps/live_weather0068_micro_lift_20260708_0424/profile_configs/pid_weather0068_micro_lift_mid.json",
+      "notes": "Higher path lift with a short weak flare, for the case where flare-induced ballooning was the main VS spike source.",
+      "overrides": {
+        "threshold_crossing_height_m": 20.2,
+        "geometric_profile_altitude_bias_m": -29.4,
+        "flare_radio_altitude_m": 35.0,
+        "flare_touchdown_radio_altitude_m": 3.0,
+        "flare_initial_vs_mps": -2.95,
+        "flare_touchdown_vs_mps": -1.05,
+        "flare_vs_gain": 0.78,
+        "flare_pitch_base_deg": 0.75,
+        "flare_max_pitch_command_deg": 3.6,
+        "flare_max_distance_to_threshold_m": 520.0
+      }
+    },
+    {
+      "name": "pid_weather0068_lift_relax_guard",
+      "base_config": "runs/sweeps/live_weather0068_micro_lift_20260708_0424/profile_configs/pid_weather0068_micro_lift_mid.json",
+      "notes": "Small lift plus final pitch relaxation to prevent pitch-command spikes near threshold without changing lateral capture.",
+      "overrides": {
+        "threshold_crossing_height_m": 19.6,
+        "geometric_profile_altitude_bias_m": -29.8,
+        "flare_radio_altitude_m": 40.0,
+        "flare_touchdown_radio_altitude_m": 3.5,
+        "flare_initial_vs_mps": -2.70,
+        "flare_touchdown_vs_mps": -0.90,
+        "flare_vs_gain": 0.92,
+        "flare_pitch_base_deg": 1.05,
+        "flare_max_pitch_command_deg": 4.4,
+        "flare_max_distance_to_threshold_m": 600.0,
+        "final_pitch_relax_distance_m": 850.0,
+        "final_pitch_relax_abs_error_m": 10.0,
+        "final_pitch_relax_min_cmd_deg": -0.8,
+        "final_pitch_relax_max_cmd_deg": 4.8,
+        "final_pitch_relax_max_rate_deg_s": 1.0
+      }
+    }
+  ]
+}

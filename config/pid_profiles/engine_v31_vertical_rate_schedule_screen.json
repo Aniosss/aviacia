@@ -1,0 +1,11 @@
+{
+  "description": "Diagnostic-only screen for V30 high-path recovery with vertical-rate gain scheduling. It reduces only the APPROACH vertical-speed feedback outside the calibrated 4-7 m/s envelope to limit the measured sink-to-climb overshoot.",
+  "profiles": [
+    {
+      "name": "engine_v31_vertical_rate_schedule",
+      "config": "config/pid_profiles/engine_v31_vertical_rate_schedule.json",
+      "diagnostic_only": true,
+      "notes": "V30 rate-aware high-path recovery plus a smooth vertical-speed feedback reduction from 0.75 to 0.4125 when absolute vertical speed reaches 7 m/s."
+    }
+  ]
+}

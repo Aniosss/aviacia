@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run diagnostic of the frozen mild engine-asymmetry profile with a measured ILS vertical blend. This does not alter the frozen PID library or create a training label.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_vertical_response_only",
+      "notes": "The frozen K01 screen stayed approximately 10 m above the path while the valid cockpit ILS requested additional sink. This changes only the ILS-versus-geometric blend from 0.08 to 0.35. PID gains, speed/energy logic, lateral authority, flare, fault severity, rollout, and acceptance limits remain unchanged."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "purpose": "Development-only offline screen for a symmetric outer-VS tracking-error gain schedule. This is not a Pilot40 profile, PID label, routing change, or live-flight authorization.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": false,
+    "allowed_change_family": "outer_vertical_error_gain_schedule_only"
+  },
+  "profiles": [
+    {
+      "name": "frozen_baseline_compare",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {}
+    },
+    {
+      "name": "error_schedule_gentle",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "glideslope_vs_gain_error_start_mps": 0.75,
+        "glideslope_vs_gain_error_full_mps": 1.75,
+        "glideslope_vs_gain_error_min_scale": 0.75
+      }
+    },
+    {
+      "name": "error_schedule_conservative",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "glideslope_vs_gain_error_start_mps": 0.75,
+        "glideslope_vs_gain_error_full_mps": 1.50,
+        "glideslope_vs_gain_error_min_scale": 0.65
+      }
+    }
+  ]
+}

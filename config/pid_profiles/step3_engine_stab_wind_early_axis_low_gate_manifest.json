@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "purpose": "Follow-up after neural_pid_v1_live_wind_engine_early_axis_crossing_release_20260709_n01. The 58-62 m release gate produced a stable but parallel runway-axis offset, while the guarded profile reached rollout but crossed/landed with poor heading. These candidates keep early axis-hold active down to 34-40 m with lower authority and strengthen final course hold so the aircraft does not arrive sideways.",
+  "base_profile": "pid_engine_stab_early_axis_low_gate_main_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_early_axis_low_gate_main_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_early_axis_crossing_release_20260709_n01/profile_configs/pid_engine_stab_early_axis_cross_release_guard_20260709.json",
+      "notes": "Main low-gate candidate: keep axis-hold until about 38 m XTE, but use lower authority than the first early-axis attempt.",
+      "overrides": {
+        "final_axis_hold_enabled": true,
+        "final_axis_hold_distance_m": 18200.0,
+        "final_axis_hold_min_lateral_m": 38.0,
+        "final_axis_hold_max_lateral_m": 124.0,
+        "final_axis_hold_max_heading_error_deg": 6.0,
+        "final_axis_hold_min_closure_rate_mps": 0.55,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.041,
+        "final_axis_hold_crosswind_gain_deg_per_mps": 0.04,
+        "final_axis_hold_heading_damping_gain": 0.22,
+        "final_axis_hold_max_correction_deg": 5.6,
+        "final_axis_hold_min_correction_deg": 2.6,
+        "final_axis_hold_blend_weight": 0.66,
+        "final_axis_hold_preserve_stronger_existing": false,
+        "final_axis_convergence_latched_max_correction_deg": 1.0,
+        "final_axis_convergence_latched_blend_weight": 0.36,
+        "final_course_hold_near_heading_error_gain": 0.26,
+        "final_course_hold_near_max_correction_deg": 2.7,
+        "final_course_hold_near_blend_weight": 0.52
+      }
+    },
+    {
+      "name": "pid_engine_stab_early_axis_low_gate_course_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_early_axis_crossing_release_20260709_n01/profile_configs/pid_engine_stab_early_axis_cross_release_soft_20260709.json",
+      "notes": "Course candidate: slightly softer axis-hold, but more final course-hold authority to prevent aligned-but-displaced and sideways threshold crossing.",
+      "overrides": {
+        "final_axis_hold_enabled": true,
+        "final_axis_hold_distance_m": 18000.0,
+        "final_axis_hold_min_lateral_m": 34.0,
+        "final_axis_hold_max_lateral_m": 120.0,
+        "final_axis_hold_max_heading_error_deg": 6.3,
+        "final_axis_hold_min_closure_rate_mps": 0.5,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.036,
+        "final_axis_hold_crosswind_gain_deg_per_mps": 0.036,
+        "final_axis_hold_heading_damping_gain": 0.2,
+        "final_axis_hold_max_correction_deg": 4.9,
+        "final_axis_hold_min_correction_deg": 2.2,
+        "final_axis_hold_blend_weight": 0.62,
+        "final_axis_hold_preserve_stronger_existing": false,
+        "final_axis_convergence_latched_max_correction_deg": 0.9,
+        "final_axis_convergence_latched_blend_weight": 0.32,
+        "final_course_hold_lateral_gain_deg_per_m": 0.05,
+        "final_course_hold_heading_error_gain": 0.38,
+        "final_course_hold_max_correction_deg": 6.2,
+        "final_course_hold_blend_weight": 0.9,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.036,
+        "final_course_hold_near_heading_error_gain": 0.32,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 0.55,
+        "final_course_hold_near_max_correction_deg": 3.2,
+        "final_course_hold_near_blend_weight": 0.6
+      }
+    },
+    {
+      "name": "pid_engine_stab_early_axis_low_gate_hold_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_early_axis_crossing_release_20260709_n01/profile_configs/pid_engine_stab_early_axis_cross_release_main_20260709.json",
+      "notes": "Hold candidate: strongest low-gate axis hold, intended to test whether the previous failures were mostly caused by releasing high-offset hold too early.",
+      "overrides": {
+        "final_axis_hold_enabled": true,
+        "final_axis_hold_distance_m": 18400.0,
+        "final_axis_hold_min_lateral_m": 40.0,
+        "final_axis_hold_max_lateral_m": 126.0,
+        "final_axis_hold_max_heading_error_deg": 6.2,
+        "final_axis_hold_min_closure_rate_mps": 0.65,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.046,
+        "final_axis_hold_crosswind_gain_deg_per_mps": 0.042,
+        "final_axis_hold_heading_damping_gain": 0.24,
+        "final_axis_hold_max_correction_deg": 6.0,
+        "final_axis_hold_min_correction_deg": 2.8,
+        "final_axis_hold_blend_weight": 0.7,
+        "final_axis_hold_preserve_stronger_existing": false,
+        "final_axis_convergence_latched_max_correction_deg": 0.85,
+        "final_axis_convergence_latched_blend_weight": 0.3,
+        "final_course_hold_near_heading_error_gain": 0.3,
+        "final_course_hold_near_max_correction_deg": 3.0,
+        "final_course_hold_near_blend_weight": 0.56
+      }
+    }
+  ]
+}

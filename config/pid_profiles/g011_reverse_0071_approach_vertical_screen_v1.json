@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only APPROACH vertical-law screen on the post-startup-lateral-repair reverse-0071 trace. It ranks a narrow feedback/damping change and cannot emit a PID-K label or authorize live switching.",
+  "base_profile": "frozen_identity",
+  "profiles": [
+    {
+      "name": "frozen_identity",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Recorded frozen command surface.",
+      "overrides": {}
+    },
+    {
+      "name": "vs_feedback_100",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Reduces only outer vertical-speed feedback from 1.15 to 1.00.",
+      "overrides": {
+        "glideslope_vs_gain": 1.0
+      }
+    },
+    {
+      "name": "vs_feedback_090",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Reduces only outer vertical-speed feedback from 1.15 to 0.90.",
+      "overrides": {
+        "glideslope_vs_gain": 0.9
+      }
+    },
+    {
+      "name": "pitch_command_rate_065",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Reduces only the bounded outer pitch-command slew rate from 0.85 to 0.65 deg/s for the measured 1.25 s vertical-response lag.",
+      "overrides": {
+        "max_pitch_command_rate_deg_s": 0.65
+      }
+    },
+    {
+      "name": "vs_feedback_090_pitch_command_rate_065",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Combines the previously smoother 0.90 outer VS feedback with a 0.65 deg/s outer command slew limit; this is a ranking-only screen.",
+      "overrides": {
+        "glideslope_vs_gain": 0.9,
+        "max_pitch_command_rate_deg_s": 0.65
+      }
+    },
+    {
+      "name": "pitch_rate_damping_030",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Raises only pitch-rate damping from 0.24 to 0.30.",
+      "overrides": {
+        "pitch_rate_damping_gain": 0.3
+      }
+    },
+    {
+      "name": "vs_feedback_090_accel_damping_030",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Keeps the lower 0.90 outer VS feedback and adds only the existing bounded vertical-acceleration damping term for the measured delay window.",
+      "overrides": {
+        "glideslope_vs_gain": 0.9,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "vertical_accel_damping_filter_tau_s": 0.2,
+        "vertical_accel_damping_max_abs_deg": 0.75
+      }
+    },
+    {
+      "name": "vs_feedback_100_pitch_rate_030",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Small combined feedback and damping screen; all other frozen values remain identical.",
+      "overrides": {
+        "glideslope_vs_gain": 1.0,
+        "pitch_rate_damping_gain": 0.3
+      }
+    }
+  ]
+}

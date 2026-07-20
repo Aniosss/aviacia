@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "purpose": "Frozen local-search center for a shared mild-engine vertical K screen. The engine_mild base config already contains the selected shared lateral and energy terms, so identity is the only admissible center multiplier.",
+  "candidates": [
+    {
+      "candidate_id": "engine_mild_frozen_center",
+      "gain_vector": {
+        "localizer_intercept_gain": 1.0,
+        "geometric_lateral_gain": 1.0,
+        "roll_heading_gain": 1.0,
+        "glideslope_error_gain": 1.0,
+        "geometric_profile_gain": 1.0,
+        "vertical_speed_tracking_gain": 1.0,
+        "speed_pid_kp": 1.0,
+        "speed_pid_ki": 1.0,
+        "speedbrake_authority": 1.0
+      }
+    }
+  ]
+}

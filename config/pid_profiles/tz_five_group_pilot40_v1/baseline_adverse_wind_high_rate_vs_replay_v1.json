@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only replay for the shared adverse-wind vertical hunting signature. It changes only the APPROACH outer VS-feedback schedule and cannot create a PID label or authorize live routing.",
+  "base_profile": "frozen_identity",
+  "profiles": [
+    {
+      "name": "frozen_identity",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "notes": "Canonical Pilot40 baseline command surface."
+    },
+    {
+      "name": "adverse_wind_high_rate_vs_065",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "notes": "At |VS| <= 3.6 m/s this is byte-for-byte baseline behavior. Between 3.6 and 5.0 m/s it smoothly reduces only outer VS feedback to 65%; when the aircraft is >= 10 m below geometric path, frozen recovery authority is restored.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 3.6,
+        "glideslope_vs_gain_high_rate_full_mps": 5.0,
+        "glideslope_vs_gain_high_rate_min_scale": 0.65,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0
+      }
+    }
+  ]
+}

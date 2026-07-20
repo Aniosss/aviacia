@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only final-axis closure-rate screen for the medium right-engine asymmetry case. Telemetry showed the K01 boost was off at the 30 m gate because its 0.60 m/s closure-rate ceiling was crossed while XTE was still above 5 m. This is not a PID label or library promotion.",
+  "base_profile": "engine_mild_k01_control",
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "per_scenario_pid_forbidden": true,
+    "allowed_override_fields": [
+      "final_axis_convergence_closure_boost_min_rate_mps"
+    ]
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_k01_control",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "notes": "Immutable K01 reference; its three strict medium-engine replicas missed the XTE gate at 5.7/5.2/5.2 m."
+    },
+    {
+      "name": "engine_mild_k01_closure_rate_1p2",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "final_axis_convergence_closure_boost_min_rate_mps": 1.2
+      },
+      "notes": "Keeps the existing bounded boost active while closure remains below 1.2 m/s.",
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_mild_k01_closure_rate_1p4",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "final_axis_convergence_closure_boost_min_rate_mps": 1.4
+      },
+      "notes": "A second, still bounded, closure-rate ceiling for the same hypothesis.",
+      "diagnostic_only": true
+    }
+  ]
+}

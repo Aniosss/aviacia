@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "purpose": "Admit one shared mild engine-asymmetry K01 profile after two independent real-time strict evidence batches. The profile is reused unchanged for additional mild and medium engine-loss conditions; it is not tuned per seed.",
+  "scope": {
+    "fault_group": "engine_asymmetry",
+    "severity_band": "mild",
+    "scenario_family": "tz_three_group_pilot40_v3_engine_calibrated",
+    "engine_asymmetry_side": "right",
+    "engine_asymmetry_ratio": 0.08,
+    "evaluation_scope": "approach_and_first_touchdown_only",
+    "simulation_speed": 1
+  },
+  "selection_contract": {
+    "require_strict_tz": true,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "requires_three_replicas_per_seed": true,
+    "requires_two_independent_seeds": true,
+    "requires_byte_identical_immutable_config": true,
+    "per_scenario_pid_forbidden": true,
+    "live_neural_switching_allowed": false
+  },
+  "base_profile": "engine_asymmetry_mild_k01",
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_k01",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "notes": "Frozen mild engine-asymmetry controller; no scenario-local overrides."
+    }
+  ],
+  "candidate": {
+    "candidate_id": "engine_asymmetry_mild_k01",
+    "source_profile": "bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+    "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+    "config_sha256": "89d8fee5f8e080215b77113d1e150583a119f6594221d3eeac27dd12f3ff5944",
+    "gain_vector": {
+      "localizer_intercept_gain": 1.1866117383293633,
+      "geometric_lateral_gain": 0.958277081621346,
+      "roll_heading_gain": 0.9831578454071908,
+      "glideslope_error_gain": 0.7727506872570418,
+      "geometric_profile_gain": 1.0374780593085393,
+      "vertical_speed_tracking_gain": 1.0005069733799583,
+      "speed_pid_kp": 0.7634621268959656,
+      "speed_pid_ki": 0.7537046737678188,
+      "speedbrake_authority": 1.0947066831673853
+    },
+    "requires_reference_agreement": true,
+    "live_switching_allowed": false
+  },
+  "candidates": [
+    {
+      "candidate_id": "engine_asymmetry_mild_k01",
+      "gain_vector": {
+        "localizer_intercept_gain": 1.1866117383293633,
+        "geometric_lateral_gain": 0.958277081621346,
+        "roll_heading_gain": 0.9831578454071908,
+        "glideslope_error_gain": 0.7727506872570418,
+        "geometric_profile_gain": 1.0374780593085393,
+        "vertical_speed_tracking_gain": 1.0005069733799583,
+        "speed_pid_kp": 0.7634621268959656,
+        "speed_pid_ki": 0.7537046737678188,
+        "speedbrake_authority": 1.0947066831673853
+      },
+      "config_sha256": "89d8fee5f8e080215b77113d1e150583a119f6594221d3eeac27dd12f3ff5944",
+      "requires_reference_agreement": true,
+      "live_switching_allowed": false
+    }
+  ],
+  "source_evidence": [
+    {
+      "profile_results": "runs/g011_engine_right_final_lateral_three_replicas_live_20260714/sweep/profile_results.json",
+      "scenario": "tz_three_group_pilot40_v3_engine_calibrated_train_0019",
+      "random_seed": 2026071320,
+      "accepted_replicas": 3,
+      "reference_agreement_failures": 0
+    },
+    {
+      "profile_results": "runs/g011_pilot40_engine_right_train_0020_three_replicas_landing_live_20260714/sweep/profile_results.json",
+      "scenario": "tz_three_group_pilot40_v3_engine_calibrated_train_0020",
+      "random_seed": 2026071321,
+      "accepted_replicas": 3,
+      "reference_agreement_failures": 0
+    }
+  ]
+}

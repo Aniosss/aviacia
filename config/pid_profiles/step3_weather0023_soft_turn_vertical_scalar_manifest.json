@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "purpose": "Narrow scalar repair for weather_mass_speed_offset_0023 after bracketing the final vertical error. Original pid_weather_axis_soft_turn crossed too low at RA 7.6 m; raise12 crossed too high at RA 61.4 m. These candidates keep the original lateral law and interpolate only final vertical behavior toward the acceptance window RA 12-42 m and real gerr -35..+12 m.",
+  "base_profile": "pid_weather0023_scalar_lift03",
+  "profiles": [
+    {
+      "name": "pid_weather0023_scalar_lift03",
+      "base_config": "runs/sweeps/readiness_weather0023_20260707/profile_configs/pid_weather_axis_soft_turn.json",
+      "notes": "Smallest lift from the near-miss: target just above the 12 m lower RA gate without touching lateral gains.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -25.0,
+        "geometric_profile_vs_gain": 0.0505,
+        "geometric_profile_vs_correction_limit_mps": 6.15,
+        "final_below_profile_guard_error_m": 14.0,
+        "final_below_profile_min_vs_mps": 0.25,
+        "final_above_profile_guard_error_m": 21.0,
+        "final_above_profile_target_vs_mps": -4.65,
+        "max_glideslope_descent_mps": 6.2,
+        "max_glideslope_climb_mps": 0.55,
+        "glideslope_vs_gain": 2.05,
+        "approach_pitch_base_deg": -0.82,
+        "max_pitch_command_rate_deg_s": 1.65,
+        "flare_radio_altitude_m": 47.0,
+        "flare_touchdown_radio_altitude_m": 3.3,
+        "flare_initial_vs_mps": -2.25,
+        "flare_touchdown_vs_mps": -0.34,
+        "flare_pitch_base_deg": 1.88,
+        "flare_max_distance_to_threshold_m": 1100.0
+      }
+    },
+    {
+      "name": "pid_weather0023_scalar_lift05",
+      "base_config": "runs/sweeps/readiness_weather0023_20260707/profile_configs/pid_weather_axis_soft_turn.json",
+      "notes": "Moderate lift, expected to put threshold RA near the middle of the gate if the response stays close to linear.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -23.0,
+        "geometric_profile_vs_gain": 0.0495,
+        "geometric_profile_vs_correction_limit_mps": 5.95,
+        "final_below_profile_guard_error_m": 12.0,
+        "final_below_profile_min_vs_mps": 0.4,
+        "final_above_profile_guard_error_m": 22.0,
+        "final_above_profile_target_vs_mps": -4.55,
+        "max_glideslope_descent_mps": 6.0,
+        "max_glideslope_climb_mps": 0.6,
+        "glideslope_vs_gain": 2.0,
+        "approach_pitch_base_deg": -0.76,
+        "max_pitch_command_rate_deg_s": 1.6,
+        "flare_radio_altitude_m": 49.0,
+        "flare_touchdown_radio_altitude_m": 3.5,
+        "flare_initial_vs_mps": -2.15,
+        "flare_touchdown_vs_mps": -0.33,
+        "flare_pitch_base_deg": 1.92,
+        "flare_max_distance_to_threshold_m": 1125.0
+      }
+    },
+    {
+      "name": "pid_weather0023_scalar_lift07",
+      "base_config": "runs/sweeps/readiness_weather0023_20260707/profile_configs/pid_weather_axis_soft_turn.json",
+      "notes": "Upper-mid lift, still below the previous raise12 overcorrection.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -21.0,
+        "geometric_profile_vs_gain": 0.0485,
+        "geometric_profile_vs_correction_limit_mps": 5.75,
+        "final_below_profile_guard_error_m": 10.0,
+        "final_below_profile_min_vs_mps": 0.55,
+        "final_above_profile_guard_error_m": 23.0,
+        "final_above_profile_target_vs_mps": -4.45,
+        "max_glideslope_descent_mps": 5.85,
+        "max_glideslope_climb_mps": 0.65,
+        "glideslope_vs_gain": 1.95,
+        "approach_pitch_base_deg": -0.7,
+        "max_pitch_command_rate_deg_s": 1.55,
+        "flare_radio_altitude_m": 51.0,
+        "flare_touchdown_radio_altitude_m": 3.8,
+        "flare_initial_vs_mps": -2.05,
+        "flare_touchdown_vs_mps": -0.32,
+        "flare_pitch_base_deg": 1.98,
+        "flare_max_distance_to_threshold_m": 1150.0
+      }
+    },
+    {
+      "name": "pid_weather0023_scalar_lift09",
+      "base_config": "runs/sweeps/readiness_weather0023_20260707/profile_configs/pid_weather_axis_soft_turn.json",
+      "notes": "Highest scalar lift kept below raise12; useful to keep the bracket if lower candidates still touch low.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -19.0,
+        "geometric_profile_vs_gain": 0.0475,
+        "geometric_profile_vs_correction_limit_mps": 5.6,
+        "final_below_profile_guard_error_m": 9.0,
+        "final_below_profile_min_vs_mps": 0.65,
+        "final_above_profile_guard_error_m": 23.5,
+        "final_above_profile_target_vs_mps": -4.35,
+        "max_glideslope_descent_mps": 5.7,
+        "max_glideslope_climb_mps": 0.7,
+        "glideslope_vs_gain": 1.9,
+        "approach_pitch_base_deg": -0.62,
+        "max_pitch_command_rate_deg_s": 1.5,
+        "flare_radio_altitude_m": 53.0,
+        "flare_touchdown_radio_altitude_m": 4.1,
+        "flare_initial_vs_mps": -1.95,
+        "flare_touchdown_vs_mps": -0.31,
+        "flare_pitch_base_deg": 2.05,
+        "flare_max_distance_to_threshold_m": 1200.0
+      }
+    }
+  ]
+}

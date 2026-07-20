@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "purpose": "Independent diagnostic-only validation of the G027 sign-dependent direct-sidestick observer seed. Each fresh flight uses the unchanged v2 direct-yoke profile and a new level-INTERCEPT scenario seed.",
+  "source_seed": "runs/g025_level_intercept_direct_yoke_pitch_rate_observer_seed_20260719.json",
+  "scenario": "config/scenario_sets/diagnostics/g011_level_inner_pitch_nominal_v3.json",
+  "profiles": "config/pid_profiles/tz_five_group_pilot40_v1/level_intercept_direct_yoke_probe_v2.json",
+  "selection_contract": {
+    "diagnostic_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "pid_gain_change_allowed": false,
+    "requires_fresh_negative_zero_positive_traces": true,
+    "requires_raw_timing_review": true,
+    "requires_seed_agreement_review": true,
+    "causal_fit_allowed": false,
+    "pid_retune_allowed": false
+  },
+  "runs": [
+    {
+      "profile": "level_intercept_direct_yoke_negative_v2",
+      "arm": "negative",
+      "source_arm_replicas": 2
+    },
+    {
+      "profile": "level_intercept_direct_yoke_zero_v2",
+      "arm": "zero",
+      "source_arm_replicas": 2
+    },
+    {
+      "profile": "level_intercept_direct_yoke_positive_v2",
+      "arm": "positive",
+      "source_arm_replicas": 2
+    }
+  ],
+  "execution": {
+    "strict_runner": "scripts/run_strict_pid_candidate_sweep.py",
+    "replicates_per_arm": 1,
+    "max_seconds": 420,
+    "stop_after_system_id_complete_s": 5,
+    "development_sim_speed": 1.0,
+    "runtime_reload_only": "XPPython3/reloadScripts",
+    "xplane_reboot_forbidden": true
+  }
+}

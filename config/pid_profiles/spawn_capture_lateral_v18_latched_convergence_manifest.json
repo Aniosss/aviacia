@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "purpose": "Remove the V17 final lateral arbitration conflict. The final-axis hold repeatedly handed control back to drift compensation through its closing-fast gate, then re-engaged after the aircraft crossed the centreline. This profile assigns the final channel to the already implemented bounded convergence law, latches it near the centreline, and suppresses drift only while that bounded final owner is active.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "tunable_bounds": {
+    "final_axis_convergence_enabled": [1.0, 1.0],
+    "final_axis_convergence_distance_m": [6000.0, 7000.0],
+    "final_axis_convergence_min_lateral_m": [2.0, 4.0],
+    "final_axis_convergence_max_lateral_m": [20.0, 30.0],
+    "final_axis_convergence_heading_error_deg": [7.0, 9.0],
+    "final_axis_convergence_gain_deg_per_m": [0.03, 0.05],
+    "final_axis_convergence_max_correction_deg": [1.5, 2.0],
+    "final_axis_convergence_blend_weight": [0.35, 0.50],
+    "final_axis_convergence_latch_enabled": [1.0, 1.0],
+    "final_axis_convergence_latch_capture_lateral_m": [8.0, 12.0],
+    "final_axis_convergence_latch_capture_heading_error_deg": [3.0, 4.0],
+    "final_axis_convergence_latch_release_lateral_m": [16.0, 22.0],
+    "final_axis_convergence_latch_release_heading_error_deg": [5.5, 7.0],
+    "final_axis_convergence_latch_suppress_drift": [1.0, 1.0],
+    "final_axis_convergence_latched_max_correction_deg": [0.8, 1.2],
+    "final_axis_convergence_latched_blend_weight": [0.20, 0.35],
+    "final_axis_convergence_suppress_drift_enabled": [1.0, 1.0],
+    "final_axis_convergence_suppress_drift_max_lateral_m": [16.0, 22.0],
+    "final_axis_convergence_suppress_drift_max_heading_error_deg": [5.5, 7.0],
+    "final_axis_hold_enabled": [0.0, 0.0]
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_lateral_v18_latched_convergence",
+      "base_config": "runs/sweeps/tz_v17_soft_geometry_dryrun_20260710/profile_configs/spawn_capture_vertical_v17_soft_geometry.json",
+      "notes": "V17 reached the final window with strict localizer and glideslope samples inside the gear tolerance, but its final segment recorded four drift/final-axis switches. A late re-engagement produced -8.9 degrees of actual roll and a heading abort at 4.83 km. Enable the pre-existing convergence controller only inside 6.5 km, cap it at 1.8 degrees, latch it after a stable near-centreline capture, and suppress drift while that final controller owns the channel. The previous final-axis hold is disabled so only one layer can own the final intercept. Vertical, speed, roll limits, and every safety gate are unchanged.",
+      "overrides": {
+        "final_axis_convergence_enabled": 1.0,
+        "final_axis_convergence_distance_m": 6500.0,
+        "final_axis_convergence_min_lateral_m": 2.0,
+        "final_axis_convergence_max_lateral_m": 24.0,
+        "final_axis_convergence_heading_error_deg": 8.0,
+        "final_axis_convergence_gain_deg_per_m": 0.04,
+        "final_axis_convergence_max_correction_deg": 1.8,
+        "final_axis_convergence_blend_weight": 0.42,
+        "final_axis_convergence_latch_enabled": 1.0,
+        "final_axis_convergence_latch_capture_lateral_m": 10.0,
+        "final_axis_convergence_latch_capture_heading_error_deg": 3.5,
+        "final_axis_convergence_latch_release_lateral_m": 18.0,
+        "final_axis_convergence_latch_release_heading_error_deg": 6.0,
+        "final_axis_convergence_latch_suppress_drift": 1.0,
+        "final_axis_convergence_latched_max_correction_deg": 1.0,
+        "final_axis_convergence_latched_blend_weight": 0.28,
+        "final_axis_convergence_suppress_drift_enabled": 1.0,
+        "final_axis_convergence_suppress_drift_max_lateral_m": 18.0,
+        "final_axis_convergence_suppress_drift_max_heading_error_deg": 6.0,
+        "final_axis_hold_enabled": 0.0
+      }
+    }
+  ]
+}

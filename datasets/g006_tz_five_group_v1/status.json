@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "tz_five_group_status",
+  "scope": {
+    "fault_groups": [
+      "gear",
+      "stabilizer",
+      "engine",
+      "nose_gear",
+      "reverse"
+    ],
+    "ils_role": "guidance_only"
+  },
+  "catalog": {
+    "name": "tz_five_group_v1",
+    "planned_rows": 120,
+    "by_fault_group": {
+      "gear": 20,
+      "stabilizer": 24,
+      "engine": 27,
+      "nose_gear": 16,
+      "reverse": 15
+    },
+    "nominal_rows": 24,
+    "compound_rows": 6
+  },
+  "five_group_measured_labels": {
+    "count": 3,
+    "nominal_count": 3,
+    "by_fault_group": {
+      "gear": 0,
+      "stabilizer": 0,
+      "engine": 0,
+      "nose_gear": 0,
+      "reverse": 0
+    }
+  },
+  "frozen_airborne_profile_library": [
+    {
+      "profile": "baseline_frozen_identity",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "status": "frozen"
+    },
+    {
+      "profile": "stabilizer_bias_all_bounded_k_04",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "status": "frozen_pending_coverage_validation"
+    },
+    {
+      "profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "status": "frozen_pending_coverage_validation"
+    },
+    {
+      "profile": "engine_asymmetry_severe_k04_smooth_guard_v1",
+      "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_severe_k04_smooth_guard.json",
+      "status": "frozen_pending_coverage_validation"
+    }
+  ],
+  "safety_routing": {
+    "gear": "shield_only_before_touchdown",
+    "nose_gear": "rollout_safety_only_no_airborne_pid_tuning",
+    "reverse": "rollout_safety_only_no_airborne_pid_tuning"
+  },
+  "legacy_g011_evidence": {
+    "namespace": "g011_three_group_pilot40_v3_engine_calibrated",
+    "measured_outcome_count": 36,
+    "measured_pid_label_count": 18,
+    "by_fault_group": {
+      "gear": 0,
+      "stabilizer": 9,
+      "engine": 9
+    },
+    "not_counted_toward_tz_five_group_v1": true
+  },
+  "invariants": [
+    "ILS remains guidance; ILS/LOC/GS invalidity is excluded.",
+    "Only nominal, engine, and stabilizer approach rows may use PID profiles.",
+    "Gear uses shield-only handling; nose-gear and reverse are rollout-safety outcomes.",
+    "Legacy G011 evidence can support profile provenance but never inflates the immutable five-group catalog count."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only command-surface ranking for the measured right-crosswind crab/final-axis abort. It does not alter runtime routing, create a label, or approve a live flight.",
+  "profiles": [
+    {
+      "name": "crosswind_v15_minimum_vertical_gains",
+      "base_config": "config/pid_profiles/g011_library_v1/baseline_crosswind_crab_axis_probe_v3.json",
+      "overrides": {
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_capture_release_distance_m": 5000.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "intercept_capture_high_path_recovery_enabled": true,
+        "intercept_capture_high_path_recovery_apply_in_approach": true,
+        "intercept_capture_high_path_recovery_release_error_m": 10.0,
+        "intercept_capture_high_path_recovery_demand_start_error_m": 15.0,
+        "intercept_capture_high_path_recovery_target_vs_gain_per_m": 0.025,
+        "intercept_capture_high_path_recovery_max_extra_descent_mps": 0.9,
+        "intercept_capture_high_path_recovery_pitch_gain_deg_per_m": 0.03,
+        "intercept_capture_high_path_recovery_max_pitch_assist_deg": 0.75,
+        "intercept_capture_high_path_recovery_oversink_limit_mps": 5.0,
+        "intercept_capture_high_path_recovery_approach_blend_distance_m": 1200.0,
+        "glideslope_vs_gain": 0.92,
+        "geometric_profile_vs_gain": 0.01875,
+        "intercept_vertical_damping_enabled": true,
+        "pitch_attitude_damping_gain": 0.22,
+        "pitch_rate_damping_gain": 0.42
+      }
+    },
+    {
+      "name": "crosswind_v16_damped_ils70_geometry30",
+      "base_config": "config/pid_profiles/g011_library_v1/baseline_crosswind_crab_axis_probe_v3.json",
+      "overrides": {
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_capture_release_distance_m": 5000.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "intercept_capture_high_path_recovery_enabled": true,
+        "intercept_capture_high_path_recovery_apply_in_approach": true,
+        "intercept_capture_high_path_recovery_release_error_m": 10.0,
+        "intercept_capture_high_path_recovery_demand_start_error_m": 15.0,
+        "intercept_capture_high_path_recovery_target_vs_gain_per_m": 0.025,
+        "intercept_capture_high_path_recovery_max_extra_descent_mps": 0.9,
+        "intercept_capture_high_path_recovery_pitch_gain_deg_per_m": 0.03,
+        "intercept_capture_high_path_recovery_max_pitch_assist_deg": 0.75,
+        "intercept_capture_high_path_recovery_oversink_limit_mps": 5.0,
+        "intercept_capture_high_path_recovery_approach_blend_distance_m": 1200.0,
+        "glideslope_vs_gain": 0.92,
+        "geometric_profile_vs_gain": 0.01875,
+        "intercept_vertical_damping_enabled": true,
+        "pitch_attitude_damping_gain": 0.22,
+        "pitch_rate_damping_gain": 0.42,
+        "geometric_profile_ils_blend": 0.7
+      }
+    }
+  ]
+}

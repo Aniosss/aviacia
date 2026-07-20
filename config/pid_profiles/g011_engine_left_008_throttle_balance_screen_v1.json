@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "purpose": "Strict live diagnostic for the deterministic 8% left-engine calibration fault. It restores equal effective thrust before the bridge applies the known degradation; no PID, vertical-reference, lateral, or safety limit is changed.",
+  "base_profile": "frozen_identity",
+  "profiles": [
+    {
+      "name": "frozen_identity",
+      "config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Frozen control reference.",
+      "overrides": {}
+    },
+    {
+      "name": "engine_left_008_throttle_balance",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Raises only the commanded left throttle by 1/0.92 so the bridge's 8% left-engine degradation yields equal effective thrust.",
+      "overrides": {
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "left",
+        "engine_asymmetry_weak_engine_command_scale": 0.92
+      }
+    }
+  ]
+}

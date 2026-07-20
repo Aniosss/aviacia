@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "purpose": "One development-only engine-asymmetry screen that isolates the final ILS GS-to-VS correction authority after G059 established a stable geometric path but a persistent positive raw GS deviation at RA 100 ft. It is not a Pilot40 outcome, PID label, routing candidate, or baseline update.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": true,
+    "allowed_change_family": "final_ils_gs_to_vs_gain_only",
+    "reference_agreement_required": true
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_near_gs_gain_145",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "notes": "G059 counterfactual: fixed frozen baseline plus a 20.8% near-final raw-ILS GS correction increase only.",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "overrides": {
+        "glideslope_vs_error_gain_near_mps_per_dot": 1.45
+      }
+    }
+  ]
+}

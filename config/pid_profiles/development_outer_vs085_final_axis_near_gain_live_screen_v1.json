@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "One development-only integrated live screen after the 0.85 outer GS/VS gain removed the vertical oscillation but the final-axis analysis found late lateral underclosure. The profile keeps every vertical, energy, ILS, speed, flare, rollout, fault, and safety setting unchanged except the confirmed 0.85 vertical candidate, and increases only near-final final-axis convergence gain.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": true,
+    "allowed_change_family": "outer_glideslope_vs_gain_plus_final_axis_near_gain_only"
+  },
+  "profiles": [
+    {
+      "name": "outer_vs085_final_axis_near_gain_095_live_screen",
+      "base_config": "runs/vertical_error_gain_latch_release_live_20260719/runs/wide_offset_vertical_error_schedule_early_latch_release/0001_dev_wide_left_crosswind_capture/0000_dev_wide_left_crosswind_capture/controller_runtime_config.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.85,
+        "final_axis_convergence_near_gain_deg_per_m": 0.095
+      }
+    }
+  ]
+}

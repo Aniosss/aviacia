@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run strict diagnostic of the existing smooth INTERCEPT-to-APPROACH vertical handoff for the mild engine-asymmetry headwind case. It applies no new PID gain and cannot promote a profile or create a training label.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "intercept_approach_vertical_blend_distance_m": 3000.0
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_headwind_smooth_vertical_handoff_only",
+      "notes": "The base engine profile has zero capture offset and therefore can enter APPROACH immediately after LOC/GS capture, while its existing release distance is 6000 m. This opt-in smoothstep blend holds the normal geometric INTERCEPT law until that release and blends it into the final ILS/geometry law over the preceding 3000 m. No PID gain, safety limit, lateral authority, speed/energy logic, flare, rollout, or fault severity changes."
+    }
+  ]
+}

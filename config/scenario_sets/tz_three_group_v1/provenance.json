@@ -1,0 +1,3554 @@
+[
+  {
+    "scenario_name": "tz_three_group_v1_train_0000",
+    "random_seed": 2026071301,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.610162,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0001",
+    "random_seed": 2026071302,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.220477,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0002",
+    "random_seed": 2026071303,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.542181,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0003",
+    "random_seed": 2026071304,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.659511,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0004",
+    "random_seed": 2026071305,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.350012,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0005",
+    "random_seed": 2026071306,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.37477,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0006",
+    "random_seed": 2026071307,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.567683,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0007",
+    "random_seed": 2026071308,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.41849,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0008",
+    "random_seed": 2026071309,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.323056,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0009",
+    "random_seed": 2026071310,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.24718,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0010",
+    "random_seed": 2026071311,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.333498,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0011",
+    "random_seed": 2026071312,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.291668,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0012",
+    "random_seed": 2026071313,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.488793,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0013",
+    "random_seed": 2026071314,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.276064,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0014",
+    "random_seed": 2026071315,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.537059,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0015",
+    "random_seed": 2026071316,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "train",
+    "fault_severity": 0.39756,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0016",
+    "random_seed": 2026071317,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.508424,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.857815617814424,
+      "lateral_offset_nm": 0.8254312360383382,
+      "intercept_angle_deg": 8.234438237083836,
+      "altitude_error_m": 30.17695395208372,
+      "initial_speed_kt": 159.21585930682662,
+      "gross_weight_kg": 191379.67245584878,
+      "fuel_total_kg": 38302.28804671518,
+      "cg_offset_m": -0.08105433562125737,
+      "weather": {
+        "wind_dir_deg": 355.47152318416465,
+        "wind_speed_kt": 6.431400877925426,
+        "gust_kt": 3.262718873178165,
+        "turbulence": 0.07626950353020782
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0017",
+    "random_seed": 2026071318,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.527363,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 14.130114034813543,
+      "lateral_offset_nm": -0.9025259699024399,
+      "intercept_angle_deg": -6.6036170396007625,
+      "altitude_error_m": 4.594431447718641,
+      "initial_speed_kt": 150.44379633076852,
+      "gross_weight_kg": 171854.55689571303,
+      "fuel_total_kg": 41196.140752712556,
+      "cg_offset_m": -0.1222012595110443,
+      "weather": {
+        "wind_dir_deg": 348.54914613824957,
+        "wind_speed_kt": 6.118482640838209,
+        "gust_kt": 4.457738428165388,
+        "turbulence": 0.025456443746066218
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0018",
+    "random_seed": 2026071319,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.345135,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.777911602221142,
+      "lateral_offset_nm": -0.8731975482762955,
+      "intercept_angle_deg": 9.204169294373443,
+      "altitude_error_m": -9.750555288983865,
+      "initial_speed_kt": 160.17477201403352,
+      "gross_weight_kg": 190108.873279708,
+      "fuel_total_kg": 32148.975884855692,
+      "cg_offset_m": -0.07215013431394017,
+      "weather": {
+        "wind_dir_deg": 207.46035446113524,
+        "wind_speed_kt": 6.762609318334689,
+        "gust_kt": 3.464375115328685,
+        "turbulence": 0.012543082706144267
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0019",
+    "random_seed": 2026071320,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.645542,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.46076408120177,
+      "lateral_offset_nm": -0.8518147424620282,
+      "intercept_angle_deg": 0.6694171918682859,
+      "altitude_error_m": 5.619034855386531,
+      "initial_speed_kt": 157.3796350314304,
+      "gross_weight_kg": 158611.6649140745,
+      "fuel_total_kg": 35754.40209224417,
+      "cg_offset_m": 0.037152485810558716,
+      "weather": {
+        "wind_dir_deg": 175.62762339586786,
+        "wind_speed_kt": 4.945117555006974,
+        "gust_kt": 7.870357575795735,
+        "turbulence": 0.059909903752717694
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0020",
+    "random_seed": 2026071321,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.400918,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.844245187554574,
+      "lateral_offset_nm": 0.7631627538143659,
+      "intercept_angle_deg": -4.935378792704969,
+      "altitude_error_m": -2.8389700671828457,
+      "initial_speed_kt": 152.62532783971886,
+      "gross_weight_kg": 174810.70331911626,
+      "fuel_total_kg": 30601.66146820301,
+      "cg_offset_m": 0.10088243644313111,
+      "weather": {
+        "wind_dir_deg": 342.39082329304296,
+        "wind_speed_kt": 10.290084222466557,
+        "gust_kt": 1.1088472448859465,
+        "turbulence": 0.05145899691634897
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0021",
+    "random_seed": 2026071322,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.379147,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.684270250155208,
+      "lateral_offset_nm": 0.8152391995141266,
+      "intercept_angle_deg": -6.438393451916082,
+      "altitude_error_m": 33.35989901831768,
+      "initial_speed_kt": 157.49953565104104,
+      "gross_weight_kg": 173529.49924676307,
+      "fuel_total_kg": 33498.074049023635,
+      "cg_offset_m": 0.0657118705319131,
+      "weather": {
+        "wind_dir_deg": 88.10320700201217,
+        "wind_speed_kt": 6.969902087216347,
+        "gust_kt": 7.793952825734774,
+        "turbulence": 0.039701953791370044
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0022",
+    "random_seed": 2026071323,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.496113,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.389116767292133,
+      "lateral_offset_nm": -0.7928376997820563,
+      "intercept_angle_deg": 9.116068068370861,
+      "altitude_error_m": 24.843683489716597,
+      "initial_speed_kt": 165.68199501753227,
+      "gross_weight_kg": 182410.84606978358,
+      "fuel_total_kg": 32167.26772590485,
+      "cg_offset_m": 0.04189407919036567,
+      "weather": {
+        "wind_dir_deg": 240.02836931748473,
+        "wind_speed_kt": 3.4895296540973963,
+        "gust_kt": 3.496273898594085,
+        "turbulence": 0.08583354941509275
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0023",
+    "random_seed": 2026071324,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.262278,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.473602091199192,
+      "lateral_offset_nm": 0.18580878927178968,
+      "intercept_angle_deg": 6.509102240791808,
+      "altitude_error_m": 6.486997977680943,
+      "initial_speed_kt": 151.16250562377624,
+      "gross_weight_kg": 175543.44429372193,
+      "fuel_total_kg": 41646.44844774573,
+      "cg_offset_m": 0.13122261733560936,
+      "weather": {
+        "wind_dir_deg": 309.3056434383758,
+        "wind_speed_kt": 3.228112728168653,
+        "gust_kt": 7.898255623137566,
+        "turbulence": 0.08603551266077111
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0024",
+    "random_seed": 2026071325,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.27184,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.265219269910803,
+      "lateral_offset_nm": -1.0626422502654675,
+      "intercept_angle_deg": 9.280957225933808,
+      "altitude_error_m": -25.92887875594637,
+      "initial_speed_kt": 160.26719963283034,
+      "gross_weight_kg": 163915.32623270352,
+      "fuel_total_kg": 31665.433331400985,
+      "cg_offset_m": -0.07306298406981666,
+      "weather": {
+        "wind_dir_deg": 131.35488293937007,
+        "wind_speed_kt": 3.1934447087394826,
+        "gust_kt": 5.111719622637736,
+        "turbulence": 0.08929171094646508
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0025",
+    "random_seed": 2026071326,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.26538,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.30727348607294,
+      "lateral_offset_nm": -0.5788864304098552,
+      "intercept_angle_deg": 7.343376073484404,
+      "altitude_error_m": -23.64506240902449,
+      "initial_speed_kt": 160.77955873661597,
+      "gross_weight_kg": 174286.7697529207,
+      "fuel_total_kg": 42195.301172773514,
+      "cg_offset_m": 0.03398342984127617,
+      "weather": {
+        "wind_dir_deg": 77.2388077642007,
+        "wind_speed_kt": 5.7260415419151744,
+        "gust_kt": 6.127756002416431,
+        "turbulence": 0.029479308947838637
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0026",
+    "random_seed": 2026071327,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.593383,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.554566882419127,
+      "lateral_offset_nm": 0.9754913954223015,
+      "intercept_angle_deg": -3.7427726927731015,
+      "altitude_error_m": 2.171198294492477,
+      "initial_speed_kt": 159.0138995345392,
+      "gross_weight_kg": 172452.7580412664,
+      "fuel_total_kg": 42654.236004117076,
+      "cg_offset_m": 0.013276808874746554,
+      "weather": {
+        "wind_dir_deg": 1.8528634608426886,
+        "wind_speed_kt": 7.749440930265932,
+        "gust_kt": 1.194390466266762,
+        "turbulence": 0.07518127101739883
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0027",
+    "random_seed": 2026071328,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.307206,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.713975358223102,
+      "lateral_offset_nm": 0.971440138814061,
+      "intercept_angle_deg": 9.227151770161683,
+      "altitude_error_m": -20.698185810613495,
+      "initial_speed_kt": 159.39361019581844,
+      "gross_weight_kg": 171960.4450737881,
+      "fuel_total_kg": 37837.549693964145,
+      "cg_offset_m": 0.0023728994233658263,
+      "weather": {
+        "wind_dir_deg": 218.41088312549817,
+        "wind_speed_kt": 7.265902904175102,
+        "gust_kt": 7.530963157896437,
+        "turbulence": 0.017513569151694393
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0028",
+    "random_seed": 2026071329,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.433188,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 14.02559494181676,
+      "lateral_offset_nm": -0.49966728605504684,
+      "intercept_angle_deg": 4.429441673741405,
+      "altitude_error_m": 21.868159831918547,
+      "initial_speed_kt": 164.9071272154769,
+      "gross_weight_kg": 193145.72064536595,
+      "fuel_total_kg": 37698.9657104886,
+      "cg_offset_m": 0.04600198815078041,
+      "weather": {
+        "wind_dir_deg": 249.15761754194526,
+        "wind_speed_kt": 4.586149092468988,
+        "gust_kt": 7.364257515857711,
+        "turbulence": 0.06444261985744265
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0029",
+    "random_seed": 2026071330,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.589537,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.68525917171384,
+      "lateral_offset_nm": -0.757011759680595,
+      "intercept_angle_deg": -11.244116524717477,
+      "altitude_error_m": 13.333982950201232,
+      "initial_speed_kt": 159.2873673759135,
+      "gross_weight_kg": 172643.83984558616,
+      "fuel_total_kg": 27141.04685270111,
+      "cg_offset_m": 0.0314363911210864,
+      "weather": {
+        "wind_dir_deg": 165.05759624169755,
+        "wind_speed_kt": 11.900636182867283,
+        "gust_kt": 5.960875609573904,
+        "turbulence": 0.0476003409879485
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0030",
+    "random_seed": 2026071331,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.388278,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.806579057430014,
+      "lateral_offset_nm": -0.6463917958218985,
+      "intercept_angle_deg": -0.40222057544769996,
+      "altitude_error_m": -22.128293398707115,
+      "initial_speed_kt": 163.15582118357204,
+      "gross_weight_kg": 158670.0109302391,
+      "fuel_total_kg": 33936.36213795495,
+      "cg_offset_m": -0.09263937841173389,
+      "weather": {
+        "wind_dir_deg": 220.4998942315114,
+        "wind_speed_kt": 3.437860182786546,
+        "gust_kt": 5.911500886607423,
+        "turbulence": 0.0710414878580832
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0031",
+    "random_seed": 2026071332,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.259405,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 10.954739532301407,
+      "lateral_offset_nm": 0.8140621154281058,
+      "intercept_angle_deg": -8.368200168759724,
+      "altitude_error_m": 34.64280676410499,
+      "initial_speed_kt": 154.54743800040944,
+      "gross_weight_kg": 162260.71877635902,
+      "fuel_total_kg": 30954.80115377482,
+      "cg_offset_m": -0.15389118325109263,
+      "weather": {
+        "wind_dir_deg": 10.552282787822342,
+        "wind_speed_kt": 6.676374386002878,
+        "gust_kt": 6.642030761861788,
+        "turbulence": 0.056959293298571814
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0032",
+    "random_seed": 2026071333,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.493229,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.748721275254791,
+      "lateral_offset_nm": 0.786697445926061,
+      "intercept_angle_deg": -2.347013929802035,
+      "altitude_error_m": -15.475238521007011,
+      "initial_speed_kt": 162.38569199371346,
+      "gross_weight_kg": 184637.31235379554,
+      "fuel_total_kg": 30804.10045543772,
+      "cg_offset_m": 0.0816057724411211,
+      "weather": {
+        "wind_dir_deg": 311.19232438018304,
+        "wind_speed_kt": 11.110674892661871,
+        "gust_kt": 4.3981503504289226,
+        "turbulence": 0.044771086327175705
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0033",
+    "random_seed": 2026071334,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.430338,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 10.984038683768555,
+      "lateral_offset_nm": 0.47850188492761236,
+      "intercept_angle_deg": 0.6604488356814144,
+      "altitude_error_m": -15.704956956492154,
+      "initial_speed_kt": 150.38206916519994,
+      "gross_weight_kg": 190252.91044630067,
+      "fuel_total_kg": 36623.793695372304,
+      "cg_offset_m": -0.07665384797561349,
+      "weather": {
+        "wind_dir_deg": 24.159127841226443,
+        "wind_speed_kt": 11.150106127624346,
+        "gust_kt": 4.772548183774203,
+        "turbulence": 0.08564252084697642
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0034",
+    "random_seed": 2026071335,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.423632,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 14.156439778882016,
+      "lateral_offset_nm": 1.128609865975175,
+      "intercept_angle_deg": -0.13198301660423795,
+      "altitude_error_m": 17.627661159762688,
+      "initial_speed_kt": 158.85535289643735,
+      "gross_weight_kg": 171065.54741903054,
+      "fuel_total_kg": 29747.10301588845,
+      "cg_offset_m": 0.05091426455320691,
+      "weather": {
+        "wind_dir_deg": 18.146885075061494,
+        "wind_speed_kt": 5.604942641860715,
+        "gust_kt": 6.163482757265535,
+        "turbulence": 0.056519150364552635
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0035",
+    "random_seed": 2026071336,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.524592,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.54990427427435,
+      "lateral_offset_nm": -0.4805154932352167,
+      "intercept_angle_deg": -8.700503592762319,
+      "altitude_error_m": -24.171500664964064,
+      "initial_speed_kt": 160.88931125622108,
+      "gross_weight_kg": 176458.5554952015,
+      "fuel_total_kg": 29693.19977903562,
+      "cg_offset_m": 0.17424021474346935,
+      "weather": {
+        "wind_dir_deg": 343.1614226868636,
+        "wind_speed_kt": 12.290585723096896,
+        "gust_kt": 7.46798355479904,
+        "turbulence": 0.07435869421781313
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0036",
+    "random_seed": 2026071337,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.241483,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.527820025735195,
+      "lateral_offset_nm": -0.5647153202822096,
+      "intercept_angle_deg": 10.872594861018882,
+      "altitude_error_m": -9.605272806258075,
+      "initial_speed_kt": 153.97403782279397,
+      "gross_weight_kg": 171974.18238711756,
+      "fuel_total_kg": 31891.833200289184,
+      "cg_offset_m": 0.12169392423799374,
+      "weather": {
+        "wind_dir_deg": 112.67374335729494,
+        "wind_speed_kt": 7.383975703628046,
+        "gust_kt": 7.6591307091543435,
+        "turbulence": 0.027148027907761337
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0037",
+    "random_seed": 2026071338,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.352815,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.063315923121984,
+      "lateral_offset_nm": -1.1145323843780377,
+      "intercept_angle_deg": -11.48340583548313,
+      "altitude_error_m": 22.546310998176885,
+      "initial_speed_kt": 153.58509830012443,
+      "gross_weight_kg": 199092.65309727512,
+      "fuel_total_kg": 34683.75695118599,
+      "cg_offset_m": 0.07395369335688812,
+      "weather": {
+        "wind_dir_deg": 272.45327679088143,
+        "wind_speed_kt": 10.382272438199038,
+        "gust_kt": 7.326373610684768,
+        "turbulence": 0.09513949802091203
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0038",
+    "random_seed": 2026071339,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.345536,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.420836013954396,
+      "lateral_offset_nm": -0.29512162944117926,
+      "intercept_angle_deg": 2.045289126735577,
+      "altitude_error_m": 34.74184450533582,
+      "initial_speed_kt": 163.54348930563853,
+      "gross_weight_kg": 171013.6973666597,
+      "fuel_total_kg": 32791.35727542304,
+      "cg_offset_m": 0.05880273994977603,
+      "weather": {
+        "wind_dir_deg": 335.70399877315,
+        "wind_speed_kt": 5.504790709077964,
+        "gust_kt": 3.849789213940613,
+        "turbulence": 0.021128536617130152
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0039",
+    "random_seed": 2026071340,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.272252,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.896357452555169,
+      "lateral_offset_nm": 0.7345663048468025,
+      "intercept_angle_deg": 1.6802646555223735,
+      "altitude_error_m": 30.82527128626421,
+      "initial_speed_kt": 155.91528224924025,
+      "gross_weight_kg": 159686.9338743758,
+      "fuel_total_kg": 29408.178337595058,
+      "cg_offset_m": 0.03422985277304627,
+      "weather": {
+        "wind_dir_deg": 234.36008158067295,
+        "wind_speed_kt": 5.905761778846229,
+        "gust_kt": 1.2013639773415474,
+        "turbulence": 0.09499191698120554
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0040",
+    "random_seed": 2026071341,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.258862,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.290309716424323,
+      "lateral_offset_nm": 0.9170518487990571,
+      "intercept_angle_deg": 3.514760355847974,
+      "altitude_error_m": -7.3387305848077915,
+      "initial_speed_kt": 163.32646786362213,
+      "gross_weight_kg": 160219.97236101486,
+      "fuel_total_kg": 38470.86338490255,
+      "cg_offset_m": 0.051773144465089016,
+      "weather": {
+        "wind_dir_deg": 298.1545058335991,
+        "wind_speed_kt": 9.089385054702046,
+        "gust_kt": 3.2940717441849277,
+        "turbulence": 0.09100181089694563
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0041",
+    "random_seed": 2026071342,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.63487,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.848636428766909,
+      "lateral_offset_nm": -0.013720565358709136,
+      "intercept_angle_deg": -7.546837929999475,
+      "altitude_error_m": 26.890790668120324,
+      "initial_speed_kt": 161.13863871947194,
+      "gross_weight_kg": 178398.91618959396,
+      "fuel_total_kg": 28864.201975189186,
+      "cg_offset_m": 0.04119788178240291,
+      "weather": {
+        "wind_dir_deg": 302.4059800926555,
+        "wind_speed_kt": 7.0582697403722605,
+        "gust_kt": 1.108082990160526,
+        "turbulence": 0.030246983812313367
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0042",
+    "random_seed": 2026071343,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.474746,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 14.058820250811166,
+      "lateral_offset_nm": 0.6856829116507412,
+      "intercept_angle_deg": -8.531690101086674,
+      "altitude_error_m": -14.398055348999481,
+      "initial_speed_kt": 157.1325871063901,
+      "gross_weight_kg": 160449.61369730544,
+      "fuel_total_kg": 27284.75257198157,
+      "cg_offset_m": 0.10219231854342586,
+      "weather": {
+        "wind_dir_deg": 303.63271379594033,
+        "wind_speed_kt": 3.282751832494788,
+        "gust_kt": 5.872019350877221,
+        "turbulence": 0.02244476500133185
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0043",
+    "random_seed": 2026071344,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.54116,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.267114497677426,
+      "lateral_offset_nm": 0.990240731608929,
+      "intercept_angle_deg": -7.355546191349872,
+      "altitude_error_m": -1.9078917512371412,
+      "initial_speed_kt": 162.67500052677943,
+      "gross_weight_kg": 182246.73484878536,
+      "fuel_total_kg": 42708.299142187374,
+      "cg_offset_m": 0.13383686820772933,
+      "weather": {
+        "wind_dir_deg": 291.34723049890147,
+        "wind_speed_kt": 4.485936523758692,
+        "gust_kt": 6.481058001144103,
+        "turbulence": 0.013225795749847601
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0044",
+    "random_seed": 2026071345,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.482848,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.438595772023387,
+      "lateral_offset_nm": 0.25201002423028895,
+      "intercept_angle_deg": 8.477584461500502,
+      "altitude_error_m": 17.749100009893716,
+      "initial_speed_kt": 157.50819002408343,
+      "gross_weight_kg": 199867.64006271056,
+      "fuel_total_kg": 31500.460080593184,
+      "cg_offset_m": 0.1135997520520084,
+      "weather": {
+        "wind_dir_deg": 156.20411099116592,
+        "wind_speed_kt": 3.8490537521881087,
+        "gust_kt": 3.7289075235970732,
+        "turbulence": 0.05426422230202825
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0045",
+    "random_seed": 2026071346,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.514275,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.307725024037243,
+      "lateral_offset_nm": 0.1612606414283595,
+      "intercept_angle_deg": -10.209031170760053,
+      "altitude_error_m": -31.86163485842308,
+      "initial_speed_kt": 163.32840336019896,
+      "gross_weight_kg": 168043.57371272662,
+      "fuel_total_kg": 34269.77644550568,
+      "cg_offset_m": 0.15019365961963832,
+      "weather": {
+        "wind_dir_deg": 317.0084422950287,
+        "wind_speed_kt": 11.48158609444778,
+        "gust_kt": 7.647965071338555,
+        "turbulence": 0.05886374670943039
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0046",
+    "random_seed": 2026071347,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.511574,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.424377415344045,
+      "lateral_offset_nm": -1.1344873601618433,
+      "intercept_angle_deg": 5.169109971109936,
+      "altitude_error_m": 13.846321530744532,
+      "initial_speed_kt": 153.96114633179107,
+      "gross_weight_kg": 189437.84956176596,
+      "fuel_total_kg": 34170.27923978571,
+      "cg_offset_m": 0.1746481213770369,
+      "weather": {
+        "wind_dir_deg": 141.6804891465083,
+        "wind_speed_kt": 9.305905243185926,
+        "gust_kt": 3.914302358406561,
+        "turbulence": 0.049212453977668734
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0047",
+    "random_seed": 2026071348,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.408275,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.319012920797347,
+      "lateral_offset_nm": -0.16217981741695886,
+      "intercept_angle_deg": 10.926582974060487,
+      "altitude_error_m": -15.568698584907452,
+      "initial_speed_kt": 152.2796176564629,
+      "gross_weight_kg": 181771.43746454112,
+      "fuel_total_kg": 31389.833688962324,
+      "cg_offset_m": 0.14504873923183004,
+      "weather": {
+        "wind_dir_deg": 200.21811170995633,
+        "wind_speed_kt": 6.389995156495926,
+        "gust_kt": 2.239502359149225,
+        "turbulence": 0.024053120577772674
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0048",
+    "random_seed": 2026071349,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.189977,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.021487754836446,
+      "lateral_offset_nm": 0.6678281028416855,
+      "intercept_angle_deg": 2.0464502776390585,
+      "altitude_error_m": 30.06253106962862,
+      "initial_speed_kt": 153.22334774622644,
+      "gross_weight_kg": 189551.3804903603,
+      "fuel_total_kg": 41927.79594325257,
+      "cg_offset_m": -0.1312951142920905,
+      "weather": {
+        "wind_dir_deg": 280.7313521668387,
+        "wind_speed_kt": 3.6610342302277936,
+        "gust_kt": 7.9602358274819105,
+        "turbulence": 0.014266285345839078
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0049",
+    "random_seed": 2026071350,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.647867,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.538759099529422,
+      "lateral_offset_nm": -0.18117789344684,
+      "intercept_angle_deg": 1.1723407549358082,
+      "altitude_error_m": -23.563199304653292,
+      "initial_speed_kt": 159.40206906577873,
+      "gross_weight_kg": 167404.1362010195,
+      "fuel_total_kg": 37947.5566736662,
+      "cg_offset_m": 0.14187982275931543,
+      "weather": {
+        "wind_dir_deg": 145.1807000701233,
+        "wind_speed_kt": 12.16307584597219,
+        "gust_kt": 6.295225149671835,
+        "turbulence": 0.08142724339478416
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0050",
+    "random_seed": 2026071351,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.202174,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.1398976309744,
+      "lateral_offset_nm": -0.2952693839545848,
+      "intercept_angle_deg": 6.543134098068929,
+      "altitude_error_m": -2.897311421173171,
+      "initial_speed_kt": 163.6286649170947,
+      "gross_weight_kg": 184200.28225125853,
+      "fuel_total_kg": 40381.417344407484,
+      "cg_offset_m": -0.14886777909659768,
+      "weather": {
+        "wind_dir_deg": 76.33488533911546,
+        "wind_speed_kt": 10.449107906282135,
+        "gust_kt": 4.626631413082702,
+        "turbulence": 0.026687038619546383
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0051",
+    "random_seed": 2026071352,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.484756,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.814106644493409,
+      "lateral_offset_nm": -0.5107722580120236,
+      "intercept_angle_deg": 8.04842229627781,
+      "altitude_error_m": 13.412704952373183,
+      "initial_speed_kt": 159.8338479482155,
+      "gross_weight_kg": 171643.87118420107,
+      "fuel_total_kg": 36122.58731594697,
+      "cg_offset_m": -0.10906014085782573,
+      "weather": {
+        "wind_dir_deg": 233.72071081757488,
+        "wind_speed_kt": 11.59022004413897,
+        "gust_kt": 2.3596933299722,
+        "turbulence": 0.02969168425125881
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0052",
+    "random_seed": 2026071353,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.341337,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.694838531328001,
+      "lateral_offset_nm": -0.7632477388228399,
+      "intercept_angle_deg": -7.342168532778779,
+      "altitude_error_m": -15.8741452845453,
+      "initial_speed_kt": 159.1191630124081,
+      "gross_weight_kg": 188667.05441071643,
+      "fuel_total_kg": 37295.801583585344,
+      "cg_offset_m": 0.15759963274973782,
+      "weather": {
+        "wind_dir_deg": 303.4005200511062,
+        "wind_speed_kt": 11.539903391886252,
+        "gust_kt": 2.486307955209556,
+        "turbulence": 0.04272908759853217
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0053",
+    "random_seed": 2026071354,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.672172,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.755028202783022,
+      "lateral_offset_nm": 0.12543576433768333,
+      "intercept_angle_deg": 1.3456628997726625,
+      "altitude_error_m": 9.474841075718025,
+      "initial_speed_kt": 151.72675849840454,
+      "gross_weight_kg": 162222.7333336412,
+      "fuel_total_kg": 32509.641576428923,
+      "cg_offset_m": 0.12070194166297571,
+      "weather": {
+        "wind_dir_deg": 107.11611971618086,
+        "wind_speed_kt": 4.706117781426673,
+        "gust_kt": 7.422454484023297,
+        "turbulence": 0.09230156640403721
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0054",
+    "random_seed": 2026071355,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.635872,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.126229737643976,
+      "lateral_offset_nm": 0.9857971629383555,
+      "intercept_angle_deg": 7.499240635395047,
+      "altitude_error_m": 35.14290315043452,
+      "initial_speed_kt": 155.52580278380427,
+      "gross_weight_kg": 175680.70171785768,
+      "fuel_total_kg": 28241.59112750019,
+      "cg_offset_m": -0.06864388040302662,
+      "weather": {
+        "wind_dir_deg": 312.95151292228195,
+        "wind_speed_kt": 10.769902893590263,
+        "gust_kt": 2.7708431613863373,
+        "turbulence": 0.0931715090133106
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0055",
+    "random_seed": 2026071356,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.414936,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.017204558471295,
+      "lateral_offset_nm": -1.0614555169788007,
+      "intercept_angle_deg": -5.449296228139981,
+      "altitude_error_m": 7.3616767712588285,
+      "initial_speed_kt": 153.2652860184054,
+      "gross_weight_kg": 192898.07417834603,
+      "fuel_total_kg": 41494.17567457358,
+      "cg_offset_m": 0.1675035103555818,
+      "weather": {
+        "wind_dir_deg": 137.70955482348396,
+        "wind_speed_kt": 4.257674180017569,
+        "gust_kt": 2.8947992484359477,
+        "turbulence": 0.019149227589196974
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0056",
+    "random_seed": 2026071357,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.219826,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.895592037613312,
+      "lateral_offset_nm": -0.6235731045393343,
+      "intercept_angle_deg": -11.144383589982944,
+      "altitude_error_m": -19.538492979329884,
+      "initial_speed_kt": 160.09527196689496,
+      "gross_weight_kg": 193947.8364929349,
+      "fuel_total_kg": 29088.976446006633,
+      "cg_offset_m": 0.08617807951374423,
+      "weather": {
+        "wind_dir_deg": 47.95238554073321,
+        "wind_speed_kt": 3.6120624837814965,
+        "gust_kt": 3.9062360733214265,
+        "turbulence": 0.09149181058468393
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0057",
+    "random_seed": 2026071358,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.544823,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.579160354541147,
+      "lateral_offset_nm": 0.7400629241277465,
+      "intercept_angle_deg": -2.7172808677695652,
+      "altitude_error_m": 39.26378547912245,
+      "initial_speed_kt": 157.1765433901765,
+      "gross_weight_kg": 165219.85394000332,
+      "fuel_total_kg": 41324.511167536206,
+      "cg_offset_m": -0.12909863948532718,
+      "weather": {
+        "wind_dir_deg": 294.2781593055198,
+        "wind_speed_kt": 8.57489234986539,
+        "gust_kt": 2.8369325465183914,
+        "turbulence": 0.01842014587859067
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0058",
+    "random_seed": 2026071359,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.223115,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.838973911183645,
+      "lateral_offset_nm": 0.6600385789497958,
+      "intercept_angle_deg": 7.533585049344737,
+      "altitude_error_m": -10.16510261106405,
+      "initial_speed_kt": 161.69144121712662,
+      "gross_weight_kg": 197276.12849845685,
+      "fuel_total_kg": 42732.13720841227,
+      "cg_offset_m": 0.1634922656371421,
+      "weather": {
+        "wind_dir_deg": 292.9544931543613,
+        "wind_speed_kt": 3.1809502378413876,
+        "gust_kt": 3.707704701485654,
+        "turbulence": 0.061081114205029194
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0059",
+    "random_seed": 2026071360,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.665125,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.345720817292792,
+      "lateral_offset_nm": 0.6540770945165377,
+      "intercept_angle_deg": 9.312927818814337,
+      "altitude_error_m": -6.1734711918768,
+      "initial_speed_kt": 164.69787352080883,
+      "gross_weight_kg": 196771.74013099226,
+      "fuel_total_kg": 36146.93666130066,
+      "cg_offset_m": 0.14098696803962368,
+      "weather": {
+        "wind_dir_deg": 64.88080983771515,
+        "wind_speed_kt": 6.469730377859355,
+        "gust_kt": 4.7723038452555055,
+        "turbulence": 0.03190658084378306
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0060",
+    "random_seed": 2026071361,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.279116,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.716177988416009,
+      "lateral_offset_nm": -0.40630329844912993,
+      "intercept_angle_deg": 5.47505941580237,
+      "altitude_error_m": -3.9307930249506597,
+      "initial_speed_kt": 159.85449778487222,
+      "gross_weight_kg": 185428.7070791566,
+      "fuel_total_kg": 28926.66341865315,
+      "cg_offset_m": -0.008627993373337278,
+      "weather": {
+        "wind_dir_deg": 0.5361717603860283,
+        "wind_speed_kt": 3.6021621475706844,
+        "gust_kt": 2.591839636888042,
+        "turbulence": 0.029386346050170924
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0061",
+    "random_seed": 2026071362,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.256191,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.446656385108724,
+      "lateral_offset_nm": 0.27291098193065433,
+      "intercept_angle_deg": 0.42264070779206975,
+      "altitude_error_m": -14.738923841524127,
+      "initial_speed_kt": 152.19953932102885,
+      "gross_weight_kg": 160808.36735403707,
+      "fuel_total_kg": 39945.80471666756,
+      "cg_offset_m": 0.165958660026641,
+      "weather": {
+        "wind_dir_deg": 210.09401471277255,
+        "wind_speed_kt": 3.3091468529849886,
+        "gust_kt": 6.672198871142407,
+        "turbulence": 0.0632515977847267
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0062",
+    "random_seed": 2026071363,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.472783,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.881160102484294,
+      "lateral_offset_nm": -0.8069538768102564,
+      "intercept_angle_deg": -2.3461999752624756,
+      "altitude_error_m": -4.383039218314238,
+      "initial_speed_kt": 165.16126152106457,
+      "gross_weight_kg": 165072.74293676816,
+      "fuel_total_kg": 42358.522601686214,
+      "cg_offset_m": 0.17688551660056345,
+      "weather": {
+        "wind_dir_deg": 97.88484383259569,
+        "wind_speed_kt": 5.986595894812465,
+        "gust_kt": 2.763114027075133,
+        "turbulence": 0.054538567887466936
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0063",
+    "random_seed": 2026071364,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.395269,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.05961832922684,
+      "lateral_offset_nm": -1.135036214811364,
+      "intercept_angle_deg": -5.925967395635104,
+      "altitude_error_m": -13.264184762898928,
+      "initial_speed_kt": 160.2642117046471,
+      "gross_weight_kg": 164812.77385247304,
+      "fuel_total_kg": 42364.58155730739,
+      "cg_offset_m": 0.07280729208076359,
+      "weather": {
+        "wind_dir_deg": 175.50251582691916,
+        "wind_speed_kt": 4.307328985045876,
+        "gust_kt": 4.12229160069298,
+        "turbulence": 0.0796390419107792
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0064",
+    "random_seed": 2026071365,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.494697,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.673245495665308,
+      "lateral_offset_nm": -0.7851926574797184,
+      "intercept_angle_deg": 8.568105835702458,
+      "altitude_error_m": -15.652674323194539,
+      "initial_speed_kt": 161.40920732865848,
+      "gross_weight_kg": 158972.83380336672,
+      "fuel_total_kg": 41152.40467943677,
+      "cg_offset_m": -0.1267243371403723,
+      "weather": {
+        "wind_dir_deg": 146.3033814628431,
+        "wind_speed_kt": 4.886942591939323,
+        "gust_kt": 2.7558689901170346,
+        "turbulence": 0.045734989931367695
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0065",
+    "random_seed": 2026071366,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.244983,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.906944122408818,
+      "lateral_offset_nm": -0.2227053503051306,
+      "intercept_angle_deg": -0.4550749074028584,
+      "altitude_error_m": 18.15739154139417,
+      "initial_speed_kt": 155.11638940149658,
+      "gross_weight_kg": 169841.65495183528,
+      "fuel_total_kg": 32971.28460431096,
+      "cg_offset_m": 0.01925924606225743,
+      "weather": {
+        "wind_dir_deg": 145.25813316164377,
+        "wind_speed_kt": 8.703905177896745,
+        "gust_kt": 2.3979842909367894,
+        "turbulence": 0.0595318381113945
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0066",
+    "random_seed": 2026071367,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.293525,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.359953685722243,
+      "lateral_offset_nm": 0.07450988332761677,
+      "intercept_angle_deg": -11.389513265071553,
+      "altitude_error_m": 10.932429697837712,
+      "initial_speed_kt": 159.88312485154043,
+      "gross_weight_kg": 179106.8093849729,
+      "fuel_total_kg": 27614.812520090563,
+      "cg_offset_m": -0.09131407511635907,
+      "weather": {
+        "wind_dir_deg": 272.24520995059714,
+        "wind_speed_kt": 11.00025109631483,
+        "gust_kt": 3.1724895725805733,
+        "turbulence": 0.045898744714450615
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0067",
+    "random_seed": 2026071368,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.508706,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.6016502586473,
+      "lateral_offset_nm": -0.8515187719071524,
+      "intercept_angle_deg": -9.186067674540741,
+      "altitude_error_m": 26.57646211922625,
+      "initial_speed_kt": 160.4535097963463,
+      "gross_weight_kg": 170651.48252576243,
+      "fuel_total_kg": 41358.93344489715,
+      "cg_offset_m": -0.04676615612715837,
+      "weather": {
+        "wind_dir_deg": 238.79507394345322,
+        "wind_speed_kt": 4.536973343295601,
+        "gust_kt": 3.200291920605615,
+        "turbulence": 0.054744819854430166
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0068",
+    "random_seed": 2026071369,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.425471,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 14.032675502145457,
+      "lateral_offset_nm": -1.0991099680412384,
+      "intercept_angle_deg": -4.35494177496982,
+      "altitude_error_m": 25.49304610227268,
+      "initial_speed_kt": 154.55551309600847,
+      "gross_weight_kg": 162033.23384935057,
+      "fuel_total_kg": 31817.279187934007,
+      "cg_offset_m": 0.016831785729783583,
+      "weather": {
+        "wind_dir_deg": 353.51510663225787,
+        "wind_speed_kt": 5.974656886458401,
+        "gust_kt": 5.424553413856158,
+        "turbulence": 0.06033928837233574
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0069",
+    "random_seed": 2026071370,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.361396,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.391958178013763,
+      "lateral_offset_nm": 0.4404331694211201,
+      "intercept_angle_deg": -5.2028555157476495,
+      "altitude_error_m": -18.63983326760048,
+      "initial_speed_kt": 164.11828192617475,
+      "gross_weight_kg": 171804.14144257543,
+      "fuel_total_kg": 33731.701120020174,
+      "cg_offset_m": 0.13186177079734135,
+      "weather": {
+        "wind_dir_deg": 79.50178673311609,
+        "wind_speed_kt": 12.82072575290477,
+        "gust_kt": 4.437166308722662,
+        "turbulence": 0.025860044488618367
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0070",
+    "random_seed": 2026071371,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.348015,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.446437409636394,
+      "lateral_offset_nm": -1.0843752502671211,
+      "intercept_angle_deg": -10.73737552006066,
+      "altitude_error_m": 18.362995615442372,
+      "initial_speed_kt": 161.10880082869951,
+      "gross_weight_kg": 197145.43385268873,
+      "fuel_total_kg": 30533.10998660128,
+      "cg_offset_m": -0.11691758176624706,
+      "weather": {
+        "wind_dir_deg": 334.87086710987586,
+        "wind_speed_kt": 3.456328302115649,
+        "gust_kt": 4.381318826274099,
+        "turbulence": 0.025520570373011697
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0071",
+    "random_seed": 2026071372,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.451345,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.9394492271288,
+      "lateral_offset_nm": 0.24700031016289614,
+      "intercept_angle_deg": 11.826890285901541,
+      "altitude_error_m": -1.4174439419017553,
+      "initial_speed_kt": 161.06130251750642,
+      "gross_weight_kg": 178085.6170475368,
+      "fuel_total_kg": 35408.290793436965,
+      "cg_offset_m": -0.08088529956330943,
+      "weather": {
+        "wind_dir_deg": 16.972506880280104,
+        "wind_speed_kt": 10.840224845732372,
+        "gust_kt": 7.439370676364444,
+        "turbulence": 0.08075933226822277
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0072",
+    "random_seed": 2026071373,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.503284,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.877925055401573,
+      "lateral_offset_nm": 0.6005857569073223,
+      "intercept_angle_deg": 11.44403154759446,
+      "altitude_error_m": 3.19316567178209,
+      "initial_speed_kt": 153.96706909512395,
+      "gross_weight_kg": 197763.37513780346,
+      "fuel_total_kg": 35957.08440746978,
+      "cg_offset_m": 0.05775515930484326,
+      "weather": {
+        "wind_dir_deg": 130.33663519173317,
+        "wind_speed_kt": 6.734025140913268,
+        "gust_kt": 7.281717122008014,
+        "turbulence": 0.06814936675478282
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0073",
+    "random_seed": 2026071374,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.535418,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.22682356395066,
+      "lateral_offset_nm": 0.27965439941897263,
+      "intercept_angle_deg": 9.259009849944263,
+      "altitude_error_m": -2.6491368442930963,
+      "initial_speed_kt": 164.7860218786455,
+      "gross_weight_kg": 197724.92928088256,
+      "fuel_total_kg": 29536.341821590493,
+      "cg_offset_m": 0.001667587081983224,
+      "weather": {
+        "wind_dir_deg": 276.2074370279132,
+        "wind_speed_kt": 11.02516034192011,
+        "gust_kt": 1.8120516223741654,
+        "turbulence": 0.06421755469623429
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0074",
+    "random_seed": 2026071375,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.642343,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.236095403640777,
+      "lateral_offset_nm": -0.8419713348294356,
+      "intercept_angle_deg": 3.770923308302887,
+      "altitude_error_m": -1.4434422342447029,
+      "initial_speed_kt": 162.24433130034916,
+      "gross_weight_kg": 176691.3115846147,
+      "fuel_total_kg": 41719.36736691107,
+      "cg_offset_m": -0.14460147200720283,
+      "weather": {
+        "wind_dir_deg": 255.8223565863632,
+        "wind_speed_kt": 3.3956539343112055,
+        "gust_kt": 6.639266254796864,
+        "turbulence": 0.05728890370116765
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0075",
+    "random_seed": 2026071376,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.542337,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 10.882163383089368,
+      "lateral_offset_nm": -0.731097182345068,
+      "intercept_angle_deg": -7.2537006560007775,
+      "altitude_error_m": -22.45721114791325,
+      "initial_speed_kt": 151.43167976418604,
+      "gross_weight_kg": 169864.73339341683,
+      "fuel_total_kg": 38037.63803343092,
+      "cg_offset_m": 0.09518555998130873,
+      "weather": {
+        "wind_dir_deg": 316.21062458757524,
+        "wind_speed_kt": 7.8449522231792415,
+        "gust_kt": 7.407977043781001,
+        "turbulence": 0.0316951416473278
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0076",
+    "random_seed": 2026071377,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.502732,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.689679610357162,
+      "lateral_offset_nm": -0.05785964954675715,
+      "intercept_angle_deg": 10.186290141886051,
+      "altitude_error_m": 22.679961225777994,
+      "initial_speed_kt": 151.94437298689587,
+      "gross_weight_kg": 158971.28442819032,
+      "fuel_total_kg": 35149.68346133457,
+      "cg_offset_m": 0.04312230132190306,
+      "weather": {
+        "wind_dir_deg": 252.5701115348963,
+        "wind_speed_kt": 7.180059475621867,
+        "gust_kt": 3.528223549450191,
+        "turbulence": 0.060301065698372534
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0077",
+    "random_seed": 2026071378,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.361528,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 14.124089477957256,
+      "lateral_offset_nm": -0.8791367698290811,
+      "intercept_angle_deg": -5.907096276557394,
+      "altitude_error_m": -2.5581225296779984,
+      "initial_speed_kt": 160.03144374085497,
+      "gross_weight_kg": 161899.66487901428,
+      "fuel_total_kg": 33738.88001080409,
+      "cg_offset_m": -0.02194910251346227,
+      "weather": {
+        "wind_dir_deg": 183.3259114392839,
+        "wind_speed_kt": 12.64634354026323,
+        "gust_kt": 1.9393676856993318,
+        "turbulence": 0.06806171658370576
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0078",
+    "random_seed": 2026071379,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.295613,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.892563844328436,
+      "lateral_offset_nm": -0.31106636326118886,
+      "intercept_angle_deg": 4.141198863196323,
+      "altitude_error_m": -3.764059139994476,
+      "initial_speed_kt": 162.5190938464704,
+      "gross_weight_kg": 175352.17530569257,
+      "fuel_total_kg": 28977.421581809347,
+      "cg_offset_m": -0.0945001713837592,
+      "weather": {
+        "wind_dir_deg": 160.29807430531127,
+        "wind_speed_kt": 5.8602159805188165,
+        "gust_kt": 5.547690507327612,
+        "turbulence": 0.018769139893465098
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_train_0079",
+    "random_seed": 2026071380,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.536102,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.975425565434739,
+      "lateral_offset_nm": 0.9664189721997105,
+      "intercept_angle_deg": -10.939627997940516,
+      "altitude_error_m": 36.34981755966615,
+      "initial_speed_kt": 153.61491536133468,
+      "gross_weight_kg": 167822.41317235696,
+      "fuel_total_kg": 30219.280113292843,
+      "cg_offset_m": 0.08831534026219467,
+      "weather": {
+        "wind_dir_deg": 317.7348729747261,
+        "wind_speed_kt": 8.54360614283899,
+        "gust_kt": 5.856655217965181,
+        "turbulence": 0.05066712359381765
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0000",
+    "random_seed": 2026071381,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.486271,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0001",
+    "random_seed": 2026071382,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.626721,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0002",
+    "random_seed": 2026071383,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.436303,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0003",
+    "random_seed": 2026071384,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.593017,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0004",
+    "random_seed": 2026071385,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.668262,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.495325310732452,
+      "lateral_offset_nm": -0.09286636615960364,
+      "intercept_angle_deg": -8.481529318599886,
+      "altitude_error_m": 36.87349592470805,
+      "initial_speed_kt": 154.818027456604,
+      "gross_weight_kg": 165742.3145472554,
+      "fuel_total_kg": 29795.802834480946,
+      "cg_offset_m": 0.07012814350975205,
+      "weather": {
+        "wind_dir_deg": 13.572861299610576,
+        "wind_speed_kt": 7.775776494622613,
+        "gust_kt": 6.21385534139742,
+        "turbulence": 0.06586784716319721
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0005",
+    "random_seed": 2026071386,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.508441,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 14.062679443003145,
+      "lateral_offset_nm": -0.9401191797508265,
+      "intercept_angle_deg": -3.1046312922301986,
+      "altitude_error_m": 16.965904376202417,
+      "initial_speed_kt": 159.70671290131259,
+      "gross_weight_kg": 178565.931928922,
+      "fuel_total_kg": 40565.027839659975,
+      "cg_offset_m": 0.00034768611546015515,
+      "weather": {
+        "wind_dir_deg": 85.20648225768063,
+        "wind_speed_kt": 5.820725878840738,
+        "gust_kt": 5.096893029868482,
+        "turbulence": 0.07200813857160646
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0006",
+    "random_seed": 2026071387,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.630421,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.168180618529451,
+      "lateral_offset_nm": -0.45525042563622375,
+      "intercept_angle_deg": -5.830221778319608,
+      "altitude_error_m": 29.590515562852048,
+      "initial_speed_kt": 164.45681450970187,
+      "gross_weight_kg": 166850.24236855892,
+      "fuel_total_kg": 39061.966260851135,
+      "cg_offset_m": 0.09619456991255998,
+      "weather": {
+        "wind_dir_deg": 33.124121923470454,
+        "wind_speed_kt": 13.036468062801863,
+        "gust_kt": 5.511797036981182,
+        "turbulence": 0.023911962277746304
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0007",
+    "random_seed": 2026071388,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.516903,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.873840319475288,
+      "lateral_offset_nm": -0.3465916987218953,
+      "intercept_angle_deg": -7.139316351106797,
+      "altitude_error_m": 22.67977301368324,
+      "initial_speed_kt": 160.90137122158168,
+      "gross_weight_kg": 182349.74195985205,
+      "fuel_total_kg": 30964.962830197517,
+      "cg_offset_m": 0.15980413114369663,
+      "weather": {
+        "wind_dir_deg": 14.054206280328163,
+        "wind_speed_kt": 7.34605935298507,
+        "gust_kt": 3.945096788765989,
+        "turbulence": 0.07829391552313024
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0008",
+    "random_seed": 2026071389,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.412844,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.855419149460145,
+      "lateral_offset_nm": -0.07987895709280957,
+      "intercept_angle_deg": -1.540697885575229,
+      "altitude_error_m": -7.272637631094398,
+      "initial_speed_kt": 154.33575419813673,
+      "gross_weight_kg": 191358.08488203323,
+      "fuel_total_kg": 28258.585240035995,
+      "cg_offset_m": -0.06977663797225807,
+      "weather": {
+        "wind_dir_deg": 72.17945742616914,
+        "wind_speed_kt": 7.160236169003322,
+        "gust_kt": 1.0393156229643812,
+        "turbulence": 0.07254871350003497
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0009",
+    "random_seed": 2026071390,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.422497,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.958216997603806,
+      "lateral_offset_nm": -0.29570618843022556,
+      "intercept_angle_deg": 1.2305643469533774,
+      "altitude_error_m": 20.216128138887257,
+      "initial_speed_kt": 150.8805116466653,
+      "gross_weight_kg": 198832.78362355614,
+      "fuel_total_kg": 40987.493825631354,
+      "cg_offset_m": -0.07634006483737858,
+      "weather": {
+        "wind_dir_deg": 337.9777308008074,
+        "wind_speed_kt": 9.431873866422091,
+        "gust_kt": 4.943569316783082,
+        "turbulence": 0.09816924413012838
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0010",
+    "random_seed": 2026071391,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.514884,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.401479114035583,
+      "lateral_offset_nm": -0.23788930115730222,
+      "intercept_angle_deg": -8.9171955669939,
+      "altitude_error_m": 36.11729156668565,
+      "initial_speed_kt": 156.37595381775552,
+      "gross_weight_kg": 174294.14833466205,
+      "fuel_total_kg": 35748.924026150285,
+      "cg_offset_m": -0.10062825988165904,
+      "weather": {
+        "wind_dir_deg": 198.94189602281958,
+        "wind_speed_kt": 6.931322105881026,
+        "gust_kt": 1.98565508832927,
+        "turbulence": 0.04170947715146562
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0011",
+    "random_seed": 2026071392,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.644615,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.156868732760188,
+      "lateral_offset_nm": -1.1126606498441618,
+      "intercept_angle_deg": -6.934783243358359,
+      "altitude_error_m": 12.240891332827033,
+      "initial_speed_kt": 163.41434120906067,
+      "gross_weight_kg": 183734.6410049435,
+      "fuel_total_kg": 36574.14779749198,
+      "cg_offset_m": 0.03865968036533954,
+      "weather": {
+        "wind_dir_deg": 319.709298823743,
+        "wind_speed_kt": 3.7932020837686125,
+        "gust_kt": 5.3611351752232785,
+        "turbulence": 0.017626801802322817
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0012",
+    "random_seed": 2026071393,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.661491,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.983053386548367,
+      "lateral_offset_nm": -0.3165737397377325,
+      "intercept_angle_deg": 4.940717450160566,
+      "altitude_error_m": -5.253345842404887,
+      "initial_speed_kt": 159.43399281259616,
+      "gross_weight_kg": 165082.2454529569,
+      "fuel_total_kg": 31563.45666969013,
+      "cg_offset_m": -0.005294169509707181,
+      "weather": {
+        "wind_dir_deg": 183.61972189416247,
+        "wind_speed_kt": 5.658203301423422,
+        "gust_kt": 3.0924978213172487,
+        "turbulence": 0.0739679746257274
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0013",
+    "random_seed": 2026071394,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.441232,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.301349474719434,
+      "lateral_offset_nm": -0.7276386379310416,
+      "intercept_angle_deg": 8.58993630979295,
+      "altitude_error_m": -22.66702987606648,
+      "initial_speed_kt": 161.32504199513065,
+      "gross_weight_kg": 182586.44854506233,
+      "fuel_total_kg": 40498.521103828534,
+      "cg_offset_m": 0.11252926971309818,
+      "weather": {
+        "wind_dir_deg": 269.89085746128205,
+        "wind_speed_kt": 11.778091656587142,
+        "gust_kt": 5.885493941872493,
+        "turbulence": 0.014120590490628887
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0014",
+    "random_seed": 2026071395,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.414196,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.785132528117256,
+      "lateral_offset_nm": -0.3178159532085809,
+      "intercept_angle_deg": -0.9374497658690277,
+      "altitude_error_m": 36.880371932398106,
+      "initial_speed_kt": 152.38722433758346,
+      "gross_weight_kg": 187420.3991724822,
+      "fuel_total_kg": 30777.491388427403,
+      "cg_offset_m": 0.10283069401193634,
+      "weather": {
+        "wind_dir_deg": 69.64307342880305,
+        "wind_speed_kt": 3.8017788718858365,
+        "gust_kt": 3.389069767699346,
+        "turbulence": 0.05219034234700199
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0015",
+    "random_seed": 2026071396,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.647888,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.416387497889112,
+      "lateral_offset_nm": 1.0772539960248846,
+      "intercept_angle_deg": 2.5518176720666723,
+      "altitude_error_m": 0.691285066821024,
+      "initial_speed_kt": 160.84129930329578,
+      "gross_weight_kg": 160572.4331370459,
+      "fuel_total_kg": 34892.52107680449,
+      "cg_offset_m": 0.17163792010597556,
+      "weather": {
+        "wind_dir_deg": 185.9018052261985,
+        "wind_speed_kt": 4.975580801725496,
+        "gust_kt": 5.988056797650861,
+        "turbulence": 0.062036613915877066
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0016",
+    "random_seed": 2026071397,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.455598,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.022107291259672,
+      "lateral_offset_nm": 1.1331229218305263,
+      "intercept_angle_deg": 11.35480412817644,
+      "altitude_error_m": 14.616611482360454,
+      "initial_speed_kt": 157.18523573082015,
+      "gross_weight_kg": 185361.52402989796,
+      "fuel_total_kg": 30365.736007435527,
+      "cg_offset_m": 0.166299044898172,
+      "weather": {
+        "wind_dir_deg": 281.8870794005403,
+        "wind_speed_kt": 6.9266227099027455,
+        "gust_kt": 7.332778934839764,
+        "turbulence": 0.017322523915158695
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0017",
+    "random_seed": 2026071398,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.520301,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.667830050318203,
+      "lateral_offset_nm": -0.49588323526440337,
+      "intercept_angle_deg": -5.601833356806437,
+      "altitude_error_m": -4.455385611941232,
+      "initial_speed_kt": 156.92170872038787,
+      "gross_weight_kg": 187568.8320009952,
+      "fuel_total_kg": 29517.23688650662,
+      "cg_offset_m": -0.005270549992744067,
+      "weather": {
+        "wind_dir_deg": 66.41132955965278,
+        "wind_speed_kt": 8.343833347225267,
+        "gust_kt": 2.474681379693645,
+        "turbulence": 0.06164554193816538
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0018",
+    "random_seed": 2026071399,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.473674,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.705754517087822,
+      "lateral_offset_nm": 0.11774465738625173,
+      "intercept_angle_deg": 6.452427623241821,
+      "altitude_error_m": -4.86882072879899,
+      "initial_speed_kt": 153.79748841545415,
+      "gross_weight_kg": 176245.7085520483,
+      "fuel_total_kg": 33018.18614818778,
+      "cg_offset_m": -0.1300807273495897,
+      "weather": {
+        "wind_dir_deg": 314.262834451458,
+        "wind_speed_kt": 12.87580404610802,
+        "gust_kt": 4.592395303224543,
+        "turbulence": 0.016689441954048156
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_validation_0019",
+    "random_seed": 2026071400,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "moderate",
+    "fault_severity": 0.48393,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.279295341431737,
+      "lateral_offset_nm": -0.08874901227139032,
+      "intercept_angle_deg": 7.374200560660011,
+      "altitude_error_m": 2.184236577920956,
+      "initial_speed_kt": 151.5533787155814,
+      "gross_weight_kg": 198970.62067393318,
+      "fuel_total_kg": 29805.92270945929,
+      "cg_offset_m": 0.018099299562912008,
+      "weather": {
+        "wind_dir_deg": 23.44384426760437,
+        "wind_speed_kt": 7.369132582303976,
+        "gust_kt": 4.480937454597029,
+        "turbulence": 0.056393295852016426
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0000",
+    "random_seed": 2026071401,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.771755,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0001",
+    "random_seed": 2026071402,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.844931,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0002",
+    "random_seed": 2026071403,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.858015,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0003",
+    "random_seed": 2026071404,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "nominal",
+    "fault_groups": [],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.884196,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0004",
+    "random_seed": 2026071405,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.873251,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 10.957055713800008,
+      "lateral_offset_nm": -0.6750494600159813,
+      "intercept_angle_deg": -1.0146457602997323,
+      "altitude_error_m": 29.16426144068417,
+      "initial_speed_kt": 160.03949960485113,
+      "gross_weight_kg": 197660.3714843056,
+      "fuel_total_kg": 31373.97039919359,
+      "cg_offset_m": -0.16354489866620694,
+      "weather": {
+        "wind_dir_deg": 353.3209331867789,
+        "wind_speed_kt": 15.67572099106033,
+        "gust_kt": 8.862010660375773,
+        "turbulence": 0.05086006081461373
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0005",
+    "random_seed": 2026071406,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.736261,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.9244185362191,
+      "lateral_offset_nm": -0.37590801950456776,
+      "intercept_angle_deg": 8.296766401600738,
+      "altitude_error_m": 34.22884809002487,
+      "initial_speed_kt": 158.71537671164143,
+      "gross_weight_kg": 164140.30914451738,
+      "fuel_total_kg": 42958.21220863717,
+      "cg_offset_m": -0.08493619048579737,
+      "weather": {
+        "wind_dir_deg": 163.1859295720835,
+        "wind_speed_kt": 12.424631220750591,
+        "gust_kt": 8.472982697934777,
+        "turbulence": 0.11860099459438014
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0006",
+    "random_seed": 2026071407,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.774151,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.93913319864506,
+      "lateral_offset_nm": -0.7803998336656647,
+      "intercept_angle_deg": 10.621209609340447,
+      "altitude_error_m": -29.4531249821759,
+      "initial_speed_kt": 158.3313578330985,
+      "gross_weight_kg": 172808.32369855428,
+      "fuel_total_kg": 40224.72320259791,
+      "cg_offset_m": -0.07835469829210015,
+      "weather": {
+        "wind_dir_deg": 310.60715554124283,
+        "wind_speed_kt": 14.45374173082405,
+        "gust_kt": 9.225266326573347,
+        "turbulence": 0.09628500064091047
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0007",
+    "random_seed": 2026071408,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.813426,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.226328729880777,
+      "lateral_offset_nm": 0.1206673162968177,
+      "intercept_angle_deg": 9.156105298509914,
+      "altitude_error_m": 1.9907731290375352,
+      "initial_speed_kt": 161.42613265008154,
+      "gross_weight_kg": 182518.8070032974,
+      "fuel_total_kg": 36358.36954378219,
+      "cg_offset_m": -0.03239595110961513,
+      "weather": {
+        "wind_dir_deg": 49.1015878675297,
+        "wind_speed_kt": 15.680485799114424,
+        "gust_kt": 10.884465464868422,
+        "turbulence": 0.1252435303539171
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0008",
+    "random_seed": 2026071409,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.722501,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.283803878546767,
+      "lateral_offset_nm": -0.18714971945318137,
+      "intercept_angle_deg": -8.408947883111988,
+      "altitude_error_m": -21.13644562600637,
+      "initial_speed_kt": 153.21776228119668,
+      "gross_weight_kg": 196660.48627979314,
+      "fuel_total_kg": 37202.751706012816,
+      "cg_offset_m": -0.13356048761159472,
+      "weather": {
+        "wind_dir_deg": 152.37621087257477,
+        "wind_speed_kt": 14.96007802420933,
+        "gust_kt": 10.037043623777215,
+        "turbulence": 0.08742234977655139
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0009",
+    "random_seed": 2026071410,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.730159,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.235188264870606,
+      "lateral_offset_nm": 1.0382296655984877,
+      "intercept_angle_deg": -10.671464572387825,
+      "altitude_error_m": 26.116659308758678,
+      "initial_speed_kt": 154.39880688713924,
+      "gross_weight_kg": 159467.92902734515,
+      "fuel_total_kg": 37326.06331099322,
+      "cg_offset_m": 0.04378253231871779,
+      "weather": {
+        "wind_dir_deg": 66.91327185554991,
+        "wind_speed_kt": 12.384790882086335,
+        "gust_kt": 7.328426591975433,
+        "turbulence": 0.14442398582239502
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0010",
+    "random_seed": 2026071411,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.818183,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.224181559120472,
+      "lateral_offset_nm": 0.1898753647823337,
+      "intercept_angle_deg": 7.913071247513976,
+      "altitude_error_m": 7.184819312167022,
+      "initial_speed_kt": 156.85619767655422,
+      "gross_weight_kg": 185946.42542949805,
+      "fuel_total_kg": 30467.196517690347,
+      "cg_offset_m": 0.054938758445129465,
+      "weather": {
+        "wind_dir_deg": 12.578131489635966,
+        "wind_speed_kt": 11.403383500247216,
+        "gust_kt": 6.989514860477037,
+        "turbulence": 0.05967402585743188
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0011",
+    "random_seed": 2026071412,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.838062,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.591050656154417,
+      "lateral_offset_nm": -0.04213719371231428,
+      "intercept_angle_deg": -8.468116561046017,
+      "altitude_error_m": 15.734856796281186,
+      "initial_speed_kt": 158.45996932814177,
+      "gross_weight_kg": 172547.26739520335,
+      "fuel_total_kg": 38780.40535886427,
+      "cg_offset_m": -0.07075016653025382,
+      "weather": {
+        "wind_dir_deg": 274.766248552176,
+        "wind_speed_kt": 15.59375774883906,
+        "gust_kt": 5.136837835337637,
+        "turbulence": 0.07615628755534967
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0012",
+    "random_seed": 2026071413,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.745057,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.553532978673012,
+      "lateral_offset_nm": 0.19211369284436897,
+      "intercept_angle_deg": 7.709435685447815,
+      "altitude_error_m": -22.11245241341684,
+      "initial_speed_kt": 162.19575540044292,
+      "gross_weight_kg": 197174.64120626124,
+      "fuel_total_kg": 40336.26700520119,
+      "cg_offset_m": -0.17704068431110848,
+      "weather": {
+        "wind_dir_deg": 108.61392601782461,
+        "wind_speed_kt": 14.989265326239646,
+        "gust_kt": 11.538117774635374,
+        "turbulence": 0.12352054740080486
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0013",
+    "random_seed": 2026071414,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.779957,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.879468177840215,
+      "lateral_offset_nm": -0.2414797998155932,
+      "intercept_angle_deg": 7.401730083768811,
+      "altitude_error_m": 12.060205018800794,
+      "initial_speed_kt": 150.24284238483054,
+      "gross_weight_kg": 159695.46049216617,
+      "fuel_total_kg": 34142.01059420749,
+      "cg_offset_m": -0.08427764039488143,
+      "weather": {
+        "wind_dir_deg": 334.0703655748837,
+        "wind_speed_kt": 14.8618158296746,
+        "gust_kt": 5.758763884563974,
+        "turbulence": 0.05158302627328702
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0014",
+    "random_seed": 2026071415,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.883931,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.60090287881316,
+      "lateral_offset_nm": 0.46014624762793344,
+      "intercept_angle_deg": 6.643075950412673,
+      "altitude_error_m": -30.118093784869682,
+      "initial_speed_kt": 165.9431923615136,
+      "gross_weight_kg": 180034.4014526559,
+      "fuel_total_kg": 31187.279772293263,
+      "cg_offset_m": -0.015959122958818933,
+      "weather": {
+        "wind_dir_deg": 339.2012629175784,
+        "wind_speed_kt": 18.201241939130476,
+        "gust_kt": 6.175884825374712,
+        "turbulence": 0.15727365147774044
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0015",
+    "random_seed": 2026071416,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.886301,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.030432869022553,
+      "lateral_offset_nm": -0.10995535308275994,
+      "intercept_angle_deg": 4.995311686795169,
+      "altitude_error_m": 21.131711430566156,
+      "initial_speed_kt": 162.57323461971265,
+      "gross_weight_kg": 178961.16062390443,
+      "fuel_total_kg": 36704.803723789366,
+      "cg_offset_m": 0.0938640320182077,
+      "weather": {
+        "wind_dir_deg": 235.3841263488168,
+        "wind_speed_kt": 16.64990639204008,
+        "gust_kt": 10.252882596349155,
+        "turbulence": 0.07147622757359948
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0016",
+    "random_seed": 2026071417,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.882693,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 12.121923420971706,
+      "lateral_offset_nm": 1.079350361704853,
+      "intercept_angle_deg": -8.311652352720543,
+      "altitude_error_m": 11.726366295672953,
+      "initial_speed_kt": 154.07220495550493,
+      "gross_weight_kg": 183326.8717380969,
+      "fuel_total_kg": 39857.3961015666,
+      "cg_offset_m": -0.10568284964736648,
+      "weather": {
+        "wind_dir_deg": 46.36820256398811,
+        "wind_speed_kt": 18.892703022313643,
+        "gust_kt": 10.230224555916624,
+        "turbulence": 0.09788694462667816
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0017",
+    "random_seed": 2026071418,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.742513,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.349108908189685,
+      "lateral_offset_nm": 0.20712104708322432,
+      "intercept_angle_deg": 10.027460542887372,
+      "altitude_error_m": 33.70175427267864,
+      "initial_speed_kt": 153.67227357753728,
+      "gross_weight_kg": 190467.3727254165,
+      "fuel_total_kg": 35451.24781309788,
+      "cg_offset_m": 0.15581509534951377,
+      "weather": {
+        "wind_dir_deg": 36.413350246867566,
+        "wind_speed_kt": 14.454297204021813,
+        "gust_kt": 5.337719560486091,
+        "turbulence": 0.1123662498005219
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0018",
+    "random_seed": 2026071419,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.80713,
+    "expected_controller_response": "track_to_threshold",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 11.816380322456027,
+      "lateral_offset_nm": -0.43982006242104255,
+      "intercept_angle_deg": -5.1291192287372285,
+      "altitude_error_m": -23.55776646476319,
+      "initial_speed_kt": 157.03467955632098,
+      "gross_weight_kg": 171257.67277254965,
+      "fuel_total_kg": 38151.56146752083,
+      "cg_offset_m": -0.17542492254786005,
+      "weather": {
+        "wind_dir_deg": 51.969279249336346,
+        "wind_speed_kt": 14.268999129745385,
+        "gust_kt": 8.803635502612138,
+        "turbulence": 0.0845779351949267
+      }
+    }
+  },
+  {
+    "scenario_name": "tz_three_group_v1_test_0019",
+    "random_seed": 2026071420,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.847115,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "evaluation_scope": "approach_to_threshold",
+    "domain_randomization": {
+      "spawn_distance_nm": 13.398549568466965,
+      "lateral_offset_nm": 0.4268295599035903,
+      "intercept_angle_deg": 10.564681245054967,
+      "altitude_error_m": 12.372539601600266,
+      "initial_speed_kt": 157.9530770916718,
+      "gross_weight_kg": 163531.19240526183,
+      "fuel_total_kg": 39524.13708540892,
+      "cg_offset_m": 0.1170293300610925,
+      "weather": {
+        "wind_dir_deg": 290.7970880286511,
+        "wind_speed_kt": 18.452322841130183,
+        "gust_kt": 10.311085795145445,
+        "turbulence": 0.07866748684814998
+      }
+    }
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only, one-shot closed-loop small-signal pitch identification. V2 widens only the observed spawn IAS envelope and shortens dwell so the experiment may occur before the known oversink; it remains excluded from frozen-baseline evaluation and K-label collection.",
+  "base_profile": "geometric_vertical_system_id_probe_v2",
+  "profiles": [
+    {
+      "name": "geometric_vertical_system_id_probe_v2",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "system_id_pitch_pulse_enabled": true,
+        "system_id_pitch_pulse_amplitude_deg": 0.3,
+        "system_id_pitch_pulse_duration_s": 1.0,
+        "system_id_pitch_pulse_required_stable_s": 1.0,
+        "system_id_pitch_pulse_max_abs_vs_mps": 4.0,
+        "system_id_pitch_pulse_min_ias_mps": 67.0,
+        "system_id_pitch_pulse_max_ias_mps": 88.0,
+        "system_id_pitch_pulse_min_distance_m": 12000.0,
+        "system_id_pitch_pulse_max_distance_m": 23000.0
+      }
+    }
+  ]
+}

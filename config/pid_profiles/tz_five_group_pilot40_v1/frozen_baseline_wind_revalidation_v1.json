@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only live revalidation manifest for the immutable Pilot40 frozen baseline across declared wind conditions. No overrides, tuning, routing update, or label creation are allowed by this manifest.",
+  "base_profile": "frozen_baseline",
+  "profiles": [
+    {
+      "name": "frozen_baseline",
+      "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Exact immutable baseline from the Pilot40 candidate library. This manifest intentionally contains no overrides."
+    }
+  ]
+}

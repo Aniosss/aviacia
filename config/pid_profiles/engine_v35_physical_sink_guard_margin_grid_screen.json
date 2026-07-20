@@ -1,0 +1,32 @@
+{
+  "description": "Diagnostic-only local grid screen for the engine-asymmetry INTERCEPT sink guard. It searches only the bounded physical-glidepath margin after V33/V34 showed that 20 m activates too early and capture-line-only arbitration protects an aircraft still high above the real path. Every candidate retains V30's physical-line gate and all command limits.",
+  "profiles": [
+    {
+      "name": "engine_v35_guard_margin_0m",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_sink_guard_above_line_margin_m": 0.0
+      },
+      "diagnostic_only": true,
+      "notes": "Guard acts only at or below the physical glidepath."
+    },
+    {
+      "name": "engine_v35_guard_margin_6m",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_sink_guard_above_line_margin_m": 6.0
+      },
+      "diagnostic_only": true,
+      "notes": "Guard may arrest oversink only within 6 m above the physical glidepath."
+    },
+    {
+      "name": "engine_v35_guard_margin_12m",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_sink_guard_above_line_margin_m": 12.0
+      },
+      "diagnostic_only": true,
+      "notes": "Exact V30 physical-gated baseline, repeated under the current reproducibility contract."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "Repair the V11 late cross-track cancellation. The physics-based crab remains active near centerline, while the lateral term is raised only enough to exceed that crab when XTE is material. No vertical, energy, roll, speedbrake, phase, or abort setting changes.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "tunable_bounds": {
+    "drift_compensation_lateral_gain_deg_per_m": [0.045, 0.060]
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_lateral_v12_physical_crab_cross_track",
+      "base_config": "runs/sweeps/tz_v11_physical_crab_dryrun_20260710/profile_configs/spawn_capture_lateral_v11_physical_crab.json",
+      "notes": "At 60 m XTE V11's 0.022 deg/m term roughly cancelled the 1.3 deg physical crab. This candidate yields a 3 deg cross-track term, preserving a bounded corrective intercept after crab compensation.",
+      "overrides": {
+        "drift_compensation_lateral_gain_deg_per_m": 0.05
+      }
+    }
+  ]
+}

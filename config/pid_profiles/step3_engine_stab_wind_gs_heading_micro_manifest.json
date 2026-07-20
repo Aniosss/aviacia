@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "purpose": "Micro repair after early-axis authority fixed the wind+engine+stabilizer parallel-offset failure. Base is the rollsafe candidate, which reached the threshold nearly on centerline but was rejected for cockpit GS saturation and final heading. Preserve early-axis capture and soften the last 1.5 km vertical response.",
+  "base_profile": "pid_engine_stab_wind_early_axis_authority_rollsafe_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_wind_gs_heading_micro_lift_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_early_axis_authority_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_early_axis_authority_rollsafe_20260709.json",
+      "notes": "Main candidate: reduce the final nose-down push and start pitch relax earlier so the aircraft does not touch down before/at the threshold while keeping centerline behavior.",
+      "overrides": {
+        "max_glideslope_descent_mps": 6.1,
+        "final_above_profile_guard_error_m": 16.0,
+        "final_above_profile_target_vs_mps": -5.1,
+        "final_pitch_relax_distance_m": 1550.0,
+        "final_pitch_relax_abs_error_m": 56.0,
+        "final_pitch_relax_min_cmd_deg": 0.25,
+        "final_pitch_relax_max_rate_deg_s": 0.9,
+        "flare_radio_altitude_m": 35.0,
+        "flare_initial_vs_mps": -2.2,
+        "flare_vs_gain": 0.82,
+        "flare_pitch_base_deg": 1.25,
+        "flare_max_pitch_command_deg": 4.1,
+        "final_course_hold_near_heading_error_gain": 0.58,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 3.2,
+        "final_course_hold_near_max_correction_deg": 13.5
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_gs_heading_micro_guarded_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_early_axis_authority_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_early_axis_authority_rollsafe_20260709.json",
+      "notes": "Guarded candidate: smaller vertical lift and smaller heading trim, intended to avoid the high-floating behavior seen in the firm profile.",
+      "overrides": {
+        "max_glideslope_descent_mps": 6.3,
+        "final_above_profile_guard_error_m": 14.0,
+        "final_above_profile_target_vs_mps": -5.4,
+        "final_pitch_relax_distance_m": 1400.0,
+        "final_pitch_relax_abs_error_m": 48.0,
+        "final_pitch_relax_min_cmd_deg": 0.05,
+        "final_pitch_relax_max_rate_deg_s": 1.0,
+        "flare_radio_altitude_m": 34.0,
+        "flare_initial_vs_mps": -2.3,
+        "flare_vs_gain": 0.78,
+        "flare_pitch_base_deg": 1.18,
+        "flare_max_pitch_command_deg": 4.0,
+        "final_course_hold_near_heading_error_gain": 0.54,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 3.0,
+        "final_course_hold_near_max_correction_deg": 13.2
+      }
+    }
+  ]
+}

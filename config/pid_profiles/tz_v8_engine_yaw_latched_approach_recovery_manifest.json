@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused diagnostic only: retain V6's bounded engine-asymmetry yaw authority and replace V7's stateless final high-path capture with an explicit, bounded latch in APPROACH. The latch applies only while more than 10 m above the geometric path, adds at most 0.75 m/s descent and -0.50 deg pitch assist, and remains active through an otherwise self-cancelling fast descent. Default controller behaviour and non-engine routes are unchanged.",
+  "routes": [
+    {
+      "id": "engine_yaw_latched_approach_recovery_v8",
+      "match": {
+        "tz_case": "engine_asymmetry"
+      },
+      "base_config": "baselines/xppython_udp_uuee06r_auto_intercept_capture_nominal_20260711/config/pid_ils_auto_intercept_capture.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.26,
+        "rudder_yaw_rate_damping_gain": 0.10,
+        "max_rudder_command_deg": 3.5,
+        "max_rudder_command_rate_deg_s": 2.5,
+        "above_profile_capture_distance_m": 9000.0,
+        "above_profile_capture_error_m": 20.0,
+        "above_profile_capture_min_vs_mps": -6.0,
+        "above_profile_capture_min_ias_mps": 68.0,
+        "above_profile_capture_target_vs_mps": -5.6,
+        "above_profile_capture_max_descent_mps": 6.0,
+        "above_profile_capture_max_throttle": 0.1,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -3.0,
+        "intercept_capture_high_path_recovery_enabled": true,
+        "intercept_capture_high_path_recovery_apply_in_approach": true,
+        "intercept_capture_high_path_recovery_release_error_m": 10.0,
+        "intercept_capture_high_path_recovery_target_vs_gain_per_m": 0.02,
+        "intercept_capture_high_path_recovery_max_extra_descent_mps": 0.75,
+        "intercept_capture_high_path_recovery_pitch_gain_deg_per_m": 0.02,
+        "intercept_capture_high_path_recovery_max_pitch_assist_deg": 0.5
+      }
+    }
+  ]
+}

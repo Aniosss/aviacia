@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only three-replica screen after G206 revealed a final-approach vertical limit cycle while the scheduled ILS blend rose from 0.5 to 1.0. The profile preserves the frozen baseline PID gains and uses the independently logged runway geometry as the dominant vertical reference while retaining an 8-percent ILS contribution for observability.",
+  "base_profile": "geometry_led_ils08",
+  "selection_contract": {
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "requires_three_replicas_for_promotion": true,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": false,
+    "ground_steering_scored": false
+  },
+  "profiles": [
+    {
+      "name": "geometry_led_ils08",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "notes": "Changes only the vertical reference arbitration. The 8-percent ILS contribution is held through final approach instead of scheduling to 100 percent; PID K, damping, flare, fault injection, throttle, reverse, brakes, spoilers, and rollout behavior stay frozen.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08,
+        "geometric_profile_ils_final_blend": 0.08
+      }
+    }
+  ]
+}

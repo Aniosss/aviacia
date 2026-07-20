@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "V60 keeps the V59 lateral, startup, speed, and vertical settings frozen. It enables the existing bounded above-profile capture only for the deferred gear case so a high, shallow trajectory retains its capture descent demand instead of being softened by the general energy guard.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "profiles": [
+    {
+      "name": "gear_v60_above_profile_capture",
+      "base_config": "config/pid_profiles/gear_v59_final_axis_heading_damp.json",
+      "notes": "At 6.5 km in V59 the aircraft was 34 m high and recovering from -8.1 m/s to +1.0 m/s while the general energy guard applied a -2.5 deg pitch floor. V60 enables only the existing high-path capture window from 7 km: it is gated by at least 12 m above-path error, IAS >= 66 m/s, and vertical speed above -6.8 m/s. It requests no airbrake and caps throttle at 0.10 to preserve approach energy. The controller now preserves this bounded capture pitch demand over the general guard's softer floor.",
+      "overrides": {
+        "above_profile_capture_distance_m": 7000.0,
+        "above_profile_capture_error_m": 12.0,
+        "above_profile_capture_min_vs_mps": -6.8,
+        "above_profile_capture_target_vs_mps": -6.7,
+        "above_profile_capture_max_descent_mps": 7.2,
+        "above_profile_capture_max_throttle": 0.10,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -3.5
+      }
+    }
+  ]
+}

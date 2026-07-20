@@ -1,0 +1,1069 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-10T07:28:27.083626",
+  "dataset": "datasets\\step3_pid_corrections_v0\\best_pid_corrections_dataset.jsonl",
+  "scenario_pool": "config\\scenario_sets\\xppython_06r_quality_v1\\all.json",
+  "readiness_gate": "datasets\\neural_pid_v1_collection_plan\\readiness_gate.json",
+  "repair_backlog": "datasets\\neural_pid_v1_collection_plan\\readiness_repair_backlog.json",
+  "include_repair_backlog": false,
+  "current_label_count": 80,
+  "ready_for_live_ab": false,
+  "readiness_blockers": [
+    "dataset_min_labels",
+    "focus_fault_label_floor",
+    "shadow_shield_safety",
+    "model_test_rows"
+  ],
+  "thresholds": {
+    "min_focus_labels": 8,
+    "min_large_lateral_labels": 10,
+    "min_high_low_energy_labels": 10,
+    "min_wind_stress_labels": 8
+  },
+  "current_focus_counts": {
+    "sensor_bias": 8,
+    "sensor_noise": 8,
+    "stabilizer_bias": 6,
+    "engine_asymmetry": 10,
+    "wind_gust": 9
+  },
+  "focus_deficits": {
+    "sensor_bias": 0,
+    "sensor_noise": 0,
+    "stabilizer_bias": 2,
+    "engine_asymmetry": 0,
+    "wind_gust": 0
+  },
+  "current_stress_counts": {
+    "large_lateral_offset": 11,
+    "high_low_energy": 36,
+    "wind_stress": 11
+  },
+  "stress_deficits": {
+    "large_lateral_offset": 0,
+    "high_low_energy": 0,
+    "wind_stress": 0
+  },
+  "scenario_pool_count": 270,
+  "unlabeled_pool_count": 133,
+  "repair_backlog_count": 92,
+  "excluded_for_repair_count": 58,
+  "excluded_for_repair_scenarios": [
+    {
+      "scenario_name": "xppython_06r_quality_v1_clean_baseline_0004",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_loop_20260709_204813_i00_s000"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_clean_baseline_0006",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_loop_20260709_225507_i01_s000\\runs\\pid_wind0019_geo_energy_guard\\0000_xppython_06r_quality_v1_clean_baseline_0006"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_clean_baseline_0007",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_loop_20260709_235755_i01_s000\\runs\\pid_v3_balanced_vertical\\0000_xppython_06r_quality_v1_clean_baseline_0007"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0003",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_loop_20260706_152135_i01_s000"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0005",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260706_160730_s000_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0007",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "large_lateral_offset"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_weather0007_hybrid_followup_20260709_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0008",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\dry_run_batch_clean_vertical_route\\route_probe"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0010",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_loop_20260706_194353_i00_s000"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0011",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260706_222505_s007_n01\\runs\\pid_v2_accepted\\0007_xppython_06r_quality_v1_weather_mass_speed_offset_0011"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0012",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "high_low_energy",
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_guarded_s000_20260705_115123"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0015",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_loop_20260705_065400_i00_s000\\runs\\pid_v2_early_guard_soft\\0000_xppython_06r_quality_v1_weather_mass_speed_offset_0015"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0016",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "large_lateral_offset"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\readiness_weather0016_final_axis_20260707"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0017",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\readiness_weather0017_20260707\\runs\\pid_engine_offset_geo_axis_hold\\0006_xppython_06r_quality_v1_weather_mass_speed_offset_0017"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0022",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "high_low_energy",
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260706_051833_s001_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0023",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\readiness_weather0023_lift03_heading_trim_20260707\\runs\\pid_weather0023_lift03_hdg_gain066\\0007_xppython_06r_quality_v1_weather_mass_speed_offset_0023"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0024",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260707_090550_s008_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0002",
+      "faults_enabled": [
+        "stabilizer_bias"
+      ],
+      "stress_tokens": [
+        "high_low_energy",
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_wind_stab_repair_20260708_173459_s000\\runs\\pid_v2_accepted\\0000_xppython_06r_quality_v1_single_approach_faults_0002"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0004",
+      "faults_enabled": [
+        "flap_misconfig"
+      ],
+      "stress_tokens": [
+        "large_lateral_offset"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_loop_20260706_131425_i00_s000"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0005",
+      "faults_enabled": [
+        "wind_gust"
+      ],
+      "stress_tokens": [
+        "high_low_energy",
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\readiness_windgust_0005_repair_20260707"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0009",
+      "faults_enabled": [
+        "stabilizer_bias"
+      ],
+      "stress_tokens": [
+        "high_low_energy",
+        "large_lateral_offset"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260704_160314_s000_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0010",
+      "faults_enabled": [
+        "control_degradation"
+      ],
+      "stress_tokens": [],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\pid_step3_control_degradation_heavy_lowstart_0010_20260702_1657"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0016",
+      "faults_enabled": [
+        "stabilizer_bias"
+      ],
+      "stress_tokens": [],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_goal_stabilizer_focus_20260708_s000_n01\\runs\\pid_stab_coupled_fast_loc_soft\\0000_xppython_06r_quality_v1_single_approach_faults_0016"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0017",
+      "faults_enabled": [
+        "control_degradation"
+      ],
+      "stress_tokens": [],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\pid_step3_control_degradation_seed17_raise_0017_20260702_1754"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0018",
+      "faults_enabled": [
+        "gear_misconfig"
+      ],
+      "stress_tokens": [
+        "large_lateral_offset"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_loop_20260706_133801_i01_s000"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0019",
+      "faults_enabled": [
+        "wind_gust"
+      ],
+      "stress_tokens": [
+        "large_lateral_offset"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\wind0019_large_offset_stage_capture_20260704_185656\\runs\\pid_v2_accepted\\0001_xppython_06r_quality_v1_single_approach_faults_0019"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0020",
+      "faults_enabled": [
+        "loc_bias"
+      ],
+      "stress_tokens": [],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260706_054431_s001_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0022",
+      "faults_enabled": [
+        "sensor_bias",
+        "sensor_noise"
+      ],
+      "stress_tokens": [],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260706_220446_s001_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0024",
+      "faults_enabled": [
+        "control_degradation"
+      ],
+      "stress_tokens": [
+        "high_low_energy",
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\dryrun_control_degradation_seed24_lower2_0024_20260702_probe"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0027",
+      "faults_enabled": [
+        "loc_invalid"
+      ],
+      "stress_tokens": [],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260706_060025_s001_n01\\runs\\pid_v2_energy_smooth\\0001_xppython_06r_quality_v1_single_approach_faults_0027"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0031",
+      "faults_enabled": [
+        "control_degradation"
+      ],
+      "stress_tokens": [
+        "large_lateral_offset"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\dryrun_control_degradation_dragstrong_route_20260705"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0034",
+      "faults_enabled": [
+        "loc_invalid"
+      ],
+      "stress_tokens": [
+        "high_low_energy"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_readiness_next_loc_invalid_20260709_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0035",
+      "faults_enabled": [
+        "engine_asymmetry"
+      ],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_loop_20260705_012127_i02_s003"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0041",
+      "faults_enabled": [
+        "loc_invalid"
+      ],
+      "stress_tokens": [
+        "large_lateral_offset"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\live_loc_invalid_fallback_retry_20260705\\runs\\pid_engine_offset_geo_axis_hold\\0004_xppython_06r_quality_v1_single_approach_faults_0041"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0044",
+      "faults_enabled": [
+        "stabilizer_bias"
+      ],
+      "stress_tokens": [],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260706_042617_s001_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0001",
+      "faults_enabled": [
+        "gs_bias",
+        "sensor_bias",
+        "sensor_noise"
+      ],
+      "stress_tokens": [
+        "large_lateral_offset",
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\step3_sensor_combined_final_axis_repair_dryrun"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0005",
+      "faults_enabled": [
+        "control_degradation",
+        "engine_asymmetry"
+      ],
+      "stress_tokens": [
+        "large_lateral_offset"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260705_234547_s001_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0006",
+      "faults_enabled": [
+        "gs_bias",
+        "loc_bias",
+        "stabilizer_bias"
+      ],
+      "stress_tokens": [
+        "large_lateral_offset"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260706_002421_s001_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0007",
+      "faults_enabled": [
+        "control_degradation",
+        "stabilizer_bias"
+      ],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_loop_20260706_005137_i00_s001"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0012",
+      "faults_enabled": [
+        "control_degradation",
+        "gs_invalid"
+      ],
+      "stress_tokens": [
+        "large_lateral_offset"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_loop_20260706_014848_i02_s001"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0013",
+      "faults_enabled": [
+        "engine_asymmetry",
+        "wind_gust"
+      ],
+      "stress_tokens": [
+        "large_lateral_offset"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\dry_combined_route_check"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0000",
+      "faults_enabled": [
+        "gs_bias",
+        "loc_bias"
+      ],
+      "stress_tokens": [
+        "high_low_energy",
+        "large_lateral_offset",
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260706_210710_s001_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0001",
+      "faults_enabled": [
+        "gs_bias",
+        "loc_bias",
+        "sensor_bias",
+        "sensor_noise"
+      ],
+      "stress_tokens": [
+        "large_lateral_offset"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\pid_step3_holdout_0001_energy_guard_live_20260703_1240\\runs\\pid_large_lat_progress_moderate\\0001_xppython_06r_quality_v1_holdout_unseen_0001"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0002",
+      "faults_enabled": [
+        "gs_bias",
+        "loc_bias",
+        "stabilizer_bias"
+      ],
+      "stress_tokens": [
+        "high_low_energy",
+        "large_lateral_offset",
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\pid_step3_holdout_0021_0023_geometric_progress_20260703_104326"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0003",
+      "faults_enabled": [
+        "engine_asymmetry",
+        "loc_invalid"
+      ],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_holdout0003_loc_invalid_latched650_overshootfix_20260705\\runs\\pid_0003_loc_invalid_latched_soft\\0001_xppython_06r_quality_v1_holdout_unseen_0003"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0004",
+      "faults_enabled": [
+        "engine_asymmetry",
+        "stabilizer_bias"
+      ],
+      "stress_tokens": [
+        "high_low_energy",
+        "large_lateral_offset",
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\pid_step3_holdout_0020_geometric_latdev_20260703_100306"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0005",
+      "faults_enabled": [
+        "control_degradation",
+        "sensor_bias",
+        "sensor_noise"
+      ],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_sensor_noise_control_holdout_20260705_0818\\runs\\pid_v3_balanced_vertical\\0016_xppython_06r_quality_v1_holdout_unseen_0005"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0006",
+      "faults_enabled": [
+        "control_degradation",
+        "engine_asymmetry"
+      ],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\repair_holdout0006_final_blend_repair_20260705"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0007",
+      "faults_enabled": [
+        "engine_asymmetry",
+        "stabilizer_bias"
+      ],
+      "stress_tokens": [
+        "high_low_energy",
+        "large_lateral_offset",
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\dry_step3_holdout0007_rollsafe_repair_20260704"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0008",
+      "faults_enabled": [
+        "stabilizer_bias"
+      ],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260705_191326_s001_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0009",
+      "faults_enabled": [
+        "gear_misconfig"
+      ],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_goal_wind_gearfault_20260708_201248_s000_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0010",
+      "faults_enabled": [
+        "engine_asymmetry",
+        "stabilizer_bias"
+      ],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260705_145314_s000_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_holdout_unseen_0014",
+      "faults_enabled": [
+        "control_degradation",
+        "loc_invalid"
+      ],
+      "stress_tokens": [
+        "wind_stress"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260705_235913_s001_n01"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0022",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "high_low_energy"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\live_goal_continuation_20260707_1946"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0026",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "high_low_energy"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260707_092440_s008_n01\\runs\\pid_clean_v3_anti_climb_hold\\0008_xppython_06r_quality_v1_weather_mass_speed_offset_refined_0026"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0059",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "high_low_energy"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\live_goal_continuation_20260707_2342"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0062",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "high_low_energy"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\live_goal_continuation_20260708_0033"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0072",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "high_low_energy"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\dry_weather0068_manifest_check"
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0045",
+      "faults_enabled": [],
+      "stress_tokens": [
+        "high_low_energy"
+      ],
+      "repair_reason": "no accepted PID profile; keep out of readiness queue until focused repair exists",
+      "last_run": "runs\\sweeps\\neural_pid_v1_batch_20260708_131125_s003_n01"
+    }
+  ],
+  "recommended_batch_size": 24,
+  "recommended_batch": [
+    {
+      "scenario_name": "xppython_06r_quality_v1_clean_baseline_0008",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "clean_baseline",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 13.120283176853604,
+      "lateral_offset_nm": 0.056888369613031564,
+      "intercept_angle_deg": 2.0239044539711664,
+      "initial_speed_kt": 163.3147955080858,
+      "altitude_error_m": 3.508005534562411
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_clean_baseline_0009",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "clean_baseline",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 12.143749389487787,
+      "lateral_offset_nm": -0.6224841973743267,
+      "intercept_angle_deg": -9.908988757973594,
+      "initial_speed_kt": 155.68518952252288,
+      "altitude_error_m": 6.498399104574599
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_clean_baseline_0010",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "clean_baseline",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 10.77758743468334,
+      "lateral_offset_nm": -0.23696955814598786,
+      "intercept_angle_deg": -8.463046943202093,
+      "initial_speed_kt": 158.9171841938107,
+      "altitude_error_m": -9.799954433029624
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_clean_baseline_0011",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "clean_baseline",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 11.40245851533801,
+      "lateral_offset_nm": 0.39346302417344403,
+      "intercept_angle_deg": 1.2541661868689005,
+      "initial_speed_kt": 156.64124696031826,
+      "altitude_error_m": -5.127575186801652
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_clean_baseline_0012",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "clean_baseline",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 13.088345230980678,
+      "lateral_offset_nm": -1.185492664955231,
+      "intercept_angle_deg": -3.870299165450499,
+      "initial_speed_kt": 157.93852152502566,
+      "altitude_error_m": 2.662667774781955
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_clean_baseline_0013",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "clean_baseline",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 11.903622126961446,
+      "lateral_offset_nm": 0.4625721396062694,
+      "intercept_angle_deg": -9.994042124364286,
+      "initial_speed_kt": 160.90401556330087,
+      "altitude_error_m": 18.204632208075346
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_clean_baseline_0014",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "clean_baseline",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 12.950418118421851,
+      "lateral_offset_nm": 0.5733589753478165,
+      "intercept_angle_deg": 6.326214283732071,
+      "initial_speed_kt": 154.12687180745357,
+      "altitude_error_m": 18.474936511596354
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_combined_approach_faults_0004",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "combined_approach_faults",
+      "fault_category": "flap_misconfig+gs_bias",
+      "faults_enabled": [
+        "flap_misconfig",
+        "gs_bias"
+      ],
+      "stress_tokens": [],
+      "spawn_distance_nm": 10.098809575474462,
+      "lateral_offset_nm": 0.5621448684381221,
+      "intercept_angle_deg": 1.8187334197139968,
+      "initial_speed_kt": 154.9044754250204,
+      "altitude_error_m": 6.1137204579713185
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0006",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "single_approach_faults",
+      "fault_category": "loc_invalid",
+      "faults_enabled": [
+        "loc_invalid"
+      ],
+      "stress_tokens": [],
+      "spawn_distance_nm": 13.912287182185967,
+      "lateral_offset_nm": -0.35005321145646384,
+      "intercept_angle_deg": -1.4098433976208433,
+      "initial_speed_kt": 153.29565000722587,
+      "altitude_error_m": -8.089429992166707
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0013",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "single_approach_faults",
+      "fault_category": "loc_bias+gs_bias",
+      "faults_enabled": [
+        "loc_bias",
+        "gs_bias"
+      ],
+      "stress_tokens": [],
+      "spawn_distance_nm": 11.125582133186882,
+      "lateral_offset_nm": 0.754233217156117,
+      "intercept_angle_deg": 0.6560909273819053,
+      "initial_speed_kt": 157.94473431617297,
+      "altitude_error_m": 4.231654157557173
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_single_approach_faults_0025",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "single_approach_faults",
+      "fault_category": "gear_misconfig",
+      "faults_enabled": [
+        "gear_misconfig"
+      ],
+      "stress_tokens": [],
+      "spawn_distance_nm": 14.21667565178532,
+      "lateral_offset_nm": 0.787403982903651,
+      "intercept_angle_deg": -9.257064610740173,
+      "initial_speed_kt": 165.13699589446983,
+      "altitude_error_m": -15.17409236876069
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0000",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "weather_mass_speed_offset",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 13.492655550077446,
+      "lateral_offset_nm": 0.059065009933831236,
+      "intercept_angle_deg": -7.882074688395803,
+      "initial_speed_kt": 153.9254167396175,
+      "altitude_error_m": -12.017494984504154
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0004",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "weather_mass_speed_offset",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 12.233114585053961,
+      "lateral_offset_nm": 0.024669124693241118,
+      "intercept_angle_deg": -1.143813532332965,
+      "initial_speed_kt": 152.7667549451663,
+      "altitude_error_m": 25.936960733623536
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0014",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "weather_mass_speed_offset",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 10.696101679661982,
+      "lateral_offset_nm": 0.5631485557097773,
+      "intercept_angle_deg": 8.031412957760875,
+      "initial_speed_kt": 162.7362576933752,
+      "altitude_error_m": -27.551057634600618
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0018",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "weather_mass_speed_offset",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 12.786465054101052,
+      "lateral_offset_nm": -1.1300762221723386,
+      "intercept_angle_deg": 9.425955557451292,
+      "initial_speed_kt": 154.8030952696036,
+      "altitude_error_m": 20.711444423879747
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0019",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "weather_mass_speed_offset",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 13.166973621938252,
+      "lateral_offset_nm": -0.6004362448173883,
+      "intercept_angle_deg": 12.965967955541835,
+      "initial_speed_kt": 161.00459221058574,
+      "altitude_error_m": -31.076848043894767
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0020",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "weather_mass_speed_offset",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 10.714517976354735,
+      "lateral_offset_nm": 0.44534896162872206,
+      "intercept_angle_deg": 0.6126959729818644,
+      "initial_speed_kt": 156.30045659721316,
+      "altitude_error_m": -0.34224431786105924
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0027",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "weather_mass_speed_offset",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 12.303472050388294,
+      "lateral_offset_nm": 0.8861006021709183,
+      "intercept_angle_deg": -11.480934524990454,
+      "initial_speed_kt": 154.68310786963906,
+      "altitude_error_m": -4.833532118278335
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0028",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "weather_mass_speed_offset",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 12.55506205339734,
+      "lateral_offset_nm": 0.7868403085788249,
+      "intercept_angle_deg": -6.9259343340776205,
+      "initial_speed_kt": 162.3118534825344,
+      "altitude_error_m": 5.8094296243958965
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_0029",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "weather_mass_speed_offset",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 14.089512519556123,
+      "lateral_offset_nm": 0.41435426122157004,
+      "intercept_angle_deg": -6.3569694807844,
+      "initial_speed_kt": 161.62772332678816,
+      "altitude_error_m": 29.070825564183266
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0000",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "weather_mass_speed_offset_refined",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 12.74264640451088,
+      "lateral_offset_nm": -0.09107365894235764,
+      "intercept_angle_deg": -2.762647079590101,
+      "initial_speed_kt": 154.96060562696655,
+      "altitude_error_m": 27.978724561668905
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0001",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "weather_mass_speed_offset_refined",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 14.456221927892969,
+      "lateral_offset_nm": 0.015804876365838716,
+      "intercept_angle_deg": 5.891818123235794,
+      "initial_speed_kt": 155.13702743924523,
+      "altitude_error_m": -6.488173722975462
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0002",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "weather_mass_speed_offset_refined",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 13.375142551827206,
+      "lateral_offset_nm": 0.5727623378519598,
+      "intercept_angle_deg": -1.0449589005374857,
+      "initial_speed_kt": 154.3523406018595,
+      "altitude_error_m": 25.723346097740418
+    },
+    {
+      "scenario_name": "xppython_06r_quality_v1_weather_mass_speed_offset_refined_0003",
+      "priority": 0,
+      "priority_reasons": [
+        "low_priority_pool_fill"
+      ],
+      "dataset_layer": "weather_mass_speed_offset_refined",
+      "fault_category": "none",
+      "faults_enabled": [],
+      "stress_tokens": [],
+      "spawn_distance_nm": 13.68413888106907,
+      "lateral_offset_nm": -0.548638346949041,
+      "intercept_angle_deg": 5.576388404394457,
+      "initial_speed_kt": 160.36497729266404,
+      "altitude_error_m": -13.95615340037762
+    }
+  ],
+  "queue_json": "datasets\\neural_pid_v1_collection_plan\\readiness_queue.json",
+  "next_batch_scenarios_json": "datasets\\neural_pid_v1_collection_plan\\readiness_next_batch_scenarios.json",
+  "next_live_loop_command": "python .\\scripts\\run_neural_pid_v1_collection_loop.py --scenarios .\\datasets\\neural_pid_v1_collection_plan\\readiness_next_batch_scenarios.json --max-batches 3 --batch-limit 1 --post-spawn-precheck --post-spawn-retries 2 --early-reject --wait-for-telemetry",
+  "notes": [
+    "This is a readiness-deficit collection plan, not training data.",
+    "Neural PID remains shadow/advisory only during these collection runs.",
+    "Scenarios in the repair backlog are skipped until a focused profile bank is added or --include-repair-backlog is used.",
+    "Refresh artifacts after live sweeps so the readiness gate can re-evaluate blockers."
+  ]
+}

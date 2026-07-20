@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run strict diagnostic of the existing bounded INTERCEPT geometric oversink guard for the mild engine-asymmetry headwind case. It cannot promote a profile or create a training label.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "low_path_geometry_blend_guard_enabled": true,
+        "low_path_geometry_blend_guard_start_error_m": 10.0,
+        "low_path_geometry_blend_guard_full_error_m": 24.0,
+        "low_path_geometry_blend_guard_min_ils_blend": 0.08,
+        "glideslope_vs_gain": 0.82,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_geometric_oversink_guard_enabled": true,
+        "intercept_geometric_oversink_guard_margin_mps": 0.25,
+        "intercept_geometric_oversink_guard_gain_deg_per_mps": 1.0,
+        "intercept_geometric_oversink_guard_max_pitch_deg": 1.75,
+        "intercept_geometric_oversink_guard_pitch_rate_damping_gain": 0.1,
+        "intercept_geometric_oversink_guard_max_descent_mps": 5.0,
+        "intercept_geometric_oversink_guard_pitch_rate_deg_s": 2.0
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_headwind_intercept_oversink_guard_only",
+      "notes": "The previous screen observed -6.74 m/s sink near 13.9 km while the frozen INTERCEPT geometric branch requested about -4 to -5 m/s and had this opt-in guard disabled. This enables only the existing, bounded excess-sink pitch floor. It changes no PID gain, lateral law, throttle/speed logic, flap/gear, final reference law, flare, rollout, fault severity, safety gate, or acceptance threshold."
+    }
+  ]
+}

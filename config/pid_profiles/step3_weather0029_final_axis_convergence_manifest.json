@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "purpose": "Final-axis convergence sweep for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029 after adding an explicit final_axis_convergence controller layer. The previous best profile reached the threshold with acceptable vertical/speed behavior but stayed about 20 m left with a 4.4 deg heading error. These candidates preserve the midcourse heading damper baseline and only add a bounded post-release centerline convergence layer for the parallel-offset case.",
+  "base_profile": "pid_weather0029_final_axis_convergence",
+  "profiles": [
+    {
+      "name": "pid_weather0029_axis_conv_gentle",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_132427_s009_n01/profile_configs_large_offset/pid_weather0029_midcourse_hdg_damper.json",
+      "notes": "Gentle axis convergence after large-offset release: active only in the final 6.5 km and only when heading is already close enough that the residual error is mostly parallel XTE.",
+      "overrides": {
+        "final_axis_convergence_enabled": true,
+        "final_axis_convergence_distance_m": 6500.0,
+        "final_axis_convergence_min_lateral_m": 10.0,
+        "final_axis_convergence_max_lateral_m": 110.0,
+        "final_axis_convergence_heading_error_deg": 6.0,
+        "final_axis_convergence_gain_deg_per_m": 0.105,
+        "final_axis_convergence_max_correction_deg": 6.8,
+        "final_axis_convergence_blend_weight": 0.82
+      }
+    },
+    {
+      "name": "pid_weather0029_axis_conv_firm",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_132427_s009_n01/profile_configs_large_offset/pid_weather0029_midcourse_hdg_damper.json",
+      "notes": "Firmer final-axis convergence for the -20 m threshold miss, still gated away while large-offset capture is active.",
+      "overrides": {
+        "final_axis_convergence_enabled": true,
+        "final_axis_convergence_distance_m": 7200.0,
+        "final_axis_convergence_min_lateral_m": 8.0,
+        "final_axis_convergence_max_lateral_m": 145.0,
+        "final_axis_convergence_heading_error_deg": 7.0,
+        "final_axis_convergence_gain_deg_per_m": 0.125,
+        "final_axis_convergence_max_correction_deg": 7.8,
+        "final_axis_convergence_blend_weight": 0.88
+      }
+    },
+    {
+      "name": "pid_weather0029_axis_conv_nearshape",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_132427_s009_n01/profile_configs_large_offset/pid_weather0029_midcourse_hdg_damper.json",
+      "notes": "Moderate midcourse convergence with stronger near-threshold pull, to avoid over-steering early while preventing the late parallel-offset miss.",
+      "overrides": {
+        "final_axis_convergence_enabled": true,
+        "final_axis_convergence_distance_m": 8000.0,
+        "final_axis_convergence_min_lateral_m": 8.0,
+        "final_axis_convergence_max_lateral_m": 160.0,
+        "final_axis_convergence_heading_error_deg": 7.5,
+        "final_axis_convergence_gain_deg_per_m": 0.095,
+        "final_axis_convergence_max_correction_deg": 6.8,
+        "final_axis_convergence_blend_weight": 0.80,
+        "final_axis_convergence_shape_start_distance_m": 5200.0,
+        "final_axis_convergence_shape_full_distance_m": 900.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.165,
+        "final_axis_convergence_near_max_correction_deg": 9.2,
+        "final_axis_convergence_near_blend_weight": 0.94
+      }
+    }
+  ]
+}

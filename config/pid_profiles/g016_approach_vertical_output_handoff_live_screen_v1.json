@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "G016 one-replica live safety screen for the output-side INTERCEPT-to-APPROACH pitch handoff. No PID gain, fault, navigation, energy, flare, or acceptance setting changes.",
+  "base_profile": "bounded_k_04",
+  "selection_contract": {
+    "offline_replay_only": false,
+    "live_screen_allowed": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_change": "approach_vertical_output_handoff_duration_s",
+    "promotion_rule": "This single screen can only reject or permit a later replica plan. It cannot create a PID label or mutate the frozen baseline. The unchanged vertical-oscillation shield and strict TZ acceptance gates remain binding."
+  },
+  "profiles": [
+    {
+      "name": "approach_output_handoff_6s",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "notes": "G013 auto-capture guard profile plus only a six-second output-side pitch-command handoff.",
+      "overrides": {
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8,
+        "approach_vertical_handoff_enabled": true,
+        "approach_vertical_handoff_duration_s": 6.0
+      }
+    }
+  ]
+}

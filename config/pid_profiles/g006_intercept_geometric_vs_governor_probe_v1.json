@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only smooth target-VS governor for the geometric INTERCEPT branch. It replaces the rejected hard pitch-floor experiment and is not eligible for K labels.",
+  "base_profile": "stabilizer_intercept_geometric_vs_governor",
+  "profiles": [
+    {
+      "name": "stabilizer_intercept_geometric_vs_governor",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "intercept_geometric_oversink_guard_enabled": false,
+        "intercept_geometric_vs_governor_enabled": true,
+        "intercept_geometric_vs_governor_max_descent_mps": 5.0,
+        "intercept_geometric_vs_governor_descent_rate_mps2": 0.5,
+        "intercept_geometric_vs_governor_oversink_error_scale_mps": 1.0,
+        "intercept_geometric_vs_governor_hold_approach_until_vs_stable": true,
+        "intercept_geometric_vs_governor_approach_vs_margin_mps": 0.75
+      }
+    }
+  ]
+}

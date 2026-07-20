@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "purpose": "Bounded post-capture axis hold for the v5 fault-recovery path. It adds only lateral anti-drift authority after the early final-axis capture; vertical, energy, roll and abort limits stay unchanged.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "tunable_bounds": {
+    "final_axis_hold_enabled": [1.0, 1.0],
+    "final_axis_hold_suppress_drift_enabled": [1.0, 1.0],
+    "final_axis_hold_distance_m": [7800.0, 8500.0],
+    "final_axis_hold_min_lateral_m": [12.0, 20.0],
+    "final_axis_hold_max_lateral_m": [60.0, 90.0],
+    "final_axis_hold_max_heading_error_deg": [7.0, 9.0],
+    "final_axis_hold_lateral_gain_deg_per_m": [0.020, 0.035],
+    "final_axis_hold_heading_damping_gain": [0.08, 0.18],
+    "final_axis_hold_max_correction_deg": [1.6, 2.5],
+    "final_axis_hold_min_correction_deg": [0.10, 0.30],
+    "final_axis_hold_blend_weight": [0.45, 0.70],
+    "final_axis_hold_preserve_stronger_existing": [1.0, 1.0],
+    "final_axis_hold_near_centerline_enabled": [1.0, 1.0],
+    "final_axis_hold_near_centerline_max_lateral_m": [12.0, 20.0],
+    "final_axis_hold_near_centerline_min_divergence_rate_mps": [0.08, 0.20],
+    "final_axis_hold_near_centerline_max_correction_deg": [0.7, 1.2],
+    "final_axis_hold_near_centerline_min_correction_deg": [0.25, 0.50],
+    "final_axis_hold_near_centerline_blend_weight": [0.45, 0.70]
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_lateral_v6_axis_hold",
+      "base_config": "runs/sweeps/tz_v5_lateral_repair_dryrun_20260710/profile_configs/spawn_capture_lateral_v5_early_axis.json",
+      "notes": "The v5 early capture settings remain intact. This branch supplies a small, rate-gated course correction after capture, with a 2 degree intercept cap and no changes to pitch, throttle, roll or safety thresholds.",
+      "overrides": {
+        "final_axis_hold_enabled": 1.0,
+        "final_axis_hold_suppress_drift_enabled": 1.0,
+        "final_axis_hold_distance_m": 8200.0,
+        "final_axis_hold_min_lateral_m": 16.0,
+        "final_axis_hold_max_lateral_m": 80.0,
+        "final_axis_hold_max_heading_error_deg": 8.0,
+        "final_axis_hold_lateral_gain_deg_per_m": 0.028,
+        "final_axis_hold_heading_damping_gain": 0.12,
+        "final_axis_hold_max_correction_deg": 2.0,
+        "final_axis_hold_min_correction_deg": 0.18,
+        "final_axis_hold_blend_weight": 0.58,
+        "final_axis_hold_preserve_stronger_existing": 1.0,
+        "final_axis_hold_near_centerline_enabled": 1.0,
+        "final_axis_hold_near_centerline_max_lateral_m": 16.0,
+        "final_axis_hold_near_centerline_min_divergence_rate_mps": 0.12,
+        "final_axis_hold_near_centerline_max_correction_deg": 0.9,
+        "final_axis_hold_near_centerline_min_correction_deg": 0.32,
+        "final_axis_hold_near_centerline_blend_weight": 0.58
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only bounded pitch-response experiment under the right mild engine-asymmetry and crosswind condition. It materializes the frozen v23 approach configuration plus the existing 0.3 degree held pulse. It cannot modify PID gains, create a label, promote a profile, or enable live switching.",
+  "base_profile": "right_engine_mild_crosswind_stationary_system_id_v1",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false,
+    "requires_fault_runtime_evidence": true
+  },
+  "profiles": [
+    {
+      "name": "right_engine_mild_crosswind_stationary_system_id_v1",
+      "base_config": "runs/g011_engine_mild_crosswind_lateral_v23_train_3x_20260716/sweep/profile_configs/engine_mild_crosswind_v23_early_axis.json",
+      "diagnostic_only": true,
+      "notes": "The only overrides are the bounded system-identification pulse and its pre-existing safety gates.",
+      "overrides": {
+        "system_id_pitch_pulse_enabled": true,
+        "system_id_pitch_pulse_amplitude_deg": 0.3,
+        "system_id_pitch_pulse_duration_s": 1.0,
+        "system_id_pitch_pulse_required_stable_s": 3.0,
+        "system_id_pitch_pulse_max_abs_vs_mps": 5.0,
+        "system_id_pitch_pulse_min_ias_mps": 67.0,
+        "system_id_pitch_pulse_max_ias_mps": 88.0,
+        "system_id_pitch_pulse_min_distance_m": 7000.0,
+        "system_id_pitch_pulse_max_distance_m": 9000.0,
+        "system_id_pitch_pulse_allow_approach": true,
+        "system_id_pitch_pulse_hold_base_demand_enabled": true,
+        "system_id_pitch_pulse_hold_pre_s": 0.5,
+        "system_id_pitch_pulse_hold_post_s": 0.75,
+        "system_id_pitch_pulse_max_abs_geometric_error_m": 30.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_rate_mps": 0.2,
+        "system_id_pitch_pulse_max_abs_base_command_tracking_error_deg": 0.1,
+        "system_id_pitch_pulse_require_quasi_stationary": true,
+        "system_id_pitch_pulse_max_abs_target_vs_error_mps": 0.35,
+        "system_id_pitch_pulse_max_abs_vs_accel_mps2": 0.2,
+        "system_id_pitch_pulse_max_abs_pitch_rate_deg_s": 0.15
+      }
+    }
+  ]
+}

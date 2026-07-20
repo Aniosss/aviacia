@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "purpose": "Follow-up repair after neural_pid_v1_live_wind_engine_parallel_offset_repair_20260709_n01. The balanced candidate reached a good real glidepath height but lost lateral/heading acceptance after nearly centering. These profiles enable final-axis centerline latch so small lateral error does not release axis hold and wind drift compensation cannot reintroduce a parallel offset near threshold.",
+  "base_profile": "pid_engine_stab_parallel_offset_balanced_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_centerline_latch_balanced_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_parallel_offset_repair_20260709_n01/profile_configs/pid_engine_stab_parallel_offset_balanced_20260709.json",
+      "notes": "Primary repair: keep the best vertical behavior from balanced and latch final-axis hold once XTE is within 6 m with small heading error.",
+      "overrides": {
+        "final_axis_convergence_latch_enabled": true,
+        "final_axis_convergence_latch_capture_lateral_m": 6.0,
+        "final_axis_convergence_latch_capture_heading_error_deg": 3.0,
+        "final_axis_convergence_latch_release_lateral_m": 24.0,
+        "final_axis_convergence_latch_release_heading_error_deg": 9.0,
+        "final_axis_convergence_latch_suppress_drift": true,
+        "final_axis_convergence_min_lateral_m": 2.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.070,
+        "final_axis_convergence_near_max_correction_deg": 3.15,
+        "final_axis_convergence_near_blend_weight": 0.78,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.036,
+        "final_course_hold_near_heading_error_gain": 0.24,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 0.62,
+        "final_course_hold_near_max_correction_deg": 2.30,
+        "final_course_hold_near_blend_weight": 0.50,
+        "drift_compensation_min_abs_lateral_m": 14.0,
+        "drift_compensation_blend_weight": 0.34
+      }
+    },
+    {
+      "name": "pid_engine_stab_centerline_latch_softcourse_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_parallel_offset_repair_20260709_n01/profile_configs/pid_engine_stab_parallel_offset_balanced_20260709.json",
+      "notes": "Softer heading/course variant for the over-rotation seen near rollout: axis latch owns centerline, final-course correction stays restrained.",
+      "overrides": {
+        "final_axis_convergence_latch_enabled": true,
+        "final_axis_convergence_latch_capture_lateral_m": 7.0,
+        "final_axis_convergence_latch_capture_heading_error_deg": 3.5,
+        "final_axis_convergence_latch_release_lateral_m": 30.0,
+        "final_axis_convergence_latch_release_heading_error_deg": 10.0,
+        "final_axis_convergence_latch_suppress_drift": true,
+        "final_axis_convergence_min_lateral_m": 1.8,
+        "final_axis_convergence_gain_deg_per_m": 0.082,
+        "final_axis_convergence_max_correction_deg": 4.8,
+        "final_axis_convergence_blend_weight": 0.72,
+        "final_axis_convergence_near_gain_deg_per_m": 0.060,
+        "final_axis_convergence_near_max_correction_deg": 2.85,
+        "final_axis_convergence_near_blend_weight": 0.76,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.030,
+        "final_course_hold_near_heading_error_gain": 0.20,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 0.55,
+        "final_course_hold_near_max_correction_deg": 2.05,
+        "final_course_hold_near_blend_weight": 0.42,
+        "drift_compensation_min_abs_lateral_m": 16.0,
+        "drift_compensation_blend_weight": 0.25,
+        "final_lateral_relax_min_scale": 0.58,
+        "final_lateral_relax_max_roll_deg": 2.75
+      }
+    },
+    {
+      "name": "pid_engine_stab_centerline_latch_no_float_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_live_wind_engine_parallel_offset_repair_20260709_n01/profile_configs/pid_engine_stab_parallel_offset_no_float_20260709.json",
+      "notes": "Comparison candidate from no_float: keep its better threshold lateral tendency, but add centerline latch and soften the excessive below-profile sink.",
+      "overrides": {
+        "final_axis_convergence_latch_enabled": true,
+        "final_axis_convergence_latch_capture_lateral_m": 6.5,
+        "final_axis_convergence_latch_capture_heading_error_deg": 3.2,
+        "final_axis_convergence_latch_release_lateral_m": 26.0,
+        "final_axis_convergence_latch_release_heading_error_deg": 9.5,
+        "final_axis_convergence_latch_suppress_drift": true,
+        "final_axis_convergence_min_lateral_m": 2.0,
+        "final_axis_convergence_near_gain_deg_per_m": 0.070,
+        "final_axis_convergence_near_max_correction_deg": 3.25,
+        "final_axis_convergence_near_blend_weight": 0.78,
+        "final_course_hold_near_lateral_gain_deg_per_m": 0.034,
+        "final_course_hold_near_heading_error_gain": 0.22,
+        "final_course_hold_near_localizer_gain_deg_per_dot": 0.58,
+        "final_course_hold_near_max_correction_deg": 2.20,
+        "final_course_hold_near_blend_weight": 0.48,
+        "drift_compensation_min_abs_lateral_m": 14.0,
+        "drift_compensation_blend_weight": 0.30,
+        "final_above_profile_target_vs_mps": -4.85,
+        "final_below_profile_min_vs_mps": -2.00,
+        "flare_initial_vs_mps": -2.20,
+        "flare_vs_gain": 0.66,
+        "flare_max_pitch_command_deg": 2.95
+      }
+    }
+  ]
+}

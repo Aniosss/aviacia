@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only one-dimensional local screen for the repeatable engine-mild final-axis underclosure on Pilot40 train_0005. Two bounded candidates raise only the existing near-final closure addition; all vertical, energy, flare, actuator, and safety settings remain inherited from the frozen engine-mild profile.",
+  "base_profile": "engine_asymmetry_mild_bounded_k_01_ils08_flare_soft_lateral_delayed_latch_boost_validation",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_final_axis_near_boost_055",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "One-dimensional local candidate: closure boost near-final addition 0.50 -> 0.55 deg. It remains below the inherited 1.50 deg latched final-axis cap.",
+      "overrides": {
+        "final_axis_convergence_closure_boost_near_deg": 0.55
+      }
+    },
+    {
+      "name": "engine_mild_final_axis_near_boost_060",
+      "base_config": "config/pid_profiles/g011_library_v1/engine_asymmetry_mild_k01.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "One-dimensional local candidate: closure boost near-final addition 0.50 -> 0.60 deg. It remains below the inherited 1.50 deg latched final-axis cap.",
+      "overrides": {
+        "final_axis_convergence_closure_boost_near_deg": 0.6
+      }
+    }
+  ]
+}

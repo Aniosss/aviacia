@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only two-trace screen for a stateful output-side vertical handoff. Measured stabilizer traces show a 2.1-3.0 degree raw pitch-demand discontinuity on INTERCEPT-to-APPROACH entry. This candidate only ramps from the last applied INTERCEPT pitch command to the existing APPROACH law; it does not change PID K, reference geometry, lateral guidance, energy, flare, faults, or safety bounds.",
+  "base_profile": "bounded_k_04",
+  "selection_contract": {
+    "offline_replay_only": true,
+    "live_screen_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_change": "approach_vertical_handoff_duration_s",
+    "promotion_rule": "A candidate must activate on both fixed traces and must not worsen pitch-command abs_p95, peak_to_peak, or sign reversals on either trace. Replay admission only authorizes one strict live screen."
+  },
+  "profiles": [
+    {
+      "name": "vertical_output_handoff_control",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8
+      }
+    },
+    {
+      "name": "vertical_output_handoff_4s",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "approach_vertical_handoff_enabled": true,
+        "approach_vertical_handoff_duration_s": 4.0,
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8
+      }
+    },
+    {
+      "name": "vertical_output_handoff_6s",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "approach_vertical_handoff_enabled": true,
+        "approach_vertical_handoff_duration_s": 6.0,
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8
+      }
+    },
+    {
+      "name": "vertical_output_handoff_8s",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "approach_vertical_handoff_enabled": true,
+        "approach_vertical_handoff_duration_s": 8.0,
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 180.0,
+        "intercept_capture_auto_offset_min_abs_m": 20.0,
+        "intercept_capture_max_descent_mps": 3.6,
+        "intercept_capture_sink_guard_min_pitch_deg": 0.8
+      }
+    }
+  ]
+}

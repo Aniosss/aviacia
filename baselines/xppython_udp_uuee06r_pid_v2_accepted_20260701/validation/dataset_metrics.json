@@ -1,0 +1,58 @@
+[
+  {
+    "name": "xppython_06r_quality_v1_weather_mass_speed_offset_0004",
+    "records": 587,
+    "raw_records": 589,
+    "trimmed_leading_records": 2,
+    "telemetry_jsonl": "runs\\validation\\optimized_pid_v2_live_20260701_185157\\0000_xppython_06r_quality_v1_weather_mass_speed_offset_0004\\telemetry.jsonl",
+    "threshold": {
+      "phase": "FLARE",
+      "distance_to_threshold_m": 0.0,
+      "radio_altitude_m": 28.4,
+      "ias_mps": 75.3,
+      "ias_kt": 146.371152,
+      "vertical_speed_mps": 0.5,
+      "errors": {
+        "glideslope_dots": 2.499,
+        "localizer_dots": 0.018,
+        "geometric_error_m": -43.0,
+        "real_geometric_error_m": -19.0,
+        "heading_deg": 0.1
+      }
+    },
+    "first_wow_after_threshold": {
+      "distance_to_threshold_m": 306.5,
+      "ias_mps": 63.9,
+      "ias_kt": 124.211376,
+      "vertical_speed_mps": -2.7
+    }
+  },
+  {
+    "name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0016",
+    "records": 556,
+    "raw_records": 558,
+    "trimmed_leading_records": 2,
+    "telemetry_jsonl": "runs\\validation\\optimized_pid_v2_live_20260701_185157\\0001_xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0016\\telemetry.jsonl",
+    "threshold": {
+      "phase": "FLARE",
+      "distance_to_threshold_m": 0.0,
+      "radio_altitude_m": 17.0,
+      "ias_mps": 74.0,
+      "ias_kt": 143.84416,
+      "vertical_speed_mps": -1.8,
+      "errors": {
+        "glideslope_dots": 0.061,
+        "localizer_dots": -0.044,
+        "geometric_error_m": -31.0,
+        "real_geometric_error_m": -7.0,
+        "heading_deg": 0.5
+      }
+    },
+    "first_wow_after_threshold": {
+      "distance_to_threshold_m": 0.0,
+      "ias_mps": 68.8,
+      "ias_kt": 133.736192,
+      "vertical_speed_mps": -2.3
+    }
+  }
+]

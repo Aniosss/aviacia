@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "g011_frozen_heldout_non_admission",
+  "scenario_name": "tz_three_group_pilot40_v5_non_admission_replacements_test_replacement_0002",
+  "scenario_set": "config/scenario_sets/tz_three_group_pilot40_v5_non_admission_replacements",
+  "dataset_split": "test",
+  "fault_group": "stabilizer",
+  "faults": {
+    "enabled": ["stabilizer_bias"],
+    "stabilizer_bias_deg": -0.897,
+    "pitch_effectiveness": 0.8524
+  },
+  "profile": "stabilizer_bias_all_bounded_k_04",
+  "evaluation_contract": {
+    "frozen_heldout": true,
+    "replicates_requested": 3,
+    "screening_replicates": 0,
+    "post_spawn_max_lateral_offset_error_m": 100,
+    "strict_tz_required": true,
+    "optimization_or_training_allowed": false
+  },
+  "result": {
+    "verdict": "three_replica_vertical_oscillation_safe_abort",
+    "replicas": [
+      {"replica_index": 1, "duration_s": 158.0, "pitch_peak_to_peak_deg": 2.6, "pitch_command_peak_to_peak_deg": 3.011, "pitch_direction_reversals": 8},
+      {"replica_index": 2, "duration_s": 120.9, "pitch_peak_to_peak_deg": 2.1, "pitch_command_peak_to_peak_deg": 3.196, "pitch_direction_reversals": 8},
+      {"replica_index": 3, "duration_s": 130.5, "pitch_peak_to_peak_deg": 3.1, "pitch_command_peak_to_peak_deg": 3.109, "pitch_direction_reversals": 12}
+    ],
+    "shield_thresholds": {
+      "pitch_peak_to_peak_deg": 2.0,
+      "pitch_command_peak_to_peak_deg": 3.0,
+      "minimum_direction_reversals": 3
+    }
+  },
+  "evidence": {
+    "strict_contract": "runs/g011_v5_test_stabilizer_medium_full3_live_20260716/strict_sweep_contract.json",
+    "profile_results": "runs/g011_v5_test_stabilizer_medium_full3_live_20260716/sweep/profile_results.json"
+  },
+  "runtime_integrity": {
+    "runtime_profile_applied": true,
+    "runtime_profile_restored": true,
+    "reload_after_restore_returncode": 0,
+    "xplane_restarted": false
+  },
+  "provenance": {
+    "excluded_from_pid_k_regression": true,
+    "excluded_from_profile_selection": true,
+    "excluded_from_pilot_measured_outcome_count": true,
+    "replacement_required": true
+  }
+}

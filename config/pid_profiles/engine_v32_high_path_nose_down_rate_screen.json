@@ -1,0 +1,11 @@
+{
+  "description": "Diagnostic-only screen for V32 bounded high-path nose-down slew. It speeds only an active high-path recovery command toward descent, while preserving the normal upward comfort rate.",
+  "profiles": [
+    {
+      "name": "engine_v32_high_path_nose_down_rate",
+      "config": "config/pid_profiles/engine_v32_high_path_nose_down_rate.json",
+      "diagnostic_only": true,
+      "notes": "V30 high-path recovery plus a bounded 0.9 deg/s nose-down command rate only while high-path recovery is active; all upward commands retain the 0.65 deg/s comfort limit."
+    }
+  ]
+}

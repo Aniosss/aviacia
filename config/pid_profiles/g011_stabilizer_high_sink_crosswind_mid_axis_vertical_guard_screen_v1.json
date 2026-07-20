@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only midpoint screen for the remaining severe stabilizer crosswind lateral residual. It freezes the soft trim's successful final vertical guard and evaluates only an intermediate 1.6..2.0 degree cross-track authority between the insufficient 0.8..1.2 and overshooting 3.5..4.0 degree brackets.",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true
+  },
+  "profiles": [
+    {
+      "name": "k02_mid_axis_hold_final_above_guard",
+      "base_config": "config/pid_profiles/g011_stabilizer_high_sink_crosswind_mid_axis_vertical_guard_screen_v1_base.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "library_status": "diagnostic_stabilizer_crosswind_mid_axis_vertical_guard_only",
+      "notes": "A one-replica bracketed screen. The physical wind crab and blended final-above-profile guard remain unchanged; only residual cross-track minimum, maximum, and blend are adjusted.",
+      "overrides": {
+        "final_axis_hold_cross_track_min_intercept_deg": 1.6,
+        "final_axis_hold_cross_track_max_intercept_deg": 2.0,
+        "final_axis_hold_cross_track_blend_weight": 0.4,
+        "final_axis_hold_max_correction_deg": 2.2
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "purpose": "Wind-aware far-field capture for the deferred gear case. V8 proved that final-axis recovery is too late when a crosswind produces a parallel drift before 9 km. This candidate enables the existing, unit-tested drift-compensation channel outside the final-axis window; all vertical, energy, roll, and abort limits remain unchanged.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "tunable_bounds": {
+    "drift_compensation_enabled": [1.0, 1.0],
+    "drift_compensation_distance_m": [18000.0, 22000.0],
+    "drift_compensation_min_abs_lateral_m": [4.0, 10.0],
+    "drift_compensation_max_abs_lateral_m": [100.0, 140.0],
+    "drift_compensation_max_abs_heading_error_deg": [10.0, 12.0],
+    "drift_compensation_min_abs_crosswind_mps": [1.0, 2.0],
+    "drift_compensation_lateral_gain_deg_per_m": [0.012, 0.020],
+    "drift_compensation_crosswind_gain_deg_per_mps": [0.25, 0.40],
+    "drift_compensation_max_correction_deg": [2.5, 3.5],
+    "drift_compensation_blend_weight": [0.65, 0.85],
+    "drift_compensation_preserve_stronger_intercept": [1.0, 1.0],
+    "drift_compensation_preserve_geometric_intercept": [1.0, 1.0],
+    "drift_compensation_preserve_geometric_min_abs_lateral_m": [25.0, 40.0],
+    "drift_compensation_preserve_geometric_max_intercept_deg": [4.0, 6.0]
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_lateral_v9_wind_aware",
+      "base_config": "runs/sweeps/tz_v8_heading_recovery_dryrun_20260710/profile_configs/spawn_capture_lateral_v8_heading_recovery.json",
+      "notes": "Use the bridge-provided crosswind component to carry the small crab required for track hold from 22 km to the existing final-axis window. The correction is capped at 3.2 degrees and cannot supersede a stronger geometric intercept during a real XTE recovery. The existing final-axis hold keeps priority inside its own gate.",
+      "overrides": {
+        "drift_compensation_enabled": 1.0,
+        "drift_compensation_distance_m": 22000.0,
+        "drift_compensation_min_abs_lateral_m": 6.0,
+        "drift_compensation_max_abs_lateral_m": 120.0,
+        "drift_compensation_max_abs_heading_error_deg": 12.0,
+        "drift_compensation_min_abs_crosswind_mps": 1.0,
+        "drift_compensation_lateral_gain_deg_per_m": 0.016,
+        "drift_compensation_crosswind_gain_deg_per_mps": 0.32,
+        "drift_compensation_max_correction_deg": 3.2,
+        "drift_compensation_blend_weight": 0.75,
+        "drift_compensation_preserve_stronger_intercept": 1.0,
+        "drift_compensation_preserve_geometric_intercept": 1.0,
+        "drift_compensation_preserve_geometric_min_abs_lateral_m": 30.0,
+        "drift_compensation_preserve_geometric_max_intercept_deg": 5.0
+      }
+    }
+  ]
+}

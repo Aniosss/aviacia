@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "purpose": "Narrow acceptance repair for xppython_06r_quality_v1_combined_approach_faults_0009 after wind_engine_stab_live_smoke_20260707. The guarded profile completed safely but missed strict threshold gates by lateral=-13.8 m and heading=+4.0 deg, so this only widens and strengthens the final-course hold near the runway.",
+  "base_profile": "pid_engine_stab_micro_course_guarded",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_final_course_wide",
+      "base_config": "runs/manual/wind_engine_stab_live_smoke_20260707/profile_configs/pid_engine_stab_micro_course_guarded.json",
+      "notes": "Earlier and wider final-course hold so the controller keeps correcting while still about 20-25 m off-axis in the last 3 km.",
+      "overrides": {
+        "final_course_hold_enabled": true,
+        "final_course_hold_distance_m": 3400.0,
+        "final_course_hold_lateral_m": 32.0,
+        "final_course_hold_hdef_dots": 0.4,
+        "final_course_hold_heading_error_deg": 8.0,
+        "final_course_hold_lateral_gain_deg_per_m": 0.038,
+        "final_course_hold_heading_error_gain": 0.62,
+        "final_course_hold_localizer_gain_deg_per_dot": 0.035,
+        "final_course_hold_max_correction_deg": 4.4,
+        "final_course_hold_blend_weight": 0.76,
+        "plugin.max_yoke_roll_ratio": 0.57,
+        "max_roll_command_deg": 12.6,
+        "max_roll_command_rate_deg_s": 2.35
+      }
+    },
+    {
+      "name": "pid_engine_stab_final_course_wide_soft",
+      "base_config": "runs/manual/wind_engine_stab_live_smoke_20260707/profile_configs/pid_engine_stab_micro_course_guarded.json",
+      "notes": "Softer widened final-course hold to avoid over-turning if the wide profile crosses the runway axis.",
+      "overrides": {
+        "final_course_hold_enabled": true,
+        "final_course_hold_distance_m": 3000.0,
+        "final_course_hold_lateral_m": 28.0,
+        "final_course_hold_hdef_dots": 0.36,
+        "final_course_hold_heading_error_deg": 8.0,
+        "final_course_hold_lateral_gain_deg_per_m": 0.032,
+        "final_course_hold_heading_error_gain": 0.58,
+        "final_course_hold_localizer_gain_deg_per_dot": 0.032,
+        "final_course_hold_max_correction_deg": 3.9,
+        "final_course_hold_blend_weight": 0.7,
+        "plugin.max_yoke_roll_ratio": 0.56,
+        "max_roll_command_deg": 12.4,
+        "max_roll_command_rate_deg_s": 2.25
+      }
+    }
+  ]
+}

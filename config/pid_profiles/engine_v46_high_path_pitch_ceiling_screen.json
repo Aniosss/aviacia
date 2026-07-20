@@ -1,0 +1,25 @@
+{
+  "description": "Diagnostic-only high-path energy-guard screen. It retains V42's 8.5 km handoff and the original 28 m final-axis latch release, varying only the bounded nose-down ceiling used when the aircraft is materially above the geometric glidepath. Pitch rate, global pitch limits, speed controls, and abort gates are unchanged.",
+  "profiles": [
+    {
+      "name": "engine_v46_release8500_pitchceil30",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_capture_release_distance_m": 8500.0,
+        "above_profile_energy_guard_pitch_ceiling_deg": -3.0
+      },
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_v46_release8500_pitchceil35",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_capture_release_distance_m": 8500.0,
+        "above_profile_energy_guard_pitch_ceiling_deg": -3.5
+      },
+      "diagnostic_only": true
+    }
+  ]
+}

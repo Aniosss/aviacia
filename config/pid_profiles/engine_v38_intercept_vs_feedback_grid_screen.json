@@ -1,0 +1,41 @@
+{
+  "description": "Diagnostic-only bounded screen for the V36 measured INTERCEPT oversink. Each profile keeps V36's phase ownership and varies only altitude_hold_vs_gain, the vertical-speed feedback term in temporary capture guidance.",
+  "profiles": [
+    {
+      "name": "engine_v38_vs_feedback_0_16",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_sink_guard_above_line_margin_m": 12.0,
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_vertical_damping_enabled": false,
+        "altitude_hold_vs_gain": 0.16
+      },
+      "diagnostic_only": true,
+      "notes": "Small increase from V36's 0.12 vertical-speed feedback."
+    },
+    {
+      "name": "engine_v38_vs_feedback_0_20",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_sink_guard_above_line_margin_m": 12.0,
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_vertical_damping_enabled": false,
+        "altitude_hold_vs_gain": 0.2
+      },
+      "diagnostic_only": true,
+      "notes": "Moderate vertical-speed feedback increase, still well below the older gear diagnostic value of 0.5."
+    },
+    {
+      "name": "engine_v38_vs_feedback_0_24",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_sink_guard_above_line_margin_m": 12.0,
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_vertical_damping_enabled": false,
+        "altitude_hold_vs_gain": 0.24
+      },
+      "diagnostic_only": true,
+      "notes": "Upper bounded feedback screen; rejects on any added command saturation or abrupt replay surface."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "name": "g011_engine_early_final_axis_handoff_v1",
+  "purpose": "Diagnostic-only continuation of the g011 engine early-intercept screen. The 5.2 km wide-capture brake moved the measured axis crossing from 10.26 km to 8.79 km, but released at 40 m XTE while final-axis convergence remained gated until 8.5 km. This screen moves only that existing final-axis distance gate to 10 km after the established wide-capture release.",
+  "scope": {
+    "fault_group": "engine",
+    "side": "left",
+    "engine_asymmetry_ratio": 0.096,
+    "pid_k_changes_allowed": false,
+    "pilot40_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "diagnostic_only": true,
+    "replicates": 1,
+    "live_switching_allowed": false,
+    "candidate_order": [
+      "engine_left_brake_5200_control",
+      "engine_left_brake_5200_axis_10000m"
+    ]
+  },
+  "base_profile": "engine_left_brake_5200_control",
+  "profiles": [
+    {
+      "name": "engine_left_brake_5200_control",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.22,
+        "rudder_yaw_rate_damping_gain": 0.09,
+        "max_rudder_command_deg": 3.2,
+        "max_rudder_command_rate_deg_s": 2.2,
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "left",
+        "engine_asymmetry_weak_engine_command_scale": 0.904,
+        "large_offset_lateral_enabled": true,
+        "large_offset_lateral_capture_m": 500.0,
+        "large_offset_lateral_release_m": 40.0,
+        "large_offset_lateral_release_heading_error_deg": 4.0,
+        "large_offset_lateral_release_localizer_dots": 0.5,
+        "large_offset_lateral_final_axis_handoff_enabled": false,
+        "large_offset_lateral_lookahead_ratio": 0.3,
+        "large_offset_lateral_lookahead_min_m": 5200.0,
+        "large_offset_lateral_lookahead_max_m": 5200.0,
+        "large_offset_lateral_max_correction_deg": 5.0,
+        "large_offset_lateral_roll_scale": 0.8,
+        "large_offset_lateral_overshoot_scale": 0.3
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Exact 5.2 km early-intercept profile from the prior live screen; serves as a repeatable control."
+    },
+    {
+      "name": "engine_left_brake_5200_axis_10000m",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.22,
+        "rudder_yaw_rate_damping_gain": 0.09,
+        "max_rudder_command_deg": 3.2,
+        "max_rudder_command_rate_deg_s": 2.2,
+        "engine_asymmetry_throttle_compensation_enabled": true,
+        "engine_asymmetry_weak_engine": "left",
+        "engine_asymmetry_weak_engine_command_scale": 0.904,
+        "large_offset_lateral_enabled": true,
+        "large_offset_lateral_capture_m": 500.0,
+        "large_offset_lateral_release_m": 40.0,
+        "large_offset_lateral_release_heading_error_deg": 4.0,
+        "large_offset_lateral_release_localizer_dots": 0.5,
+        "large_offset_lateral_final_axis_handoff_enabled": false,
+        "large_offset_lateral_lookahead_ratio": 0.3,
+        "large_offset_lateral_lookahead_min_m": 5200.0,
+        "large_offset_lateral_lookahead_max_m": 5200.0,
+        "large_offset_lateral_max_correction_deg": 5.0,
+        "large_offset_lateral_roll_scale": 0.8,
+        "large_offset_lateral_overshoot_scale": 0.3,
+        "final_axis_convergence_distance_m": 10000.0
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "The only difference from the wide-capture control is the existing final-axis director starting at 10 km once wide-capture has released."
+    }
+  ]
+}

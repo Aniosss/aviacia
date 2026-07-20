@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only wind-energy screen for frozen nominal baseline. It isolates the existing high-path energy-guard speed-priority condition after the guard held thrust at its cap while IAS was materially below target.",
+  "base_profile": "baseline_wind_energy_speed_priority",
+  "profiles": [
+    {
+      "name": "baseline_wind_energy_speed_priority",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Only the energy-guard speed-priority threshold changes. Lateral guidance, PID-K, vertical PID gains, flare, reverse, brakes, and rollout remain identical to frozen identity.",
+      "overrides": {
+        "above_profile_energy_guard_max_speed_deficit_mps": 2.0
+      }
+    }
+  ],
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "next_step_if_screen_passes": "Combine this energy condition with a separately verified early lateral policy, then repeat strict screening before any replica expansion."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "purpose": "Development-only screen for the remaining current-baseline cross-axis overshoot after G085. The existing predictive lateral brake is enabled only while the measured toward-axis closure predicts a crossing inside a bounded time horizon. No PID-K, vertical, speed, thrust, flare, safety, scenario, or reference-policy field changes.",
+  "scope": {
+    "fault_groups": ["engine", "stabilizer"],
+    "pid_k_changes_allowed": false,
+    "pilot40_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "diagnostic_only": true,
+    "live_switching_allowed": false,
+    "allowed_change_family": "predictive_lateral_brake_only",
+    "tunable_pid_parameter_count": 0
+  },
+  "base_profile": "frozen_current_control",
+  "profiles": [
+    {
+      "name": "frozen_current_control",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {},
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Unmodified current frozen baseline control."
+    },
+    {
+      "name": "current_predictive_lateral_brake_080",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "lateral_predictive_brake_enabled": true,
+        "lateral_predictive_brake_min_distance_m": 9000.0,
+        "lateral_predictive_brake_max_distance_m": 14000.0,
+        "lateral_predictive_brake_min_lateral_m": 20.0,
+        "lateral_predictive_brake_max_lateral_m": 300.0,
+        "lateral_predictive_brake_horizon_s": 22.0,
+        "lateral_predictive_brake_full_strength_time_s": 6.0,
+        "lateral_predictive_brake_max_intercept_deg": 0.8
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Bounded 0.8 degree outward brake only for an imminent predicted axis crossing."
+    },
+    {
+      "name": "current_predictive_lateral_brake_120",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "lateral_predictive_brake_enabled": true,
+        "lateral_predictive_brake_min_distance_m": 9000.0,
+        "lateral_predictive_brake_max_distance_m": 14000.0,
+        "lateral_predictive_brake_min_lateral_m": 20.0,
+        "lateral_predictive_brake_max_lateral_m": 300.0,
+        "lateral_predictive_brake_horizon_s": 22.0,
+        "lateral_predictive_brake_full_strength_time_s": 6.0,
+        "lateral_predictive_brake_max_intercept_deg": 1.2
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Bounded 1.2 degree bracket using the identical activation envelope."
+    }
+  ]
+}

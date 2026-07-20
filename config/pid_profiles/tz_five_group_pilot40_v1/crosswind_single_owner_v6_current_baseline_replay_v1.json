@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only recovery of the historically measured single-owner crosswind lateral policy on top of the current frozen vertical and energy baseline. It tests lateral ownership and wind feed-forward only; PID K, vertical guidance, speed, flare, faults, acceptance limits, and actuator envelopes are unchanged.",
+  "selection_contract": {
+    "diagnostic_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "tunable_pid_parameter_count": 0
+  },
+  "profiles": [
+    {
+      "name": "frozen_baseline",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {}
+    },
+    {
+      "name": "crosswind_single_owner_v6_current_baseline",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "overrides": {
+        "intercept_lateral_arm_m": 35.0,
+        "intercept_approach_vertical_blend_distance_m": 3000.0,
+        "intercept_approach_vertical_blend_max_vs_error_mps": 0.75,
+        "intercept_approach_vertical_blend_max_geometric_error_m": 5.0,
+        "final_axis_convergence_distance_m": 22000.0,
+        "final_axis_convergence_max_lateral_m": 800.0,
+        "final_axis_convergence_heading_error_deg": 12.0,
+        "final_axis_convergence_max_correction_deg": 3.0,
+        "final_axis_convergence_blend_weight": 0.8,
+        "final_axis_convergence_latch_suppress_drift": false,
+        "drift_compensation_enabled": true,
+        "drift_compensation_intercept_enabled": true,
+        "drift_compensation_distance_m": 22000.0,
+        "drift_compensation_min_abs_lateral_m": 0.0,
+        "drift_compensation_max_abs_lateral_m": 800.0,
+        "drift_compensation_max_abs_heading_error_deg": 12.0,
+        "drift_compensation_min_abs_crosswind_mps": 1.0,
+        "drift_compensation_lateral_gain_deg_per_m": 0.0,
+        "drift_compensation_wind_triangle_enabled": true,
+        "drift_compensation_wind_triangle_scale": 1.0,
+        "drift_compensation_max_correction_deg": 4.0,
+        "drift_compensation_blend_weight": 0.35,
+        "drift_compensation_preserve_stronger_intercept": true,
+        "drift_compensation_preserve_geometric_intercept": true,
+        "drift_compensation_preserve_geometric_min_abs_lateral_m": 30.0,
+        "drift_compensation_preserve_geometric_max_intercept_deg": 5.0,
+        "drift_compensation_final_axis_feedforward_enabled": true,
+        "drift_compensation_final_axis_feedforward_weight": 1.0
+      }
+    }
+  ]
+}

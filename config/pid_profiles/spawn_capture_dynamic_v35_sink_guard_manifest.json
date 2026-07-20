@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "purpose": "Retest the physical XPPython spawn with a bounded intercept sink guard that can actually arrest a confirmed fast descent after the startup-to-cascade handoff.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_dynamic_v35_sink_guard",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "V31 startup capture and handoff continuity plus a +5 degree minimum pitch command only while the explicit INTERCEPT sink guard is latched. This does not change final PID, actuator, fault, or acceptance limits.",
+      "overrides": {
+        "startup_command_stabilize_dynamic_enabled": true,
+        "startup_command_stabilize_target_vs_mps": -2.0,
+        "startup_command_stabilize_vs_gain_deg_per_mps": 0.35,
+        "startup_command_stabilize_pitch_rate_damping_gain": 0.12,
+        "startup_command_stabilize_overshoot_damping_gain": 0.55,
+        "startup_command_stabilize_min_pitch_deg": -1.0,
+        "startup_command_stabilize_max_pitch_deg": 7.0,
+        "startup_command_stabilize_target_ias_mps": 79.0,
+        "startup_command_stabilize_speed_throttle_gain": 0.015,
+        "startup_command_stabilize_min_throttle_norm": 0.08,
+        "startup_command_stabilize_max_throttle_norm": 0.35,
+        "intercept_capture_auto_offset_enabled": true,
+        "intercept_capture_auto_offset_limit_m": 100.0,
+        "intercept_capture_auto_offset_min_abs_m": 5.0,
+        "intercept_capture_sink_guard_min_pitch_deg": 5.0
+      }
+    }
+  ]
+}

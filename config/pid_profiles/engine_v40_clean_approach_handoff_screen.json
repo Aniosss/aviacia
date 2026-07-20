@@ -1,0 +1,14 @@
+{
+  "description": "Diagnostic-only screen of the corrected INTERCEPT-to-APPROACH vertical handoff. It retains V30 authority during INTERCEPT, disables the newer recovery director in APPROACH, and relies on the explicit legacy-enable flag remaining false.",
+  "profiles": [
+    {
+      "name": "engine_v40_clean_approach_handoff",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false
+      },
+      "diagnostic_only": true,
+      "notes": "Isolates the controller-selection repair. No PID, speed, lateral, energy, or safety-bound parameter changes are included."
+    }
+  ]
+}

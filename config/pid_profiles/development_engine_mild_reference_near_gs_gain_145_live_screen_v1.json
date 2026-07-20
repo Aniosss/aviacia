@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "One development-only terminal vertical-response screen. It retains the G068 ILS-centred geometric reference used by G070 and changes only the bounded near-final raw-ILS GS-to-VS correction gain from the frozen baseline value to 1.45 m/s per dot.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": true,
+    "allowed_change_family": "validated_geometric_reference_plus_final_ils_gs_to_vs_gain_only",
+    "reference_agreement_required": true
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_reference_near_gs_gain_145",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "notes": "G070 reached the RA-100 raw-ILS gate but left a late raw-ILS residual. This screen preserves every speed, pitch, sink, flare, lateral, fault, and safety term; the two geometric fields reproduce the validated G068 reference and the single new control change is the moderated 1.45 near-final GS correction gain.",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "overrides": {
+        "geometric_profile_glideslope_deg": 3.109,
+        "geometric_profile_altitude_bias_m": -3.728,
+        "glideslope_vs_error_gain_near_mps_per_dot": 1.45
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "purpose": "Exact strict baseline used only for three-replica nominal Pilot40 outcome receipts.",
+  "base_profile": "frozen_baseline",
+  "selection_contract": {
+    "coverage_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "frozen_baseline",
+      "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Exact strict baseline; this manifest makes no PID correction and cannot create a PID-K label."
+    }
+  ]
+}

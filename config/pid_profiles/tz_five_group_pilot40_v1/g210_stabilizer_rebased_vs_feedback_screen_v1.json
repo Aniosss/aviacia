@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only one-replica strict screen of the shared stabilizer K04 lateral/energy correction on the current frozen baseline with the independently reviewed calm outer vertical-speed loop. It tests a single unresolved route without changing the frozen baseline or Pilot40 routing.",
+  "base_profile": "stabilizer_rebased_k04_vs_feedback_060",
+  "selection_contract": {
+    "coverage_only": true,
+    "shared_fault_group": "stabilizer_bias",
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "requires_three_replicas_for_promotion": true,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "ground_steering_scored": false
+  },
+  "profiles": [
+    {
+      "name": "stabilizer_rebased_k04_vs_feedback_060",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Copies the six non-vertical K04 adaptive coordinates for the shared stabilizer route onto the frozen baseline. The historical K04 outer VS multiplier is deliberately not reused: it would raise glideslope_vs_gain from 0.90 to 1.064 despite G206/G207 identifying this loop as the hunting risk. Instead the independently reviewed 0.60 gain plus 0.35 s causal feedback filter and 0.70 m/s raw oversink bypass is used. Reference blend, flare, actuator limits, fault injection, throttle, reverse, brakes, spoilers, and rollout remain baseline-owned.",
+      "overrides": {
+        "localizer_intercept_deg_per_dot": 4.632522143772909,
+        "geometric_lateral_max_correction_deg": 5.630611982701058,
+        "roll_heading_gain": 0.5034316258477474,
+        "glideslope_vs_error_gain_mps_per_dot": 1.1816903177364706,
+        "geometric_profile_vs_gain": 0.034510192870000865,
+        "glideslope_vs_gain": 0.6,
+        "pid.speed.kp": 0.0234992744363219,
+        "pid.speed.ki": 0.0008517584437657524,
+        "max_airbrake_cmd_mm": 40.041615371531634,
+        "approach_vs_feedback_filter_enabled": true,
+        "approach_vs_feedback_filter_tau_s": 0.35,
+        "approach_vs_feedback_filter_oversink_margin_mps": 0.7
+      }
+    }
+  ]
+}

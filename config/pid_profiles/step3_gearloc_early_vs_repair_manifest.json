@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "purpose": "Targeted early vertical-speed repair for accepted-but-downweighted UUEE 06R gear_misconfig+loc_bias run. Keeps lateral PID unchanged and sweeps earlier below-profile guard / pitch recovery only.",
+  "base_profile": "pid_sensor_v3_vs_safe_lower",
+  "profiles": [
+    {
+      "name": "pid_sensor_v3_vs_safe_lower",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Accepted reference from neural_pid_v1_loop_20260706_112630_i00_s000; retained for direct A/B against repair candidates.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -40.0,
+        "geometric_profile_vs_gain": 0.054,
+        "geometric_profile_vs_correction_limit_mps": 6.8,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": 0.0,
+        "max_glideslope_descent_mps": 6.8,
+        "max_glideslope_climb_mps": 0.8,
+        "glideslope_vs_gain": 2.2,
+        "max_pitch_command_rate_deg_s": 1.9,
+        "pitch_attitude_damping_gain": 0.065,
+        "pitch_rate_damping_gain": 0.095
+      }
+    },
+    {
+      "name": "pid_gearloc_vs_guard_balanced",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Earlier final-below-profile guard with moderate positive VS cap. Intended to catch biased LOC/GS cases before real path error grows.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -38.0,
+        "geometric_profile_vs_gain": 0.052,
+        "geometric_profile_vs_correction_limit_mps": 6.4,
+        "final_below_profile_guard_error_m": 10.0,
+        "final_below_profile_min_vs_mps": 0.4,
+        "max_glideslope_descent_mps": 6.4,
+        "max_glideslope_climb_mps": 0.9,
+        "glideslope_vs_gain": 2.2,
+        "max_pitch_command_rate_deg_s": 2.3,
+        "pitch_attitude_damping_gain": 0.062,
+        "pitch_rate_damping_gain": 0.092
+      }
+    },
+    {
+      "name": "pid_gearloc_vs_guard_early",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Early guard and slightly lower descent authority; targets the -15 m/s early sink seen around 14.8 km from threshold.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -40.0,
+        "geometric_profile_vs_gain": 0.05,
+        "geometric_profile_vs_correction_limit_mps": 6.2,
+        "final_below_profile_guard_error_m": 6.0,
+        "final_below_profile_min_vs_mps": 0.8,
+        "max_glideslope_descent_mps": 6.2,
+        "max_glideslope_climb_mps": 1.0,
+        "glideslope_vs_gain": 2.15,
+        "max_pitch_command_rate_deg_s": 2.4,
+        "pitch_attitude_damping_gain": 0.06,
+        "pitch_rate_damping_gain": 0.09
+      }
+    },
+    {
+      "name": "pid_gearloc_vs_guard_firm",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Firm recovery candidate for cases where the biased profile delays guard activation; may be less smooth, but should reduce the real below-profile excursion.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -40.0,
+        "geometric_profile_vs_gain": 0.048,
+        "geometric_profile_vs_correction_limit_mps": 6.0,
+        "final_below_profile_guard_error_m": 4.0,
+        "final_below_profile_min_vs_mps": 1.2,
+        "max_glideslope_descent_mps": 6.0,
+        "max_glideslope_climb_mps": 1.1,
+        "glideslope_vs_gain": 2.1,
+        "max_pitch_command_rate_deg_s": 2.8,
+        "pitch_attitude_damping_gain": 0.055,
+        "pitch_rate_damping_gain": 0.085
+      }
+    },
+    {
+      "name": "pid_gearloc_vs_guard_soft_late",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Softer descent-limited candidate; checks whether reducing descent authority is enough without an aggressive climb command.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -36.0,
+        "geometric_profile_vs_gain": 0.048,
+        "geometric_profile_vs_correction_limit_mps": 5.8,
+        "final_below_profile_guard_error_m": 8.0,
+        "final_below_profile_min_vs_mps": 0.2,
+        "max_glideslope_descent_mps": 5.8,
+        "max_glideslope_climb_mps": 0.85,
+        "glideslope_vs_gain": 2.1,
+        "max_pitch_command_rate_deg_s": 2.2,
+        "flare_initial_vs_mps": -2.2,
+        "flare_vs_gain": 1.15
+      }
+    }
+  ]
+}

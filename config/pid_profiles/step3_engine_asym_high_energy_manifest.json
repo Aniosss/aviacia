@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused high-energy/large-offset engine-asymmetry repair grid after scenario 0014 produced no accepted candidate.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen v2 reference candidate."
+    },
+    {
+      "name": "pid_engine_v3_lower_soft",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Current repeatable accepted engine-asymmetry target on seeds 0000 and 0007.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -30.0,
+        "geometric_profile_vs_gain": 0.055,
+        "geometric_profile_vs_correction_limit_mps": 7.5,
+        "final_below_profile_guard_error_m": 22.0,
+        "final_below_profile_min_vs_mps": 0.1,
+        "max_glideslope_descent_mps": 6.8,
+        "max_glideslope_climb_mps": 0.8,
+        "glideslope_vs_gain": 2.25
+      }
+    },
+    {
+      "name": "pid_engine_high_energy_floor_mild_loc",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Raise the too-low mild-LOC result from scenario 0014 while preserving its good localizer/geometric threshold shape.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -27.0,
+        "geometric_profile_vs_gain": 0.053,
+        "geometric_profile_vs_correction_limit_mps": 6.4,
+        "final_below_profile_guard_error_m": 26.0,
+        "final_below_profile_min_vs_mps": 0.45,
+        "max_glideslope_descent_mps": 6.4,
+        "max_glideslope_climb_mps": 0.95,
+        "glideslope_vs_gain": 2.18,
+        "localizer_intercept_deg_per_dot": 7.0,
+        "max_intercept_angle_deg": 19.0,
+        "roll_heading_gain": 0.54,
+        "max_roll_command_deg": 13.0,
+        "max_roll_command_rate_deg_s": 2.6,
+        "plugin.max_yoke_roll_ratio": 0.5,
+        "pid.localizer.kp": 4.7,
+        "pid.localizer.kd": 0.42,
+        "pid.localizer.output_min": -11.0,
+        "pid.localizer.output_max": 11.0
+      }
+    },
+    {
+      "name": "pid_engine_high_energy_soft_loc",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Add bounded LOC authority to lower-soft without the extra lowering that made mild-LOC too low on scenario 0014.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -29.0,
+        "geometric_profile_vs_gain": 0.054,
+        "geometric_profile_vs_correction_limit_mps": 6.8,
+        "final_below_profile_guard_error_m": 24.0,
+        "final_below_profile_min_vs_mps": 0.35,
+        "max_glideslope_descent_mps": 6.6,
+        "max_glideslope_climb_mps": 0.9,
+        "glideslope_vs_gain": 2.2,
+        "localizer_intercept_deg_per_dot": 6.8,
+        "max_intercept_angle_deg": 19.0,
+        "roll_heading_gain": 0.52,
+        "max_roll_command_deg": 12.8,
+        "max_roll_command_rate_deg_s": 2.5,
+        "plugin.max_yoke_roll_ratio": 0.48,
+        "pid.localizer.kp": 4.5,
+        "pid.localizer.kd": 0.4,
+        "pid.localizer.output_min": -10.8,
+        "pid.localizer.output_max": 10.8
+      }
+    },
+    {
+      "name": "pid_engine_high_energy_vs_guard",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Reduce early/final vertical-speed spikes for high-energy entry while keeping moderate vertical authority.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -28.0,
+        "geometric_profile_vs_gain": 0.051,
+        "geometric_profile_vs_correction_limit_mps": 5.8,
+        "final_below_profile_guard_error_m": 30.0,
+        "final_below_profile_min_vs_mps": 0.65,
+        "max_glideslope_descent_mps": 6.0,
+        "max_glideslope_climb_mps": 1.0,
+        "glideslope_vs_gain": 2.05,
+        "max_pitch_command_rate_deg_s": 1.85,
+        "localizer_intercept_deg_per_dot": 6.8,
+        "max_intercept_angle_deg": 19.0,
+        "roll_heading_gain": 0.52,
+        "max_roll_command_deg": 12.8,
+        "max_roll_command_rate_deg_s": 2.5,
+        "plugin.max_yoke_roll_ratio": 0.48,
+        "pid.localizer.kp": 4.5,
+        "pid.localizer.kd": 0.4,
+        "pid.localizer.output_min": -10.8,
+        "pid.localizer.output_max": 10.8
+      }
+    },
+    {
+      "name": "pid_engine_high_energy_speedbrake_guard",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Use stronger high-energy drag response while keeping a raised geometric floor to avoid the low crossing seen on mild-LOC.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -27.0,
+        "geometric_profile_vs_gain": 0.052,
+        "geometric_profile_vs_correction_limit_mps": 6.2,
+        "final_below_profile_guard_error_m": 28.0,
+        "final_below_profile_min_vs_mps": 0.55,
+        "max_glideslope_descent_mps": 6.3,
+        "max_glideslope_climb_mps": 0.95,
+        "glideslope_vs_gain": 2.1,
+        "speed_target_mps": 77.5,
+        "speed_base_throttle": 0.11,
+        "speedbrake_trigger_mps": 3.0,
+        "speedbrake_full_mps": 12.0,
+        "max_airbrake_cmd_mm": 48.0,
+        "plugin.max_speedbrake_ratio": 0.8,
+        "pid.speed.kp": 0.03,
+        "pid.speed.kd": 0.01,
+        "localizer_intercept_deg_per_dot": 6.8,
+        "max_intercept_angle_deg": 19.0,
+        "roll_heading_gain": 0.52,
+        "max_roll_command_deg": 12.8,
+        "max_roll_command_rate_deg_s": 2.5,
+        "plugin.max_yoke_roll_ratio": 0.48,
+        "pid.localizer.kp": 4.5,
+        "pid.localizer.kd": 0.4,
+        "pid.localizer.output_min": -10.8,
+        "pid.localizer.output_max": 10.8
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "measured_label_count": 3,
+  "rejected_count": 0,
+  "rejected": [],
+  "candidate_manifest": "config\\pid_profiles\\g006_bounded_k_v1\\manifest.json",
+  "scenario_catalog": "config\\scenario_sets\\tz_five_group_v1\\all.json",
+  "sweep_dirs": [
+    "runs\\ultragoal_g006_k_sweep_live_20260712",
+    "runs\\ultragoal_g006_nominal_0001_frozen_retry_live_20260712\\sweep",
+    "runs\\ultragoal_g006_nominal_0002_frozen_live_20260712\\sweep"
+  ],
+  "labels": "datasets\\g006_tz_five_group_v1\\measured_labels.jsonl",
+  "positive_label_contract": {
+    "strict_tz_accepted": true,
+    "measured_telemetry_required": true,
+    "complete_gain_vector_required": true,
+    "config_checksum_required": true,
+    "non_nominal_fault_runtime_evidence_required": true,
+    "observer_uses_true_fault_labels": false
+  }
+}

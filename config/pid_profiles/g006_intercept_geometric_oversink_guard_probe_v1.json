@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only structural oversink guard for the geometric INTERCEPT branch. Not eligible for K labels.",
+  "base_profile": "stabilizer_intercept_geometric_oversink_guard",
+  "profiles": [
+    {
+      "name": "stabilizer_intercept_geometric_oversink_guard",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "intercept_geometric_oversink_guard_enabled": true,
+        "intercept_geometric_oversink_guard_margin_mps": 0.75,
+        "intercept_geometric_oversink_guard_gain_deg_per_mps": 1.0,
+        "intercept_geometric_oversink_guard_max_pitch_deg": 2.0,
+        "intercept_geometric_oversink_guard_pitch_rate_damping_gain": 0.2,
+        "intercept_geometric_oversink_guard_max_descent_mps": 5.0
+      }
+    }
+  ]
+}

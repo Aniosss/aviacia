@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "purpose": "Final-energy repair for xppython_06r_quality_v1_combined_approach_faults_0002 after axis-authority fixed the midcourse parallel-offset failure. The previous run crossed the threshold too low (RA 2.9 m), with GS saturated and heading error 4.6 deg, while LOC/lateral were already close. These candidates preserve lateral axis authority and only tune final pitch/flare/heading damping.",
+  "base_profile": "pid_engine_stab_wind_axis_authority_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_wind_final_balanced_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_axis_authority_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_axis_authority_20260709.json",
+      "notes": "Moderate earlier flare: start guarding the sink before 750 m/36 m RA without a large pitch-up, aiming to raise threshold RA into the 12-42 m window.",
+      "overrides": {
+        "final_pitch_relax_distance_m": 800.0,
+        "final_pitch_relax_abs_error_m": 28.0,
+        "final_pitch_relax_min_cmd_deg": -1.15,
+        "final_pitch_relax_max_cmd_deg": 4.2,
+        "final_pitch_relax_max_rate_deg_s": 1.05,
+        "flare_radio_altitude_m": 36.0,
+        "flare_touchdown_radio_altitude_m": 4.2,
+        "flare_initial_vs_mps": -2.35,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 0.95,
+        "flare_pitch_base_deg": 1.25,
+        "flare_max_pitch_command_deg": 4.4,
+        "flare_max_distance_to_threshold_m": 760.0,
+        "final_axis_hold_heading_damping_gain": 0.16,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.55,
+        "final_lateral_relax_heading_error_deg": 2.6,
+        "final_lateral_relax_lateral_m": 7.5,
+        "final_lateral_relax_hdef_dots": 0.2
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_final_tch_guard_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_axis_authority_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_axis_authority_20260709.json",
+      "notes": "Threshold-crossing guard: earlier and stronger sink-rate arrest, intended to keep RA around 15-30 m at threshold while staying below the high-profile gate.",
+      "overrides": {
+        "final_pitch_relax_distance_m": 1000.0,
+        "final_pitch_relax_abs_error_m": 34.0,
+        "final_pitch_relax_min_cmd_deg": -0.65,
+        "final_pitch_relax_max_cmd_deg": 5.1,
+        "final_pitch_relax_max_rate_deg_s": 1.15,
+        "flare_radio_altitude_m": 44.0,
+        "flare_touchdown_radio_altitude_m": 4.8,
+        "flare_initial_vs_mps": -2.05,
+        "flare_touchdown_vs_mps": -0.38,
+        "flare_vs_gain": 1.12,
+        "flare_pitch_base_deg": 1.65,
+        "flare_max_pitch_command_deg": 5.2,
+        "flare_max_distance_to_threshold_m": 920.0,
+        "final_axis_hold_heading_damping_gain": 0.18,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.62,
+        "final_lateral_relax_heading_error_deg": 2.8,
+        "final_lateral_relax_lateral_m": 8.0,
+        "final_lateral_relax_hdef_dots": 0.22
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_final_lift_hold_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_axis_authority_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_axis_authority_20260709.json",
+      "notes": "Stronger lift-hold diagnostic: if balanced/tch_guard still cross low, this profile tests a high-authority threshold-crossing flare envelope.",
+      "overrides": {
+        "final_pitch_relax_distance_m": 1150.0,
+        "final_pitch_relax_abs_error_m": 38.0,
+        "final_pitch_relax_min_cmd_deg": -0.25,
+        "final_pitch_relax_max_cmd_deg": 5.8,
+        "final_pitch_relax_max_rate_deg_s": 1.2,
+        "flare_radio_altitude_m": 50.0,
+        "flare_touchdown_radio_altitude_m": 5.2,
+        "flare_initial_vs_mps": -1.8,
+        "flare_touchdown_vs_mps": -0.28,
+        "flare_vs_gain": 1.25,
+        "flare_pitch_base_deg": 1.95,
+        "flare_max_pitch_command_deg": 5.9,
+        "flare_max_distance_to_threshold_m": 1080.0,
+        "final_axis_hold_heading_damping_gain": 0.2,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.68,
+        "final_lateral_relax_heading_error_deg": 3.0,
+        "final_lateral_relax_lateral_m": 8.5,
+        "final_lateral_relax_hdef_dots": 0.24
+      }
+    }
+  ]
+}

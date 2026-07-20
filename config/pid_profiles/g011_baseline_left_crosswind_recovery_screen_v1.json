@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only bounded left-crosswind recovery screen for the frozen nominal baseline. It tests existing wind-triangle crab and final-axis capture mechanisms after geometry-only guidance missed the runway centerline.",
+  "base_profile": "baseline_left_crosswind_wind_axis_recovery",
+  "profiles": [
+    {
+      "name": "baseline_left_crosswind_wind_axis_recovery",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "No PID-K gains, vertical references, speed/energy logic, flare, or ground-deceleration settings change. The screen only enables bounded wind-triangle feed-forward and permits existing final-axis convergence to recover a 10 kt crosswind displacement while still bounded by 3 degrees of course correction.",
+      "overrides": {
+        "drift_compensation_enabled": true,
+        "drift_compensation_intercept_enabled": true,
+        "drift_compensation_distance_m": 22000.0,
+        "drift_compensation_min_abs_lateral_m": 0.0,
+        "drift_compensation_max_abs_lateral_m": 300.0,
+        "drift_compensation_max_abs_heading_error_deg": 12.0,
+        "drift_compensation_min_abs_crosswind_mps": 1.0,
+        "drift_compensation_wind_triangle_enabled": true,
+        "drift_compensation_wind_triangle_scale": 1.0,
+        "drift_compensation_max_correction_deg": 4.0,
+        "drift_compensation_blend_weight": 0.35,
+        "drift_compensation_preserve_stronger_intercept": true,
+        "drift_compensation_preserve_geometric_intercept": true,
+        "drift_compensation_preserve_geometric_min_abs_lateral_m": 30.0,
+        "drift_compensation_preserve_geometric_max_intercept_deg": 5.0,
+        "drift_compensation_final_axis_feedforward_enabled": true,
+        "drift_compensation_final_axis_feedforward_weight": 1.0,
+        "final_axis_convergence_max_lateral_m": 300.0,
+        "final_axis_convergence_heading_gate_override_distance_m": 8500.0,
+        "final_axis_convergence_heading_gate_override_min_lateral_m": 90.0,
+        "final_axis_convergence_heading_gate_override_max_heading_error_deg": 10.0,
+        "final_axis_convergence_max_correction_deg": 3.0,
+        "final_axis_convergence_blend_weight": 0.8,
+        "final_axis_convergence_suppress_drift_enabled": false
+      }
+    }
+  ],
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "next_step_if_screen_passes": "Repeat the exact profile in three strict real-time replicas before profile-library consideration."
+  }
+}

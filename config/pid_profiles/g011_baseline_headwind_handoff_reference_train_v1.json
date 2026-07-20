@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "purpose": "Train-only diagnostic for the measured nominal headwind INTERCEPT-to-APPROACH oversink. It compares the frozen controller with an existing smooth vertical handoff and the already calm-screened ILS/geometry reference blend. It cannot promote a baseline, alter routing, or create a PID-K label.",
+  "base_profile": "baseline_headwind_handoff_reference",
+  "selection_contract": {
+    "diagnostic_only": true,
+    "training_only": true,
+    "coverage_only": false,
+    "pid_label_forbidden": true,
+    "requires_reference_agreement": true,
+    "requires_independent_coverage_validation": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_headwind_frozen_control",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Train-only control. No overrides are applied.",
+      "overrides": {}
+    },
+    {
+      "name": "baseline_headwind_handoff_reference",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Only two pre-existing vertical-reference/handoff settings are enabled: a 0.35 ILS blend and a 3 km smooth INTERCEPT-to-APPROACH handoff. PID gains, speed/energy settings, lateral logic, fault state, flare, rollout, and safety limits remain frozen.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35,
+        "intercept_approach_vertical_blend_distance_m": 3000.0
+      }
+    }
+  ]
+}

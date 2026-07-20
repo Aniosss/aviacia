@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "Replay-only comparison after G127: isolate the causal ILS glideslope-error input filter on the measured headwind/nose-down stabilizer limit cycle. It cannot create a label, modify the frozen baseline, or authorize a live run by itself.",
+  "selection_contract": {
+    "offline_replay_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "allowed_change_family": "glideslope_error_input_filter_only_on_k10_vertical_surface"
+  },
+  "profiles": [
+    {
+      "name": "k10_unfiltered_reference",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3
+      }
+    },
+    {
+      "name": "k10_ils_error_filter_tau025",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_error_filter_enabled": true,
+        "glideslope_error_filter_tau_s": 0.25
+      }
+    }
+  ]
+}

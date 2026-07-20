@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "purpose": "Micro repair for xppython_06r_quality_v1_weather_mass_speed_offset_refined_0029 after 20260707_1456_s009_micro2. Keep the previously centered lateral profile intact and only lift the vertical reference slightly, because micro2 lifted threshold height but degraded runway-axis tracking.",
+  "base_profile": "pid_weather0029_shaped_xte_near_pull",
+  "profiles": [
+    {
+      "name": "pid_weather0029_centered_lift_bias12_keepflare",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_114801_s009_n01/profile_configs_large_offset/pid_weather0029_shaped_xte_near_pull.json",
+      "notes": "Preserve all lateral and flare behavior from the best centered run; lift the geometric reference by about 4 m to move threshold RA from 9.6 m into the acceptance window.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -12.0,
+        "threshold_crossing_height_m": 15.24
+      }
+    },
+    {
+      "name": "pid_weather0029_centered_lift_bias10_keepflare",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_114801_s009_n01/profile_configs_large_offset/pid_weather0029_shaped_xte_near_pull.json",
+      "notes": "Same centered lateral profile with a stronger +6 m vertical-reference lift; useful if the +4 m variant still crosses low.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -10.0,
+        "threshold_crossing_height_m": 15.24
+      }
+    },
+    {
+      "name": "pid_weather0029_centered_lift_bias12_soft_vs",
+      "base_config": "runs/sweeps/neural_pid_v1_batch_20260707_114801_s009_n01/profile_configs_large_offset/pid_weather0029_shaped_xte_near_pull.json",
+      "notes": "Centered lateral profile with +4 m lift and a tiny vertical-speed softening only; this should reduce the vertical_speed_spike flag without adding the aggressive flare changes that hurt micro2.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -12.0,
+        "threshold_crossing_height_m": 15.24,
+        "max_glideslope_descent_mps": 6.0,
+        "flare_initial_vs_mps": -2.35,
+        "flare_touchdown_vs_mps": -0.35,
+        "flare_vs_gain": 1.2,
+        "flare_pitch_base_deg": 1.75,
+        "flare_max_pitch_command_deg": 5.8
+      }
+    }
+  ]
+}

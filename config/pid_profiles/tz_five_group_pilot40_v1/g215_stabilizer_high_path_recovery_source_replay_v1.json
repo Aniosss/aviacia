@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only source-isolation replay after the G213/G214 headwind stabilizer rejections. The recorded trajectory is fixed. These profiles distinguish the existing recovery director from the fixed outer vertical loop without authorizing a live change, PID label, or promotion.",
+  "selection_contract": {
+    "offline_only": true,
+    "shared_fault_group": "stabilizer_bias",
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true
+  },
+  "profiles": [
+    {
+      "name": "recorded_g214_configuration",
+      "base_config": "runs/g214_stabilizer_soft_high_path_recovery_headwind_live_20260720/sweep/profile_configs/stabilizer_rebased_k04_vs_feedback_060_soft_high_path_recovery.json",
+      "overrides": {}
+    },
+    {
+      "name": "recovery_disabled_only_in_approach",
+      "base_config": "runs/g214_stabilizer_soft_high_path_recovery_headwind_live_20260720/sweep/profile_configs/stabilizer_rebased_k04_vs_feedback_060_soft_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false
+      }
+    },
+    {
+      "name": "recovery_director_disabled",
+      "base_config": "runs/g214_stabilizer_soft_high_path_recovery_headwind_live_20260720/sweep/profile_configs/stabilizer_rebased_k04_vs_feedback_060_soft_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_enabled": false
+      }
+    },
+    {
+      "name": "recorded_g213_configuration",
+      "base_config": "runs/g213_stabilizer_recovery_hysteresis_headwind_live_20260720/sweep/profile_configs/stabilizer_rebased_k04_vs_feedback_060_recovery_hysteresis.json",
+      "overrides": {}
+    },
+    {
+      "name": "g213_recovery_disabled_only_in_approach",
+      "base_config": "runs/g213_stabilizer_recovery_hysteresis_headwind_live_20260720/sweep/profile_configs/stabilizer_rebased_k04_vs_feedback_060_recovery_hysteresis.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false
+      }
+    },
+    {
+      "name": "g213_recovery_director_disabled",
+      "base_config": "runs/g213_stabilizer_recovery_hysteresis_headwind_live_20260720/sweep/profile_configs/stabilizer_rebased_k04_vs_feedback_060_recovery_hysteresis.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_enabled": false
+      }
+    }
+  ]
+}

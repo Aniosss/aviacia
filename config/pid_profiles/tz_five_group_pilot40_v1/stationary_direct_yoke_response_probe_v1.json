@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only paired direct-sidestick pulse. It removes the moving pitch-target inner loop from the input measurement while retaining the existing flight envelope, dwell, hold-window, and safety gates.",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false,
+    "requires_two_signed_traces": true,
+    "requires_bridge_direct_yoke_opt_in": true,
+    "requires_offline_model_review": true,
+    "supersedes_diagnostic_protocol_only": "stationary_vs_response_paired_probe_v2"
+  },
+  "profiles": [
+    {
+      "name": "stationary_direct_yoke_response_negative_pulse_v1",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "A bounded -0.02 sidestick-ratio pulse is applied only after the v2 evidence-backed quasi-stationary gate. The bridge receives mode 5 only during the prehold/pulse/posthold window and clears trim assist in that window.",
+      "overrides": {
+        "system_id_pitch_pulse_enabled": true,
+        "system_id_direct_yoke_pulse_enabled": true,
+        "system_id_direct_yoke_pulse_amplitude_ratio": -0.02,
+        "system_id_direct_yoke_pulse_max_abs_ratio": 0.05,
+        "system_id_pitch_pulse_duration_s": 2.0,
+        "system_id_pitch_pulse_required_stable_s": 3.0,
+        "system_id_pitch_pulse_max_abs_vs_mps": 4.6,
+        "system_id_pitch_pulse_min_ias_mps": 67.0,
+        "system_id_pitch_pulse_max_ias_mps": 88.0,
+        "system_id_pitch_pulse_min_distance_m": 7000.0,
+        "system_id_pitch_pulse_max_distance_m": 9000.0,
+        "system_id_pitch_pulse_allow_approach": true,
+        "system_id_pitch_pulse_hold_base_demand_enabled": true,
+        "system_id_pitch_pulse_hold_pre_s": 0.75,
+        "system_id_pitch_pulse_hold_post_s": 3.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_m": 18.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_rate_mps": 0.12,
+        "system_id_pitch_pulse_max_abs_base_command_tracking_error_deg": 0.08,
+        "system_id_pitch_pulse_require_quasi_stationary": true,
+        "system_id_pitch_pulse_max_abs_target_vs_error_mps": 0.4,
+        "system_id_pitch_pulse_max_abs_vs_accel_mps2": 0.2,
+        "system_id_pitch_pulse_max_abs_pitch_rate_deg_s": 0.12,
+        "plugin.manual_test_direct_yoke_enabled": true
+      }
+    },
+    {
+      "name": "stationary_direct_yoke_response_positive_pulse_v1",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Matched positive counterpart. Every gate and bridge setting is byte-identical except the direct sidestick pulse sign.",
+      "overrides": {
+        "system_id_pitch_pulse_enabled": true,
+        "system_id_direct_yoke_pulse_enabled": true,
+        "system_id_direct_yoke_pulse_amplitude_ratio": 0.02,
+        "system_id_direct_yoke_pulse_max_abs_ratio": 0.05,
+        "system_id_pitch_pulse_duration_s": 2.0,
+        "system_id_pitch_pulse_required_stable_s": 3.0,
+        "system_id_pitch_pulse_max_abs_vs_mps": 4.6,
+        "system_id_pitch_pulse_min_ias_mps": 67.0,
+        "system_id_pitch_pulse_max_ias_mps": 88.0,
+        "system_id_pitch_pulse_min_distance_m": 7000.0,
+        "system_id_pitch_pulse_max_distance_m": 9000.0,
+        "system_id_pitch_pulse_allow_approach": true,
+        "system_id_pitch_pulse_hold_base_demand_enabled": true,
+        "system_id_pitch_pulse_hold_pre_s": 0.75,
+        "system_id_pitch_pulse_hold_post_s": 3.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_m": 18.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_rate_mps": 0.12,
+        "system_id_pitch_pulse_max_abs_base_command_tracking_error_deg": 0.08,
+        "system_id_pitch_pulse_require_quasi_stationary": true,
+        "system_id_pitch_pulse_max_abs_target_vs_error_mps": 0.4,
+        "system_id_pitch_pulse_max_abs_vs_accel_mps2": 0.2,
+        "system_id_pitch_pulse_max_abs_pitch_rate_deg_s": 0.12,
+        "plugin.manual_test_direct_yoke_enabled": true
+      }
+    }
+  ]
+}

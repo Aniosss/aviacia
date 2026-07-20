@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "purpose": "One development-only live screen of the lower outer glideslope VS tracking gain after two independent fixed-trajectory replays improved command span, P95, step size, and reversals. It is not a baseline change, Pilot40 outcome, PID label, optimizer input, or profile promotion.",
+  "selection_contract": {
+    "dataset_role": "development_only",
+    "training_label_allowed": false,
+    "pilot40_outcome_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": true,
+    "allowed_change_family": "outer_glideslope_vs_gain_only"
+  },
+  "profiles": [
+    {
+      "name": "outer_vs_gain_095_live_screen",
+      "base_config": "runs/vertical_error_gain_latch_release_live_20260719/runs/wide_offset_vertical_error_schedule_early_latch_release/0001_dev_wide_left_crosswind_capture/0000_dev_wide_left_crosswind_capture/controller_runtime_config.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.95
+      }
+    }
+  ]
+}

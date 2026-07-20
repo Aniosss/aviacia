@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "purpose": "Development-only repair screen for the measured current-baseline early cross-axis overshoot. The profiles use the existing large-offset lateral director to lengthen the geometric look-ahead while the aircraft is materially off centerline, then retain its bounded overshoot damping. Vertical guidance, PID-K, speed/energy, actuator allocation, fault injection, reference policy, and safety aborts remain frozen.",
+  "scope": {
+    "fault_groups": ["engine", "stabilizer"],
+    "pid_k_changes_allowed": false,
+    "pilot40_allowed": false,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false
+  },
+  "selection_contract": {
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "diagnostic_only": true,
+    "live_switching_allowed": false,
+    "allowed_change_family": "large_offset_lateral_capture_only",
+    "tunable_pid_parameter_count": 0
+  },
+  "base_profile": "frozen_current_control",
+  "profiles": [
+    {
+      "name": "frozen_current_control",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {},
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Unmodified current frozen baseline control."
+    },
+    {
+      "name": "current_early_lateral_brake_4000m",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "large_offset_lateral_enabled": true,
+        "large_offset_lateral_capture_m": 500.0,
+        "large_offset_lateral_release_m": 40.0,
+        "large_offset_lateral_release_heading_error_deg": 4.0,
+        "large_offset_lateral_release_localizer_dots": 0.5,
+        "large_offset_lateral_final_axis_handoff_enabled": false,
+        "large_offset_lateral_lookahead_ratio": 0.3,
+        "large_offset_lateral_lookahead_min_m": 4000.0,
+        "large_offset_lateral_lookahead_max_m": 5200.0,
+        "large_offset_lateral_max_correction_deg": 5.0,
+        "large_offset_lateral_roll_scale": 0.8,
+        "large_offset_lateral_overshoot_scale": 0.3
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Bounded 4.0 km look-ahead while offset is at least 500 m; release requires 40 m, heading, and LOC convergence."
+    },
+    {
+      "name": "current_early_lateral_brake_5200m",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "large_offset_lateral_enabled": true,
+        "large_offset_lateral_capture_m": 500.0,
+        "large_offset_lateral_release_m": 40.0,
+        "large_offset_lateral_release_heading_error_deg": 4.0,
+        "large_offset_lateral_release_localizer_dots": 0.5,
+        "large_offset_lateral_final_axis_handoff_enabled": false,
+        "large_offset_lateral_lookahead_ratio": 0.3,
+        "large_offset_lateral_lookahead_min_m": 5200.0,
+        "large_offset_lateral_lookahead_max_m": 5200.0,
+        "large_offset_lateral_max_correction_deg": 5.0,
+        "large_offset_lateral_roll_scale": 0.8,
+        "large_offset_lateral_overshoot_scale": 0.3
+      },
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Bounded 5.2 km look-ahead bracket for the same measured early-crossing failure."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "negative_train_screen_evidence",
+  "created_at": "2026-07-16T00:44:00+03:00",
+  "source_run": "runs/g011_stabilizer_k02_accel_damping_screen_retry2_20260716",
+  "source_profile_results_sha256": "412cee2937410eac50d3a27e1c97726abb40d6e9465d583b1edf7779e8a315f0",
+  "scenario": "g011_stabilizer_headwind_repair_train_nose_down_moderate",
+  "scenario_role": "train_only_k02_acceleration_damping_screen",
+  "selection_contract": {
+    "shared_fault_group": "stabilizer_bias",
+    "tunable_pid_parameter_count": 0,
+    "diagnostic_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_pid_forbidden": true
+  },
+  "candidates": [
+    {
+      "profile": "k02_unchanged_control",
+      "result": "rejected",
+      "unsafe_reason": "vertical_oscillation",
+      "duration_s": 128.2,
+      "distance_to_threshold_m": 11509.2,
+      "glideslope_dots": -0.653,
+      "vertical_speed_mps": -2.1,
+      "lateral_deviation_m": 172.0,
+      "vertical_accel_damping_deg": 0.0
+    },
+    {
+      "profile": "k02_accel_damping_020",
+      "result": "rejected",
+      "unsafe_reason": "vertical_oscillation",
+      "duration_s": 130.9,
+      "distance_to_threshold_m": 11172.8,
+      "glideslope_dots": -0.706,
+      "vertical_speed_mps": -2.0,
+      "lateral_deviation_m": 141.9,
+      "vertical_accel_damping_deg": 0.056,
+      "damping_gain_deg_per_mps2": 0.2,
+      "damping_filter_tau_s": 0.25,
+      "damping_limit_deg": 0.5
+    },
+    {
+      "profile": "k02_accel_damping_030",
+      "result": "rejected_best_progress_only",
+      "unsafe_reason": "vertical_oscillation",
+      "duration_s": 139.9,
+      "distance_to_threshold_m": 10615.8,
+      "glideslope_dots": -0.689,
+      "vertical_speed_mps": -1.9,
+      "lateral_deviation_m": 89.5,
+      "vertical_accel_damping_deg": -0.062,
+      "damping_gain_deg_per_mps2": 0.3,
+      "damping_filter_tau_s": 0.25,
+      "damping_limit_deg": 0.5
+    }
+  ],
+  "finding": "Both capped acceleration-damping candidates applied a nonzero correction and progressed farther than the unchanged K02 control, but neither passed the unchanged vertical-oscillation gate. This bounded static damper is rejected for the stabilizer/headwind repair path; it is not a PID gain correction and cannot enter the adaptive-PID dataset.",
+  "transaction": {
+    "strict_contract_ok": true,
+    "runtime_restored": true,
+    "reload_after_restore_returncode": 0,
+    "active_runtime_journal": false,
+    "xplane_restarted": false,
+    "tasklist_spawned": false,
+    "windows_console_hidden": true
+  },
+  "admission": {
+    "pid_label": false,
+    "profile_promotion": false,
+    "routing_change": false,
+    "next_action": "do not expand the damping grid; return to the frozen-library validation and scenario-collection backlog, retaining this run as negative flight evidence"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused Step 3 candidate bank for repeated early vertical transients across clean, weather/energy, engine-asymmetry, and sensor-bias/noise scenarios. The candidates protect early capture from low-IAS/drop events, then explicitly allow late above-profile recovery so threshold crossing does not become too high.",
+  "base_profile": "pid_early_v3_reference",
+  "profiles": [
+    {
+      "name": "pid_early_v3_reference",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen v2 accepted baseline with explicit flare/rollout distance gates for A/B comparison.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0
+      }
+    },
+    {
+      "name": "pid_early_v3_balanced_late_recovery",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Moderate early low-IAS protection plus a late high-profile recovery gate.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 79.5,
+        "speed_base_throttle": 0.15,
+        "approach_low_ias_guard_min_distance_m": 10000.0,
+        "low_ias_guard_mps": 66.0,
+        "low_ias_guard_min_throttle": 0.40,
+        "low_ias_guard_min_pitch_deg": 2.4,
+        "max_glideslope_descent_mps": 6.4,
+        "glideslope_vs_gain": 2.05,
+        "geometric_profile_vs_gain": 0.048,
+        "geometric_profile_vs_correction_limit_mps": 6.2,
+        "final_above_profile_guard_distance_m": 8500.0,
+        "final_above_profile_guard_error_m": 24.0,
+        "final_above_profile_target_vs_mps": -6.5,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": 0.0
+      }
+    },
+    {
+      "name": "pid_early_v3_soft_then_recover",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Softer early descent with slightly higher energy, then controlled recovery if still above profile.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 80.0,
+        "speed_base_throttle": 0.155,
+        "approach_low_ias_guard_min_distance_m": 11000.0,
+        "low_ias_guard_mps": 67.0,
+        "low_ias_guard_min_throttle": 0.42,
+        "low_ias_guard_min_pitch_deg": 2.5,
+        "max_glideslope_descent_mps": 6.1,
+        "glideslope_vs_gain": 1.95,
+        "geometric_profile_vs_gain": 0.046,
+        "geometric_profile_vs_correction_limit_mps": 5.8,
+        "final_above_profile_guard_distance_m": 9000.0,
+        "final_above_profile_guard_error_m": 20.0,
+        "final_above_profile_target_vs_mps": -6.6,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": 0.05
+      }
+    },
+    {
+      "name": "pid_early_v3_direct_recovery",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "More decisive late descent authority for cases where early protection leaves the aircraft high.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 79.0,
+        "speed_base_throttle": 0.145,
+        "approach_low_ias_guard_min_distance_m": 9500.0,
+        "low_ias_guard_mps": 65.5,
+        "low_ias_guard_min_throttle": 0.38,
+        "low_ias_guard_min_pitch_deg": 2.2,
+        "max_glideslope_descent_mps": 6.8,
+        "glideslope_vs_gain": 2.12,
+        "geometric_profile_vs_gain": 0.050,
+        "geometric_profile_vs_correction_limit_mps": 6.6,
+        "final_above_profile_guard_distance_m": 9500.0,
+        "final_above_profile_guard_error_m": 18.0,
+        "final_above_profile_target_vs_mps": -6.8,
+        "final_below_profile_guard_error_m": 16.0,
+        "final_below_profile_min_vs_mps": -0.05
+      }
+    },
+    {
+      "name": "pid_early_v3_damped_pitch",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Uses the balanced v3 vertical profile with extra pitch damping and the same early/late guard shape.",
+      "overrides": {
+        "flare_max_distance_to_threshold_m": 750.0,
+        "rollout_max_distance_before_threshold_m": 150.0,
+        "speed_target_mps": 79.5,
+        "speed_base_throttle": 0.15,
+        "approach_low_ias_guard_min_distance_m": 10500.0,
+        "low_ias_guard_mps": 66.5,
+        "low_ias_guard_min_throttle": 0.41,
+        "low_ias_guard_min_pitch_deg": 2.5,
+        "max_pitch_command_rate_deg_s": 1.9,
+        "pitch_attitude_damping_gain": 0.085,
+        "pitch_rate_damping_gain": 0.13,
+        "max_glideslope_descent_mps": 6.3,
+        "glideslope_vs_gain": 1.98,
+        "geometric_profile_vs_gain": 0.047,
+        "geometric_profile_vs_correction_limit_mps": 6.0,
+        "final_above_profile_guard_distance_m": 9000.0,
+        "final_above_profile_guard_error_m": 20.0,
+        "final_above_profile_target_vs_mps": -6.4,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": 0.0
+      }
+    }
+  ]
+}

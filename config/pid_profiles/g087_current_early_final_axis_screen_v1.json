@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "purpose": "Development-only current-baseline screen for the measured post-crossing final-axis underclosure. It starts the existing bounded final-axis director before the recorded centerline crossing and increases only its blend weight. PID-K, bank/intercept limits, vertical, speed, thrust, flare, fault, safety, and reference policy stay unchanged.",
+  "scope": {"fault_groups": ["engine", "stabilizer"], "pid_k_changes_allowed": false, "pilot40_allowed": false, "training_label_allowed": false, "library_promotion_allowed": false},
+  "selection_contract": {"requires_strict_tz": true, "requires_reference_agreement": true, "diagnostic_only": true, "live_switching_allowed": false, "allowed_change_family": "final_axis_timing_and_blend_only", "tunable_pid_parameter_count": 0},
+  "base_profile": "frozen_current_control",
+  "profiles": [
+    {"name": "frozen_current_control", "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json", "overrides": {}, "diagnostic_only": true, "requires_reference_agreement": true},
+    {"name": "current_early_axis_10500_blend70", "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json", "overrides": {"final_axis_convergence_distance_m": 10500.0, "final_axis_convergence_max_lateral_m": 260.0, "final_axis_convergence_heading_error_deg": 6.0, "final_axis_convergence_blend_weight": 0.70}, "diagnostic_only": true, "requires_reference_agreement": true, "notes": "Earlier activation with a wider bounded state gate; it does not alter final-axis gain, max correction, roll limit, or any vertical/energy setting."}
+  ]
+}

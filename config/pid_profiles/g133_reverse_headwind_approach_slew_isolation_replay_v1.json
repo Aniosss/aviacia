@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline isolation of phase-specific APPROACH pitch slew against the immutable frozen baseline after G133 headwind vertical-limit-cycle rejects. It is not a live acceptance manifest.",
+  "profiles": [
+    {
+      "name": "frozen_baseline_reference",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {}
+    },
+    {
+      "name": "approach_slew_065_only",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "approach_max_pitch_command_rate_deg_s": 0.65
+      }
+    },
+    {
+      "name": "approach_slew_055_only",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "approach_max_pitch_command_rate_deg_s": 0.55
+      }
+    },
+    {
+      "name": "high_sink_gain_schedule_only",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0
+      }
+    },
+    {
+      "name": "k12_full_smoothing_package",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55
+      }
+    },
+    {
+      "name": "k12_bounded_vs_integral_045",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55,
+        "approach_vs_integral_enabled": true,
+        "approach_vs_integral_start_distance_m": 6000.0,
+        "approach_vs_integral_stop_distance_m": 1000.0,
+        "approach_vs_integral_gain_deg_per_m": 0.08,
+        "approach_vs_integral_limit_m": 6.0,
+        "approach_vs_integral_max_abs_pitch_deg": 0.45,
+        "approach_vs_integral_deadband_mps": 0.2
+      }
+    },
+    {
+      "name": "k12_target_vs_governor_035",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55,
+        "approach_target_vs_governor_enabled": true,
+        "approach_target_vs_rate_limit_mps2": 0.35
+      }
+    },
+    {
+      "name": "k12_target_vs_governor_050",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55,
+        "approach_target_vs_governor_enabled": true,
+        "approach_target_vs_rate_limit_mps2": 0.5
+      }
+    },
+    {
+      "name": "k13_upstream_high_path_geometry_guard",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55,
+        "approach_target_vs_governor_enabled": true,
+        "approach_target_vs_rate_limit_mps2": 0.35,
+        "high_path_geometry_blend_guard_enabled": true,
+        "high_path_geometry_blend_guard_start_error_m": 8.0,
+        "high_path_geometry_blend_guard_full_error_m": 16.0,
+        "high_path_geometry_blend_guard_min_ils_blend": 0.1
+      }
+    },
+    {
+      "name": "k14_upstream_high_path_geometry_guard_early",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55,
+        "approach_target_vs_governor_enabled": true,
+        "approach_target_vs_rate_limit_mps2": 0.35,
+        "high_path_geometry_blend_guard_enabled": true,
+        "high_path_geometry_blend_guard_start_error_m": 6.0,
+        "high_path_geometry_blend_guard_full_error_m": 12.0,
+        "high_path_geometry_blend_guard_min_ils_blend": 0.0
+      }
+    }
+  ]
+}

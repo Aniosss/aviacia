@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused engine-asymmetry diagnostic after V10 passed bounded spawn admission and converged laterally but remained 47 m below the geometric path at 10.4 km. V12 preserves V10 yaw and direct-capture logic, and changes only the ILS vertical-speed correction when the signed GS error is negative (below path). The correction remains bounded so it cannot turn into an unrestricted climb or change final-lateral behavior.",
+  "routes": [
+    {
+      "id": "engine_yaw_below_path_recovery_v12",
+      "match": {
+        "tz_case": "engine_asymmetry"
+      },
+      "base_config": "baselines/xppython_udp_uuee06r_auto_intercept_capture_nominal_20260711/config/pid_ils_auto_intercept_capture.json",
+      "overrides": {
+        "rudder_control_enabled": true,
+        "rudder_heading_gain": 0.26,
+        "rudder_yaw_rate_damping_gain": 0.10,
+        "max_rudder_command_deg": 3.5,
+        "max_rudder_command_rate_deg_s": 2.5,
+        "intercept_capture_auto_offset_enabled": false,
+        "intercept_capture_offset_m": 0.0,
+        "glideslope_vs_error_negative_gain_scale": 1.45,
+        "glideslope_vs_error_correction_limit_mps": 2.4
+      }
+    }
+  ]
+}

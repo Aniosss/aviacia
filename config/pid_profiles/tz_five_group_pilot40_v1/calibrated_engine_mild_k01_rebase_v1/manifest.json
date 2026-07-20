@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "purpose": "Measured strict-TZ candidate sweep for bounded adaptive PID K evidence.",
+  "base_profile": "frozen_center",
+  "baseline_config": "config\\pid_profiles\\tz_five_group_pilot40_v1\\frozen_baseline_steady_headwind_120.json",
+  "baseline_sha256": "9b7e7b379d5eafb1d58c4462bd0b2e9293bce3012e327422956e192cb921995f",
+  "random_seed": 2026071722,
+  "target_vector": [
+    "localizer_intercept_gain",
+    "geometric_lateral_gain",
+    "roll_heading_gain",
+    "glideslope_error_gain",
+    "geometric_profile_gain",
+    "vertical_speed_tracking_gain",
+    "speed_pid_kp",
+    "speed_pid_ki",
+    "speedbrake_authority"
+  ],
+  "search_kind": "local_bounded_neighborhood",
+  "tunable_keys": [
+    "glideslope_error_gain"
+  ],
+  "neighborhood_radius": 0.01,
+  "profiles": [
+    {
+      "name": "frozen_center",
+      "config": "config\\pid_profiles\\tz_five_group_pilot40_v1\\calibrated_engine_mild_k01_rebase_v1\\configs\\frozen_center.json",
+      "notes": "Frozen measured center K.",
+      "adaptive_gain_vector": {
+        "localizer_intercept_gain": 1.1866117383293633,
+        "geometric_lateral_gain": 0.958277081621346,
+        "roll_heading_gain": 0.9831578454071908,
+        "glideslope_error_gain": 0.7727506872570418,
+        "geometric_profile_gain": 1.0374780593085393,
+        "vertical_speed_tracking_gain": 1.0005069733799583,
+        "speed_pid_kp": 0.7634621268959656,
+        "speed_pid_ki": 0.7537046737678188,
+        "speedbrake_authority": 1.0947066831673853
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "frozen_center",
+      "gain_vector": {
+        "localizer_intercept_gain": 1.1866117383293633,
+        "geometric_lateral_gain": 0.958277081621346,
+        "roll_heading_gain": 0.9831578454071908,
+        "glideslope_error_gain": 0.7727506872570418,
+        "geometric_profile_gain": 1.0374780593085393,
+        "vertical_speed_tracking_gain": 1.0005069733799583,
+        "speed_pid_kp": 0.7634621268959656,
+        "speed_pid_ki": 0.7537046737678188,
+        "speedbrake_authority": 1.0947066831673853
+      },
+      "config": "config\\pid_profiles\\tz_five_group_pilot40_v1\\calibrated_engine_mild_k01_rebase_v1\\configs\\frozen_center.json",
+      "config_sha256": "b01fde15a9909533fe55b620f07013cc3ce9681def39aa6f30f0ae3975efe148",
+      "live_switching_allowed": false
+    }
+  ],
+  "selection_contract": {
+    "require_strict_tz": true,
+    "measured_telemetry_required": true,
+    "best_gain_vector_required": true,
+    "live_switching_allowed": false
+  }
+}

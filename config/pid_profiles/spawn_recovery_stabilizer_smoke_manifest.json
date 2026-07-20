@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only check that a stabilizer-bias scenario starts from a validated common energy state before the fault is armed. This manifest must never produce a supervised label.",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted_spawn_recovery_smoke",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "diagnostic_only": true,
+      "notes": "Single-profile smoke check for post-spawn stabilization and deferred fault handoff."
+    }
+  ]
+}

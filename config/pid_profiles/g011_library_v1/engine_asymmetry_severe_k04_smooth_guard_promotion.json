@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "purpose": "Admit a single shared severe engine-asymmetry K04 profile only after two independent real-time strict evidence batches passed. This file does not alter the original diagnostic source results.",
+  "scope": {
+    "fault_group": "engine_asymmetry",
+    "severity_band": "severe",
+    "scenario_family": "tz_three_group_pilot40_v3_engine_calibrated",
+    "engine_asymmetry_side": "left",
+    "engine_asymmetry_ratio": 0.144,
+    "evaluation_scope": "approach_and_first_touchdown_only",
+    "simulation_speed": 1
+  },
+  "selection_contract": {
+    "require_strict_tz": true,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "requires_three_replicas_per_seed": true,
+    "requires_two_independent_seeds": true,
+    "requires_byte_identical_immutable_config": true,
+    "per_scenario_pid_forbidden": true,
+    "live_neural_switching_allowed": false
+  },
+  "candidate": {
+    "candidate_id": "engine_asymmetry_severe_k04_smooth_guard_v1",
+    "source_profile": "k04_closure_boost_smooth_above_guard",
+    "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_severe_k04_smooth_guard.json",
+    "config_sha256": "268c39e1e71784a0dcd9ba6ee0d9b5065946b9aa118cc97f38bb84fbf1d342ce",
+    "gain_vector": {
+      "localizer_intercept_gain": 0.7720870239621515,
+      "geometric_lateral_gain": 1.1261223965402116,
+      "roll_heading_gain": 1.048815887182807,
+      "glideslope_error_gain": 0.9453522541891766,
+      "geometric_profile_gain": 0.8627548217500216,
+      "vertical_speed_tracking_gain": 1.1818624699671276,
+      "speed_pid_kp": 0.9399709774528759,
+      "speed_pid_ki": 1.0646980547071905,
+      "speedbrake_authority": 1.0537267203034641
+    },
+    "requires_reference_agreement": true,
+    "live_switching_allowed": false
+  },
+  "candidates": [
+    {
+      "candidate_id": "engine_asymmetry_severe_k04_smooth_guard_v1",
+      "gain_vector": {
+        "localizer_intercept_gain": 0.7720870239621515,
+        "geometric_lateral_gain": 1.1261223965402116,
+        "roll_heading_gain": 1.048815887182807,
+        "glideslope_error_gain": 0.9453522541891766,
+        "geometric_profile_gain": 0.8627548217500216,
+        "vertical_speed_tracking_gain": 1.1818624699671276,
+        "speed_pid_kp": 0.9399709774528759,
+        "speed_pid_ki": 1.0646980547071905,
+        "speedbrake_authority": 1.0537267203034641
+      },
+      "config_sha256": "268c39e1e71784a0dcd9ba6ee0d9b5065946b9aa118cc97f38bb84fbf1d342ce",
+      "requires_reference_agreement": true,
+      "live_switching_allowed": false
+    }
+  ],
+  "source_evidence": [
+    {
+      "profile_results": "runs/g011_engine_final_vertical_smooth_guard_validation_20260714/sweep/profile_results.json",
+      "scenario": "tz_three_group_pilot40_v3_engine_calibrated_train_0024",
+      "random_seed": 2026071325,
+      "accepted_replicas": 3,
+      "reference_agreement_failures": 0
+    },
+    {
+      "profile_results": "runs/g011_engine_final_vertical_smooth_guard_seed1326_validation_20260714/sweep/profile_results.json",
+      "scenario": "tz_three_group_pilot40_v3_engine_calibrated_train_0025",
+      "random_seed": 2026071326,
+      "accepted_replicas": 3,
+      "reference_agreement_failures": 0
+    }
+  ]
+}

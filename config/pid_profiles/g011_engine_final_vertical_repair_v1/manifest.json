@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "purpose": "Shared high-engine vertical-residual screen following the validated final lateral closure repair. Each candidate retains the same bounded closure boost and changes only the existing final-above-profile guard, which is disabled in K04 despite three replicas being about 13 m above the geometric line at 30 m RA. No scenario-local settings, PID gains, throttle, speed, flare, or safety limit are changed.",
+  "base_profile": "k04_closure_boost_control",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "measured_telemetry_required": true,
+    "per_scenario_pid_forbidden": true,
+    "live_switching_allowed": false,
+    "allowed_parameter_families": [
+      "final_axis_convergence_closure_boost",
+      "final_above_profile_guard"
+    ]
+  },
+  "profiles": [
+    {
+      "name": "k04_closure_boost_control",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "notes": "The validated shared lateral closure policy, retained unchanged as the vertical-screen control.",
+      "overrides": {
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 4.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 3.0,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.6,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.4,
+        "final_axis_convergence_closure_boost_deg": 0.3,
+        "final_axis_convergence_closure_boost_near_deg": 0.5
+      }
+    },
+    {
+      "name": "k04_closure_boost_above_guard_gentle",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "notes": "Enables the existing bounded final-above-profile guard only within 2.5 km when the aircraft is at least 12 m above the geometric line, requesting a gentle -4.75 m/s descent.",
+      "overrides": {
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 4.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 3.0,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.6,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.4,
+        "final_axis_convergence_closure_boost_deg": 0.3,
+        "final_axis_convergence_closure_boost_near_deg": 0.5,
+        "final_above_profile_guard_distance_m": 2500.0,
+        "final_above_profile_guard_error_m": 12.0,
+        "final_above_profile_target_vs_mps": -4.75
+      }
+    },
+    {
+      "name": "k04_closure_boost_above_guard_moderate",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "notes": "Uses the same existing guard over 3.5 km at a 10 m high-path threshold, bounded to a -4.9 m/s descent request.",
+      "overrides": {
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 4.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 3.0,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.6,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.4,
+        "final_axis_convergence_closure_boost_deg": 0.3,
+        "final_axis_convergence_closure_boost_near_deg": 0.5,
+        "final_above_profile_guard_distance_m": 3500.0,
+        "final_above_profile_guard_error_m": 10.0,
+        "final_above_profile_target_vs_mps": -4.9
+      }
+    }
+  ]
+}

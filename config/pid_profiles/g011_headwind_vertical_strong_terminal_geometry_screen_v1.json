@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only headwind final-reference screen. It combines the only non-oscillatory bounded vertical grid point with the existing smooth ILS-to-geometric final blend; it cannot promote a PID profile or emit a Pilot40 label.",
+  "base_profile": "headwind_vertical_strong_terminal_geometry_075",
+  "profiles": [
+    {
+      "name": "headwind_vertical_strong_terminal_geometry_075",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "notes": "Retains the strong bounded vertical damping and high-path recovery exactly. The sole reference change keeps ILS control until 900 m then smoothly transfers to runway geometry by 250 m, preventing saturated final ILS deflection from commanding a steep sink close to threshold.",
+      "overrides": {
+        "glideslope_vs_gain": 0.75,
+        "pitch_rate_damping_gain": 0.44,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "vertical_accel_damping_filter_tau_s": 0.35,
+        "vertical_accel_damping_max_abs_deg": 0.65,
+        "max_pitch_command_rate_deg_s": 0.6,
+        "geometric_profile_ils_final_blend": 0.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 900.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 250.0,
+        "above_profile_capture_distance_m": 9000.0,
+        "above_profile_capture_error_m": 15.0,
+        "above_profile_capture_min_vs_mps": -6.0,
+        "above_profile_capture_min_ias_mps": 68.0,
+        "above_profile_capture_max_descent_mps": 6.2,
+        "above_profile_capture_max_throttle": 0.1,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -3.5,
+        "intercept_capture_high_path_recovery_enabled": true,
+        "intercept_capture_high_path_recovery_apply_in_approach": true,
+        "intercept_capture_high_path_recovery_release_error_m": 10.0,
+        "intercept_capture_high_path_recovery_demand_start_error_m": 15.0,
+        "intercept_capture_high_path_recovery_target_vs_gain_per_m": 0.015,
+        "intercept_capture_high_path_recovery_max_extra_descent_mps": 0.45,
+        "intercept_capture_high_path_recovery_pitch_gain_deg_per_m": 0.008,
+        "intercept_capture_high_path_recovery_max_pitch_assist_deg": 0.25,
+        "intercept_capture_high_path_recovery_oversink_limit_mps": 5.0,
+        "intercept_capture_high_path_recovery_approach_blend_distance_m": 750.0
+      }
+    }
+  ]
+}

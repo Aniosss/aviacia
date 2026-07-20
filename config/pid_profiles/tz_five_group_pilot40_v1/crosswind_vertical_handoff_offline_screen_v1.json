@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only ranking of bounded vertical-response candidates on the immutable train_0003 large-offset trace. These profiles do not authorize a live run, baseline change, routing change, or label. Lateral, ILS/reference, speed, flare, fault, shield, and acceptance coordinates are intentionally absent from the overrides.",
+  "base_profile": "frozen_baseline_midcourse_navdata_tch_soft_flare_screen",
+  "profiles": [
+    {
+      "name": "crosswind_vertical_gain_095_authority12_control_offline",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Control reproducing the rejected 12-degree large-offset plus 0.95 outer VS-gain live screen, without a vertical phase handoff.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_ils_blend_final_start_distance_m": 4000.0,
+        "geometric_profile_ils_blend_final_full_distance_m": 1500.0,
+        "geometric_profile_ils_blend_final_min": 1.0,
+        "soft_flare_enabled": true,
+        "soft_flare_start_ra_m": 18.0,
+        "soft_flare_full_ra_m": 3.0,
+        "soft_flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "large_offset_lateral_enabled": true,
+        "geometric_lateral_max_correction_deg": 12.0,
+        "glideslope_vs_gain": 0.95
+      }
+    },
+    {
+      "name": "crosswind_vertical_handoff_3000_offline",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "One structural change from the 0.95 control: retain INTERCEPT through a continuous 3 km vertical-law blend ending at the existing 6 km capture release point.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_ils_blend_final_start_distance_m": 4000.0,
+        "geometric_profile_ils_blend_final_full_distance_m": 1500.0,
+        "geometric_profile_ils_blend_final_min": 1.0,
+        "soft_flare_enabled": true,
+        "soft_flare_start_ra_m": 18.0,
+        "soft_flare_full_ra_m": 3.0,
+        "soft_flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4,
+        "threshold_crossing_height_m": 16.75,
+        "large_offset_lateral_enabled": true,
+        "geometric_lateral_max_correction_deg": 12.0,
+        "glideslope_vs_gain": 0.95,
+        "intercept_approach_vertical_blend_distance_m": 3000.0
+      }
+    },
+    {
+      "name": "crosswind_vertical_frozen_control_offline",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Frozen vertical law replayed as the counterfactual control for every source trace.",
+      "overrides": {}
+    },
+    {
+      "name": "crosswind_vertical_gain_095_offline",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "One-coordinate outer vertical feedback attenuation.",
+      "overrides": {
+        "glideslope_vs_gain": 0.95
+      }
+    },
+    {
+      "name": "crosswind_vertical_rate_soft_085_offline",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Existing high-rate gain schedule, activated only above nominal approach sink.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 4.2,
+        "glideslope_vs_gain_high_rate_full_mps": 5.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.85
+      }
+    },
+    {
+      "name": "crosswind_vertical_rate_soft_070_offline",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Existing high-rate gain schedule with earlier bounded attenuation for the observed oversink region.",
+      "overrides": {
+        "glideslope_vs_gain_high_rate_start_mps": 3.8,
+        "glideslope_vs_gain_high_rate_full_mps": 5.2,
+        "glideslope_vs_gain_high_rate_min_scale": 0.70
+      }
+    }
+  ]
+}

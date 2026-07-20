@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "A/B/C repair for xppython_06r_quality_v1_combined_approach_faults_0009 after diagnostics showed lateral_guidance_arbitration_conflict between drift_compensation and final_axis_hold/final_axis_convergence. Keep the previous late_xte_energy profile fixed and compare hold-only suppression with earlier final-axis-convergence suppression.",
+  "base_profile": "pid_engine_stab_0009_late_xte_energy_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_0009_late_xte_energy_guard_baseline_20260709",
+      "config": "runs/sweeps/neural_pid_v1_0009_late_xte_repair_20260709_n01/profile_configs/pid_engine_stab_0009_late_xte_energy_20260709.json",
+      "notes": "Control candidate: exact generated late_xte_energy config from the previous repair sweep.",
+      "overrides": {}
+    },
+    {
+      "name": "pid_engine_stab_0009_late_xte_energy_hold_suppresses_drift_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_0009_late_xte_repair_20260709_n01/profile_configs/pid_engine_stab_0009_late_xte_energy_20260709.json",
+      "notes": "Single-change candidate: final_axis_hold owns late centerline convergence and suppresses drift_compensation once final-axis-hold gates are satisfied.",
+      "overrides": {
+        "final_axis_hold_suppress_drift_enabled": true
+      }
+    },
+    {
+      "name": "pid_engine_stab_0009_late_xte_energy_axis_convergence_suppresses_drift_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_0009_late_xte_repair_20260709_n01/profile_configs/pid_engine_stab_0009_late_xte_energy_20260709.json",
+      "notes": "Earlier arbitration candidate: final_axis_convergence owns the final-axis pull before final_axis_hold is ready, but only inside a bounded lateral/heading window.",
+      "overrides": {
+        "final_axis_convergence_suppress_drift_enabled": true,
+        "final_axis_convergence_suppress_drift_max_lateral_m": 65.0,
+        "final_axis_convergence_suppress_drift_max_heading_error_deg": 6.0,
+        "final_axis_hold_suppress_drift_enabled": true
+      }
+    }
+  ]
+}

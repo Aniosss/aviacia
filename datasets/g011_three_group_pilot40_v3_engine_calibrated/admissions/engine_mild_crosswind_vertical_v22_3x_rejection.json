@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "negative_profile_acceptance_evidence",
+  "created_at": "2026-07-16T08:44:33+03:00",
+  "profile": "engine_mild_crosswind_v22_vs108_q030",
+  "profile_manifest": "config/pid_profiles/g011_library_v1/engine_mild_crosswind_vertical_screen_v22.json",
+  "source_run": "runs/g011_engine_mild_crosswind_v22_train_3x_20260716",
+  "source_profile_results_sha256": "b3c6a3027665db557c6d2755d594585c1b38290427d85efda1a4f65bf4a2d3b9",
+  "scenario_set": "config/scenario_sets/g011_engine_wind_repair_train_v1/suite.json",
+  "attempt": {
+    "strict_contract_ok": true,
+    "runtime_profile_applied": true,
+    "runtime_profile_restored": true,
+    "reload_after_apply_returncode": 0,
+    "reload_after_restore_returncode": 0,
+    "xplane_restarted": false,
+    "result": "rejected",
+    "reason": "The offline-ranked vertical gain and pitch-rate damping candidate was not reproducible across the two mild engine/crosswind directions. The left direction had only one replica satisfying every quality condition; the right direction safely aborted before the 30 m gate on coupled lateral-deviation and heading-error growth.",
+    "left_mild_crosswind": {
+      "completed_replicas": 3,
+      "selection_accepted_replicas": 1,
+      "required_replicas": 3,
+      "replica_outcomes": [
+        {
+          "replica": 1,
+          "strict_tz_accepted": true,
+          "selection_accepted": false,
+          "threshold_glideslope_dots": -0.728,
+          "tz_glideslope_dots": -0.352,
+          "tz_lateral_deviation_m": 1.8,
+          "tz_heading_error_deg": 0.1
+        },
+        {
+          "replica": 2,
+          "strict_tz_accepted": false,
+          "selection_accepted": true,
+          "tz_glideslope_dots": -0.683,
+          "tz_lateral_deviation_m": 0.0,
+          "tz_heading_error_deg": -0.2,
+          "violation": "tz_glideslope_at_30m_out_of_limit"
+        },
+        {
+          "replica": 3,
+          "strict_tz_accepted": false,
+          "selection_accepted": true,
+          "tz_glideslope_dots": -0.489,
+          "tz_lateral_deviation_m": -6.4,
+          "tz_heading_error_deg": 0.4,
+          "violation": "tz_lateral_at_30m_out_of_limit"
+        }
+      ]
+    },
+    "right_mild_crosswind": {
+      "completed_replicas": 0,
+      "required_replicas": 3,
+      "unsafe_reason": "controller_abort:unstable_lateral_deviation+heading_error",
+      "abort_distance_to_threshold_m": 5335.3,
+      "abort_radio_altitude_m": 290.1,
+      "abort_lateral_deviation_m": 35.5,
+      "abort_heading_error_deg": -3.4,
+      "abort_glideslope_dots": -0.018
+    }
+  },
+  "admission": {
+    "pid_label": false,
+    "profile_promotion": false,
+    "routing_change": false,
+    "dataset_count_change": false,
+    "next_action": "Diagnose the right-direction coupled lateral capture before another bounded vertical candidate. Do not alter strict thresholds or create a per-direction operational route from this run."
+  }
+}

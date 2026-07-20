@@ -1,0 +1,25 @@
+{
+  "description": "Diagnostic-only screen between V42's vertically stable 28 m final-axis latch release and V43's laterally effective but vertically unstable 8/12 m release. It preserves the 8.5 km capture release and all vertical, energy, speed, and safety laws.",
+  "profiles": [
+    {
+      "name": "engine_v45_release8500_axis20",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_capture_release_distance_m": 8500.0,
+        "final_axis_convergence_latch_release_lateral_m": 20.0
+      },
+      "diagnostic_only": true
+    },
+    {
+      "name": "engine_v45_release8500_axis24",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": false,
+        "intercept_capture_release_distance_m": 8500.0,
+        "final_axis_convergence_latch_release_lateral_m": 24.0
+      },
+      "diagnostic_only": true
+    }
+  ]
+}

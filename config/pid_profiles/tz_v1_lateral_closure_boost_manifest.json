@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "purpose": "Bounded strict-TZ nominal residual-XTE repair candidates after safe latch/ramp screening.",
+  "base_profile": "ils_strict_latch5_early_near_axis",
+  "profiles": [
+    {
+      "name": "ils_strict_latch5_early_near_axis",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "Best safe lateral-capture candidate so far. It changes only the final-axis latch and existing near-axis ramp.",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 5.0,
+        "final_axis_convergence_shape_start_distance_m": 6500.0
+      }
+    },
+    {
+      "name": "ils_strict_latch5_closure_boost_gentle",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "Adds a 0.25 deg residual-XTE intercept only while the aircraft is nearly on heading, within bounded final-axis logic, and lateral closure has stalled.",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 5.0,
+        "final_axis_convergence_shape_start_distance_m": 6500.0,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 5.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 1.5,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.4,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.25,
+        "final_axis_convergence_closure_boost_deg": 0.25,
+        "final_axis_convergence_closure_boost_near_deg": 0.35
+      }
+    },
+    {
+      "name": "ils_strict_latch5_closure_boost_moderate",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "notes": "Same bounded residual-XTE guard as gentle, with a 0.40 deg / 0.50 deg correction for an independently screened comparison.",
+      "overrides": {
+        "final_axis_convergence_latch_capture_lateral_m": 5.0,
+        "final_axis_convergence_shape_start_distance_m": 6500.0,
+        "final_axis_convergence_closure_boost_enabled": true,
+        "final_axis_convergence_closure_boost_min_lateral_m": 5.0,
+        "final_axis_convergence_closure_boost_max_heading_error_deg": 1.5,
+        "final_axis_convergence_closure_boost_min_rate_mps": 0.4,
+        "final_axis_convergence_closure_boost_min_allowed_rate_mps": -0.25,
+        "final_axis_convergence_closure_boost_deg": 0.4,
+        "final_axis_convergence_closure_boost_near_deg": 0.5
+      }
+    }
+  ]
+}

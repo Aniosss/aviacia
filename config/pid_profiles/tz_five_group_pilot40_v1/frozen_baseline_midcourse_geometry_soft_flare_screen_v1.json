@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only calm screen that preserves the bounded mid-course geometry-to-ILS handoff and changes only the airborne round-out envelope after the terminal trace showed a sustained nose-down command below 22 m radio altitude.",
+  "base_profile": "frozen_baseline_midcourse_geometry_soft_flare_screen",
+  "profiles": [
+    {
+      "name": "frozen_baseline_midcourse_geometry_soft_flare_screen",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Retains the previously screened 50-percent upstream geometric VS contribution and the C1 return to full ILS from 4.0 km to 1.5 km. Only airborne flare shaping changes: arm at 22 m while still before the physical threshold when possible, request a bounded reduction from the observed -2.8 m/s sink, and prohibit further nose-down pitch during flare. No PID, speed, throttle, lateral, fault, rollout, routing, or label rule changes.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.5,
+        "geometric_profile_vs_gain": 0.04,
+        "geometric_profile_ils_final_blend": 1.0,
+        "geometric_profile_ils_final_blend_start_distance_m": 4000.0,
+        "geometric_profile_ils_final_blend_full_distance_m": 1500.0,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.55,
+        "flare_touchdown_vs_mps": -0.55,
+        "flare_vs_gain": 1.35,
+        "flare_pitch_base_deg": 1.4,
+        "flare_min_pitch_command_deg": 0.4,
+        "flare_max_pitch_command_deg": 4.4
+      }
+    }
+  ]
+}

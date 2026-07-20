@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only bounded adverse-wind baseline repair screen after repeated pre-touchdown vertical-oscillation rejections in nose-gear rollout scenarios. It cannot promote a library profile, alter routing, or emit a PID-K label.",
+  "base_profile": "baseline_adverse_wind_vertical_moderate",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_adverse_wind_vertical_moderate",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Changes only five existing vertical-loop damping values. It follows the previously bounded anti-hunt pattern: reduce outer VS response, increase pitch-rate and filtered vertical-acceleration damping, and limit pitch command slew. Lateral, speed/energy, flare, rollout, fault, ILS/reference, shield and acceptance contracts remain unchanged.",
+      "overrides": {
+        "glideslope_vs_gain": 0.8,
+        "pitch_rate_damping_gain": 0.38,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.25,
+        "vertical_accel_damping_filter_tau_s": 0.3,
+        "max_pitch_command_rate_deg_s": 0.68
+      }
+    }
+  ]
+}

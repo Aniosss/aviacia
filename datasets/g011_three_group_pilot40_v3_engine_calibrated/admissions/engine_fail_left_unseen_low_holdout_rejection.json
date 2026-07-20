@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "negative_holdout_evidence",
+  "created_at": "2026-07-16T04:50:45+03:00",
+  "source_run": "runs/g011_holdout_test_0005_engine_fail_left_unseen_low_shield_3x_live_20260716",
+  "source_profile_results_sha256": "ffe57aadf11e91019ba36df94ce4927efdee478e58cb01b2067ede6949f9ff34",
+  "scenario": {
+    "name": "tz_three_group_pilot40_v4_bounded_holdout_test_0005",
+    "split": "test",
+    "random_seed": 2026071506,
+    "fault_group": "engine",
+    "faults": {
+      "enabled": ["engine_fail_left"]
+    },
+    "weather": {
+      "wind_speed_kt": 8.9881,
+      "gust_kt": 3.3516,
+      "turbulence": 0.02034
+    }
+  },
+  "profile": {
+    "name": "engine_asymmetry_severe_k04_smooth_guard_v1",
+    "config": "config/pid_profiles/g011_library_v1/engine_asymmetry_severe_k04_smooth_guard.json",
+    "config_sha256": "268c39e1e71784a0dcd9ba6ee0d9b5065946b9aa118cc97f38bb84fbf1d342ce"
+  },
+  "replicas": [
+    {
+      "index": 1,
+      "result": "rejected",
+      "unsafe_reason": "vertical_oscillation",
+      "distance_to_threshold_m": 15598.4,
+      "radio_altitude_m": 792.1
+    },
+    {
+      "index": 2,
+      "result": "rejected",
+      "unsafe_reason": "vertical_oscillation",
+      "distance_to_threshold_m": 16057.9,
+      "radio_altitude_m": 806.9
+    },
+    {
+      "index": 3,
+      "result": "rejected",
+      "unsafe_reason": "vertical_oscillation",
+      "distance_to_threshold_m": 16543.4,
+      "radio_altitude_m": 834.5
+    }
+  ],
+  "finding": "The frozen engine-asymmetry K04 smooth-guard profile failed the independent unseen-low left-engine-failure test in every real-time replica through the unchanged vertical-oscillation gate. The bridge fault reply confirms engine_fail_left and each episode completed navigation preflight; this is repeatable profile limitation, not an ILS-invalidity, startup, or transport result.",
+  "transaction": {
+    "strict_contract_ok": true,
+    "runtime_restored": true,
+    "reload_after_restore_returncode": 0,
+    "active_runtime_journal": false,
+    "xplane_restarted": false
+  },
+  "admission": {
+    "pid_label": false,
+    "safety_outcome": false,
+    "profile_promotion": false,
+    "routing_change": false,
+    "next_action": "retain as unseen negative evidence; do not optimize or train on the holdout row"
+  }
+}

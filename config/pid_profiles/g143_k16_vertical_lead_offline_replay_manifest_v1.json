@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only K15 trajectory replay. It tests one causal, bounded prediction of an accelerating sink before any live X-Plane candidate is allowed.",
+  "selection_contract": {
+    "offline_replay_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "live_runtime_allowed": false,
+    "pid_gain_change_allowed": false,
+    "per_scenario_pid_forbidden": true
+  },
+  "profiles": [
+    {
+      "name": "k16_k15_plus_bounded_approach_vs_lead",
+      "base_config": "config/pid_profiles/tz_five_group_pilot40_v1/frozen_baseline_steady_headwind_120.json",
+      "notes": "K15 plus a one-sided predictor. It only adds nose-up correction while the measured sink is accelerating, is capped at 0.5 m/s, and is evaluated against a fixed recorded trajectory.",
+      "overrides": {
+        "glideslope_vs_gain": 0.82,
+        "pitch_rate_damping_gain": 0.45,
+        "vertical_accel_damping_gain_deg_per_mps2": 0.3,
+        "glideslope_vs_gain_high_rate_start_mps": 3.5,
+        "glideslope_vs_gain_high_rate_full_mps": 4.8,
+        "glideslope_vs_gain_high_rate_min_scale": 0.3,
+        "glideslope_vs_gain_high_rate_disable_below_profile_error_m": 10.0,
+        "approach_max_pitch_command_rate_deg_s": 0.55,
+        "approach_target_vs_governor_enabled": true,
+        "approach_target_vs_rate_limit_mps2": 0.35,
+        "high_path_geometry_blend_guard_enabled": true,
+        "high_path_geometry_blend_guard_start_error_m": 6.0,
+        "high_path_geometry_blend_guard_full_error_m": 12.0,
+        "high_path_geometry_blend_guard_min_ils_blend": 0.0,
+        "final_speed_target_mps": 72.0,
+        "final_speed_schedule_start_distance_m": 8500.0,
+        "final_speed_schedule_full_distance_m": 2500.0,
+        "approach_vs_lead_enabled": true,
+        "approach_vs_lead_time_s": 0.3,
+        "approach_vs_lead_max_correction_mps": 0.5
+      }
+    }
+  ]
+}

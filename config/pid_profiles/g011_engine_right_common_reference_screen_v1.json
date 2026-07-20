@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only 1x screening for mild right-engine asymmetry. Every candidate uses the same validated 8-percent ILS/geometry blend so selection compares bounded PID-K differences rather than a hidden reference-mode change.",
+  "scope": {
+    "fault_group": "engine_asymmetry",
+    "engine_asymmetry_side": "right",
+    "engine_asymmetry_ratio": 0.08,
+    "simulation_speed": 1,
+    "scenario": "tz_three_group_pilot40_v3_engine_calibrated_train_0019"
+  },
+  "base_profile": "frozen_identity_geometry_led_ils08",
+  "selection_contract": {
+    "diagnostic_only": true,
+    "require_strict_tz": true,
+    "requires_real_time_simulation": true,
+    "requires_nav_ils_post_spawn_admission": true,
+    "requires_reference_agreement": true,
+    "requires_three_replicas_for_promotion": true,
+    "live_neural_switching_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "frozen_identity_geometry_led_ils08",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08
+      }
+    },
+    {
+      "name": "bounded_k_01_geometry_led_ils08",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08
+      }
+    },
+    {
+      "name": "bounded_k_02_geometry_led_ils08",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_02.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08
+      }
+    },
+    {
+      "name": "bounded_k_03_geometry_led_ils08",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_03.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08
+      }
+    },
+    {
+      "name": "bounded_k_04_geometry_led_ils08",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08
+      }
+    }
+  ]
+}

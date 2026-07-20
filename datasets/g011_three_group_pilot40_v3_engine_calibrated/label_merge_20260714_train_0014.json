@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-14T20:29:05.636892+00:00",
+  "sources": [
+    {
+      "path": "datasets\\g011_three_group_pilot40_v3_engine_calibrated\\measured_labels.jsonl",
+      "sha256": "2eb514b4a9a87355644c0199808ba457161c881e7ac357147a884be83ee65e44",
+      "label_count": 11
+    },
+    {
+      "path": "datasets\\g011_three_group_pilot40_v3_engine_calibrated\\staged_train_0014_operational_flare.jsonl",
+      "sha256": "a18b52a4f16ad23a585df01395bb4c9ec109fce1404d1607d0966dafeb332d90",
+      "label_count": 1
+    }
+  ],
+  "merged_label_count": 12,
+  "out": "datasets\\g011_three_group_pilot40_v3_engine_calibrated\\measured_labels.jsonl",
+  "out_sha256": "216b2d20c5739d01847443e48672e02c2ba1b9ea4fb3c3465d1cdd0872e1d128"
+}

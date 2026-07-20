@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "supersedes": "approach_closed_loop_pitch_energy_hold_local_vs_matched_probe_v5.json",
+  "purpose": "Diagnostic-only matched closed-loop APPROACH pitch-target v6. G150 v5 showed the positive arm was locally stable but accumulated only 2.77 of the required 4.0 seconds after entering its 8.5 km pre-arm envelope. v6 widens only the pre-arm stability maximum to 8.8 km; the 7.9-8.2 km release window, 7.4 km completion floor, fixed-energy hold, baseline, and every safety gate remain unchanged. It cannot change the baseline, create Pilot40 labels, retune PID gains, or authorize neural control.",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false,
+    "requires_three_replicas_per_arm": true,
+    "requires_matched_negative_zero_positive_traces": true,
+    "requires_full_window_energy_hold_delivery_check": true,
+    "requires_stationary_trace_analysis": true,
+    "requires_offline_reduced_order_model_review": true,
+    "requires_independent_normal_approach_oscillation_screen": true,
+    "live_runs_allowed_only_after_dry_run_contract_check": true
+  },
+  "profiles": [
+    {
+      "name": "approach_closed_loop_pitch_energy_hold_local_vs_matched_negative_v6",
+      "base_config": "runs/g150_approach_local_vs_matched_full_live_20260720/sweep/profile_configs/approach_closed_loop_pitch_energy_hold_local_vs_matched_negative_v5.json",
+      "diagnostic_only": true,
+      "notes": "Negative arm with only the pre-arm stability maximum widened from 8.5 to 8.8 km.",
+      "overrides": {"system_id_pitch_pulse_stability_max_distance_m": 8800.0}
+    },
+    {
+      "name": "approach_closed_loop_pitch_energy_hold_local_vs_matched_zero_v6",
+      "base_config": "runs/g150_approach_local_vs_matched_full_live_20260720/sweep/profile_configs/approach_closed_loop_pitch_energy_hold_local_vs_matched_zero_v5.json",
+      "diagnostic_only": true,
+      "notes": "Explicit zero-input control with only the pre-arm stability maximum widened from 8.5 to 8.8 km.",
+      "overrides": {"system_id_pitch_pulse_stability_max_distance_m": 8800.0}
+    },
+    {
+      "name": "approach_closed_loop_pitch_energy_hold_local_vs_matched_positive_v6",
+      "base_config": "runs/g150_approach_local_vs_matched_full_live_20260720/sweep/profile_configs/approach_closed_loop_pitch_energy_hold_local_vs_matched_positive_v5.json",
+      "diagnostic_only": true,
+      "notes": "Positive arm with only the pre-arm stability maximum widened from 8.5 to 8.8 km.",
+      "overrides": {"system_id_pitch_pulse_stability_max_distance_m": 8800.0}
+    }
+  ]
+}

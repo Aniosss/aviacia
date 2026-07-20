@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused Step 3 live smoke for trend-aware above-profile energy handling after stronger drag still showed vertical-energy lag.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen v2 baseline reference."
+    },
+    {
+      "name": "pid_large_lat_progress_energy_dump_trendlead",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Trend-aware follow-up: keep live-good lateral capture and activate the above-profile energy guard before shallow climb appears.",
+      "overrides": {
+        "geometric_lateral_enabled": true,
+        "geometric_lateral_sign": -1.0,
+        "geometric_lateral_min_abs_hdef_dots": 1.2,
+        "geometric_lateral_min_abs_lateral_m": 250.0,
+        "geometric_lateral_lookahead_ratio": 0.06,
+        "geometric_lateral_lookahead_min_m": 650.0,
+        "geometric_lateral_lookahead_max_m": 1800.0,
+        "geometric_lateral_max_correction_deg": 34.0,
+        "geometric_lateral_localizer_trim_deg_per_dot": 0.0,
+        "geometric_lateral_localizer_trim_max_deg": 0.0,
+        "max_intercept_angle_deg": 34.0,
+        "roll_heading_gain": 0.66,
+        "max_roll_command_deg": 16.8,
+        "max_roll_command_rate_deg_s": 3.3,
+        "plugin.max_yoke_roll_ratio": 0.68,
+        "plugin.max_speedbrake_ratio": 0.86,
+        "geometric_profile_altitude_bias_m": -30.0,
+        "geometric_profile_vs_gain": 0.055,
+        "geometric_profile_vs_correction_limit_mps": 7.0,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": 0.1,
+        "max_pitch_command_deg": 10.2,
+        "max_pitch_command_rate_deg_s": 2.0,
+        "max_glideslope_descent_mps": 7.0,
+        "max_glideslope_climb_mps": 0.35,
+        "glideslope_vs_gain": 2.3,
+        "speed_target_mps": 77.5,
+        "speed_base_throttle": 0.09,
+        "speedbrake_trigger_mps": 3.5,
+        "speedbrake_full_mps": 12.0,
+        "max_airbrake_cmd_mm": 52.0,
+        "low_ias_guard_mps": 63.0,
+        "low_ias_guard_min_throttle": 0.36,
+        "above_profile_energy_guard_distance_m": 12500.0,
+        "above_profile_energy_guard_error_m": 14.0,
+        "above_profile_energy_guard_min_vs_mps": -0.4,
+        "above_profile_energy_guard_min_ias_mps": 71.0,
+        "above_profile_energy_guard_max_throttle": 0.03,
+        "above_profile_energy_guard_airbrake_cmd_mm": 18.0,
+        "above_profile_energy_guard_pitch_ceiling_deg": -1.2,
+        "above_profile_energy_guard_lead_time_s": 4.0,
+        "above_profile_energy_guard_lead_error_m": 8.0,
+        "above_profile_energy_guard_lead_min_vs_mps": -1.8,
+        "above_profile_energy_guard_trend_alpha": 0.35
+      }
+    }
+  ]
+}

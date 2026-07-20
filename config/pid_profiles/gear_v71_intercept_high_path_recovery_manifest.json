@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic only. V71 preserves the V70 lateral final-axis and wind feed-forward settings, then opts the temporary INTERCEPT capture line into the existing bounded high-path recovery. It activates only inside 14 km when the aircraft is at least 20 m above the geometric path, IAS is at least 70 m/s, and descent is shallower than 5.2 m/s. The recovery commands -5.0 m/s with a hard -5.6 m/s limit, a 0.10 throttle cap, no airbrake, and a -2.0 deg pitch ceiling. Default controller behaviour remains unchanged outside this explicit flag.",
+  "routes": [
+    {
+      "id": "gear_wind_crab_intercept_high_path_recovery_v71",
+      "match": {"tz_case": "gear"},
+      "controller_config": "config/pid_profiles/gear_v71_intercept_high_path_recovery.json"
+    }
+  ]
+}

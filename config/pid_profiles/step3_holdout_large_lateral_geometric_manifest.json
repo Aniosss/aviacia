@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused Step 3 candidate bank for large-lateral-offset holdout scenarios using geometric cross-track intercept before localizer-dot guidance. This is intended for saturated localizer cases where hdef stays near +/-2.5 and dot-only PID cannot know how far outside the beam the aircraft is.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen v2 baseline reference."
+    },
+    {
+      "name": "pid_large_lat_geo_left_sign_soft",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Geometric cross-track intercept using SmoothLateralDirector-compatible sign; soft bank/rate for wide offset.",
+      "overrides": {
+        "geometric_lateral_enabled": true,
+        "geometric_lateral_sign": -1.0,
+        "geometric_lateral_min_abs_hdef_dots": 1.2,
+        "geometric_lateral_min_abs_lateral_m": 450.0,
+        "geometric_lateral_lookahead_ratio": 0.12,
+        "geometric_lateral_lookahead_min_m": 1200.0,
+        "geometric_lateral_lookahead_max_m": 4200.0,
+        "geometric_lateral_max_correction_deg": 24.0,
+        "geometric_lateral_localizer_trim_deg_per_dot": 0.0,
+        "geometric_lateral_localizer_trim_max_deg": 0.0,
+        "max_intercept_angle_deg": 26.0,
+        "roll_heading_gain": 0.52,
+        "max_roll_command_deg": 13.0,
+        "max_roll_command_rate_deg_s": 2.6,
+        "plugin.max_yoke_roll_ratio": 0.52
+      }
+    },
+    {
+      "name": "pid_large_lat_geo_left_sign_firm",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Geometric cross-track intercept with stronger correction and slightly firmer roll authority.",
+      "overrides": {
+        "geometric_lateral_enabled": true,
+        "geometric_lateral_sign": -1.0,
+        "geometric_lateral_min_abs_hdef_dots": 1.2,
+        "geometric_lateral_min_abs_lateral_m": 350.0,
+        "geometric_lateral_lookahead_ratio": 0.10,
+        "geometric_lateral_lookahead_min_m": 1000.0,
+        "geometric_lateral_lookahead_max_m": 3600.0,
+        "geometric_lateral_max_correction_deg": 30.0,
+        "geometric_lateral_localizer_trim_deg_per_dot": 0.0,
+        "geometric_lateral_localizer_trim_max_deg": 0.0,
+        "max_intercept_angle_deg": 30.0,
+        "roll_heading_gain": 0.58,
+        "max_roll_command_deg": 15.0,
+        "max_roll_command_rate_deg_s": 3.0,
+        "plugin.max_yoke_roll_ratio": 0.6
+      }
+    },
+    {
+      "name": "pid_large_lat_geo_right_sign_firm",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Opposite geometric sign candidate; included because live holdout data showed localizer sign hypotheses alone were ambiguous.",
+      "overrides": {
+        "geometric_lateral_enabled": true,
+        "geometric_lateral_sign": 1.0,
+        "geometric_lateral_min_abs_hdef_dots": 1.2,
+        "geometric_lateral_min_abs_lateral_m": 350.0,
+        "geometric_lateral_lookahead_ratio": 0.10,
+        "geometric_lateral_lookahead_min_m": 1000.0,
+        "geometric_lateral_lookahead_max_m": 3600.0,
+        "geometric_lateral_max_correction_deg": 30.0,
+        "geometric_lateral_localizer_trim_deg_per_dot": 0.0,
+        "geometric_lateral_localizer_trim_max_deg": 0.0,
+        "max_intercept_angle_deg": 30.0,
+        "roll_heading_gain": 0.58,
+        "max_roll_command_deg": 15.0,
+        "max_roll_command_rate_deg_s": 3.0,
+        "plugin.max_yoke_roll_ratio": 0.6
+      }
+    },
+    {
+      "name": "pid_large_lat_geo_left_trim_energy_guard",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Geometric lateral intercept plus small localizer trim and v3 vertical/energy guard.",
+      "overrides": {
+        "geometric_lateral_enabled": true,
+        "geometric_lateral_sign": -1.0,
+        "geometric_lateral_min_abs_hdef_dots": 1.2,
+        "geometric_lateral_min_abs_lateral_m": 350.0,
+        "geometric_lateral_lookahead_ratio": 0.10,
+        "geometric_lateral_lookahead_min_m": 1000.0,
+        "geometric_lateral_lookahead_max_m": 3600.0,
+        "geometric_lateral_max_correction_deg": 30.0,
+        "geometric_lateral_localizer_trim_deg_per_dot": 0.6,
+        "geometric_lateral_localizer_trim_max_deg": 1.5,
+        "max_intercept_angle_deg": 30.0,
+        "roll_heading_gain": 0.56,
+        "max_roll_command_deg": 14.5,
+        "max_roll_command_rate_deg_s": 2.9,
+        "plugin.max_yoke_roll_ratio": 0.58,
+        "geometric_profile_altitude_bias_m": -30.0,
+        "geometric_profile_vs_gain": 0.055,
+        "geometric_profile_vs_correction_limit_mps": 7.2,
+        "final_below_profile_guard_error_m": 20.0,
+        "final_below_profile_min_vs_mps": 0.1,
+        "max_glideslope_descent_mps": 6.8,
+        "max_glideslope_climb_mps": 1.0,
+        "glideslope_vs_gain": 2.25,
+        "speed_base_throttle": 0.17,
+        "low_ias_guard_mps": 64.0,
+        "low_ias_guard_min_throttle": 0.42
+      }
+    }
+  ]
+}

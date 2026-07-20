@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "g011_reference_arbitration_diagnostic",
+  "created_at": "2026-07-16T01:20:00+03:00",
+  "status": "three_replica_reference_screen_passed",
+  "scope": {
+    "scenario": "g011_coverage_baseline_frozen_identity_nominal_calm_nominal",
+    "fault_category": "nominal",
+    "weather": "calm_nominal",
+    "profile": "baseline_ils35_reference_screen",
+    "profile_change": {
+      "geometric_profile_ils_blend": 0.35
+    }
+  },
+  "evidence": {
+    "profile_manifest": "config/pid_profiles/g011_baseline_ils35_reference_screen_v1.json",
+    "profile_manifest_sha256": "2fa37bab9f56ec57dd8f1c363024f3290c2f1f214843a761eb3f029f0ce4acd0",
+    "profile_results": "runs/g011_baseline_ils35_reference_screen_3x_live_20260716/sweep/profile_results.json",
+    "profile_results_sha256": "6959d3ab620b3c0e3c9be27c58dd1caa5616e2af290230193ba9156ed87dcff6",
+    "strict_contract": "runs/g011_baseline_ils35_reference_screen_3x_live_20260716/strict_sweep_contract.json",
+    "strict_contract_sha256": "66772a259e95a3bc8eb4eaf0a35958a974a1537ecd945ce0b8b5d0825656e2bd",
+    "replicas_requested": 3,
+    "replicas_completed": 3,
+    "strict_tz_accepted_replicas": 3,
+    "reference_agreement_failures": 0,
+    "thresholds": [
+      {"xte_m": 3.8, "heading_error_deg": -0.1, "glideslope_dots": 0.593, "real_geometric_error_m": -12.0, "ias_kt": 141.317168, "vertical_speed_mps": -3.9},
+      {"xte_m": 3.9, "heading_error_deg": -0.1, "glideslope_dots": 0.103, "real_geometric_error_m": -11.0, "ias_kt": 140.345248, "vertical_speed_mps": -4.1},
+      {"xte_m": 3.9, "heading_error_deg": -0.1, "glideslope_dots": 0.166, "real_geometric_error_m": -11.0, "ias_kt": 140.345248, "vertical_speed_mps": -4.1}
+    ],
+    "runtime_profile_restored": true,
+    "reload_after_restore_returncode": 0,
+    "xplane_restarted": false,
+    "tasklist_process_observed": false
+  },
+  "admission": {
+    "profile_promotion": false,
+    "routing_change": false,
+    "supervised_pid_label": false,
+    "reason": "Diagnostic-only reference-arbitration evidence requires independent wind validation before any frozen baseline replacement."
+  }
+}

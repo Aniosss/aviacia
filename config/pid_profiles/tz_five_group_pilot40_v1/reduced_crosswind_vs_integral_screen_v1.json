@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only bounded vertical-speed integral screen for the fixed reduced 8-kt left-crosswind scenario. It closes the measured persistent APPROACH VS residual without raising proportional glideslope feedback.",
+  "base_profile": "reduced_crosswind_vs_integral",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "reduced_crosswind_vs_integral",
+      "base_config": "runs/reduced_crosswind_revalidation_live_20260717/sweep/profile_configs/calibrated_headwind_120_reduced_crosswind.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "At 1.1 km the stable crosswind trace requested about -4.74 m/s while the aircraft held about -4.0 m/s. The frozen P+D vertical loop has no mechanism to remove that persistent error without increasing proportional feedback. Enable only a bounded I term between 3.0 and 0.8 km; its state is limited to 12 m*s and its pitch contribution to 0.30 deg. ILS blending, lateral/crab control, speed/energy, flare, actuator limits, safety gates, routing, and labels are unchanged.",
+      "overrides": {
+        "approach_vs_integral_enabled": true,
+        "approach_vs_integral_start_distance_m": 3000.0,
+        "approach_vs_integral_stop_distance_m": 800.0,
+        "approach_vs_integral_gain_deg_per_m": 0.025,
+        "approach_vs_integral_limit_m": 12.0,
+        "approach_vs_integral_max_abs_pitch_deg": 0.3,
+        "approach_vs_integral_deadband_mps": 0.08
+      }
+    }
+  ]
+}

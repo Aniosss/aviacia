@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "g011_train_only_handoff_diagnostic",
+  "created_at": "2026-07-16T01:45:02+03:00",
+  "status": "held_after_final_vertical_oscillation",
+  "scope": {
+    "scenario": "g011_baseline_headwind_handoff_train_nominal",
+    "dataset_split": "train",
+    "fault_category": "nominal",
+    "weather": "10 kt headwind, gust 2 kt",
+    "profile": "baseline_headwind_handoff_reference",
+    "profile_change": {
+      "geometric_profile_ils_blend": 0.35,
+      "intercept_approach_vertical_blend_distance_m": 3000.0
+    }
+  },
+  "evidence": {
+    "profile_manifest": "config/pid_profiles/g011_baseline_headwind_handoff_reference_train_v1.json",
+    "profile_results": "runs/g011_baseline_headwind_handoff_train_screen_live_20260716/sweep/profile_results.json",
+    "profile_results_sha256": "b3c49a76cdc90c2824979984605d3bc166d8adbb2affc15a090660da42316862",
+    "strict_contract": "runs/g011_baseline_headwind_handoff_train_screen_live_20260716/strict_sweep_contract.json",
+    "strict_contract_sha256": "51b012ba0412fb30d633e97a7aa93b1daea56957252360b59e6b33a5b59023f9",
+    "controller_ticks_sha256": "ce644cb8fcb3c12877477ee9f8eb253cbbae45b122d483be6762f98074caca91",
+    "telemetry_sha256": "ddcebb2fb0f7be7ab2d1d6d6e5612b9e19940bbfb127196b6b31a9b779f7280b",
+    "early_handoff_observation": {
+      "result": "completed_intercept_to_approach_handoff_without_the_prior_11_km_abort"
+    },
+    "threshold": {
+      "distance_to_threshold_m": 28.3,
+      "radio_altitude_m": 21.2,
+      "lateral_deviation_m": 1.3,
+      "heading_error_deg": 0.1,
+      "raw_ils_glideslope_dots": -0.24,
+      "final_glideslope_dots": 0.673,
+      "real_geometric_error_m": -13.0,
+      "ias_kt": 149.481296,
+      "vertical_speed_mps": -2.7
+    },
+    "reference_agreement": "ok",
+    "vertical_oscillation": {
+      "window_s": 30.0,
+      "pitch_peak_to_peak_deg": 2.7,
+      "pitch_command_peak_to_peak_deg": 3.105,
+      "pitch_direction_reversals": 3
+    },
+    "runtime_profile_restored": true,
+    "reload_after_restore_returncode": 0,
+    "xplane_restarted": false,
+    "tasklist_process_observed": false
+  },
+  "admission": {
+    "profile_promotion": false,
+    "routing_change": false,
+    "supervised_pid_label": false,
+    "reason": "The early handoff mechanism improved, but final glideslope error and the unchanged vertical-oscillation gate fail. This train-only diagnostic must not replace the frozen baseline or trigger coverage validation."
+  }
+}

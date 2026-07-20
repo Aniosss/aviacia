@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "purpose": "Three-replica strict validation of the bounded early-soft flare candidate after its common-reference right-engine 1x screen reduced first-touchdown sink without a bounce.",
+  "scope": {
+    "fault_group": "engine_asymmetry",
+    "engine_asymmetry_side": "right",
+    "engine_asymmetry_ratio": 0.08,
+    "scenario": "tz_three_group_pilot40_v3_engine_calibrated_train_0019",
+    "simulation_speed": 1
+  },
+  "profiles": [
+    {
+      "name": "bounded_k_01_geometry_led_ils08_flare_early_soft_validation",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_01.json",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.08,
+        "flare_radio_altitude_m": 22.0,
+        "flare_initial_vs_mps": -1.4,
+        "flare_touchdown_vs_mps": -0.5,
+        "flare_vs_gain": 1.25,
+        "flare_pitch_base_deg": 1.35,
+        "flare_max_pitch_command_deg": 4.2
+      }
+    }
+  ],
+  "selection_contract": {
+    "require_strict_tz": true,
+    "requires_real_time_simulation": true,
+    "requires_nav_ils_post_spawn_admission": true,
+    "requires_reference_agreement": true,
+    "requires_three_replicas_for_promotion": true,
+    "evaluation_scope": "approach_and_first_touchdown_only",
+    "ground_steering_scored": false,
+    "live_neural_switching_allowed": false
+  }
+}

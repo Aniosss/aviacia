@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "One-run nominal reference-arbitration diagnostic after the frozen baseline completed three strict runs with a repeatable 14 m geometric profile miss. This diagnostic cannot promote a profile, alter routing, or create a PID label.",
+  "base_profile": "baseline_ils35_reference_screen",
+  "selection_contract": {
+    "requires_reference_agreement": true,
+    "diagnostic_only": true,
+    "coverage_only": true,
+    "pid_label_forbidden": true
+  },
+  "profiles": [
+    {
+      "name": "baseline_ils35_reference_screen",
+      "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/frozen_identity.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Isolates the nominal vertical-reference blend from the frozen baseline. The value 0.35 previously passed a strict engine-asymmetry reference diagnostic; this screen tests only whether that reference arbitration transfers to the nominal calm coverage case.",
+      "overrides": {
+        "geometric_profile_ils_blend": 0.35
+      }
+    }
+  ]
+}

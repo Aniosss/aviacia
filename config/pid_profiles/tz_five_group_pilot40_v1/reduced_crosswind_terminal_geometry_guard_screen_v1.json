@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only live screen for one bounded terminal geometry guard on the reduced 8-kt crosswind scenario. It follows an offline replay that changed no command extrema or reversals on the recorded trace.",
+  "base_profile": "reduced_crosswind_terminal_geometry_guard",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true
+  },
+  "profiles": [
+    {
+      "name": "reduced_crosswind_terminal_geometry_guard",
+      "base_config": "runs/reduced_crosswind_revalidation_live_20260717/sweep/profile_configs/calibrated_headwind_120_reduced_crosswind.json",
+      "diagnostic_only": true,
+      "requires_reference_agreement": true,
+      "notes": "Only the existing final-above-profile guard is enabled: inside 1.2 km, more than 10 m above the geometric path, it smoothly requests at most -5.2 m/s over a 20-m error width. The PID gains, ILS blend, speed/energy, lateral law, flare, actuator limits, and acceptance gates are unchanged.",
+      "overrides": {
+        "final_above_profile_guard_distance_m": 1200.0,
+        "final_above_profile_guard_error_m": 10.0,
+        "final_above_profile_target_vs_mps": -5.2,
+        "final_above_profile_guard_blend_width_m": 20.0
+      }
+    }
+  ]
+}

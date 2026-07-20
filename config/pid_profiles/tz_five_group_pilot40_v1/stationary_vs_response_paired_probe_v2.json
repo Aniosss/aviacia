@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only paired vertical-speed observability probe, revised after v1 did not arm. The revision changes only the three quasi-stationary admission thresholds that prevented a pulse in the measured 7-9 km smooth-descent interval; all flight-envelope, phase, distance, IAS, hold-window, and runtime safety guards remain unchanged.",
+  "selection_contract": {
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false,
+    "requires_two_signed_traces": true,
+    "requires_offline_model_review": true,
+    "supersedes_diagnostic_protocol_only": "stationary_vs_response_paired_probe_v1"
+  },
+  "profiles": [
+    {
+      "name": "stationary_vs_response_negative_pulse_v2",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Revision of the failed v1 admission protocol. A -0.2 deg pulse is released only after 3 s of trajectory-relative stability. The 18 m geometric, 0.40 m/s target-VS, and 0.20 m/s2 acceleration admission bounds are taken from the rejected v1 trace's continuous 3.98 s safe window; they do not relax any mid-pulse flight envelope.",
+      "overrides": {
+        "system_id_pitch_pulse_enabled": true,
+        "system_id_pitch_pulse_amplitude_deg": -0.2,
+        "system_id_pitch_pulse_duration_s": 2.0,
+        "system_id_pitch_pulse_required_stable_s": 3.0,
+        "system_id_pitch_pulse_max_abs_vs_mps": 4.6,
+        "system_id_pitch_pulse_min_ias_mps": 67.0,
+        "system_id_pitch_pulse_max_ias_mps": 88.0,
+        "system_id_pitch_pulse_min_distance_m": 7000.0,
+        "system_id_pitch_pulse_max_distance_m": 9000.0,
+        "system_id_pitch_pulse_allow_approach": true,
+        "system_id_pitch_pulse_hold_base_demand_enabled": true,
+        "system_id_pitch_pulse_hold_pre_s": 0.75,
+        "system_id_pitch_pulse_hold_post_s": 3.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_m": 18.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_rate_mps": 0.12,
+        "system_id_pitch_pulse_max_abs_base_command_tracking_error_deg": 0.08,
+        "system_id_pitch_pulse_require_quasi_stationary": true,
+        "system_id_pitch_pulse_max_abs_target_vs_error_mps": 0.4,
+        "system_id_pitch_pulse_max_abs_vs_accel_mps2": 0.2,
+        "system_id_pitch_pulse_max_abs_pitch_rate_deg_s": 0.12
+      }
+    },
+    {
+      "name": "stationary_vs_response_positive_pulse_v2",
+      "base_config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+      "diagnostic_only": true,
+      "notes": "Matched positive counterpart of the negative v2 probe. All gates, durations, and held-demand semantics are byte-identical except pulse sign.",
+      "overrides": {
+        "system_id_pitch_pulse_enabled": true,
+        "system_id_pitch_pulse_amplitude_deg": 0.2,
+        "system_id_pitch_pulse_duration_s": 2.0,
+        "system_id_pitch_pulse_required_stable_s": 3.0,
+        "system_id_pitch_pulse_max_abs_vs_mps": 4.6,
+        "system_id_pitch_pulse_min_ias_mps": 67.0,
+        "system_id_pitch_pulse_max_ias_mps": 88.0,
+        "system_id_pitch_pulse_min_distance_m": 7000.0,
+        "system_id_pitch_pulse_max_distance_m": 9000.0,
+        "system_id_pitch_pulse_allow_approach": true,
+        "system_id_pitch_pulse_hold_base_demand_enabled": true,
+        "system_id_pitch_pulse_hold_pre_s": 0.75,
+        "system_id_pitch_pulse_hold_post_s": 3.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_m": 18.0,
+        "system_id_pitch_pulse_max_abs_geometric_error_rate_mps": 0.12,
+        "system_id_pitch_pulse_max_abs_base_command_tracking_error_deg": 0.08,
+        "system_id_pitch_pulse_require_quasi_stationary": true,
+        "system_id_pitch_pulse_max_abs_target_vs_error_mps": 0.4,
+        "system_id_pitch_pulse_max_abs_vs_accel_mps2": 0.2,
+        "system_id_pitch_pulse_max_abs_pitch_rate_deg_s": 0.12
+      }
+    }
+  ]
+}

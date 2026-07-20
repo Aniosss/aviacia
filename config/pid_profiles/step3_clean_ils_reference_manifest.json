@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "purpose": "Clean/no-bias UUEE 06R profile bank for instrument-reference checks. These profiles keep geometric_profile_altitude_bias_m at 0 and blend fully to ILS/geometric reference, so cockpit ILS glideslope indication and controller reference can be diagnosed without the deliberate lowered-path bias used by vertical-balance repair profiles.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen accepted UUEE 06R v2 baseline; kept as reference/fallback."
+    },
+    {
+      "name": "pid_v2_clean_ils_reference",
+      "config": "config/pid_profiles/pid_v2_clean_ils_reference.json",
+      "notes": "Unbiased ILS/geometric reference candidate with zero altitude bias."
+    },
+    {
+      "name": "pid_v2_clean_ils_reference_signfix",
+      "config": "config/pid_profiles/pid_v2_clean_ils_reference_signfix.json",
+      "notes": "Sign/vertical response diagnostic for clean ILS-reference tracking."
+    },
+    {
+      "name": "pid_v2_clean_ils_reference_gainfix",
+      "config": "config/pid_profiles/pid_v2_clean_ils_reference_gainfix.json",
+      "notes": "Higher descent authority diagnostic without introducing profile bias."
+    },
+    {
+      "name": "pid_v2_clean_ils_reference_smooth",
+      "config": "config/pid_profiles/pid_v2_clean_ils_reference_smooth.json",
+      "notes": "Damped/no-bias clean candidate for reducing pitch oscillation while following the instrument reference."
+    },
+    {
+      "name": "pid_v2_clean_ils_reference_shaped",
+      "config": "config/pid_profiles/pid_v2_clean_ils_reference_shaped.json",
+      "notes": "Phase-shaped no-bias clean candidate; use this family when the user wants the PFD glideslope cue to agree with the controller target before collecting new labels."
+    }
+  ],
+  "acceptance_notes": [
+    "Use for clean/no-fault instrument-reference runs, especially config/scenario_sets/xppython_06r_clean_no_bias_scenario.json.",
+    "Do not mix this bank with sensor-bias or loc/gs-bias scenarios; those intentionally change the instrument reference and should stay on sensor/fault-specific banks.",
+    "If threshold geometry and cockpit ILS disagree here, the issue is likely dataref/reference mapping rather than deliberate profile bias."
+  ]
+}

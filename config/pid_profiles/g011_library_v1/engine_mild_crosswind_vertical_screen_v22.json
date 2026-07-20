@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only live A/B screen of the offline-ranked late-final vertical response. It changes only existing VS feedback and pitch-rate damping; it cannot promote a library profile or label.",
+  "selection_contract": {
+    "screening_replicas": 1,
+    "requires_strict_tz": true,
+    "requires_reference_agreement": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "per_scenario_tuning_allowed": false,
+    "pid_gain_change_allowed": false
+  },
+  "profiles": [
+    {
+      "name": "engine_mild_crosswind_recovery_v19_control",
+      "config": "runs/g011_engine_mild_crosswind_final_ils_schedule_v21_screen_1x_20260716/sweep/profile_configs/engine_mild_crosswind_recovery_v19_control.json",
+      "diagnostic_only": true,
+      "notes": "Frozen v19 control, unchanged from the completed v21 screen.",
+      "overrides": {}
+    },
+    {
+      "name": "engine_mild_crosswind_v22_vs108_q030",
+      "base_config": "runs/g011_engine_mild_crosswind_final_ils_schedule_v21_screen_1x_20260716/sweep/profile_configs/engine_mild_crosswind_recovery_v19_control.json",
+      "diagnostic_only": true,
+      "notes": "Offline-ranked bounded vertical candidate. Only the existing VS feedback and pitch-rate damping change; all guidance, speed, lateral, flare, rollout, faults, and strict gates remain frozen.",
+      "overrides": {
+        "glideslope_vs_gain": 1.08,
+        "pitch_rate_damping_gain": 0.30
+      }
+    }
+  ]
+}

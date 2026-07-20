@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "inconclusive_profile_screen_evidence",
+  "created_at": "2026-07-16T06:02:18+03:00",
+  "profile_manifest": "config/pid_profiles/g011_library_v1/engine_mild_crosswind_governor_screen_v18.json",
+  "source_run": "runs/g011_engine_mild_crosswind_governor_v18_screen_1x_20260716",
+  "source_profile_results_sha256": "85917c12cb1846bee76c370e6b29cf55eb656afecd41b69ae4ac3a86e4a059df",
+  "scenario_set": "config/scenario_sets/g011_engine_wind_repair_train_v1/suite.json",
+  "attempt": {
+    "strict_contract_ok": true,
+    "runtime_profile_applied": true,
+    "runtime_profile_restored": true,
+    "xplane_restarted": false,
+    "result": "inconclusive",
+    "reason": "left-direction screen was stopped by a far-range XTE gate while the XTE trend was convergent; it cannot decide universal-profile eligibility",
+    "candidates": [
+      {
+        "profile": "engine_mild_k01_control",
+        "left_mild_crosswind": "early_reject:latdev_abs_ge_180_m at 15.65km while XTE was reducing from 729m to 357m",
+        "right_mild_crosswind": "controller_abort:unstable_lateral_deviation"
+      },
+      {
+        "profile": "engine_mild_crosswind_governor_soft_v18",
+        "left_mild_crosswind": "early_reject:latdev_abs_ge_180_m at 15.65km while XTE was reducing from 729m to 359m",
+        "right_mild_crosswind": "generic_threshold_only: xte=1.7m, heading=-0.7deg, RA=17.7m, GS=-0.193dot"
+      },
+      {
+        "profile": "engine_mild_crosswind_governor_damped_v18",
+        "left_mild_crosswind": "early_reject:latdev_abs_ge_180_m at 15.65km while XTE was reducing from 729m to 358m",
+        "right_mild_crosswind": "controller_abort:unstable_heading_error"
+      }
+    ]
+  },
+  "admission": {
+    "pid_label": false,
+    "profile_promotion": false,
+    "routing_change": false,
+    "next_action": "rerun the same shared candidate with far-range XTE early rejection disabled until 12km from threshold, then assess both directional seeds"
+  }
+}

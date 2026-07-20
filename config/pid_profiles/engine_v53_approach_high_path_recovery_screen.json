@@ -1,0 +1,23 @@
+{
+  "description": "Diagnostic-only continuation of V47 after the spawn ownership handoff was validated. It keeps V47's bounded inner pitch-servo and startup recovery unchanged, but restores the existing bounded high-path recovery after the INTERCEPT-to-APPROACH handoff. This isolates the vertical authority needed to remove a measured 12-30 m high-path error before the unstable-glideslope abort.",
+  "profiles": [
+    {
+      "name": "engine_v53_approach_high_path_recovery",
+      "base_config": "config/pid_profiles/engine_v30_rate_aware_high_path_recovery.json",
+      "overrides": {
+        "intercept_capture_high_path_recovery_apply_in_approach": true,
+        "intercept_capture_release_distance_m": 8500.0,
+        "plugin.max_yoke_pitch_ratio": 0.45,
+        "plugin.max_yoke_pitch_rate_per_s": 0.35,
+        "collection_startup_recovery.startup_command_stabilize_target_vs_mps": -2.0,
+        "collection_startup_recovery.startup_command_stabilize_vs_gain_deg_per_mps": 0.45,
+        "collection_startup_recovery.startup_command_stabilize_pitch_rate_damping_gain": 0.16,
+        "collection_startup_recovery.startup_command_stabilize_overshoot_damping_gain": 0.35,
+        "collection_startup_recovery.startup_command_stabilize_min_pitch_deg": -1.0,
+        "collection_startup_recovery.startup_command_stabilize_max_pitch_deg": 6.5
+      },
+      "diagnostic_only": true,
+      "notes": "This is a one-variable V47 comparison. Existing V30 recovery bounds remain in force: max extra descent 0.9 m/s, max pitch assist 1.0 deg, and oversink limit 5.0 m/s. It cannot become a training label without separate strict three-replica validation."
+    }
+  ]
+}

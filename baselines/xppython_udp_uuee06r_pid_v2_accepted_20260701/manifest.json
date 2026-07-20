@@ -1,0 +1,87 @@
+{
+  "name": "xppython_udp_uuee06r_pid_v2_accepted_20260701",
+  "created_local": "2026-07-01",
+  "source_config": "config/ismpu_bridge_06r_smooth_glideslope_optimized.json",
+  "promoted_from": "config/ismpu_bridge_06r_smooth_glideslope_optimized_v2.json",
+  "validation_run": "runs/validation/optimized_pid_v2_live_20260701_185157",
+  "telemetry_port": 50121,
+  "config_sha256": "8486ebc44517ec701a90074cafaf9c73b0d90259fc1151d103b964961d88e766",
+  "accepted": 2,
+  "count": 2,
+  "quality_summary": [
+    {
+      "name": "xppython_06r_quality_v1_weather_mass_speed_offset_0004",
+      "accepted": true,
+      "flags": [],
+      "warnings": [],
+      "threshold": {
+        "distance_to_threshold_m": 0.0,
+        "radio_altitude_m": 28.4,
+        "ias_kt": 146.371152,
+        "vertical_speed_mps": 0.5,
+        "localizer_dots": 0.018,
+        "real_geometric_error_m": -19.0,
+        "heading_error_deg": 0.1
+      },
+      "early_segment": {
+        "distance_min_m": 6500.0,
+        "distance_max_m": 24000.0,
+        "records": 377,
+        "max_abs_vertical_speed_mps": 13.6,
+        "min_vertical_speed_mps": -13.6,
+        "max_vertical_speed_mps": -2.2,
+        "min_ias_kt": 97.580768,
+        "max_ias_kt": 160.172416,
+        "vertical_speed_warning_threshold_mps": 14.0,
+        "vertical_speed_warning": false
+      },
+      "final_segment": {
+        "distance_gate_m": 6500.0,
+        "records": 160,
+        "max_abs_vertical_speed_mps": 4.6,
+        "min_vertical_speed_mps": -4.6,
+        "min_ias_kt": 146.371152,
+        "max_ias_kt": 155.11843199999998,
+        "low_ias_guard_count": 0
+      }
+    },
+    {
+      "name": "xppython_06r_quality_v1_weather_mass_speed_offset_stable_refill_0016",
+      "accepted": true,
+      "flags": [],
+      "warnings": [
+        "early_vertical_speed_spike"
+      ],
+      "threshold": {
+        "distance_to_threshold_m": 0.0,
+        "radio_altitude_m": 17.0,
+        "ias_kt": 143.84416,
+        "vertical_speed_mps": -1.8,
+        "localizer_dots": -0.044,
+        "real_geometric_error_m": -7.0,
+        "heading_error_deg": 0.5
+      },
+      "early_segment": {
+        "distance_min_m": 6500.0,
+        "distance_max_m": 24000.0,
+        "records": 368,
+        "max_abs_vertical_speed_mps": 19.5,
+        "min_vertical_speed_mps": -19.5,
+        "max_vertical_speed_mps": 1.8,
+        "min_ias_kt": 96.60884800000001,
+        "max_ias_kt": 162.505024,
+        "vertical_speed_warning_threshold_mps": 14.0,
+        "vertical_speed_warning": true
+      },
+      "final_segment": {
+        "distance_gate_m": 6500.0,
+        "records": 153,
+        "max_abs_vertical_speed_mps": 6.0,
+        "min_vertical_speed_mps": -6.0,
+        "min_ias_kt": 143.84416,
+        "max_ias_kt": 156.67350399999998,
+        "low_ias_guard_count": 0
+      }
+    }
+  ]
+}

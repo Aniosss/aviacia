@@ -1,0 +1,10 @@
+{
+  "profiles": [
+    {
+      "name": "nominal_vertical_baseline",
+      "config": "runs/tz_v1_nominal_geometry_led_lateral_closure_v1_materialize_20260712/profile_configs/tz_v1_nominal_geometry_led_lateral_closure_v1.json",
+      "diagnostic_only": true,
+      "notes": "No PID overrides. Used only as the paired static-wind reference for the vertical damping probe."
+    }
+  ]
+}

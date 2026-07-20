@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "purpose": "Micro repair for xppython_06r_quality_v1_combined_approach_faults_0002 after final_lift_hold nearly passed. Lift-hold crossed with RA 39.3 m, IAS 146.8 kt, LOC -0.012 dot, heading -1.0 deg, lateral 5.5 m, but GS -0.66 dot. These candidates preserve the successful lateral/heading behavior and trim only near-threshold vertical energy.",
+  "base_profile": "pid_engine_stab_wind_final_lift_hold_20260709",
+  "profiles": [
+    {
+      "name": "pid_engine_stab_wind_gs_trim_softflare_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_axis_authority_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_axis_authority_20260709.json",
+      "notes": "Lift-hold minus a little late pitch-up. Intended to keep the good LOC/heading while reducing the final GS overshoot and positive VS at threshold.",
+      "overrides": {
+        "final_pitch_relax_distance_m": 1100.0,
+        "final_pitch_relax_abs_error_m": 36.0,
+        "final_pitch_relax_min_cmd_deg": -0.35,
+        "final_pitch_relax_max_cmd_deg": 5.45,
+        "final_pitch_relax_max_rate_deg_s": 1.12,
+        "flare_radio_altitude_m": 48.0,
+        "flare_touchdown_radio_altitude_m": 5.0,
+        "flare_initial_vs_mps": -1.95,
+        "flare_touchdown_vs_mps": -0.36,
+        "flare_vs_gain": 1.14,
+        "flare_pitch_base_deg": 1.72,
+        "flare_max_pitch_command_deg": 5.55,
+        "flare_max_distance_to_threshold_m": 1030.0,
+        "final_axis_hold_heading_damping_gain": 0.2,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.68,
+        "final_lateral_relax_heading_error_deg": 3.0,
+        "final_lateral_relax_lateral_m": 8.5,
+        "final_lateral_relax_hdef_dots": 0.24
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_gs_trim_aboveguard_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_axis_authority_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_axis_authority_20260709.json",
+      "notes": "Keep lift-hold flare but make the above-profile guard react earlier and slightly less aggressively, aiming to pull GS from -0.66 dot toward the acceptance band without disturbing LOC.",
+      "overrides": {
+        "final_pitch_relax_distance_m": 1150.0,
+        "final_pitch_relax_abs_error_m": 38.0,
+        "final_pitch_relax_min_cmd_deg": -0.25,
+        "final_pitch_relax_max_cmd_deg": 5.8,
+        "final_pitch_relax_max_rate_deg_s": 1.2,
+        "flare_radio_altitude_m": 50.0,
+        "flare_touchdown_radio_altitude_m": 5.2,
+        "flare_initial_vs_mps": -1.8,
+        "flare_touchdown_vs_mps": -0.28,
+        "flare_vs_gain": 1.25,
+        "flare_pitch_base_deg": 1.95,
+        "flare_max_pitch_command_deg": 5.9,
+        "flare_max_distance_to_threshold_m": 1080.0,
+        "final_above_profile_guard_distance_m": 1800.0,
+        "final_above_profile_guard_error_m": 12.0,
+        "final_above_profile_target_vs_mps": -2.2,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.42,
+        "glideslope_vs_error_correction_limit_mps": 0.95,
+        "final_axis_hold_heading_damping_gain": 0.2,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.68,
+        "final_lateral_relax_heading_error_deg": 3.0,
+        "final_lateral_relax_lateral_m": 8.5,
+        "final_lateral_relax_hdef_dots": 0.24
+      }
+    },
+    {
+      "name": "pid_engine_stab_wind_gs_trim_guard_softflare_20260709",
+      "base_config": "runs/sweeps/neural_pid_v1_user_wind_engine_stab_axis_authority_20260709_n01/profile_configs_large_offset/pid_engine_stab_wind_axis_authority_20260709.json",
+      "notes": "Combined trim: slightly softer flare plus earlier above-profile guard. This is the main candidate if lift-hold was good laterally but too high on the final GS needle.",
+      "overrides": {
+        "final_pitch_relax_distance_m": 1120.0,
+        "final_pitch_relax_abs_error_m": 36.0,
+        "final_pitch_relax_min_cmd_deg": -0.35,
+        "final_pitch_relax_max_cmd_deg": 5.5,
+        "final_pitch_relax_max_rate_deg_s": 1.15,
+        "flare_radio_altitude_m": 48.0,
+        "flare_touchdown_radio_altitude_m": 5.0,
+        "flare_initial_vs_mps": -1.9,
+        "flare_touchdown_vs_mps": -0.34,
+        "flare_vs_gain": 1.16,
+        "flare_pitch_base_deg": 1.78,
+        "flare_max_pitch_command_deg": 5.6,
+        "flare_max_distance_to_threshold_m": 1030.0,
+        "final_above_profile_guard_distance_m": 1700.0,
+        "final_above_profile_guard_error_m": 14.0,
+        "final_above_profile_target_vs_mps": -2.0,
+        "glideslope_vs_error_gain_near_mps_per_dot": 0.38,
+        "glideslope_vs_error_correction_limit_mps": 0.9,
+        "final_axis_hold_heading_damping_gain": 0.2,
+        "final_axis_hold_cross_track_heading_damping_scale": 0.68,
+        "final_lateral_relax_heading_error_deg": 3.0,
+        "final_lateral_relax_lateral_m": 8.5,
+        "final_lateral_relax_hdef_dots": 0.24
+      }
+    }
+  ]
+}

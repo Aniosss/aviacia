@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "V62 retains V61's early high-path capture window but removes its fixed -6.7 m/s overcorrection. At the V61 entry state (about 43 m high, 4.7 km remaining, 70 m/s groundspeed), a -4.3 m/s average descent closes the geometric error by threshold; the -5.2 m/s target leaves bounded margin without forcing a fast-sink/recovery cycle.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "profiles": [
+    {
+      "name": "gear_v62_smoothed_above_profile_capture",
+      "base_config": "config/pid_profiles/gear_v59_final_axis_heading_damp.json",
+      "notes": "V62 keeps V61's 10 km entry distance and all speed, throttle, airbrake, lateral, and safety settings. It only reduces the high-path capture descent target and maximum descent, so the capture can merge back to the nominal path without the V61 fast-sink/recovery cycle.",
+      "overrides": {
+        "above_profile_capture_distance_m": 10000.0,
+        "above_profile_capture_error_m": 12.0,
+        "above_profile_capture_min_vs_mps": -6.8,
+        "above_profile_capture_target_vs_mps": -5.2,
+        "above_profile_capture_max_descent_mps": 6.0,
+        "above_profile_capture_max_throttle": 0.10,
+        "above_profile_capture_airbrake_cmd_mm": 0.0,
+        "above_profile_capture_pitch_ceiling_deg": -2.5
+      }
+    }
+  ]
+}

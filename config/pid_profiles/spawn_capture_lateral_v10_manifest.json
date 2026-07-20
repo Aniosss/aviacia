@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Isolate the V9 lateral-guidance arbitration defect in the deferred gear case. V9 showed bounded wind-compensation can reduce XTE at 9 km, but final-axis convergence and final-axis hold then overwrite it and create a divergent 80 m excursion. This candidate keeps the V9 wind-aware geometry active without either final-axis override. Vertical, energy, roll, speedbrake, and abort limits remain unchanged.",
+  "baseline": {
+    "name": "baseline_ils_strict",
+    "config": "baselines/xppython_udp_uuee06r_ils_strict_20260710/config/pid_ils_strict.json",
+    "sha256": "ca38d20b4ba90c5cd88410da66efa762e14a8304c748bafecb527e6e606d0f6d"
+  },
+  "tunable_bounds": {
+    "final_axis_convergence_enabled": [0.0, 0.0],
+    "final_axis_hold_enabled": [0.0, 0.0],
+    "final_course_hold_enabled": [0.0, 0.0]
+  },
+  "profiles": [
+    {
+      "name": "spawn_capture_lateral_v10_wind_without_axis_override",
+      "base_config": "runs/sweeps/tz_v9_wind_aware_dryrun_20260710/profile_configs/spawn_capture_lateral_v9_wind_aware.json",
+      "notes": "Disable only the final-axis layers which V9 evidence proved were overwriting crosswind-aware tracking. Existing geometric and drift-compensation guidance remains bounded by the V9 limits.",
+      "overrides": {
+        "final_axis_convergence_enabled": 0.0,
+        "final_axis_hold_enabled": 0.0,
+        "final_course_hold_enabled": 0.0
+      }
+    }
+  ]
+}

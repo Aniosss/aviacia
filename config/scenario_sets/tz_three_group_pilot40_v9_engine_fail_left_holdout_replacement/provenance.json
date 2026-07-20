@@ -1,0 +1,1457 @@
+[
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0000",
+    "random_seed": 2026071301,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.25,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "low",
+    "replica_index": 0
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0001",
+    "random_seed": 2026071302,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.25,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "low",
+    "replica_index": 1
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0002",
+    "random_seed": 2026071303,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.25,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "low",
+    "replica_index": 2
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0003",
+    "random_seed": 2026071304,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.45,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "medium",
+    "replica_index": 0
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0004",
+    "random_seed": 2026071305,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.45,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "medium",
+    "replica_index": 1
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0005",
+    "random_seed": 2026071306,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.45,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "medium",
+    "replica_index": 2
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0006",
+    "random_seed": 2026071307,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.65,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "high",
+    "replica_index": 0
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0007",
+    "random_seed": 2026071308,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.65,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "high",
+    "replica_index": 1
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0008",
+    "random_seed": 2026071309,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.65,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "high",
+    "replica_index": 2
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0009",
+    "random_seed": 2026071310,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.25,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "low",
+    "replica_index": 0
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0010",
+    "random_seed": 2026071311,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.25,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "low",
+    "replica_index": 1
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0011",
+    "random_seed": 2026071312,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.25,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "low",
+    "replica_index": 2
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0012",
+    "random_seed": 2026071313,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.45,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "medium",
+    "replica_index": 0
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0013",
+    "random_seed": 2026071314,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.45,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "medium",
+    "replica_index": 1
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0014",
+    "random_seed": 2026071315,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.45,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "medium",
+    "replica_index": 2
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0015",
+    "random_seed": 2026071316,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.65,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "high",
+    "replica_index": 0
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0016",
+    "random_seed": 2026071317,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.65,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "high",
+    "replica_index": 1
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0017",
+    "random_seed": 2026071318,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.65,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "high",
+    "replica_index": 2
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0018",
+    "random_seed": 2026071319,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.25,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": [
+      0.04,
+      0.2
+    ],
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "low",
+    "replica_index": 0
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0019",
+    "random_seed": 2026071320,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.25,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": [
+      0.04,
+      0.2
+    ],
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "low",
+    "replica_index": 1
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0020",
+    "random_seed": 2026071321,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.25,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": [
+      0.04,
+      0.2
+    ],
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "low",
+    "replica_index": 2
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0021",
+    "random_seed": 2026071322,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.45,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": [
+      0.04,
+      0.2
+    ],
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "medium",
+    "replica_index": 0
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0022",
+    "random_seed": 2026071323,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.45,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": [
+      0.04,
+      0.2
+    ],
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "medium",
+    "replica_index": 1
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0023",
+    "random_seed": 2026071324,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.45,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": [
+      0.04,
+      0.2
+    ],
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "medium",
+    "replica_index": 2
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0024",
+    "random_seed": 2026071325,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.65,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": [
+      0.04,
+      0.2
+    ],
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "high",
+    "replica_index": 0
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0025",
+    "random_seed": 2026071326,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.65,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": [
+      0.04,
+      0.2
+    ],
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "high",
+    "replica_index": 1
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_train_0026",
+    "random_seed": 2026071327,
+    "split": "train",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "train",
+    "fault_severity": 0.65,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": [
+      0.04,
+      0.2
+    ],
+    "domain_randomization": {
+      "spawn_distance_nm": 11.0,
+      "lateral_offset_nm": 0.65,
+      "intercept_angle_deg": -9.0,
+      "altitude_error_m": 0.0,
+      "initial_speed_kt": 160.0,
+      "gross_weight_kg": 170000.0,
+      "fuel_total_kg": 34000.0,
+      "cg_offset_m": 0.0,
+      "weather": {
+        "wind_dir_deg": 75.079,
+        "wind_speed_kt": 0.0,
+        "gust_kt": 0.0,
+        "turbulence": 0.0
+      }
+    },
+    "fault_severity_level": "high",
+    "replica_index": 2
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_validation_0000",
+    "random_seed": 2026071328,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "validation",
+    "fault_severity": 0.35,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.01258678577783,
+      "lateral_offset_nm": 0.7091311388843341,
+      "intercept_angle_deg": -8.461749480073902,
+      "altitude_error_m": -3.4727278122450667,
+      "initial_speed_kt": 160.34840254895462,
+      "gross_weight_kg": 168659.13239500727,
+      "fuel_total_kg": 34709.38742349104,
+      "cg_offset_m": 0.0005273109829701805,
+      "weather": {
+        "wind_dir_deg": 218.41088312549817,
+        "wind_speed_kt": 1.5512374197000374,
+        "gust_kt": 1.3994921052635223,
+        "turbulence": 0.0020871025421373315
+      }
+    },
+    "fault_severity_level": "low_mid",
+    "replica_index": 0
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_validation_0001",
+    "random_seed": 2026071329,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "validation",
+    "fault_severity": 0.6,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.089740878930398,
+      "lateral_offset_nm": 0.6195854695444754,
+      "intercept_angle_deg": -8.741615902365085,
+      "altitude_error_m": 2.279481058367371,
+      "initial_speed_kt": 161.72678180386922,
+      "gross_weight_kg": 172694.4229800697,
+      "fuel_total_kg": 34674.74142762215,
+      "cg_offset_m": 0.01022266403350676,
+      "weather": {
+        "wind_dir_deg": 249.15761754194526,
+        "wind_speed_kt": 0.5767814881705409,
+        "gust_kt": 1.363769467683795,
+        "turbulence": 0.015122949960400735
+      }
+    },
+    "fault_severity_level": "mid_high",
+    "replica_index": 1
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_validation_0002",
+    "random_seed": 2026071330,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "validation",
+    "fault_severity": 0.35,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 10.906299028960689,
+      "lateral_offset_nm": 0.6657669947706509,
+      "intercept_angle_deg": -8.88735535460757,
+      "altitude_error_m": -1.5133714653366246,
+      "initial_speed_kt": 158.0352617131753,
+      "gross_weight_kg": 170698.58646935748,
+      "fuel_total_kg": 33833.97329157442,
+      "cg_offset_m": 0.024731899511762044,
+      "weather": {
+        "wind_dir_deg": 255.13074563522935,
+        "wind_speed_kt": 1.671126266131044,
+        "gust_kt": 0.3477256699721709,
+        "turbulence": 0.015053008986142168
+      }
+    },
+    "fault_severity_level": "low_mid",
+    "replica_index": 0
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_validation_0003",
+    "random_seed": 2026071331,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "validation",
+    "fault_severity": 0.6,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 10.996648161871269,
+      "lateral_offset_nm": 0.5986762016781216,
+      "intercept_angle_deg": -8.548865646437447,
+      "altitude_error_m": -4.840473588038311,
+      "initial_speed_kt": 159.73409053448873,
+      "gross_weight_kg": 167941.34714640593,
+      "fuel_total_kg": 34449.99882479457,
+      "cg_offset_m": -0.03681556230700694,
+      "weather": {
+        "wind_dir_deg": 252.59147416838178,
+        "wind_speed_kt": 2.712955015914809,
+        "gust_kt": 1.38385275813475,
+        "turbulence": 0.020931478908692902
+      }
+    },
+    "fault_severity_level": "mid_high",
+    "replica_index": 1
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v5_non_admission_replacements_validation_replacement_0000",
+    "random_seed": 2026071601,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "validation",
+    "fault_severity": 0.35,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": [
+      0.04,
+      0.2
+    ],
+    "domain_randomization": {
+      "spawn_distance_nm": 10.978365476562894,
+      "lateral_offset_nm": 0.5897021647910048,
+      "intercept_angle_deg": -9.162821920295062,
+      "altitude_error_m": -2.4661124126019383,
+      "initial_speed_kt": 160.78840935022455,
+      "gross_weight_kg": 167210.14504350998,
+      "fuel_total_kg": 35497.18172156525,
+      "cg_offset_m": 0.022307053828917685,
+      "weather": {
+        "wind_dir_deg": 268.2072739114575,
+        "wind_speed_kt": 0.422490051656776,
+        "gust_kt": 0.24866094836435254,
+        "turbulence": 0.010199447894796647
+      }
+    },
+    "fault_severity_level": "low_mid",
+    "replica_index": 0,
+    "replaces_scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_validation_0004",
+    "replacement_seed": 2026071601,
+    "source_non_admission_retained": true
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v3_engine_calibrated_validation_0005",
+    "random_seed": 2026071333,
+    "split": "validation",
+    "dataset_role": "optimization_label",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "validation",
+    "fault_severity": 0.6,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": [
+      0.04,
+      0.2
+    ],
+    "domain_randomization": {
+      "spawn_distance_nm": 11.068408473558788,
+      "lateral_offset_nm": 0.636309085409488,
+      "intercept_angle_deg": -9.387369377424456,
+      "altitude_error_m": 2.7410574960709155,
+      "initial_speed_kt": 160.53688689083768,
+      "gross_weight_kg": 167902.05022771886,
+      "fuel_total_kg": 34906.730804901345,
+      "cg_offset_m": 0.029153849862262902,
+      "weather": {
+        "wind_dir_deg": 265.44026921438854,
+        "wind_speed_kt": 1.9418002002450985,
+        "gust_kt": 0.5795181054529284,
+        "turbulence": 0.024251942852805644
+      }
+    },
+    "fault_severity_level": "mid_high",
+    "replica_index": 1
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v4_bounded_holdout_test_0000",
+    "random_seed": 2026071501,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.74,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 13.652834294091885,
+      "lateral_offset_nm": -1.1355882057135276,
+      "intercept_angle_deg": 11.258324414442477,
+      "altitude_error_m": -31.312928532348824,
+      "initial_speed_kt": 165.23168849399252,
+      "gross_weight_kg": 189794.03740172737,
+      "fuel_total_kg": 34860.82545879252,
+      "cg_offset_m": 0.13583323884123183,
+      "weather": {
+        "wind_dir_deg": 83.43211551648884,
+        "wind_speed_kt": 14.598947459440009,
+        "gust_kt": 2.323217264624089,
+        "turbulence": 0.025932070052491152
+      }
+    },
+    "fault_severity_level": "unseen_low",
+    "replica_index": 0,
+    "holdout_revision": "v4_bounded_weather"
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v4_bounded_holdout_test_0001",
+    "random_seed": 2026071502,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "gear",
+    "fault_groups": [
+      "gear"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.88,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.551609840932256,
+      "lateral_offset_nm": -0.697677045545136,
+      "intercept_angle_deg": 9.46122975247832,
+      "altitude_error_m": 23.440018398875523,
+      "initial_speed_kt": 163.48879582360186,
+      "gross_weight_kg": 163338.24025465688,
+      "fuel_total_kg": 29322.18158830183,
+      "cg_offset_m": -0.16468771138712504,
+      "weather": {
+        "wind_dir_deg": 6.833700191836087,
+        "wind_speed_kt": 8.738444176587345,
+        "gust_kt": 2.9398890285013897,
+        "turbulence": 0.010345446530662201
+      }
+    },
+    "fault_severity_level": "unseen_high",
+    "replica_index": 1,
+    "holdout_revision": "v4_bounded_weather"
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v7_stabilizer_holdout_replacement_test_replacement_0000",
+    "random_seed": 2026071606,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.75,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 13.767864185703337,
+      "lateral_offset_nm": 0.6866314766664308,
+      "intercept_angle_deg": 0.4403870013786033,
+      "altitude_error_m": 0.9983815946864212,
+      "initial_speed_kt": 163.3691136865577,
+      "gross_weight_kg": 190900.4390462144,
+      "fuel_total_kg": 32416.28249333051,
+      "cg_offset_m": 0.13511988590034224,
+      "weather": {
+        "wind_dir_deg": 68.72853969907875,
+        "wind_speed_kt": 8.541050752814936,
+        "gust_kt": 1.9989058681507723,
+        "turbulence": 0.03752657361918907
+      }
+    },
+    "fault_severity_level": "unseen_low",
+    "replica_index": 0,
+    "replaces_scenario_name": "tz_three_group_pilot40_v6_stabilizer_holdout_replacement_test_replacement_0000",
+    "replacement_seed": 2026071606,
+    "source_non_admission_retained": true
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v8_stabilizer_medium_holdout_replacement_test_replacement_0000",
+    "random_seed": 2026071607,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.82,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 11.548218195527005,
+      "lateral_offset_nm": 0.934720559751494,
+      "intercept_angle_deg": -10.80792016505632,
+      "altitude_error_m": 35.61910464056372,
+      "initial_speed_kt": 155.84836146611323,
+      "gross_weight_kg": 161883.64310626645,
+      "fuel_total_kg": 41000.96734944111,
+      "cg_offset_m": 0.0014728992071474378,
+      "weather": {
+        "wind_dir_deg": 99.9506175129039,
+        "wind_speed_kt": 8.729454605755024,
+        "gust_kt": 3.9173132720122106,
+        "turbulence": 0.0362254521216946
+      }
+    },
+    "fault_severity_level": "unseen_medium",
+    "replica_index": 1,
+    "replaces_scenario_name": "tz_three_group_pilot40_v5_non_admission_replacements_test_replacement_0002",
+    "replacement_seed": 2026071607,
+    "source_non_admission_retained": true
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v4_bounded_holdout_test_0004",
+    "random_seed": 2026071505,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "stabilizer",
+    "fault_groups": [
+      "stabilizer"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.9,
+    "expected_controller_response": "abort_or_safe_degrade",
+    "supervision_role": "shield_safety_only",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": null,
+    "domain_randomization": {
+      "spawn_distance_nm": 10.958302512104666,
+      "lateral_offset_nm": -0.8941225952554015,
+      "intercept_angle_deg": 5.792983867018819,
+      "altitude_error_m": 11.94035437174314,
+      "initial_speed_kt": 158.3110784158245,
+      "gross_weight_kg": 173926.76315159284,
+      "fuel_total_kg": 35084.823509664595,
+      "cg_offset_m": -0.0651566897316214,
+      "weather": {
+        "wind_dir_deg": 16.54285218523851,
+        "wind_speed_kt": 10.143563068367673,
+        "gust_kt": 4.169419915219008,
+        "turbulence": 0.04110169144538104
+      }
+    },
+    "fault_severity_level": "unseen_high",
+    "replica_index": 2,
+    "holdout_revision": "v4_bounded_weather"
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v9_engine_fail_left_holdout_replacement_test_replacement_0000",
+    "random_seed": 2026071610,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.76,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": [
+      0.04,
+      0.2
+    ],
+    "domain_randomization": {
+      "spawn_distance_nm": 13.53512935827437,
+      "lateral_offset_nm": -0.45156689332548683,
+      "intercept_angle_deg": -8.65433838954716,
+      "altitude_error_m": 38.2768895090536,
+      "initial_speed_kt": 155.27923235597802,
+      "gross_weight_kg": 164553.1411741228,
+      "fuel_total_kg": 38933.92830595853,
+      "cg_offset_m": 0.140168865487857,
+      "weather": {
+        "wind_dir_deg": 7.351858792202663,
+        "wind_speed_kt": 10.87039283047549,
+        "gust_kt": 4.772848924849145,
+        "turbulence": 0.04631651171079596
+      }
+    },
+    "fault_severity_level": "unseen_low",
+    "replica_index": 0,
+    "replaces_scenario_name": "tz_three_group_pilot40_v5_non_admission_replacements_test_replacement_0003",
+    "replacement_seed": 2026071610,
+    "source_non_admission_retained": true
+  },
+  {
+    "scenario_name": "tz_three_group_pilot40_v4_bounded_holdout_test_0006",
+    "random_seed": 2026071507,
+    "split": "test",
+    "dataset_role": "frozen_test",
+    "fault_category": "engine",
+    "fault_groups": [
+      "engine"
+    ],
+    "fault_severity_band": "held_out",
+    "fault_severity": 0.89,
+    "expected_controller_response": "track_to_threshold",
+    "supervision_role": "pid_correction",
+    "evaluation_scope": "approach_to_threshold",
+    "flight_validated_envelope": true,
+    "engine_loss_range": [
+      0.04,
+      0.2
+    ],
+    "domain_randomization": {
+      "spawn_distance_nm": 13.394062253867862,
+      "lateral_offset_nm": 0.5010978752628619,
+      "intercept_angle_deg": -10.803777726452903,
+      "altitude_error_m": 28.25765894999627,
+      "initial_speed_kt": 160.02024421825314,
+      "gross_weight_kg": 194680.60312210978,
+      "fuel_total_kg": 32729.59706239542,
+      "cg_offset_m": -0.17661360421384362,
+      "weather": {
+        "wind_dir_deg": 155.06640840085782,
+        "wind_speed_kt": 7.962661285755083,
+        "gust_kt": 2.4864676654309044,
+        "turbulence": 0.0271897251047009
+      }
+    },
+    "fault_severity_level": "unseen_high",
+    "replica_index": 1,
+    "holdout_revision": "v4_bounded_weather"
+  }
+]

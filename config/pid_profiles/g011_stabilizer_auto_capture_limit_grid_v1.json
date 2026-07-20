@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline-only common structural grid for the existing intercept capture line. It searches only the bounded initial geometric-offset limit against independent stabilizer traces; no PID gains or scenario-specific settings may change.",
+  "selection_contract": {
+    "offline_replay_only": true,
+    "training_label_allowed": false,
+    "library_promotion_allowed": false,
+    "live_screen_allowed": false,
+    "per_scenario_pid_forbidden": true,
+    "shared_fault_group": "stabilizer_bias",
+    "tunable_parameter_count": 1,
+    "all_trace_non_regression_required": true
+  },
+  "profiles": [
+    {"name": "control", "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json", "overrides": {}},
+    {"name": "capture_limit_30m", "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json", "overrides": {"intercept_capture_auto_offset_enabled": true, "intercept_capture_auto_offset_limit_m": 30.0, "intercept_capture_auto_offset_min_abs_m": 20.0}},
+    {"name": "capture_limit_50m", "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json", "overrides": {"intercept_capture_auto_offset_enabled": true, "intercept_capture_auto_offset_limit_m": 50.0, "intercept_capture_auto_offset_min_abs_m": 20.0}},
+    {"name": "capture_limit_70m", "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json", "overrides": {"intercept_capture_auto_offset_enabled": true, "intercept_capture_auto_offset_limit_m": 70.0, "intercept_capture_auto_offset_min_abs_m": 20.0}},
+    {"name": "capture_limit_90m", "base_config": "config/pid_profiles/g006_bounded_k_v1/configs/bounded_k_04.json", "overrides": {"intercept_capture_auto_offset_enabled": true, "intercept_capture_auto_offset_limit_m": 90.0, "intercept_capture_auto_offset_min_abs_m": 20.0}}
+  ]
+}

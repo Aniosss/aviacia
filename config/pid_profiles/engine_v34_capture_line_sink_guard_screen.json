@@ -1,0 +1,11 @@
+{
+  "description": "Diagnostic-only V34 capture-line sink-guard screen. It retains V33's 20 m bounded capture-line margin, but removes the additional physical-glidepath gate so the existing 3 degree sink guard can arrest an oversink while the temporary intercept line is still being tracked. It never creates a training label.",
+  "profiles": [
+    {
+      "name": "engine_v34_capture_line_sink_guard",
+      "config": "config/pid_profiles/engine_v34_capture_line_sink_guard.json",
+      "diagnostic_only": true,
+      "notes": "V30 rate-aware high-path recovery with a 20 m temporary-capture-line sink guard. The guard remains bounded by the existing 4.5 m/s entry, 3.9 m/s release, 3 degree minimum pitch, and 4 degree/s pitch-rate limit; only the physical-line concurrence gate is disabled."
+    }
+  ]
+}

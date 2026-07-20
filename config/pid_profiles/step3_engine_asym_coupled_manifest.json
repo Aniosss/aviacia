@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "purpose": "Focused coupled PID candidate sweep for UUEE 06R engine-asymmetry repair after no accepted profile in the broad Step 3 bank.",
+  "base_profile": "pid_v2_accepted",
+  "profiles": [
+    {
+      "name": "pid_v2_accepted",
+      "config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "Frozen accepted 2026-07-01 UUEE 06R baseline, retained as a reference candidate."
+    },
+    {
+      "name": "pid_v3_balanced_vertical",
+      "config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Best rejected engine-asymmetry candidate so far; close to threshold RA/geometric gate but still high."
+    },
+    {
+      "name": "pid_engine_v3_lower_soft",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "V3 with a slightly lower geometric target and more descent authority to move RA/gerr into the hard gate.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -30.0,
+        "geometric_profile_vs_gain": 0.055,
+        "geometric_profile_vs_correction_limit_mps": 7.5,
+        "final_below_profile_guard_error_m": 22.0,
+        "final_below_profile_min_vs_mps": 0.1,
+        "max_glideslope_descent_mps": 6.8,
+        "max_glideslope_climb_mps": 0.8,
+        "glideslope_vs_gain": 2.25
+      }
+    },
+    {
+      "name": "pid_engine_v3_lower_mild_loc",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Lower V3 vertical profile plus mild localizer authority; targets the high-but-near accepted v3 run.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -32.0,
+        "geometric_profile_vs_gain": 0.056,
+        "geometric_profile_vs_correction_limit_mps": 7.5,
+        "final_below_profile_guard_error_m": 20.0,
+        "final_below_profile_min_vs_mps": 0.0,
+        "max_glideslope_descent_mps": 6.9,
+        "max_glideslope_climb_mps": 0.8,
+        "glideslope_vs_gain": 2.25,
+        "localizer_intercept_deg_per_dot": 7.0,
+        "max_intercept_angle_deg": 19.0,
+        "roll_heading_gain": 0.54,
+        "max_roll_command_deg": 13.0,
+        "max_roll_command_rate_deg_s": 2.6,
+        "plugin.max_yoke_roll_ratio": 0.5,
+        "pid.localizer.kp": 4.7,
+        "pid.localizer.kd": 0.42,
+        "pid.localizer.output_min": -11.0,
+        "pid.localizer.output_max": 11.0
+      }
+    },
+    {
+      "name": "pid_engine_v3_lower_moderate_loc",
+      "base_config": "config/pid_profiles/pid_v3_balanced_vertical.json",
+      "notes": "Moderate coupled lateral/vertical repair; avoids the overly high threshold result of pure lateral profiles.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -34.0,
+        "geometric_profile_vs_gain": 0.057,
+        "geometric_profile_vs_correction_limit_mps": 8.0,
+        "final_below_profile_guard_error_m": 18.0,
+        "final_below_profile_min_vs_mps": -0.1,
+        "max_glideslope_descent_mps": 7.1,
+        "max_glideslope_climb_mps": 0.7,
+        "glideslope_vs_gain": 2.3,
+        "localizer_intercept_deg_per_dot": 7.5,
+        "max_intercept_angle_deg": 20.0,
+        "roll_heading_gain": 0.56,
+        "max_roll_command_deg": 13.5,
+        "max_roll_command_rate_deg_s": 2.7,
+        "plugin.max_yoke_roll_ratio": 0.52,
+        "pid.localizer.kp": 5.0,
+        "pid.localizer.kd": 0.45,
+        "pid.localizer.output_min": -11.5,
+        "pid.localizer.output_max": 11.5
+      }
+    },
+    {
+      "name": "pid_engine_v2_lateral_v3_vertical",
+      "base_config": "config/pid_profiles/pid_v2_accepted.json",
+      "notes": "V2 baseline with V3-like vertical geometry and bounded lateral authority for engine-asymmetry LOC repair.",
+      "overrides": {
+        "geometric_profile_altitude_bias_m": -32.0,
+        "geometric_profile_vs_gain": 0.055,
+        "geometric_profile_vs_correction_limit_mps": 7.5,
+        "final_below_profile_guard_error_m": 20.0,
+        "final_below_profile_min_vs_mps": 0.0,
+        "max_glideslope_descent_mps": 6.9,
+        "max_glideslope_climb_mps": 0.8,
+        "glideslope_vs_gain": 2.25,
+        "max_pitch_command_rate_deg_s": 2.2,
+        "localizer_intercept_deg_per_dot": 7.5,
+        "max_intercept_angle_deg": 20.0,
+        "roll_heading_gain": 0.56,
+        "max_roll_command_deg": 13.5,
+        "max_roll_command_rate_deg_s": 2.7,
+        "plugin.max_yoke_roll_ratio": 0.52,
+        "pid.localizer.kp": 5.0,
+        "pid.localizer.kd": 0.45,
+        "pid.localizer.output_min": -11.5,
+        "pid.localizer.output_max": 11.5
+      }
+    }
+  ]
+}
